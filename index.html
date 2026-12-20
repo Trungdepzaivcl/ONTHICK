@@ -217,6 +217,685 @@
    ============================================================================ */
 const SUBJECTS = [
   /* --------------------------------------------------------------------------
+     1. HÓA HỌC 12 (MỞ MẶC ĐỊNH – SÁT MA TRẬN & ĐỀ THAM KHẢO 06)
+     -------------------------------------------------------------------------- */
+  {
+    id: 'hoa',
+    name: 'Hóa học 12',
+    shortName: 'Hóa học',
+    icon: '🧪',
+    color: 'emerald',
+    duration: 45,
+    structure: '18 TNKQ (4,5đ) • 2 Đ/S (2,0đ) • 6 TLN (1,5đ) • 2 Tự luận (2,0đ)',
+    strategy: 'Chương 4 (Polymer) và Chương 5 (Pin điện – Bài 15) chiếm tới 75% tổng điểm (7,5/10đ) và xuất hiện ở mọi phần! Phân bổ 45 phút: 10 phút làm chắc 18 câu Phần I (tránh bẫy từ "không đúng", "dễ phân hủy") • 20 phút giải kỹ Phần II & III (chú ý đơn vị tấn/kg/g, làm tròn) • 15 phút ăn trọn 2,0đ Tự luận (hiệu suất sơ đồ PVC/3R và Pin Galvani).',
+    matrix: [
+      { topic: 'Chương 1: Ester – Lipid & Xà phòng (Bài 1–3)', p1: '3 câu (2NB, 1VD)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'Chương 2: Carbohydrate (Bài 4–7)', p1: '3 câu (3NB)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'Chương 3: Hợp chất chứa Nitrogen (Bài 8–11)', p1: '4 câu (3NB, 1TH)', p2: '—', p3: '—', p4: '—', total: '1,00đ (10%)' },
+      { topic: 'Chương 4: Polymer & Vật liệu polymer (TRỌNG TÂM)', p1: '4 câu (4NB)', p2: '1 câu (2TH, 2VD)', p3: '3 câu (2TH, 1VD)', p4: '1 câu (100% VD)', total: '3,75đ (37,5%)' },
+      { topic: 'Chương 5: Pin điện & Thế điện cực – Bài 15 (TRỌNG TÂM)', p1: '4 câu (4NB)', p2: '1 câu (2TH, 2VD)', p3: '3 câu (1TH, 2VD)', p4: '1 câu (100% TH)', total: '3,75đ (37,5%)' }
+    ],
+    knowledge: [
+      {
+        id: 'hoa_c1',
+        title: 'Chương 1: Ester – Lipid & Xà phòng – Chất giặt rửa (0,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Khái niệm & Công thức:</b> Thay thế nhóm $-OH$ ở $-COOH$ của carboxylic acid bằng $-OR'$ được <b>ester</b> ($RCOOR'$). Các ester quen thuộc: ethyl acetate ($CH_3COOC_2H_5, M=88$), ethyl propionate ($C_2H_5COOC_2H_5$, mùi dứa), isoamyl acetate (mùi chuối chín). <b>Chất béo</b> (triglyceride) là triester của acid béo với <b>glycerol</b>.</li>
+            <li><b>Tính chất vật lí:</b> Ester và chất béo <b>không tan trong nước, nhẹ hơn nước</b>, dễ tan trong dung môi hữu cơ; nhiệt độ sôi của ester <b>thấp hơn</b> alcohol và acid cùng phân tử khối (không có liên kết hydrogen liên phân tử).</li>
+            <li><b>Thí nghiệm xà phòng hóa (hay hỏi VD):</b> Đun mỡ/dầu thực vật với $NaOH$ 40% $\\to$ hỗn hợp đồng nhất. Thêm dung dịch <b>$NaCl$ bão hòa</b> để <b>làm giảm độ tan của xà phòng</b>, giúp xà phòng rắn tách lớp nổi lên trên.</li>
+            <li><b>Chất giặt rửa tổng hợp vs Xà phòng:</b> Chất giặt rửa tổng hợp dùng được với nước cứng và môi trường acid nhưng <b>khó phân hủy sinh học</b> (kém thân thiện môi trường hơn xà phòng).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'hoa_c2',
+        title: 'Chương 2: Carbohydrate – Phân loại & Tính chất vật lí (0,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Khái niệm:</b> Hợp chất hữu cơ <b>tạp chức</b>, thường có công thức chung $C_n(H_2O)_m$.</li>
+            <li><b>Phân loại 3 nhóm:</b>
+              <br>• <i>Monosaccharide:</i> Glucose, fructose ($C_6H_{12}O_6$). Glucose có nhiều trong <b>quả nho chín</b>.
+              <br>• <i>Disaccharide:</i> Saccharose, maltose ($C_{12}H_{22}O_{11}$). Saccharose có nhiều trong cây mía, củ cải đường, hoa thốt nốt.
+              <br>• <i>Polysaccharide:</i> Tinh bột, cellulose $(C_6H_{10}O_5)_n$.
+            </li>
+            <li><b>Tính chất vật lí dễ nhầm:</b>
+              <br>• <b>Tinh bột:</b> chất rắn màu trắng, hầu như không tan trong nước lạnh, tạo hồ tinh bột khi đun nóng; chiếm ~80% trong hạt gạo, nguồn lương thực chính.
+              <br>• <b>Cellulose:</b> chất rắn, dạng sợi, màu trắng, <b>không tan trong nước (kể cả khi đun nóng)</b> và dung môi hữu cơ thông thường (ether, benzene).
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'hoa_c3',
+        title: 'Chương 3: Amine – Amino acid – Peptide – Protein (1,00đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Amine:</b> Bậc amine = số gốc hydrocarbon liên kết trực tiếp với N (vd: $CH_3NH_2, C_2H_5NH_2$ bậc 1; $(CH_3)_2NH$ bậc 2; $(CH_3)_3N$ bậc 3).
+              <br>• <i>Trạng thái ($25^\\circ\\text{C}$):</i> $CH_3NH_2, C_2H_5NH_2, (CH_3)_2NH, (CH_3)_3N$ là <b>chất khí</b>; aniline ($C_6H_5NH_2$) là <b>chất lỏng</b>, ít tan trong nước.
+              <br>• <i>Tính chất hóa học (hay hỏi TH):</i> Dung dịch $CH_3NH_2$ làm quỳ hóa xanh; tác dụng với $FeCl_3$ tạo kết tủa nâu đỏ $Fe(OH)_3$ không tan; tác dụng với $CuSO_4$ tạo kết tủa xanh $Cu(OH)_2$ rồi <b>tan tạo phức xanh lam</b>. Aniline + nước $Br_2 \\to$ mất màu, tạo <b>kết tủa trắng</b>.
+            </li>
+            <li><b>Amino acid:</b> Hợp chất tạp chức chứa đồng thời $-NH_2$ và $-COOH$; tồn tại chủ yếu ở dạng <b>ion lưỡng cực</b> nên là <b>chất rắn kết tinh</b>, nhiệt độ nóng chảy cao, dễ tan trong nước. (Glycine: $H_2N-CH_2-COOH$; Lysine: 2,6-diaminohexanoic acid).</li>
+            <li><b>Peptide & Protein:</b> Số liên kết peptide ($-CO-NH-$) $= \\text{số mắt xích} - 1$. Protein cấu tạo từ các chuỗi <b>polypeptide</b>; phản ứng với $HNO_3$ đặc tạo chất rắn màu vàng (phản ứng nitro hóa vòng benzene & đông tụ).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'hoa_c4',
+        title: 'Chương 4: Polymer & Vật liệu polymer (TRỌNG TÂM – 3,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Đại cương:</b> Polymer có phân tử khối <b>lớn</b> do nhiều <b>mắt xích</b> liên kết tạo nên (monomer là phân tử nhỏ ban đầu). Tính chất vật lí chung: hầu hết là <b>chất rắn, không bay hơi, không tan trong nước</b>.</li>
+            <li><b>Phân loại tơ:</b>
+              <br>• <i>Tơ thiên nhiên:</i> tơ tằm, len lông cừu, sợi bông (len, tơ tằm có liên kết peptide nên <b>không giặt với xà phòng kiềm cao</b>).
+              <br>• <i>Tơ bán tổng hợp (nhân tạo):</i> <b>tơ visco, tơ cellulose acetate</b>.
+              <br>• <i>Tơ tổng hợp:</i> nylon-6,6, tơ capron (polyamide, kém bền trong acid/kiềm đun nóng), tơ nitron (olon).
+            </li>
+            <li><b>Vật liệu khác:</b> <i>Chất dẻo</i> (biến dạng và giữ nguyên biến dạng khi ngừng tác dụng lực), <i>Cao su</i> (tính đàn hồi cao), <i>Composite</i> (vật liệu nền + vật liệu cốt tăng độ bền cơ học).</li>
+            <li><b>Phản ứng polymer:</b>
+              <br>• <i>Giữ nguyên mạch:</i> cộng $HCl/Br_2$ vào cao su, thủy phân nhóm thế ở poly(vinyl acetate).
+              <br>• <i>Cắt/giảm mạch:</i> thủy phân tinh bột, cellulose, tơ tằm, nylon-6,6, capron, PET; nhiệt phân polystyrene.
+              <br>• <i>Tăng mạch:</i> lưu hóa cao su (cầu nối disulfide).
+            </li>
+            <li><b>Công thức tính nhanh (Tự luận & TLN):</b>
+              <br>• Hệ số polymer hóa: $n = \\dfrac{M_{\\text{polymer}}}{M_{\\text{mắt xích}}}$ (PE=28, PVC=62,5, Nitron=53, Capron=113, Nylon-6,6=226, PET=192).
+              <br>• Hiệu suất: tính <b>xuôi</b> (ra sản phẩm) thì <b>nhân $H\\%$</b>; tính <b>ngược</b> (tìm nguyên liệu) thì <b>chia $H\\%$</b>. Khí đkc ($25^\\circ\\text{C}, 1\\text{ bar}$): $n = V / 24,79$.
+              <br>• <b>3R:</b> Reduce (tiết giảm: mang bình nước cá nhân, hạn chế túi nylon), Reuse (tái sử dụng: chai nhựa làm chậu cây), Recycle (tái chế: phân loại nhựa tại nguồn).
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'hoa_c5',
+        title: 'Chương 5: Thế điện cực chuẩn & Pin Galvani – Bài 15 (TRỌNG TÂM – 3,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Thế điện cực chuẩn ($E^\\circ$):</b> Quy ước $E^\\circ(2H^+/H_2) = 0,000\\text{ V}$.
+              <br>• <b>Quy tắc vàng:</b> $E^\\circ$ <b>càng nhỏ</b> $\\Rightarrow$ dạng khử ($M$) có tính khử <b>càng mạnh</b>, dạng oxi hóa ($M^{n+}$) có tính oxi hóa <b>càng yếu</b>.
+              <br>• <b>Điều kiện phản ứng tự xảy ra:</b> Kim loại có $E^\\circ$ <b>nhỏ hơn</b> khử được ion kim loại có $E^\\circ$ <b>lớn hơn</b>.
+            </li>
+            <li><b>Pin Galvani (xuất hiện ở Đ/S & Tự luận 1,0đ):</b>
+              <br>• <b>Anode (cực âm):</b> là điện cực có $E^\\circ$ <b>nhỏ hơn</b> $\\to$ xảy ra <b>quá trình oxi hóa</b> ($M \\to M^{n+} + ne$).
+              <br>• <b>Cathode (cực dương):</b> là điện cực có $E^\\circ$ <b>lớn hơn</b> $\\to$ xảy ra <b>quá trình khử</b> ($X^{m+} + me \\to X$).
+              <br>• <b>Chiều dòng electron:</b> từ <b>Anode (cực âm) $\\to$ Cathode (cực dương)</b> qua dây dẫn mạch ngoài.
+              <br>• <b>Cầu muối (vd $KNO_3$):</b> đóng kín mạch, trung hòa điện tích (không dẫn electron). Ion âm ($NO_3^-$) về cốc <b>Anode</b>; ion dương ($K^+$) về cốc <b>Cathode</b>.
+              <br>• <b>Sức điện động chuẩn:</b> $E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = E^\\circ_{\\text{lớn}} - E^\\circ_{\\text{nhỏ}}$.
+            </li>
+            <li><b>Các nguồn điện khác:</b> <i>Acquy chì</i> (dễ sản xuất, giá thành thấp, ổn định); <i>Pin Mặt Trời</i> (quang năng $\\to$ điện năng, năng lượng sạch, vô tận, không phát thải nhưng phụ thuộc thời tiết & giá cao); <i>Pin nhiên liệu $H_2-O_2$</i> (hiệu suất cao, ít phát thải, giá cao).</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Mục đích chính của việc thêm dung dịch $NaCl$ bão hòa sau phản ứng xà phòng hóa?', back: 'Làm giảm độ tan của xà phòng trong nước, giúp xà phòng rắn tách khỏi hỗn hợp và nổi lên trên.' },
+      { front: 'Phân loại 3 loại tơ: tơ tằm, tơ visco, tơ cellulose acetate, nylon-6,6?', back: 'Tơ thiên nhiên: tơ tằm • Tơ bán tổng hợp (nhân tạo): tơ visco, tơ cellulose acetate • Tơ tổng hợp: nylon-6,6.' },
+      { front: 'Phân tử khối 1 mắt xích của PE, PVC, Nylon-6,6 và PET?', back: 'PE = 28 • PVC = 62,5 • Nylon-6,6 = 226 • PET = 192.' },
+      { front: 'Trong pin Galvani, cực nào có $E^\\circ$ nhỏ hơn? Xảy ra quá trình gì?', back: 'Anode (cực âm) có $E^\\circ$ nhỏ hơn, xảy ra quá trình oxi hóa ($M \\to M^{n+} + ne$).' },
+      { front: 'Chiều di chuyển của electron ở mạch ngoài và ion trong cầu muối $KNO_3$ của pin $Zn-Cu$?', back: 'Electron đi từ Zn (âm) $\\to$ Cu (dương). Trong cầu muối: $NO_3^-$ về cốc $ZnSO_4$ (anode), $K^+$ về cốc $CuSO_4$ (cathode).' },
+      { front: 'Công thức tính sức điện động chuẩn của pin Galvani?', back: '$E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ (luôn lấy $E^\\circ$ lớn trừ $E^\\circ$ nhỏ).' },
+      { front: 'Vì sao quần áo dệt từ len lông cừu, tơ tằm không nên giặt bằng xà phòng có độ kiềm cao?', back: 'Vì len, tơ tằm có bản chất protein (chứa liên kết peptide $-CO-NH-$) dễ bị thủy phân trong môi trường kiềm.' },
+      { front: 'Ý nghĩa của nguyên tắc 3R trong xử lí rác thải nhựa?', back: 'Reduce (tiết giảm) – Reuse (tái sử dụng) – Recycle (tái chế).' }
+    ],
+    exam: {
+      title: 'Đề thi thử Hóa học 12 (Chuẩn Đề tham khảo 06 – Sở GD&ĐT Đồng Nai)',
+      p1: [
+        { q: 'Khi thay thế nhóm $-OH$ ở nhóm carboxyl ($-COOH$) của carboxylic acid bằng nhóm $-OR\'$ (với $R\'$ là gốc hydrocarbon) thì thu được chất nào sau đây?', opts: ['Alcohol.', 'Ether.', 'Ester.', 'Ketone.'], ans: 2, exp: 'Định nghĩa ester: thay nhóm $-OH$ của $-COOH$ bằng $-OR\'$.' },
+        { q: 'Về tính chất vật lí, các chất béo có đặc điểm chung là:', opts: ['Dễ tan trong nước và nhẹ hơn nước.', 'Dễ tan trong nước và nặng hơn nước.', 'Không tan trong nước và nhẹ hơn nước.', 'Ít tan trong nước và nặng hơn nước.'], ans: 2, exp: 'Chất béo không tan trong nước và nhẹ hơn nước.' },
+        { q: 'Từ phổ khối lượng, xác định được phân tử khối của ester $X$ là 88. Khi thủy phân $X$ trong dung dịch $NaOH$, thu được $C_2H_5OH$. Công thức phù hợp với $X$ là', opts: ['$C_2H_5COOCH_3$.', '$CH_3COOC_2H_5$.', '$C_3H_7COOH$.', '$HCOOC_2H_5$.'], ans: 1, exp: '$M = 88 \\Rightarrow C_4H_8O_2$; thủy phân ra $C_2H_5OH$ nên là $CH_3COOC_2H_5$.' },
+        { q: 'Chất nào sau đây thuộc loại disaccharide?', opts: ['Saccharose.', 'Cellulose.', 'Glucose.', 'Fructose.'], ans: 0, exp: 'Saccharose và maltose là disaccharide.' },
+        { q: 'Carbohydrate là hợp chất hữu cơ:', opts: ['đa chức, thường có công thức chung là $C_n(H_2O)_m$.', 'chứa đồng thời nhóm hydroxy và nhóm carboxyl.', 'tạp chức, thường có công thức chung là $C_n(H_2O)_m$.', 'đa chức, chứa nhiều nhóm hydroxy liền kề.'], ans: 2, exp: 'Carbohydrate là hợp chất hữu cơ tạp chức, công thức chung $C_n(H_2O)_m$.' },
+        { q: 'Carbohydrate nào là chất rắn màu trắng, hầu như không tan trong nước lạnh, đóng vai trò nguồn lương thực chính và có nhiều trong gạo, ngô?', opts: ['Cellulose.', 'Tinh bột.', 'Maltose.', 'Saccharose.'], ans: 1, exp: 'Tinh bột có nhiều trong hạt ngũ cốc (gạo, ngô, lúa mì...).' },
+        { q: 'Ở nhiệt độ phòng ($25^\\circ\\text{C}$), chất nào sau đây tồn tại ở trạng thái khí?', opts: ['Ethylamine.', 'Methyl acetate.', 'Ethyl acetate.', 'Aniline.'], ans: 0, exp: 'Ethylamine ($C_2H_5NH_2$) là chất khí ở điều kiện thường.' },
+        { q: 'Amino acid là hợp chất hữu cơ tạp chức trong phân tử chứa đồng thời hai loại nhóm chức nào?', opts: ['$-OH$ và $-CHO$.', '$-COOH$ và $-CHO$.', '$-NH_2$ và $-COOH$.', '$-NH_2$ và $-OH$.'], ans: 2, exp: 'Amino acid chứa đồng thời nhóm amino ($-NH_2$) và carboxyl ($-COOH$).' },
+        { q: 'Ở điều kiện thường, chất nào sau đây là chất rắn?', opts: ['$H_2NCH_2COOH$.', '$CH_3NH_2$.', '$CH_3NHCH_3$.', '$CH_3COOH$.'], ans: 0, exp: 'Glycine ($H_2NCH_2COOH$) tồn tại ở dạng ion lưỡng cực nên là chất rắn kết tinh.' },
+        { q: 'Trong một phân tử tetrapeptide (gồm 4 đơn vị $\\alpha$-amino acid liên kết với nhau như hình Đề 06) có bao nhiêu liên kết peptide?', opts: ['2.', '4.', '3.', '1.'], ans: 2, exp: 'Số liên kết peptide = số mắt xích $- 1 = 4 - 1 = 3$.' },
+        { q: '“Polymer là những hợp chất có phân tử khối ...(1)... do nhiều đơn vị nhỏ (còn gọi là ...(2)...) liên kết với nhau tạo nên”. Từ thích hợp điền vào (1) và (2) là', opts: ['lớn và mắt xích.', 'trung bình và monomer.', 'trung bình và mắt xích.', 'lớn và monomer.'], ans: 0, exp: 'Phân tử khối lớn, do nhiều mắt xích liên kết với nhau.' },
+        { q: 'Tính chất vật lí chung của polymer là', opts: ['hầu hết là chất rắn, không bay hơi, dễ tan trong nước.', 'hầu hết là chất lỏng, không màu, không tan trong nước.', 'hầu hết là chất lỏng, không màu, tan tốt trong nước.', 'hầu hết là chất rắn, không bay hơi, không tan trong nước.'], ans: 3, exp: 'Hầu hết polymer là chất rắn, không bay hơi, không tan trong nước.' },
+        { q: 'Dưới tác dụng của ngoại lực hoặc nhiệt độ, các vật liệu bị biến dạng và giữ nguyên biến dạng đó khi ngừng tác dụng. Tính chất được đề cập là', opts: ['tính dẻo.', 'tính cứng.', 'tính dẫn nhiệt.', 'tính đàn hồi.'], ans: 0, exp: 'Biến dạng và giữ nguyên biến dạng khi thôi tác dụng lực là tính dẻo.' },
+        { q: 'Trong các loại polymer dưới đây, chất nào thuộc loại tơ bán tổng hợp (tơ nhân tạo)?', opts: ['Tơ tằm.', 'Tơ nitron.', 'Tơ capron.', 'Tơ cellulose acetate.'], ans: 3, exp: 'Tơ visco và tơ cellulose acetate thuộc loại tơ bán tổng hợp.' },
+        { q: 'Theo bảng giá trị thế điện cực chuẩn, giá trị thế điện cực chuẩn của một cặp oxi hóa – khử càng nhỏ thì:', opts: ['dạng khử có tính khử càng mạnh, dạng oxi hóa có tính oxi hóa càng yếu.', 'dạng khử có tính khử càng yếu, dạng oxi hóa có tính oxi hóa càng mạnh.', 'dạng khử có tính acid mạnh, dạng oxi hóa có tính base yếu.', 'dạng khử có tính khử càng mạnh, dạng oxi hóa có tính oxi hóa càng mạnh.'], ans: 0, exp: '$E^\\circ$ càng nhỏ $\\Rightarrow$ tính khử càng mạnh, tính oxi hóa càng yếu.' },
+        { q: 'Pin Galvani có cấu tạo cơ bản gồm:', opts: ['hai điện cực (anode và cathode) tiếp xúc với các dung dịch chất điện li tương ứng và cầu muối (hoặc màng ngăn) nối kín mạch.', 'một thanh kim loại duy nhất ngâm trong nước cất tinh khiết.', 'dây dẫn điện nối trực tiếp hai thanh kim loại giống hệt nhau.', 'một nguồn điện một chiều bên ngoài nối với các điện cực trơ.'], ans: 0, exp: 'Cấu tạo pin Galvani gồm 2 điện cực nhúng trong dung dịch điện li tương ứng nối qua cầu muối.' },
+        { q: 'Phát biểu nào nêu đúng ưu điểm chính của acquy chì được sử dụng phổ biến trong thực tế?', opts: ['Dễ sản xuất, giá thành thấp và hoạt động ổn định.', 'Là nguồn năng lượng hoàn toàn sạch, tuyệt đối không phát thải chất độc hại.', 'Hiệu suất chuyển đổi năng lượng tuyệt đối 100% và không bao giờ hỏng.', 'Trọng lượng cực nhẹ, không chứa chì hay acid.'], ans: 0, exp: 'Acquy chì có ưu điểm dễ sản xuất, giá thành thấp, hoạt động ổn định.' },
+        { q: 'Cho các phát biểu về ưu điểm của pin Mặt Trời: (1) Là nguồn năng lượng sạch; (2) Không phát thải khí gây ô nhiễm khi hoạt động; (3) Tận dụng năng lượng vô tận của Mặt Trời; (4) Dễ sản xuất, giá thành thấp. Số phát biểu đúng là', opts: ['4.', '1.', '2.', '3.'], ans: 3, exp: 'Có 3 ý đúng là (1), (2), (3). Ý (4) sai vì pin Mặt Trời hiện giá thành đầu tư còn cao.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1: Cho các phát biểu liên quan đến tính chất vật lí, hóa học và ứng dụng của polymer:',
+          items: [
+            { text: 'Một số polymer khi đun nóng không nóng chảy mà bị phân hủy được gọi là polymer nhiệt rắn (PPF,...).', ans: true, exp: 'Đúng. Polymer nhiệt rắn (như nhựa phenol-formaldehyde) không nóng chảy khi đun nóng.' },
+            { text: 'Quần áo được dệt bằng sợi len lông cừu, tơ tằm không nên giặt với xà phòng có độ kiềm cao.', ans: true, exp: 'Đúng. Len, tơ tằm là protein nên dễ bị thủy phân trong môi trường kiềm.' },
+            { text: 'Phân loại rác tại nguồn giúp tách biệt rác thải nhựa có khả năng tái chế với rác hữu cơ, từ đó nâng cao hiệu quả thu gom và xử lí rác thải.', ans: true, exp: 'Đúng.' },
+            { text: 'PET có công thức $(-CO-C_6H_4-COO-CH_2-CH_2-O-)_n$ ($M_{\\text{mắt xích}} = 192$). Nếu một đoạn mạch PET có khối lượng $48000\\text{ amu}$ thì hệ số polymer hóa là 200.', ans: false, exp: 'Sai. $n = 48000 / 192 = \\mathbf{250}$ (không phải 200).' }
+          ]
+        },
+        {
+          stem: 'Câu 2: Một pin Galvani $Zn-Cu$ ở $25^\\circ\\text{C}$ gồm thanh Zn nhúng trong $ZnSO_4\\text{ 1M}$, thanh Cu nhúng trong $CuSO_4\\text{ 1M}$, nối bằng cầu muối $KNO_3$. Cho $E^\\circ(Zn^{2+}/Zn) = -0,763\\text{ V}$; $E^\\circ(Cu^{2+}/Cu) = +0,340\\text{ V}$; $E^\\circ(Ag^+/Ag) = +0,799\\text{ V}$.',
+          items: [
+            { text: 'Ở cực âm (anode) xảy ra quá trình oxi hóa: $Zn \\to Zn^{2+} + 2e$.', ans: true, exp: 'Đúng. $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Cu^{2+}/Cu)$ nên Zn là anode.' },
+            { text: 'Khi pin hoạt động, trong cầu muối ion $K^+$ di chuyển về cốc $ZnSO_4$ còn ion $NO_3^-$ di chuyển về cốc $CuSO_4$.', ans: false, exp: 'Sai (bị ngược chiều). $NO_3^-$ (anion) phải về cốc anode $ZnSO_4$, còn $K^+$ (cation) về cốc cathode $CuSO_4$.' },
+            { text: 'Nếu thay điện cực Cu bằng điện cực Ag nhúng trong $AgNO_3\\text{ 1M}$ thì sức điện động chuẩn của pin tăng thêm $0,459\\text{ V}$.', ans: true, exp: 'Đúng. $E^\\circ(Zn-Cu) = 1,103\\text{ V}$; $E^\\circ(Zn-Ag) = 1,562\\text{ V} \\Rightarrow \\Delta E = 0,459\\text{ V}$.' },
+            { text: 'Cu có tính khử mạnh hơn Zn ở điều kiện chuẩn.', ans: false, exp: 'Sai. $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Cu^{2+}/Cu)$ nên Zn có tính khử mạnh hơn Cu.' }
+          ]
+        }
+      ],
+      p3: [
+        { q: 'Nomex $(-NH-C_6H_4-NH-CO-C_6H_4-CO-)_n$ được tổng hợp (trùng ngưng) từ bao nhiêu monomer?', ans: '2', pts: 0.25, exp: 'Tổng hợp từ 2 monomer: m-phenylenediamine và isophthalic acid (hoặc dẫn xuất diacid chloride).' },
+        { q: 'Cho các polymer: tinh bột; tơ nitron; tơ tằm; polypropylene; poly(vinyl chloride); nylon-6,6. Có bao nhiêu polymer tổng hợp?', ans: '4', pts: 0.25, exp: '4 polymer tổng hợp: tơ nitron, polypropylene, PVC, nylon-6,6 (tinh bột & tơ tằm là tự nhiên).' },
+        { q: 'Việt Nam dùng 30 tỉ túi nylon (PE), mỗi túi nặng 5 g, hiệu suất trùng hợp ethylene thành PE là 82%. Khối lượng ethylene cần dùng là bao nhiêu nghìn tấn (làm tròn hàng đơn vị)?', ans: '183', pts: 0.25, exp: '$m_{PE} = 30\\cdot 10^9 \\times 5\\text{ g} = 150$ nghìn tấn $\\Rightarrow m_{C_2H_4} = 150 / 0,82 \\approx \\mathbf{183}$ nghìn tấn.' },
+        { q: 'Cho $E^\\circ$: $Na^+/Na (-2,713)$, $Cr^{2+}/Cr (-0,91)$, $Zn^{2+}/Zn (-0,762)$, $Cu^{2+}/Cu (+0,340)$, $Ag^+/Ag (+0,799)$. Trong các ion $Na^+, Cr^{2+}, Zn^{2+}, Ag^+$, có bao nhiêu ion có tính oxi hóa yếu hơn $Cu^{2+}$?', ans: '3', pts: 0.25, exp: 'Có 3 ion ($E^\\circ < +0,340$): $Na^+, Cr^{2+}, Zn^{2+}$.' },
+        { q: 'Tính sức điện động chuẩn (V) của pin Galvani $Al-Cu$ (làm tròn hàng phần trăm). Biết $E^\\circ(Al^{3+}/Al) = -1,676\\text{ V}$; $E^\\circ(Cu^{2+}/Cu) = +0,340\\text{ V}$.', ans: '2.02', pts: 0.25, exp: '$E^\\circ_{\\text{pin}} = 0,340 - (-1,676) = 2,016 \\approx \\mathbf{2,02\\text{ V}}$.' },
+        { q: 'Xét 4 phản ứng ở đkc: (a) $Zn + Fe^{2+}$; (b) $Ag^+ + Fe$; (c) $Fe + Mg^{2+}$; (d) $Au + Cu^{2+}$. Có bao nhiêu phản ứng có thể tự xảy ra?', ans: '2', pts: 0.25, exp: 'Có 2 phản ứng xảy ra là (a) và (b) do $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Fe^{2+}/Fe) < E^\\circ(Ag^+/Ag)$.' }
+      ],
+      p4: [
+        {
+          q: 'Câu 1 (1,0 điểm): PVC được sản xuất từ ethylene theo sơ đồ $C_2H_4 \\to CH_2=CHCl \\to (-CH_2-CHCl-)_n$ với hiệu suất toàn quá trình là 75%.\na) Tính khối lượng ethylene (tấn) cần dùng để sản xuất 7,5 tấn PVC.\nb) Nêu 2 biện pháp giảm ô nhiễm rác thải nhựa theo nguyên tắc 3R.',
+          maxPts: 1.0,
+          guide: `<b>a) (0,75 điểm):</b> Tỉ lệ mol $C_2H_4 : \\text{mắt xích PVC} = 1 : 1$.<br>
+          $m_{C_2H_4\\text{ (lí thuyết)}} = \\dfrac{7,5}{62,5} \\times 28 = 3,36\\text{ tấn}$.<br>
+          Do hiệu suất $H = 75\\%$: $m_{C_2H_4\\text{ (thực tế)}} = \\dfrac{3,36}{0,75} = \\mathbf{4,48\\text{ tấn}}$.<br><br>
+          <b>b) (0,25 điểm):</b> Học sinh nêu đúng 2 biện pháp 3R bất kì:<br>
+          • <i>Reduce (Tiết giảm):</i> Dùng bình nước cá nhân, túi vải thay túi nylon/chai nhựa dùng một lần.<br>
+          • <i>Reuse (Tái sử dụng):</i> Dùng lại chai nhựa, hộp nhựa sạch làm chậu cây, hộp đựng đồ.<br>
+          • <i>Recycle (Tái chế):</i> Phân loại rác thải nhựa (PET, PE, PP) tại nguồn để gửi tới nhà máy tái chế.`
+        },
+        {
+          q: 'Câu 2 (1,0 điểm): Một pin Galvani được thiết lập ở điều kiện chuẩn từ hai cặp oxi hóa – khử $Zn^{2+}/Zn$ ($E^\\circ = -0,763\\text{ V}$) và $Ag^+/Ag$ ($E^\\circ = +0,799\\text{ V}$).\na) Xác định cực âm, cực dương của pin.\nb) Viết PTHH phản ứng xảy ra trong pin, nêu chiều di chuyển của electron trong dây dẫn và tính sức điện động chuẩn của pin.',
+          maxPts: 1.0,
+          guide: `<b>a) (0,25 điểm):</b> Vì $E^\\circ(Zn^{2+}/Zn) = -0,763\\text{ V} < E^\\circ(Ag^+/Ag) = +0,799\\text{ V}$:<br>
+          • Cực âm (anode): điện cực <b>Zn</b>.<br>
+          • Cực dương (cathode): điện cực <b>Ag</b>.<br><br>
+          <b>b) (0,75 điểm):</b><br>
+          • Quá trình oxi hóa (anode): $Zn \\to Zn^{2+} + 2e$; Quá trình khử (cathode): $Ag^+ + e \\to Ag$.<br>
+          • Phương trình hóa học trong pin: $Zn(s) + 2Ag^+(aq) \\to Zn^{2+}(aq) + 2Ag(s)$.<br>
+          • Chiều dòng electron ở dây dẫn mạch ngoài: từ <b>cực âm (Zn) sang cực dương (Ag)</b>.<br>
+          • Sức điện động chuẩn: $E^\\circ_{\\text{pin}} = 0,799 - (-0,763) = \\mathbf{1,562\\text{ V}}$.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     2. CÔNG NGHỆ CÔNG NGHIỆP 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'cncn',
+    name: 'Công nghệ CN 12',
+    shortName: 'Công nghệ CN',
+    icon: '⚡',
+    color: 'amber',
+    duration: 45,
+    structure: '24 TNKQ (6,0đ) • 2 Đ/S (2,0đ) • 2 Tự luận (2,0đ)',
+    strategy: 'Phần I chiếm tới 60% (6,0đ – 24 câu từ Bài 1 đến Bài 12), chủ yếu kiểm tra kiến thức chuẩn trong đề cương. Phần II (Đ/S – 2,0đ) chắc chắn rơi vào Bài 3 (Mạch xoay chiều 3 pha) và Bài 9 (Thiết bị điện gia đình). Phần Tự luận (2,0đ) tủ chặt Bài 5 (Sản xuất điện năng) và Bài 11 (An toàn điện năng).',
+    matrix: [
+      { topic: 'Chủ đề 1: Giới thiệu chung về Kĩ thuật điện (Bài 1–2)', p1: '2 câu (2B)', p2: '—', p3: '—', p4: '—', total: '0,50đ' },
+      { topic: 'Chủ đề 2: Hệ thống điện quốc gia (Bài 3–7)', p1: '9 câu (5B, 2H, 2VD)', p2: '1 câu (Bài 3 – 1,0đ)', p3: '—', p4: '1 câu (Bài 5 – 1,0đ)', total: '4,25đ' },
+      { topic: 'Chủ đề 3: Hệ thống điện gia đình (Bài 8–10)', p1: '10 câu (2B, 5H, 3VD)', p2: '1 câu (Bài 9 – 1,0đ)', p3: '—', p4: '—', total: '3,50đ' },
+      { topic: 'Chủ đề 4: An toàn & Tiết kiệm điện (Bài 11–12)', p1: '3 câu (1B, 2H)', p2: '—', p3: '—', p4: '1 câu (Bài 11 – 1,0đ)', total: '1,75đ' }
+    ],
+    knowledge: [
+      {
+        id: 'cncn_1',
+        title: 'Chủ đề 1: Kĩ thuật điện & Ngành nghề (Bài 1–2)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Kĩ thuật điện</b> là ngành kĩ thuật nghiên cứu và ứng dụng công nghệ điện, điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng.</li>
+            <li><b>Kĩ sư điện / thiết kế điện:</b> nhiệm vụ nghiên cứu, tư vấn và thiết kế hệ thống điện, thiết bị điện; yêu cầu <b>trình độ đại học</b> ngành kĩ thuật điện.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cncn_2',
+        title: 'Chủ đề 2: Mạch 3 pha & Hệ thống điện quốc gia (Bài 3–7)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Mạch điện xoay chiều 3 pha (Bài 3 – hay ra Đ/S):</b> Gồm <b>3 thành phần</b> (nguồn điện 3 pha, đường dây truyền tải, tải 3 pha). <b>Dây trung tính</b> nối từ điểm trung tính nguồn đến điểm trung tính tải.
+              <br>• Quan hệ nối sao ($Y$): $U_d = \\sqrt{3}U_p$, $I_d = I_p$. Quan hệ nối tam giác ($\\Delta$): $U_d = U_p$, $I_d = \\sqrt{3}I_p$.
+            </li>
+            <li><b>Hệ thống điện quốc gia (Bài 4):</b> Trước năm 1994 chia thành 3 hệ thống độc lập; năm 1994 đưa vào vận hành đường dây <b>Bắc – Nam 500 kV dài khoảng 1 487 km</b>. Trạm giảm áp: $220/110\\text{ kV}$; $110/22\\text{ kV}$; $22/0,4\\text{ kV}$. Tải tiêu thụ sinh hoạt nối mạng <b>hạ áp 0,4 kV</b> (điện áp pha <b>220 V, tần số 50 Hz</b>).</li>
+            <li><b>Sản xuất điện năng (Bài 5 – hay ra Tự luận):</b>
+              <br>• <i>Nguồn tái tạo:</i> nước (thủy điện), gió, mặt trời, sóng biển... <i>Không tái tạo:</i> than đá, dầu mỏ, khí tự nhiên.
+              <br>• <i>Nhà máy nhiệt điện:</i> đốt nhiên liệu đun nước tạo <b>hơi nước</b> làm quay tua-bin (nhiệt năng $\\to$ cơ năng $\\to$ điện năng).
+              <br>• <i>Nhà máy thủy điện:</i> <b>thế năng</b> nước chuyển hóa thành <b>động năng</b> làm quay tua-bin $\\to$ <b>điện năng</b>.
+            </li>
+            <li><b>Mạng điện sản xuất quy mô nhỏ (Bài 6) & Hạ áp sinh hoạt (Bài 7):</b> Mạng SX quy mô nhỏ cấp công suất <b>vài chục kW đến vài trăm kW</b> (có 4 đặc điểm); tải là động cơ, thiết bị chiếu sáng, máy khoan... (trạm biến áp, tủ phân phối KHÔNG phải tải). Mạng hạ áp thế giới chia <b>2 loại</b> (100–127V như Bắc Mỹ, Nhật; và 220–240V như Việt Nam, châu Âu, châu Phi).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cncn_3',
+        title: 'Chủ đề 3: Hệ thống điện & Thiết bị trong gia đình (Bài 8–10)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Cấu trúc & Thiết bị (Bài 8–9 – hay ra Đ/S):</b>
+              <br>• <b>Công tơ điện:</b> đo lượng điện năng tiêu thụ (kWh).
+              <br>• <b>Aptomat (CB):</b> đóng – cắt điện và <b>tự động cắt để bảo vệ quá tải, ngắn mạch</b>. Dòng điện ngắn mạch định mức là giá trị dòng ngắn mạch lớn nhất aptomat có thể cắt trong 1 giây mà không bị phá hủy.
+              <br>• <b>Tủ điện tổng:</b> bảo vệ quá tải và đóng cắt nguồn từ công tơ điện cấp cho các mạch nhánh. <b>Công tắc điện:</b> đóng – cắt bằng tay cho thiết bị công suất nhỏ. <b>Dây dẫn:</b> kết nối và dẫn điện từ nguồn tới tải.
+            </li>
+            <li><b>Công thức chọn dây dẫn & aptomat (hay ra bài tập tính):</b>
+              $$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$$
+              <i>Ví dụ:</i> Tủ lạnh $P = 2,2\\text{ kW} = 2200\\text{ W}$, $U = 220\\text{ V}$, $\\cos\\varphi = 0,8 \\Rightarrow I = \\dfrac{2200}{220 \\times 0,8} = \\mathbf{12,5\\text{ A}}$.
+            </li>
+            <li><b>Mạch điều khiển 1 đèn bằng 2 công tắc 3 cực (Bài 10):</b>
+              <br>• Hai công tắc ở <b>cùng vị trí (1–1 hoặc 2–2) $\\Rightarrow$ Đèn SÁNG</b>.
+              <br>• Hai công tắc ở <b>vị trí đối nhau (1–2 hoặc 2–1) $\\Rightarrow$ Đèn TẮT</b>.
+              <br>• <i>Quy trình lắp đặt:</i> Bước 1 Chuẩn bị vật tư $\\to$ Bước 2 Xác định nguồn & đánh dấu vị trí $\\to$ Bước 3 Nối dây $\\to$ Bước 4 Kiểm tra (đúng sơ đồ, mối nối chắc/không hở, thông mạch, không đoản mạch).
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'cncn_4',
+        title: 'Chủ đề 4: An toàn điện & Tiết kiệm điện năng (Bài 11–12)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>An toàn điện năng (Bài 11 – hay ra Tự luận):</b>
+              <br>• <i>Khi lắp đặt/sửa chữa:</i> <b>Ngắt nguồn điện trước khi lắp đặt</b> (tuyệt đối không đóng nguồn trước), đi giày/dép cách điện, đứng nơi khô ráo, dùng dụng cụ có tay cầm cách điện, kiểm tra không hở điện trước khi cấp nguồn.
+              <br>• <i>Khi sử dụng:</i> Nối đất (tiếp địa) vỏ kim loại các thiết bị (máy giặt, bình nóng lạnh), lắp aptomat chống giật (RCBO/ELCB), không chạm tay ướt vào ổ cắm, tránh xa đường dây cao áp khi mưa bão.
+            </li>
+            <li><b>Tiết kiệm điện năng (Bài 12):</b> Thực hiện xuyên suốt từ <b>giai đoạn thiết kế đến sử dụng, vận hành</b>. Biện pháp: tận dụng ánh sáng/thông gió tự nhiên, dùng <b>đèn LED</b> thay đèn sợi đốt, chọn thiết bị hiệu suất cao/có cảm biến bật tắt tự động, tắt thiết bị khi không dùng.</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Chiều dài đường dây truyền tải 500 kV Bắc – Nam và mốc thống nhất hệ thống điện VN?', back: 'Dài khoảng 1 487 km, thống nhất năm 1994 (trước năm 1994 chia thành 3 hệ thống độc lập).' },
+      { front: 'Điện áp và tần số mạng điện hạ áp sinh hoạt ở Việt Nam?', back: 'Điện áp pha 220 V (điện áp dây 380 V / 0,4 kV), tần số 50 Hz.' },
+      { front: 'Quan hệ $U_d, U_p$ và $I_d, I_p$ khi tải 3 pha nối hình sao ($Y$) vs tam giác ($\\Delta$)?', back: 'Nối sao ($Y$): $U_d = \\sqrt{3}U_p, I_d = I_p$. Nối tam giác ($\\Delta$): $U_d = U_p, I_d = \\sqrt{3}I_p$.' },
+      { front: 'Trạng thái đèn trong mạch 2 công tắc 3 cực điều khiển 1 đèn?', back: 'Cùng vị trí (1–1 hoặc 2–2): Đèn SÁNG. Đối nhau (1–2 hoặc 2–1): Đèn TẮT.' },
+      { front: 'Công thức tính dòng điện qua dây dẫn cho thiết bị 1 pha có công suất $P$, điện áp $U$, hệ số $\\cos\\varphi$?', back: '$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$.' },
+      { front: 'Chức năng chính của Aptomat (CB) so với công tắc điện?', back: 'Aptomat vừa đóng – cắt điện vừa TỰ ĐỘNG cắt mạch bảo vệ khi quá tải, ngắn mạch; công tắc chỉ đóng – cắt bằng tay cho tải nhỏ.' },
+      { front: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tua-bin là gì?', back: 'Hơi nước (áp suất và nhiệt độ cao).' },
+      { front: 'Tiết kiệm điện năng cần được thực hiện từ giai đoạn nào?', back: 'Từ giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Công nghệ CN 12 (Sát Ma trận & Đề cương HK1)',
+      p1: [
+        { q: 'Kĩ thuật điện là ngành', opts: ['kĩ thuật.', 'chế tạo.', 'gia công.', 'tái chế.'], ans: 0, exp: 'Kĩ thuật điện là một ngành kĩ thuật.' },
+        { q: 'Yêu cầu về trình độ đối với kĩ sư thiết kế điện là:', opts: ['Trình độ đại học ngành kĩ thuật điện.', 'Trình độ cao đẳng nghề kĩ thuật điện.', 'Trình độ trung cấp nghề kĩ thuật điện.', 'Tốt nghiệp THPT.'], ans: 0, exp: 'Kĩ sư thiết kế điện yêu cầu trình độ đại học ngành kĩ thuật điện.' },
+        { q: 'Bộ phận nào có chức năng nối từ điểm trung tính của nguồn đến điểm trung tính của tải trong mạch 3 pha?', opts: ['Dây pha.', 'Dây trung tính.', 'Điện áp dây.', 'Điện áp pha.'], ans: 1, exp: 'Dây trung tính nối giữa hai điểm trung tính của nguồn và tải.' },
+        { q: 'Trạm giảm áp có trong sơ đồ truyền tải điện gồm các cấp:', opts: ['22/220 kV; 220/110 kV; 110/22 kV.', '220/110 kV; 110/22 kV; 22/0,4 kV.', '220/110 kV; 22/110 kV; 10,5/110 kV.', '10,5/220 kV; 22/110 kV; 110/220 kV.'], ans: 1, exp: 'Trạm giảm áp hạ điện áp từ cao xuống thấp: 220/110, 110/22, 22/0,4 kV.' },
+        { q: 'Hệ thống điện nước ta được chia thành ba hệ thống điện độc lập trong khoảng thời gian nào?', opts: ['Sau năm 1994.', 'Trước năm 1994.', 'Hiện nay.', 'Không xác định.'], ans: 1, exp: 'Trước năm 1994 chia 3 miền độc lập; từ 1994 nối mạch 500 kV Bắc – Nam.' },
+        { q: 'Đường dây truyền tải điện năng Bắc – Nam 500 kV có chiều dài khoảng:', opts: ['1 487 km.', '1 478 km.', '1 487 m.', '1 478 m.'], ans: 0, exp: 'Đường dây 500 kV Bắc – Nam dài khoảng 1 487 km.' },
+        { q: 'Nguồn năng lượng tái tạo được sử dụng để sản xuất điện năng là:', opts: ['Than đá.', 'Dầu mỏ.', 'Sóng biển.', 'Khí tự nhiên.'], ans: 2, exp: 'Sóng biển là nguồn năng lượng tái tạo.' },
+        { q: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tua-bin là:', opts: ['nhiên liệu.', 'nước.', 'hơi nước.', 'quạt gió.'], ans: 2, exp: 'Hơi nước áp suất cao làm quay tua-bin nhiệt điện.' },
+        { q: 'Mạng điện sản xuất quy mô nhỏ cấp điện cho tải tiêu thụ khoảng:', opts: ['Vài chục kW đến vài trăm kW.', 'Vài trăm kW đến vài nghìn kW.', 'Vài nghìn kW đến vài trăm nghìn kW.', 'Vài trăm nghìn kW đến vài triệu kW.'], ans: 0, exp: 'Công suất mạng điện sản xuất quy mô nhỏ từ vài chục đến vài trăm kW.' },
+        { q: 'Thiết bị nào dưới đây KHÔNG là tải tiêu thụ của mạng điện sản xuất quy mô nhỏ?', opts: ['Máy khoan bàn.', 'Động cơ điện 3 pha.', 'Hệ thống đèn xưởng.', 'Trạm biến áp.'], ans: 3, exp: 'Trạm biến áp là thiết bị nguồn/phân phối, không phải tải tiêu thụ.' },
+        { q: 'Cấp điện áp pha và tần số thường dùng trong mạng điện hạ áp sinh hoạt ở Việt Nam là:', opts: ['110 V – 60 Hz.', '220 V – 50 Hz.', '380 V – 60 Hz.', '100 V – 50 Hz.'], ans: 1, exp: 'Việt Nam dùng lưới sinh hoạt 220 V, tần số 50 Hz.' },
+        { q: 'Điện áp loại 220 V KHÔNG được sử dụng phổ biến ở khu vực nào sau đây?', opts: ['Việt Nam.', 'Các nước châu Âu.', 'Khu vực Bắc Mỹ.', 'Các nước châu Phi.'], ans: 2, exp: 'Khu vực Bắc Mỹ (Mĩ, Canada) dùng chuẩn 120 V / 60 Hz.' },
+        { q: 'Thiết bị điện có chức năng đo lượng điện năng tiêu thụ trong hệ thống điện gia đình là:', opts: ['Công tơ điện.', 'Công tắc điện.', 'Dây dẫn điện.', 'Aptomat.'], ans: 0, exp: 'Công tơ điện dùng để đo điện năng tiêu thụ (kWh).' },
+        { q: 'Tủ điện tổng trong gia đình có nhiệm vụ bảo vệ chống quá tải và đóng – cắt nguồn điện từ', opts: ['công tơ điện cấp cho hệ thống điện và các mạch nhánh.', 'mạch nhánh cấp cho hệ thống chiếu sáng.', 'tủ điện nhánh cấp cho tải.', 'ổ cắm đến bóng đèn.'], ans: 0, exp: 'Tủ điện tổng nhận điện từ công tơ và phân phối cho các mạch nhánh.' },
+        { q: 'Dây dẫn điện có vai trò gì trong hệ thống điện?', opts: ['Kết nối các thành phần, thiết bị và truyền tải điện năng từ nguồn đến tải.', 'Giảm điện áp của nguồn điện.', 'Lưu trữ năng lượng điện.', 'Tự động ngắt mạch khi quá tải.'], ans: 0, exp: 'Dây dẫn kết nối và truyền tải điện năng từ nguồn tới tải.' },
+        { q: 'Khi thiết kế và lắp đặt hệ thống điện gia đình, để đảm bảo an toàn và hiệu quả cần:', opts: ['Dùng toàn bộ thiết bị công suất cực đại.', 'Lắp đặt hệ thống dây dẫn và thiết bị bảo vệ (cầu chì, aptomat) đúng tiêu chuẩn, phù hợp công suất tải.', 'Đấu tất cả thiết bị vào cùng một mạch nhánh duy nhất.', 'Nối trực tiếp thiết bị vào lưới hạ áp không qua aptomat.'], ans: 1, exp: 'Phải chọn dây dẫn và thiết bị bảo vệ đúng tiêu chuẩn, phù hợp công suất tải.' },
+        { q: 'Chức năng của công tắc điện là:', opts: ['Tự động cắt điện khi ngắn mạch.', 'Đóng – cắt điện bằng tay cho các đồ dùng điện công suất nhỏ.', 'Đo điện năng tiêu thụ.', 'Biến đổi điện áp 220V thành 12V.'], ans: 1, exp: 'Công tắc dùng đóng – cắt bằng tay cho thiết bị công suất nhỏ (đèn, quạt...).' },
+        { q: 'Dòng điện ngắn mạch định mức của aptomat là:', opts: ['Giá trị dòng ngắn mạch lớn nhất aptomat có thể cắt trong 1 phút mà không bị phá hủy.', 'Giá trị dòng ngắn mạch nhỏ nhất aptomat cắt trong 1 phút.', 'Giá trị dòng ngắn mạch lớn nhất mà aptomat có thể cắt trong 1 giây mà không bị phá hủy.', 'Giá trị dòng ngắn mạch nhỏ nhất cắt trong 1 giây.'], ans: 2, exp: 'Là dòng ngắn mạch lớn nhất aptomat cắt được trong 1 giây mà không bị phá hủy.' },
+        { q: 'Hướng dẫn nào sau đây KHÔNG đảm bảo an toàn điện khi lắp đặt mạch?', opts: ['Đi giày, dép cách điện và lắp đặt nơi khô ráo.', 'Lắp đặt hoàn chỉnh mạch điện trước khi đấu nối vào nguồn.', 'Đóng nguồn điện trước khi lắp đặt mạch điện.', 'Chỉ bật nguồn khi đảm bảo không có phần hở điện.'], ans: 2, exp: 'Đóng nguồn trước khi lắp đặt cực kì nguy hiểm, dễ gây điện giật!' },
+        { q: 'Trong mạch điện hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở cùng 1 vị trí (1–1 hoặc 2–2) thì trạng thái đèn là:', opts: ['Đèn sáng.', 'Đèn tắt.', 'Đèn chớp tắt.', 'Đèn cháy đứt.'], ans: 0, exp: 'Ở vị trí 1–1 hoặc 2–2 mạch kín $\\Rightarrow$ Đèn sáng.' },
+        { q: 'Tiêu chuẩn nào KHÔNG thuộc các tiêu chuẩn kiểm tra mạch điện sau khi lắp đặt?', opts: ['Lắp đặt đúng theo sơ đồ.', 'Giá thành các thiết bị điện không quá cao.', 'Các mối nối chắc, đẹp, không hở điện.', 'Mạch thông mạch, không đoản mạch.'], ans: 1, exp: 'Giá thành là yếu tố chọn mua, không phải tiêu chuẩn kiểm tra kĩ thuật sau lắp đặt.' },
+        { q: 'Chọn dây dẫn cho 1 tủ lạnh công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, hệ số công suất $0,8$. Dòng điện qua dây dẫn là:', opts: ['12,5 A.', '13,75 A.', '15,25 A.', '12,25 A.'], ans: 0, exp: '$I = \\dfrac{2200}{220 \\times 0,8} = 12,5\\text{ A}$.' },
+        { q: 'Tiết kiệm điện năng cần được thực hiện từ giai đoạn nào sau đây?', opts: ['Giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.', 'Chỉ ở giai đoạn thiết kế.', 'Chỉ khi vận hành thiết bị.', 'Chỉ khi sử dụng điều hòa.'], ans: 0, exp: 'Thực hiện xuyên suốt từ thiết kế đến sử dụng và vận hành.' },
+        { q: 'Khi thiết kế chiếu sáng gia đình, với cùng độ sáng nên chọn loại đèn nào để tiết kiệm điện nhất?', opts: ['Đèn sợi đốt.', 'Đèn LED.', 'Đèn halogen.', 'Đèn dây tóc trang trí.'], ans: 1, exp: 'Đèn LED có hiệu suất phát sáng cao nhất và tiết kiệm điện nhất.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1 (Bài 3 – Mạch điện xoay chiều ba pha): Một tải ba pha đối xứng gồm ba điện trở giống nhau $R = 22\\,\\Omega$ được cấp điện từ nguồn ba pha 4 dây có điện áp dây $U_d = 380\\text{ V}$ (điện áp pha $U_p = 220\\text{ V}$).',
+          items: [
+            { text: 'Mạch điện xoay chiều ba pha gồm 3 thành phần chính là nguồn ba pha, đường dây truyền tải và tải ba pha.', ans: true, exp: 'Đúng.' },
+            { text: 'Nếu mắc tải theo hình sao ($Y$) thì điện áp đặt lên mỗi điện trở tải là $380\\text{ V}$.', ans: false, exp: 'Sai. Mắc hình sao thì $U_p = U_d / \\sqrt{3} = 220\\text{ V}$.' },
+            { text: 'Khi mắc tải theo hình sao ($Y$), cường độ dòng điện chạy trên mỗi dây pha bằng $I_d = I_p = 220 / 22 = 10\\text{ A}$.', ans: true, exp: 'Đúng. Nối sao có $I_d = I_p = U_p / R = 10\\text{ A}$.' },
+            { text: 'Nếu chuyển sang mắc tải theo hình tam giác ($\\Delta$) thì dòng điện pha $I_p = 380 / 22 \\approx 17,27\\text{ A}$ và dòng điện dây lớn gấp $\\sqrt{3}$ lần dòng điện pha.', ans: true, exp: 'Đúng. Nối tam giác có $U_p = U_d = 380\\text{ V}$ và $I_d = \\sqrt{3}I_p$.' }
+          ]
+        },
+        {
+          stem: 'Câu 2 (Bài 9 – Thiết bị điện trong hệ thống điện gia đình): Một gia đình lắp mới bình nóng lạnh công suất $2500\\text{ W}$ và điều hòa công suất $1500\\text{ W}$ dùng lưới điện $220\\text{ V}$ (giả sử $\\cos\\varphi = 1$).',
+          items: [
+            { text: 'Aptomat (CB) có chức năng đóng – cắt mạch và tự động ngắt điện khi xảy ra quá tải hoặc ngắn mạch.', ans: true, exp: 'Đúng.' },
+            { text: 'Công tơ điện có nhiệm vụ tự động cắt nguồn khi dòng điện vượt quá giới hạn an toàn.', ans: false, exp: 'Sai. Công tơ điện chỉ dùng để đo lượng điện năng tiêu thụ (kWh).' },
+            { text: 'Dòng điện chạy qua riêng nhánh bình nóng lạnh là $I = 2500 / 220 \\approx 11,36\\text{ A}$, nên chọn aptomat nhánh loại $16\\text{ A}$ (hoặc $20\\text{ A}$) là hợp lí.', ans: true, exp: 'Đúng. Chọn dòng định mức aptomat lớn hơn dòng làm việc tính toán khoảng 1,2–1,5 lần.' },
+            { text: 'Để tiết kiệm dây dẫn, nên cắm đồng thời cả bình nóng lạnh và điều hòa vào cùng một ổ cắm kéo dài loại $10\\text{ A}$.', ans: false, exp: 'Sai. Tổng dòng lên tới $4000 / 220 \\approx 18,2\\text{ A} > 10\\text{ A}$, gây quá tải cháy nổ nguy hiểm!' }
+          ]
+        }
+      ],
+      p3: [],
+      p4: [
+        {
+          q: 'Câu 1 (1,0 điểm – Bài 5: Sản xuất điện năng): So sánh nguyên lí sản xuất điện năng, ưu điểm và nhược điểm cơ bản của nhà máy thủy điện và nhà máy nhiệt điện than.',
+          maxPts: 1.0,
+          guide: `• <b>Nhà máy thủy điện (0,5đ):</b> Thế năng nước $\\to$ động năng làm quay tua-bin $\\to$ máy phát điện tạo điện năng. <i>Ưu điểm:</i> năng lượng tái tạo, chi phí vận hành thấp, không phát thải khí nhà kính. <i>Nhược điểm:</i> phụ thuộc mùa mưa/lũ, vốn đầu tư lớn, ảnh hưởng hệ sinh thái hạ lưu.<br>
+          • <b>Nhà máy nhiệt điện than (0,5đ):</b> Đốt than tạo nhiệt đun sôi nước $\\to$ hơi nước áp suất cao quay tua-bin $\\to$ điện năng. <i>Ưu điểm:</i> công suất lớn, không phụ thuộc thời tiết. <i>Nhược điểm:</i> dùng nhiên liệu hóa thạch cạn kiệt, phát thải $CO_2$ gây ô nhiễm môi trường.`
+        },
+        {
+          q: 'Câu 2 (1,0 điểm – Bài 11: An toàn điện năng): Trình bày 4 biện pháp đảm bảo an toàn điện khi lắp đặt, sửa chữa và sử dụng điện trong gia đình. Nêu cách xử lí khẩn cấp khi thấy người bị điện giật.',
+          maxPts: 1.0,
+          guide: `• <b>4 biện pháp an toàn (0,6đ):</b> (1) Ngắt nguồn điện (aptomat/cầu dao) trước khi sửa chữa; (2) Dùng dụng cụ cách điện, đi dép khô, không chạm tay ướt vào thiết bị điện; (3) Lắp aptomat chống giật và nối đất vỏ kim loại máy giặt, bình nóng lạnh; (4) Không cắm quá nhiều thiết bị công suất lớn vào một ổ cắm, thường xuyên kiểm tra dây dẫn bị hở.<br>
+          • <b>Xử lí khi có người bị điện giật (0,4đ):</b> Nhanh chóng ngắt cầu dao/aptomat (hoặc dùng vật cách điện khô như gậy gỗ khô tách nạn nhân khỏi nguồn điện, tuyệt đối không dùng tay trần chạm trực tiếp); kiểm tra hô hấp, thực hiện sơ cứu (hô hấp nhân tạo/ép tim) và gọi cấp cứu 115.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     3. TIN HỌC 12 CHUYÊN (ĐỊNH HƯỚNG KHOA HỌC MÁY TÍNH – 60 PHÚT)
+     -------------------------------------------------------------------------- */
+  {
+    id: 'tin',
+    name: 'Tin học 12 Chuyên',
+    shortName: 'Tin Chuyên',
+    icon: '💻',
+    color: 'sky',
+    duration: 60,
+    structure: '12 TNKQ (3,0đ) • 4 Đ/S (4,0đ) • 2 Tự luận (3,0đ) + Phòng Luyện Code',
+    strategy: 'HTML & CSS chiếm tới 42,5% (4,25đ gồm câu Tự luận CSS 2,0đ) — hãy luyện kỹ cả 16 bài Tin Chuyên trong Phòng Luyện Code! Ngoài ra, 4 câu Đúng/Sai (4,0đ) rơi đúng vào 4 chủ đề: Thiết bị & TCP/IP, Thiết kế mạng LAN (CS), HTML, Khoa học dữ liệu (CS). Câu Tự luận 1,0đ chắc chắn rơi vào Hướng nghiệp nhóm nghề Dịch vụ & Quản trị.',
+    matrix: [
+      { topic: 'CĐ A: Giới thiệu Trí tuệ nhân tạo (AI)', p1: '3 câu (2B, 1H)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'CĐ B: Thiết bị, Giao thức mạng & Chia sẻ tài nguyên', p1: '1 câu (1B)', p2: '1 câu (2B, 1H, 1VD)', p3: '—', p4: '—', total: '1,25đ (12,5%)' },
+      { topic: 'CĐ Bcs (CS): Phác thảo thiết kế mạng LAN', p1: '—', p2: '1 câu (2B, 1H, 1VD)', p3: '—', p4: '—', total: '1,00đ (10%)' },
+      { topic: 'CĐ D: Gìn giữ tính nhân văn trong thế giới ảo', p1: '1 câu (1H)', p2: '—', p3: '—', p4: '—', total: '0,25đ (2,5%)' },
+      { topic: 'CĐ F: HTML & CSS tạo trang web (TRỌNG TÂM)', p1: '5 câu (3B, 2H)', p2: '1 câu HTML (1,0đ)', p3: '—', p4: '1 câu CSS (2,0đ VD)', total: '4,25đ (42,5%)' },
+      { topic: 'CĐ Fcs (CS): Học máy & Khoa học dữ liệu', p1: '1 câu (1B)', p2: '1 câu KHDL (1,0đ)', p3: '—', p4: '—', total: '1,25đ (12,5%)' },
+      { topic: 'CĐ G: Nhóm nghề Dịch vụ & Quản trị CNTT', p1: '1 câu (1B)', p2: '—', p3: '—', p4: '1 câu (1,0đ H)', total: '1,25đ (12,5%)' }
+    ],
+    knowledge: [
+      {
+        id: 'tin_1',
+        title: 'Chủ đề A & D: Trí tuệ nhân tạo (AI) & Tính nhân văn không gian mạng',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>5 đặc trưng trí tuệ của AI:</b> Khả năng <b>học</b> (học từ dữ liệu), <b>suy luận</b> (vận dụng logic/tri thức như MYCIN), <b>nhận thức</b> (cảm biến/camera xe tự lái), <b>hiểu ngôn ngữ</b> (Google Search, ChatGPT) và <b>giải quyết vấn đề</b>. <i>(Ấm đun tự ngắt, cửa tự động chỉ là tự động hóa đơn giản, KHÔNG phải AI).</i></li>
+            <li><b>Phân loại AI:</b> <i>AI hẹp (AI yếu)</i> làm 1 tác vụ cụ thể (chơi cờ, nhận diện mặt); <i>AI tổng quát (AI mạnh)</i> tự học đa lĩnh vực như con người (mục tiêu tương lai). Cảnh báo: thất nghiệp, xâm phạm quyền riêng tư, thiếu minh bạch (“hộp đen”), rủi ro an ninh.</li>
+            <li><b>Giao tiếp không gian mạng (CĐ D):</b> <i>Ưu điểm:</i> thuận tiện, tiết kiệm thời gian/chi phí, mở rộng kết nối. <i>Nhược điểm:</i> <b>thiếu tín hiệu phi ngôn ngữ</b> (dễ hiểu lầm), nguy cơ bảo mật, khó xây dựng lòng tin. <i>4 yếu tố ứng xử nhân văn:</i> <b>Tôn trọng – Lịch sự – Thấu hiểu – Hỗ trợ</b>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'tin_2',
+        title: 'Chủ đề B & Bcs: Thiết bị mạng, TCP/IP & Thiết kế mạng LAN (CS)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Thiết bị mạng:</b>
+              <br>• <b>Hub vs Switch:</b> Kết nối máy trong cùng LAN. Hub phát tán ra mọi cổng dễ xung đột tín hiệu; <b>Switch</b> nối tạm từng cặp cổng gửi–nhận (dựa địa chỉ MAC) nên chống xung đột hiệu quả.
+              <br>• <b>Access Point (WAP):</b> Điểm truy cập không dây (Wi-Fi) mở rộng LAN.
+              <br>• <b>Router:</b> Định tuyến (chọn đường) kết nối các LAN khác nhau qua cổng WAN ra Internet.
+              <br>• <b>Modem:</b> Điều chế/giải điều chế chuyển đổi hai chiều giữa tín hiệu số (digital) và tín hiệu tương tự/quang (analog).
+            </li>
+            <li><b>Giao thức TCP/IP & DNS:</b>
+              <br>• <b>IP:</b> Đánh địa chỉ logic (IPv4 4 byte) và định tuyến gói tin giữa các mạng.
+              <br>• <b>TCP:</b> Cắt gói, đánh số thứ tự, gán cổng ứng dụng, xác nhận và <b>yêu cầu gửi lại khi thất lạc</b> (đảm bảo tin cậy).
+              <br>• <b>DNS:</b> Phân giải tên miền dễ nhớ sang địa chỉ IP. <i>(Mẹo xử lí sự cố: truy cập được bằng IP nhưng không vào được bằng tên miền $\\Rightarrow$ lỗi máy chủ <b>DNS</b>!).</i>
+            </li>
+            <li><b>Đường truyền & Thiết kế LAN (CS):</b> Cáp xoắn đôi UTP (rẻ, tối đa ~100 m, dễ nhiễu hơn cáp quang) vs <b>Cáp quang</b> (tốc độ cực cao, khoảng cách xa hàng km, chống nhiễu điện từ tốt, dùng nối giữa các tòa nhà). Mô hình <b>hình sao phân tầng</b> dễ quản lí, sự cố 1 máy không ảnh hưởng toàn mạng.</li>
+            <li><b>Chia sẻ tài nguyên Windows:</b> Bật chế độ Private network, bật Network discovery & File and printer sharing; cấp quyền <b>Read</b> (chỉ xem) hoặc <b>Read/Write</b> (xem và sửa).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'tin_3',
+        title: 'Chủ đề F: HTML, CSS, Trọng số & Box Model (Siêu trọng tâm 4,25đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>HTML (Bài 7–12):</b> Cây HTML gốc là <code>&lt;html&gt;</code>, gồm <code>&lt;head&gt;</code> và <code>&lt;body&gt;</code>. Bảng gộp ô (<code>rowspan</code> gộp dọc, <code>colspan</code> gộp ngang). Liên kết mở trong <code>&lt;iframe&gt;</code> cần <code>target="ten"</code> khớp <code>name="ten"</code>. Biểu mẫu: <code>radio</code> cùng <code>name</code> chỉ chọn 1, <code>checkbox</code> chọn nhiều.</li>
+            <li><b>Bộ chọn tổ hợp CSS (Bài 15):</b> <code>E F</code> (con cháu), <code>E &gt; F</code> (con trực tiếp), <code>E + F</code> (anh em liền kề ngay sau), <code>E ~ F</code> (anh em đứng sau).</li>
+            <li><b>Mức ưu tiên & Trọng số CSS (Bài 17 – hay ra Tự luận 2,0đ):</b>
+              <br>1. <code>!important</code> $\\to$ 2. Inline CSS (<code>style="..."</code>) $\\to$ 3. Trọng số bộ chọn: <b>ID = 100</b>, <b>Class / Pseudo-class (<code>:hover</code>) / Attribute (<code>[href]</code>) = 10</b>, <b>Tag / Pseudo-element (<code>::first-line</code>) = 1</b>, <code>*</code> = 0 $\\to$ 4. Thứ tự viết sau cùng $\\to$ 5. Kế thừa.
+            </li>
+            <li><b>Kích thước thực Box Model (content-box):</b>
+              $$W_{\\text{thực}} = \\text{width} + 2 \\times \\text{padding} + 2 \\times \\text{border}$$
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'tin_4',
+        title: 'Chủ đề Fcs & G: Học máy, Khoa học dữ liệu & Hướng nghiệp (2,5đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Học máy (Machine Learning):</b> Lĩnh vực con của AI giúp máy tính <b>tự học từ dữ liệu mà không cần lập trình tường minh</b> từng quy tắc (ứng dụng: lọc thư rác, chẩn đoán bệnh, dịch tự động, gợi ý sản phẩm).</li>
+            <li><b>Khoa học dữ liệu (Data Science):</b> Trích rút thông tin và tri thức hữu ích từ dữ liệu lớn qua quy trình: <b>Thu thập $\\to$ Làm sạch (loại dữ liệu lỗi, thiếu, trùng để tránh sai lệch kết quả) $\\to$ Phân tích $\\to$ Trực quan hóa</b>.</li>
+            <li><b>Tính ưu việt của thuật toán hiệu quả (hay ra ý VD Đ/S):</b> Với $n = 10^9$ bản ghi:
+              <br>• Tìm kiếm tuần tự $O(n)$: mất tối đa $10^9$ phép so sánh.
+              <br>• Tìm kiếm nhị phân $O(\\log_2 n)$: chỉ mất tối đa $\\lceil \\log_2(10^9) \\rceil = \\mathbf{30}$ phép so sánh!
+            </li>
+            <li><b>Nhóm nghề Dịch vụ & Quản trị CNTT (CĐ G – hay ra Tự luận 1,0đ):</b>
+              <br>• <i>Sửa chữa & bảo trì máy tính:</i> lắp ráp, thay thế phần cứng, cài đặt hệ điều hành/driver, hỗ trợ người dùng.
+              <br>• <i>Quản trị mạng:</i> cài đặt, cấu hình thiết bị mạng (router, switch, firewall), giám sát lưu lượng, xử lí sự cố mạng.
+              <br>• <i>Bảo mật hệ thống thông tin:</i> phòng chống tấn công mạng (DoS, rà lỗ hổng), triển khai IDS/tường lửa, bảo vệ dữ liệu.
+              <br>• <i>Quản trị & bảo trì hệ thống:</i> duy trì toàn bộ hệ thống CNTT (phần cứng + phần mềm + server) hoạt động ổn định.
+            </li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Truy cập được trang web bằng địa chỉ IP nhưng không truy cập được bằng tên miền là lỗi giao thức nào?', back: 'Lỗi hệ thống phân giải tên miền DNS (Domain Name System).' },
+      { front: 'Phân biệt chức năng chính của Switch, Router và Modem?', back: 'Switch: kết nối trong LAN (MAC) • Router: định tuyến kết nối các LAN khác nhau (IP) • Modem: chuyển đổi tín hiệu số $\\leftrightarrow$ tương tự/quang.' },
+      { front: 'So sánh số phép toán tối đa của tìm kiếm tuần tự $O(n)$ và nhị phân $O(\\log_2 n)$ với $n = 10^9$?', back: 'Tuần tự: $10^9$ bước • Nhị phân (trên dữ liệu đã sắp xếp): chỉ $\\approx 30$ bước!' },
+      { front: 'Tính trọng số CSS của bộ chọn `p > em#p123` và `.test #p11`?', back: '`p > em#p123`: $1+1+100 = 102$. `.test #p11`: $10+100 = 110$.' },
+      { front: 'Công thức tính chiều rộng hiển thị thực tế của hộp có `width: 240px; padding: 12px; border: 2px;` (content-box)?', back: '$240 + 2\\times 12 + 2\\times 2 = 268\\text{ px}$.' },
+      { front: 'Tại sao phải dùng cáp quang thay cho cáp xoắn đôi UTP khi nối 2 tòa nhà cách nhau 300 m?', back: 'Vì cáp UTP suy hao mạnh sau 100 m và dễ nhiễu điện từ, còn cáp quang truyền xa hàng km, tốc độ cao và chống nhiễu tốt.' },
+      { front: 'Phân biệt Học máy (Machine Learning) với lập trình truyền thống?', back: 'Học máy tự rút ra mô hình/quy luật từ dữ liệu huấn luyện thay vì lập trình viên viết tường minh từng câu lệnh quy tắc.' },
+      { front: 'Sự khác nhau cốt lõi giữa nghề Quản trị mạng và Bảo mật hệ thống thông tin?', back: 'Quản trị mạng tập trung duy trì kết nối, hiệu suất và thiết bị mạng; Bảo mật HTTT chuyên sâu phòng chống tấn công, phát hiện xâm nhập (IDS) và tuân thủ an ninh thông tin.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Tin học 12 Chuyên (Chuẩn Ma trận 60 phút)',
+      p1: [
+        { q: 'Phát biểu nào sau đây đúng nhất về Trí tuệ nhân tạo (AI)?', opts: ['Mọi thiết bị tự ngắt điện đều là AI.', 'Khả năng của máy tính thực hiện các công việc mang tính trí tuệ của con người như học, suy luận, nhận thức, hiểu ngôn ngữ.', 'AI tổng quát hiện đã thay thế hoàn toàn con người.', 'AI không cần dữ liệu để huấn luyện.'], ans: 1, exp: 'AI mô phỏng năng lực trí tuệ con người; hiện tại mới phổ biến AI hẹp.' },
+        { q: 'Nguy cơ nào sau đây là một cảnh báo về sự phát triển của AI trong tương lai?', opts: ['Giúp dịch thuật nhanh hơn.', 'Xâm phạm quyền riêng tư, thiếu minh bạch (“hộp đen”) và áp lực thất nghiệp.', 'Hỗ trợ chẩn đoán hình ảnh y tế.', 'Tăng hiệu suất dây chuyền sản xuất.'], ans: 1, exp: '4 cảnh báo lớn của AI: thất nghiệp, quyền riêng tư, thiếu minh bạch, rủi ro an ninh.' },
+        { q: 'Hệ thống xe tự lái sử dụng cảm biến radar và camera để phát hiện người đi bộ, biển báo giao thông thể hiện rõ nhất khả năng nào của AI?', opts: ['Khả năng nhận thức môi trường xung quanh.', 'Khả năng dịch ngôn ngữ tự nhiên.', 'Khả năng soạn thảo văn bản.', 'Khả năng lưu trữ cơ sở dữ liệu.'], ans: 0, exp: 'Cảm nhận môi trường qua cảm biến/camera là khả năng nhận thức.' },
+        { q: 'Khi chia sẻ một thư mục trong mạng LAN trên Windows, nếu chỉ muốn các máy khác xem tệp mà KHÔNG được sửa hoặc xóa thì cấp quyền nào?', opts: ['Read (Chỉ đọc).', 'Read/Write (Đọc/Ghi).', 'Full Control.', 'Owner.'], ans: 0, exp: 'Quyền Read chỉ cho phép xem mà không cho sửa/xóa.' },
+        { q: 'Nhược điểm nào của giao tiếp qua tin nhắn văn bản trên mạng xã hội thường dẫn đến hiểu lầm cảm xúc của đối phương?', opts: ['Tiết kiệm chi phí di chuyển.', 'Thiếu tín hiệu phi ngôn ngữ (nét mặt, giọng điệu, cử chỉ).', 'Không thể gửi kèm hình ảnh.', 'Chỉ trao đổi được vào ban ngày.'], ans: 1, exp: 'Tin nhắn văn bản thiếu tín hiệu phi ngôn ngữ nên dễ gây hiểu lầm.' },
+        { q: 'Trong tài liệu HTML, phần tử nào đóng vai trò là gốc của cây cấu trúc trang web?', opts: ['&lt;body&gt;', '&lt;head&gt;', '&lt;html&gt;', '&lt;title&gt;'], ans: 2, exp: 'Phần tử &lt;html&gt; là nút gốc duy nhất của cây HTML.' },
+        { q: 'Thuộc tính nào của thẻ &lt;a&gt; dùng để chỉ định nơi mở liên kết (ví dụ mở sang tab mới hoặc mở trong khung iframe)?', opts: ['src', 'alt', 'target', 'action'], ans: 2, exp: 'Thuộc tính target (như target="_blank" hoặc tên iframe) quy định nơi mở trang đích.' },
+        { q: 'Để chèn tệp video định dạng .mp4 vào trang web có hiển thị nút phát/tạm dừng, ta sử dụng thẻ và thuộc tính nào?', opts: ['&lt;video src="a.mp4" controls&gt;&lt;/video&gt;', '&lt;img src="a.mp4" controls&gt;', '&lt;audio src="a.mp4" poster="a.jpg"&gt;&lt;/audio&gt;', '&lt;iframe src="a.mp4" alt="video"&gt;&lt;/iframe&gt;'], ans: 0, exp: 'Dùng thẻ &lt;video&gt; kèm thuộc tính controls.' },
+        { q: 'Trong biểu mẫu HTML, để người dùng CHỈ chọn được duy nhất một giới tính (Nam hoặc Nữ), hai thẻ &lt;input type="radio"&gt; bắt buộc phải có chung thuộc tính nào?', opts: ['id', 'name', 'placeholder', 'alt'], ans: 1, exp: 'Các nút radio cùng giá trị thuộc tính name sẽ tạo thành 1 nhóm chỉ chọn 1.' },
+        { q: 'Cho khai báo CSS: `p.note { color: red; border: 1px solid blue; }`. Khai báo này áp dụng cho đối tượng nào?', opts: ['Mọi thẻ &lt;p&gt; trên trang web.', 'Mọi phần tử có id="note".', 'Tất cả các thẻ &lt;p&gt; có gắn class="note".', 'Chỉ thẻ &lt;p&gt; đầu tiên trong trang.'], ans: 2, exp: 'p.note chọn tất cả phần tử p mang lớp note.' },
+        { q: 'Đặc trưng cơ bản của Học máy (Machine Learning) là gì?', opts: ['Máy tính tự học quy luật từ dữ liệu mà không cần lập trình tường minh từng quy tắc.', 'Lập trình viên phải viết mọi tình huống bằng lệnh if-else.', 'Chỉ dùng để vẽ bảng trong HTML.', 'Không liên quan gì đến Trí tuệ nhân tạo.'], ans: 0, exp: 'Học máy cho phép máy học trực tiếp từ dữ liệu huấn luyện.' },
+        { q: 'Công việc chính nào sau đây thuộc nghề Bảo mật hệ thống thông tin?', opts: ['Thay màn hình và nâng cấp thanh RAM cho máy tính cá nhân.', 'Triển khai hệ thống phát hiện xâm nhập (IDS), tường lửa và xử lí sự cố tấn công mạng.', 'Đánh máy và thiết kế bài trình chiếu văn phòng.', 'Bán lẻ linh kiện điện tử tại cửa hàng.'], ans: 1, exp: 'Phát hiện xâm nhập (IDS), tường lửa, chống tấn công mạng là nhiệm vụ chuyên sâu của Bảo mật HTTT.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1 (Chủ đề B – Thiết bị & Giao thức TCP/IP): Một phòng máy tính của trường kết nối với nhau qua Switch và ra Internet thông qua Router tích hợp Modem quang.',
+          items: [
+            { text: 'Switch dùng để kết nối các máy tính trong cùng mạng cục bộ (LAN) và giảm xung đột tín hiệu tốt hơn Hub.', ans: true, exp: 'Đúng.' },
+            { text: 'Modem quang có chức năng chuyển đổi tín hiệu số sang tín hiệu quang và ngược lại.', ans: true, exp: 'Đúng.' },
+            { text: 'Khi truyền một tệp lớn qua Internet, giao thức TCP chịu trách nhiệm chia nhỏ dữ liệu thành các gói tin, đánh số thứ tự và yêu cầu gửi lại nếu gói bị thất lạc.', ans: true, exp: 'Đúng. TCP đảm bảo truyền tin cậy, đúng thứ tự; IP lo địa chỉ và định tuyến.' },
+            { text: 'Một máy tính trong phòng vẫn truy cập được trang web bằng địa chỉ IP `142.250.190.78` nhưng không thể truy cập bằng tên miền `google.com`. Nguyên nhân trực tiếp là do hỏng dây cáp mạng UTP.', ans: false, exp: 'Sai. Vào được bằng IP chứng tỏ cáp mạng và kết nối IP bình thường; lỗi là do cấu hình hoặc máy chủ DNS!' }
+          ]
+        },
+        {
+          stem: 'Câu 2 (Chủ đề Bcs – Thiết kế mạng LAN): Một trường THPT gồm 2 tòa nhà A và B cách nhau 250 m. Nhà trường dự định xây dựng mạng LAN hình sao phân tầng kết nối 40 máy tính ở tòa A và 30 máy tính ở tòa B.',
+          items: [
+            { text: 'Server (máy chủ) là máy tính có cấu hình mạnh dùng để lưu trữ dữ liệu chung và cung cấp dịch vụ cho mạng LAN.', ans: true, exp: 'Đúng.' },
+            { text: 'Cáp quang truyền dữ liệu bằng tín hiệu ánh sáng nên chống nhiễu điện từ rất tốt.', ans: true, exp: 'Đúng.' },
+            { text: 'Mô hình hình sao phân tầng (dùng Switch trung tâm nối các Switch tầng) giúp dễ mở rộng và cô lập sự cố khi một máy trạm bị hỏng.', ans: true, exp: 'Đúng.' },
+            { text: 'Phương án dùng một sợi cáp đồng xoắn đôi UTP kéo thẳng dài 250 m nối trực tiếp hai Switch giữa tòa A và tòa B là tối ưu nhất về mặt kĩ thuật.', ans: false, exp: 'Sai. Cáp UTP chỉ hiệu quả tối đa ~100 m; khoảng cách 250 m giữa 2 tòa nhà phải dùng cáp quang!' }
+          ]
+        },
+        {
+          stem: 'Câu 3 (Chủ đề F – Cấu trúc & Thẻ HTML): Cho đoạn mã HTML: `&lt;table&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;Lớp&lt;/th&gt;&lt;th colspan="2"&gt;Sĩ số&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Nam&lt;/th&gt;&lt;th&gt;Nữ&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12A&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;`',
+          items: [
+            { text: 'Thẻ &lt;tr&gt; dùng để tạo hàng và thẻ &lt;th&gt; dùng để tạo ô tiêu đề trong bảng.', ans: true, exp: 'Đúng.' },
+            { text: 'Thuộc tính `colspan="2"` ở ô "Sĩ số" dùng để gộp 2 cột liên tiếp trên cùng một hàng.', ans: true, exp: 'Đúng.' },
+            { text: 'Khi hiển thị trên trình duyệt, bảng trên có tổng cộng 3 hàng và 3 cột.', ans: true, exp: 'Đúng (cột 1: Lớp, cột 2: Nam, cột 3: Nữ; gồm 3 hàng).' },
+            { text: 'Nếu muốn thêm liên kết mở tệp `ds.html` vào trong một khung `&lt;iframe name="f1"&gt;`, ta viết `&lt;a href="ds.html" id="f1"&gt;Xem&lt;/a&gt;`.', ans: false, exp: 'Sai. Phải dùng thuộc tính `target="f1"`, không phải `id="f1"`.' }
+          ]
+        },
+        {
+          stem: 'Câu 4 (Chủ đề Fcs – Khoa học dữ liệu): Một doanh nghiệp thương mại điện tử sử dụng nền tảng điện toán đám mây để phân tích kho dữ liệu gồm $10^9$ (1 tỉ) đơn hàng nhằm dự báo xu hướng tiêu dùng.',
+          items: [
+            { text: 'Mục tiêu cốt lõi của Khoa học dữ liệu là trích rút thông tin và tri thức hữu ích từ dữ liệu để hỗ trợ ra quyết định.', ans: true, exp: 'Đúng.' },
+            { text: 'Các hệ thống tính toán song song, phân tán và điện toán đám mây đóng vai trò quan trọng giúp xử lí khối dữ liệu lớn.', ans: true, exp: 'Đúng.' },
+            { text: 'Bước làm sạch dữ liệu (loại bỏ bản ghi trùng lặp, nhiễu, thiếu giá trị) là cần thiết để đảm bảo mô hình phân tích không bị sai lệch.', ans: true, exp: 'Đúng.' },
+            { text: 'Khi tìm kiếm một mã đơn hàng trong danh sách $10^9$ đơn hàng đã được sắp xếp tăng dần, thuật toán tìm kiếm nhị phân $O(\\log_2 n)$ cần thực hiện khoảng $500\\,000$ phép so sánh trong trường hợp xấu nhất.', ans: false, exp: 'Sai. $\\log_2(10^9) \\approx 29,9 \\Rightarrow$ chỉ cần tối đa 30 phép so sánh!' }
+          ]
+        }
+      ],
+      p3: [],
+      p4: [
+        {
+          q: 'Câu 1 (1,0 điểm – Hướng nghiệp): Một doanh nghiệp đăng tuyển: “Cần tuyển chuyên viên giám sát hệ thống mạng nội bộ 200 máy tính, cấu hình Router/Switch, tối ưu băng thông và khắc phục sự cố mất kết nối mạng kịp thời”.\na) Vị trí trên thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị CNTT? Giải thích.\nb) So sánh ngắn gọn yêu cầu kiến thức của nghề này với nghề Bảo mật hệ thống thông tin và nêu 2 ngành học đại học liên quan.',
+          maxPts: 1.0,
+          guide: `<b>a) (0,4đ):</b> Thuộc nghề <b>Quản trị mạng</b> vì công việc trọng tâm là cài đặt, cấu hình thiết bị mạng (Router, Switch), giám sát hiệu suất/băng thông và xử lí sự cố đảm bảo mạng hoạt động ổn định.<br>
+          <b>b) (0,6đ):</b><br>
+          • <i>So sánh:</i> Cả hai đều cần nền tảng vững về mạng máy tính và giao thức mạng; tuy nhiên Quản trị mạng thiên về vận hành, cấu hình, tối ưu hạ tầng kết nối, còn Bảo mật HTTT chuyên sâu về phòng chống tấn công (DoS, rà lỗ hổng), vận hành IDS/tường lửa và tuân thủ pháp luật an ninh mạng.<br>
+          • <i>Ngành học liên quan:</i> Mạng máy tính và truyền thông dữ liệu, Quản trị mạng máy tính, An toàn thông tin, Công nghệ thông tin.`
+        },
+        {
+          q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Trang giới thiệu Câu lạc bộ có nhiều khối tin `&lt;div class="card"&gt;` (trong đó khối tin nóng nhất có thêm `id="hot"`).\na) Viết mã CSS tối ưu (không lặp mã) để: tiêu đề `h1, h2` màu `#1e3a8a`; mọi `.card` có `width: 240px`, `padding: 12px`, `border: 2px solid #cbd5e1`, màu chữ `blue`; riêng `#hot` có màu chữ `red`.\nb) Giải thích vì sao khối `#hot` hiển thị chữ màu đỏ dù cũng có lớp `.card` và tính chiều rộng hiển thị thực tế của một khối `.card` (mô hình content-box).',
+          maxPts: 2.0,
+          guide: `<b>a) Mã CSS (1,0đ):</b><br>
+          <code>h1, h2 { color: #1e3a8a; }<br>
+          .card { width: 240px; padding: 12px; border: 2px solid #cbd5e1; color: blue; }<br>
+          #hot { color: red; }</code><br>
+          <i>(Lưu ý: nên lưu vào tệp CSS ngoài liên kết bằng &lt;link rel="stylesheet" href="style.css"&gt; để dễ bảo trì, tái sử dụng cho nhiều trang).</i><br><br>
+          <b>b) Phân tích ưu tiên & Box Model (1,0đ):</b><br>
+          • <i>Ưu tiên:</i> Bộ chọn ID (<code>#hot</code>) có trọng số <b>100</b> lớn hơn bộ chọn lớp (<code>.card</code>) có trọng số <b>10</b> $\\Rightarrow$ <code>color: red</code> thắng <code>color: blue</code>.<br>
+          • <i>Kích thước hiển thị thực:</i> $W = \\text{width} + 2\\times\\text{padding} + 2\\times\\text{border} = 240 + 2\\times 12 + 2\\times 2 = \\mathbf{268\\text{ px}}$.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     4. VẬT LÍ 12 (VẬT LÍ NHIỆT & KHÍ LÍ TƯỞNG)
+     -------------------------------------------------------------------------- */
+  {
+    id: 'ly',
+    name: 'Vật lí 12',
+    shortName: 'Vật lí',
+    icon: '⚛️',
+    color: 'violet',
+    duration: 45,
+    structure: '12 TNKQ (3,0đ) • 2 Đ/S (2,0đ) • 4 TLN (2,0đ) • 2 Tự luận (3,0đ)',
+    strategy: 'Khí lí tưởng chiếm hơn 60% số điểm (bao gồm trọn bộ 3,0đ Tự luận ở Đề 01 và 1,5đ ở Đề Chuyên Bình Long). Luôn nhớ đổi nhiệt độ sang Kelvin ($T = t + 273$) và đổi thể tích sang $\\text{m}^3$ ($1\\text{ lít} = 10^{-3}\\text{ m}^3$, $1\\text{ cm}^3 = 10^{-6}\\text{ m}^3$) trước khi bấm máy!',
+    matrix: [
+      { topic: 'Vật lí nhiệt: Sự chuyển thể & Nội năng (ĐL 1 NĐLH)', p1: '2 câu (2B)', p2: '1 ý (H)', p3: '—', p4: '—', total: '0,75đ' },
+      { topic: 'Vật lí nhiệt: Thang nhiệt độ, Nhiệt dung/Nóng chảy/Hóa hơi', p1: '2 câu (2B)', p2: '3 ý (2B, 1H)', p3: '2 câu (1H, 1VD)', p4: '—', total: '2,25đ' },
+      { topic: 'Khí lí tưởng: Mô hình ĐHPT, PT trạng thái, Áp suất & Động năng', p1: '8 câu (7B, 1H)', p2: '1 câu (1B, 1H, 2VD)', p3: '2 câu (2VD)', p4: '2 bài TL (3,0đ)', total: '7,00đ' }
+    ],
+    knowledge: [
+      {
+        id: 'ly_1',
+        title: 'Chủ đề 1: Vật lí nhiệt – Nội năng, Thang nhiệt độ & Chuyển thể',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Nội năng ($U$):</b> Tổng động năng và thế năng của các phân tử cấu tạo nên vật. <b>Định luật 1 NĐLH:</b> $\\Delta U = A + Q$ (nhận nhiệt $Q>0$, truyền nhiệt $Q<0$; nhận công $A>0$, thực hiện công $A<0$).</li>
+            <li><b>Thang nhiệt độ Kelvin:</b> $T(\\text{K}) = t(^\\circ\\text{C}) + 273$. Độ biến thiên nhiệt độ bằng nhau ở cả hai thang: $\\Delta T(\\text{K}) = \\Delta t(^\\circ\\text{C})$.</li>
+            <li><b>3 Công thức tính nhiệt lượng quan trọng:</b>
+              <br>• Khi thay đổi nhiệt độ: $Q = m \\cdot c \\cdot \\Delta t$ ($c$: nhiệt dung riêng, $\\text{J/(kg}\\cdot\\text{K)}$).
+              <br>• Khi nóng chảy hoàn toàn ở nhiệt độ nóng chảy: $Q = \\lambda \\cdot m$ ($\\lambda$: nhiệt nóng chảy riêng, $\\text{J/kg}$).
+              <br>• Khi hóa hơi hoàn toàn ở nhiệt độ sôi: $Q = L \\cdot m$ ($L$: nhiệt hóa hơi riêng, $\\text{J/kg}$).
+            </li>
+            <li><b>Đọc đồ thị nhiệt độ – thời gian (hay ra Đ/S):</b> Đoạn nằm ngang là quá trình <b>chuyển thể</b> (nóng chảy hoặc sôi), nhiệt độ không đổi nhưng vật vẫn nhận nhiệt nên <b>nội năng vẫn tăng</b> và có đồng thời 2 thể (rắn + lỏng). Với công suất lò không đổi $P$: $Q = P\\cdot \\tau = m c \\Delta t \\Rightarrow$ độ dốc $\\Delta t / \\Delta \\tau$ tỉ lệ nghịch với nhiệt dung riêng $c$.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'ly_2',
+        title: 'Chủ đề 2: Khí lí tưởng – Đẳng quá trình & Phương trình trạng thái',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>3 Đẳng quá trình (với lượng khí xác định):</b>
+              <br>• <i>Đẳng nhiệt ($T = \\text{const}$ – ĐL Boyle):</i> $p_1 V_1 = p_2 V_2$ (áp suất tỉ lệ nghịch thể tích).
+              <br>• <i>Đẳng áp ($p = \\text{const}$ – ĐL Charles):</i> $\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$ (thể tích tỉ lệ thuận $T$ Kelvin).
+              <br>• <i>Đẳng tích ($V = \\text{const}$):</i> $\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2}$ (áp suất tỉ lệ thuận $T$ Kelvin).
+            </li>
+            <li><b>Phương trình trạng thái & Clapeyron:</b>
+              $$\\dfrac{p_1 V_1}{T_1} = \\dfrac{p_2 V_2}{T_2} \\qquad ; \\qquad pV = nRT = \\dfrac{m}{M}RT$$
+              <i>Hằng số chuẩn:</i> $R = 8,31\\text{ J/(mol}\\cdot\\text{K)}$ (khi $p$ là Pa, $V$ là $\\text{m}^3$); $1\\text{ atm} = 1,013\\cdot 10^5\\text{ Pa}$; $1\\text{ bar} = 10^5\\text{ Pa}$; $1\\text{ lít} = 1\\text{ dm}^3 = 10^{-3}\\text{ m}^3$.
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'ly_3',
+        title: 'Chủ đề 3: Áp suất khí theo mô hình ĐHPT & Động năng phân tử',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Áp suất chất khí theo mô hình động học phân tử:</b>
+              $$p = \\dfrac{1}{3}\\mu m \\overline{v^2} = \\dfrac{1}{3}\\dfrac{Nm\\overline{v^2}}{V} = \\dfrac{1}{3}\\rho \\overline{v^2} = \\dfrac{2}{3}\\mu E_d$$
+              trong đó $\\mu = N/V$ là mật độ phân tử, $\\rho$ là khối lượng riêng ($\\text{kg/m}^3$), $\\overline{v^2}$ là trung bình bình phương tốc độ.
+            </li>
+            <li><b>Động năng tịnh tiến trung bình của phân tử khí lí tưởng:</b>
+              $$E_d = \\dfrac{3}{2} k T \\quad (k = 1,38\\cdot 10^{-23}\\text{ J/K})$$
+              <i>Lưu ý cực hay bẫy:</i> Động năng trung bình <b>chỉ phụ thuộc vào nhiệt độ tuyệt đối $T$</b> (không phụ thuộc loại khí hay khối lượng phân tử $\\Rightarrow$ hai khí khác nhau cùng nhiệt độ có tỉ số động năng bằng <b>1</b>!).
+            </li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Biểu thức Định luật 1 Nhiệt động lực học và quy ước dấu của $A, Q$?', back: '$\\Delta U = A + Q$. Hệ nhận nhiệt/công: $Q>0, A>0$; hệ truyền nhiệt/thực hiện công: $Q<0, A<0$.' },
+      { front: '3 công thức tính nhiệt lượng: tăng nhiệt độ, nóng chảy, hóa hơi?', back: '$Q = mc\\Delta t$ • $Q = \\lambda m$ • $Q = Lm$.' },
+      { front: 'Phương trình Clapeyron và giá trị hằng số $R$ theo hệ SI?', back: '$pV = nRT = \\dfrac{m}{M}RT$ với $R = 8,31\\text{ J/(mol}\\cdot\\text{K)}$ ($p$: Pa, $V$: $\\text{m}^3$, $T$: K).' },
+      { front: 'Công thức áp suất khí theo mật độ phân tử $\\mu$ và theo khối lượng riêng $\\rho$?', back: '$p = \\dfrac{1}{3}\\mu m \\overline{v^2} = \\dfrac{1}{3}\\rho \\overline{v^2}$.' },
+      { front: 'Công thức động năng tịnh tiến trung bình của phân tử khí lí tưởng?', back: '$E_d = \\dfrac{3}{2}kT$ với $k = 1,38\\cdot 10^{-23}\\text{ J/K}$.' },
+      { front: 'Hai bình chứa $O_2$ và $He$ ở cùng một nhiệt độ $T$. Tỉ số động năng trung bình của phân tử $O_2$ và $He$ là bao nhiêu?', back: 'Bằng $1$ (vì $E_d = \\frac{3}{2}kT$ chỉ phụ thuộc nhiệt độ tuyệt đối $T$).' },
+      { front: 'Trong quá trình nóng chảy của kim loại (đoạn nằm ngang trên đồ thị $t-\\tau$), nội năng thay đổi thế nào?', back: 'Nội năng TĂNG lên (dù nhiệt độ không đổi, vật vẫn liên tục nhận nhiệt lượng để phá vỡ liên kết tinh thể).' },
+      { front: 'Khi nén khí đẳng nhiệt, mật độ phân tử $\\mu = N/V$ thay đổi như thế nào theo áp suất $p$?', back: 'Tăng tỉ lệ thuận với áp suất $p$ (vì $p = \\mu k T$ với $T$ không đổi).' }
+    ],
+    exam: {
+      title: 'Đề thi thử Vật lí 12 (Chuẩn Đề ôn tập số 1 – Sở GD&ĐT)',
+      p1: [
+        { q: 'Khí hydrogen ($M = 2\\text{ g/mol}$) ở $27^\\circ\\text{C}$ có áp suất $2,46\\text{ atm}$ chứa trong bình kín $1\\text{ lít}$. Khối lượng khí hydrogen trong bình là', opts: ['0,4 g.', '0,2 g.', '0,3 g.', '0,1 g.'], ans: 1, exp: '$n = \\dfrac{pV}{RT} = \\dfrac{2,46\\cdot 1,013\\cdot 10^5 \\cdot 10^{-3}}{8,31 \\cdot 300} \\approx 0,1\\text{ mol} \\Rightarrow m = 0,1 \\times 2 = 0,2\\text{ g}$.' },
+        { q: 'Trên đồ thị đun nước: từ 0–10 phút nhiệt độ tăng đến $100^\\circ\\text{C}$; từ phút 10 đến phút 14 nhiệt độ giữ nguyên ở $100^\\circ\\text{C}$; từ phút 14 đến 20 nước nguội dần. Thời gian nước sôi là', opts: ['8 phút.', '6 phút.', '2 phút.', '4 phút.'], ans: 3, exp: 'Đoạn nằm ngang ở $100^\\circ\\text{C}$ từ phút 10 đến phút 14 $\\Rightarrow 14 - 10 = 4$ phút.' },
+        { q: 'Quá trình biến đổi trạng thái khí trong đó áp suất được giữ không đổi gọi là quá trình', opts: ['đẳng tích.', 'đẳng nhiệt.', 'đoạn nhiệt.', 'đẳng áp.'], ans: 3, exp: 'Áp suất không đổi là quá trình đẳng áp.' },
+        { q: 'Hai bình cùng dung tích chứa cùng một loại khí với khối lượng $m_1, m_2$. Trên đồ thị $p-T$, đường đẳng tích ứng với $m_2$ nằm dốc hơn (ở trên) đường $m_1$. Mối quan hệ là', opts: ['$m_1 > m_2$.', '$m_1 \\le m_2$.', '$m_1 = m_2$.', '$m_1 < m_2$.'], ans: 3, exp: 'Cùng $V, T$ thì $p = \\dfrac{mR}{MV}T$; đường nào cao hơn có $p$ lớn hơn $\\Rightarrow m_2 > m_1$ hay $m_1 < m_2$.' },
+        { q: 'Động năng trung bình của phân tử khí lí tưởng ở $30^\\circ\\text{C}$ có giá trị xấp xỉ là', opts: ['$6,21\\cdot 10^{-22}\\text{ J}$.', '$6,11\\cdot 10^{-22}\\text{ J}$.', '$6,17\\cdot 10^{-21}\\text{ J}$.', '$6,27\\cdot 10^{-21}\\text{ J}$.'], ans: 3, exp: '$E_d = \\frac{3}{2}\\cdot 1,38\\cdot 10^{-23}\\cdot (30+273) = 6,27\\cdot 10^{-21}\\text{ J}$.' },
+        { q: 'Ấm chứa $300\\text{ g}$ nước sôi ở $1\\text{ atm}$. Nhiệt hóa hơi riêng của nước là $2,3\\cdot 10^6\\text{ J/kg}$. Nhiệt lượng cần để $100\\text{ g}$ nước sôi hóa thành hơi bằng', opts: ['230 kJ.', '767 kJ.', '690 kJ.', '460 kJ.'], ans: 0, exp: '$Q = L \\cdot m\' = 2,3\\cdot 10^6 \\times 0,1 = 230\\,000\\text{ J} = 230\\text{ kJ}$.' },
+        { q: 'Trong thí nghiệm Brown, các hạt phấn hoa chuyển động hỗn độn không ngừng vì', opts: ['các phân tử nước chuyển động không ngừng va chạm vào chúng.', 'chúng là các thực thể sống.', 'giữa chúng có khoảng cách.', 'chúng là các phân tử.'], ans: 0, exp: 'Do va chạm không cân bằng từ mọi phía của các phân tử nước chuyển động nhiệt.' },
+        { q: 'Động năng trung bình của phân tử khí lí tưởng có mối liên hệ như thế nào với nhiệt độ tuyệt đối?', opts: ['Tỉ lệ thuận với nhiệt độ tuyệt đối.', 'Không tỉ lệ với nhiệt độ tuyệt đối.', 'Tỉ lệ nghịch với nhiệt độ tuyệt đối.', 'Tỉ lệ thuận với bình phương nhiệt độ tuyệt đối.'], ans: 0, exp: '$E_d = \\frac{3}{2}kT$ tỉ lệ thuận với $T$.' },
+        { q: 'Trên lưới ô vuông đồ thị $p-V$, 4 trạng thái có tọa độ $(V, p)$: $a(1;2)$, $b(2;5)$, $c(5;2)$, $d(3;1)$. Khối khí có nhiệt độ nhỏ nhất ứng với điểm', opts: ['b.', 'd.', 'a.', 'c.'], ans: 2, exp: '$T \\propto pV$: $a\\to 2$, $b\\to 10$, $c\\to 10$, $d\\to 3$. Nhỏ nhất tại điểm $a$.' },
+        { q: 'Khi nén khí đẳng nhiệt trong xi-lanh thì số phân tử trong một đơn vị thể tích (mật độ phân tử)', opts: ['không đổi.', 'tăng tỉ lệ thuận với áp suất.', 'tăng tỉ lệ với bình phương áp suất.', 'giảm tỉ lệ nghịch với áp suất.'], ans: 1, exp: '$p = \\mu k T$; khi $T$ không đổi thì $\\mu$ tỉ lệ thuận với $p$.' },
+        { q: 'Hơ nóng một khối khí trong ống nghiệm có nút đậy kín khiến nút bật ra ngoài là do', opts: ['Nội năng của chất khí tăng lên.', 'Nội năng của chất khí giảm xuống.', 'Nội năng của chất khí bị mất đi.', 'Nội năng của chất khí không thay đổi.'], ans: 0, exp: 'Khí nhận nhiệt làm nội năng và áp suất tăng, thực hiện công đẩy nút bật ra.' },
+        { q: 'Lượng khí ở $2\\text{ at}, 15\\text{ lít}, 300\\text{ K}$ bị nén lên $3,5\\text{ at}$, thể tích giảm còn $12\\text{ lít}$. Nhiệt độ khí nén bằng', opts: ['400 K.', '600 K.', '420 K.', '150 K.'], ans: 2, exp: '$T_2 = T_1 \\dfrac{p_2 V_2}{p_1 V_1} = 300 \\cdot \\dfrac{3,5 \\cdot 12}{2 \\cdot 15} = 420\\text{ K}$.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1: Đun nóng một thỏi kim loại bằng lò điện công suất không đổi. Theo đồ thị: phút $0\\to 2$ nhiệt độ tăng từ $100^\\circ\\text{C}$ lên $300^\\circ\\text{C}$; phút $2\\to 12$ giữ nguyên $300^\\circ\\text{C}$; phút $12\\to 15$ tăng từ $300^\\circ\\text{C}$ lên $500^\\circ\\text{C}$.',
+          items: [
+            { text: 'Nội năng của kim loại (cả phần rắn và lỏng) trong khoảng từ phút 5 đến phút 10 không thay đổi.', ans: false, exp: 'Sai. Lò vẫn cung cấp nhiệt nên nội năng vẫn tăng để phá vỡ mạng tinh thể.' },
+            { text: 'Gọi nhiệt dung riêng thể rắn là $c_1$, thể lỏng là $c_2$, thì $c_1 < c_2$.', ans: true, exp: 'Đúng. Cùng tăng $200^\\circ\\text{C}$: thể rắn mất 2 phút, thể lỏng mất 3 phút $\\Rightarrow Q_1 < Q_2 \\Rightarrow c_1 < c_2$.' },
+            { text: 'Nhiệt độ nóng chảy của kim loại bằng $300^\\circ\\text{C}$.', ans: true, exp: 'Đúng. Đoạn nằm ngang nằm tại $t = 300^\\circ\\text{C}$.' },
+            { text: 'Trong khoảng thời gian từ phút 5 đến phút 10 có cả kim loại rắn lẫn kim loại lỏng.', ans: true, exp: 'Đúng. Kim loại đang trong quá trình nóng chảy (từ phút 2 đến phút 12).' }
+          ]
+        },
+        {
+          stem: 'Câu 2: Thí nghiệm “Quả trứng luộc đã bóc vỏ tự chui vào và chui ra khỏi chai cổ hẹp” dựa trên sự thay đổi áp suất khí trong chai theo nhiệt độ:',
+          items: [
+            { text: 'Để đưa quả trứng vào chai, trước tiên đặt chai vào tủ lạnh, sau đó lấy ra đặt trứng lên miệng chai rồi rót nước nóng lên thành chai.', ans: false, exp: 'Sai. Muốn hút trứng vào phải làm khí trong chai NGUỘI ĐI (áp suất trong < áp suất ngoài), không phải rót nước nóng.' },
+            { text: 'Đặt trứng lên miệng chai rồi rót nước nóng lên thành chai, áp suất khí trong chai tăng lớn hơn bên ngoài và làm trứng chui vào chai.', ans: false, exp: 'Sai. Áp suất trong lớn hơn bên ngoài sẽ ĐẨY trứng ra chứ không hút vào.' },
+            { text: 'Để lấy trứng ra khỏi chai, ta dốc ngược miệng chai xuống để trứng nằm sát miệng chai và dội nước nóng quanh chai.', ans: true, exp: 'Đúng.' },
+            { text: 'Khi dốc ngược chai và dội nước nóng, khí trong chai nóng lên làm áp suất trong chai lớn hơn bên ngoài đẩy trứng ra khỏi miệng chai.', ans: true, exp: 'Đúng.' }
+          ]
+        }
+      ],
+      p3: [
+        { q: 'Để hóa lỏng $CO_2$ ở $20^\\circ\\text{C}$ cần áp suất $56\\text{ atm}$. Muốn có bình chứa $4\\text{ lít}$ khí ở trạng thái này cần ít nhất bao nhiêu lít khí $CO_2$ ở $30^\\circ\\text{C}$ và $1\\text{ atm}$ (làm tròn hàng đơn vị)?', ans: '232', pts: 0.5, exp: '$V_1 = \\dfrac{p_2 V_2 T_1}{p_1 T_2} = \\dfrac{56 \\cdot 4 \\cdot 303}{1 \\cdot 293} \\approx \\mathbf{232\\text{ lít}}$.' },
+        { q: 'Tính nhiệt lượng (đơn vị kJ) cần cung cấp để làm nóng chảy hoàn toàn $500\\text{ g}$ nước đá ở $0^\\circ\\text{C}$. Biết $\\lambda = 3,4\\cdot 10^5\\text{ J/kg}$.', ans: '170', pts: 0.5, exp: '$Q = 0,5 \\times 3,4\\cdot 10^5 = 170\\,000\\text{ J} = \\mathbf{170\\text{ kJ}}$.' },
+        { q: 'Theo định luật Wien ($\\lambda_{\\max} \\cdot T = \\text{const}$), Mặt Trời bức xạ cực đại ở $550\\text{ nm}$, một ngôi sao ở $137,5\\text{ nm}$. Nhiệt độ tuyệt đối bề mặt ngôi sao cao gấp mấy lần Mặt Trời?', ans: '4', pts: 0.5, exp: '$T_{\\text{sao}} / T_{\\text{MT}} = 550 / 137,5 = \\mathbf{4}$ lần.' },
+        { q: 'Để động năng tịnh tiến trung bình của phân tử khí bằng $1,0\\text{ eV} = 1,6\\cdot 10^{-19}\\text{ J}$ thì nhiệt độ của khối khí bằng bao nhiêu Kelvin (làm tròn hàng đơn vị)?', ans: '7729', pts: 0.5, exp: '$T = \\dfrac{2 E_d}{3k} = \\dfrac{2 \\cdot 1,6\\cdot 10^{-19}}{3 \\cdot 1,38\\cdot 10^{-23}} \\approx \\mathbf{7729\\text{ K}}$.' }
+      ],
+      p4: [
+        {
+          q: 'Câu 1 (1,5 điểm): Một lượng khí lí tưởng có $V_1 = 100\\text{ cm}^3$, $t_1 = 27^\\circ\\text{C}$, $p_1 = 10^5\\text{ Pa}$ ($R = 8,31\\text{ J/mol}\\cdot\\text{K}$).\na) Tính số mol khí.\nb) Giữ nhiệt độ không đổi, tăng áp suất tới $1,25\\cdot 10^5\\text{ Pa}$ thì thể tích khí bằng bao nhiêu?\nc) Từ trạng thái ban đầu, nén khí để thể tích giảm đi $20\\text{ cm}^3$ và nhiệt độ tăng lên $39^\\circ\\text{C}$ thì áp suất lúc này là bao nhiêu?',
+          maxPts: 1.5,
+          guide: `<b>a) (0,5đ):</b> $V_1 = 10^{-4}\\text{ m}^3$, $T_1 = 300\\text{ K} \\Rightarrow n = \\dfrac{p_1 V_1}{R T_1} = \\dfrac{10^5 \\cdot 10^{-4}}{8,31 \\cdot 300} \\approx \\mathbf{4,01\\cdot 10^{-3}\\text{ mol}}$.<br>
+          <b>b) (0,5đ):</b> Đẳng nhiệt $p_1 V_1 = p_2 V_2 \\Rightarrow V_2 = \\dfrac{10^5 \\cdot 100}{1,25\\cdot 10^5} = \\mathbf{80\\text{ cm}^3}$.<br>
+          <b>c) (0,5đ):</b> $V_3 = 100 - 20 = 80\\text{ cm}^3$, $T_3 = 39 + 273 = 312\\text{ K}$.<br>
+          $p_3 = p_1 \\dfrac{V_1 T_3}{V_3 T_1} = 10^5 \\cdot \\dfrac{100 \\cdot 312}{80 \\cdot 300} = \\mathbf{1,3\\cdot 10^5\\text{ Pa}}$.`
+        },
+        {
+          q: 'Câu 2 (1,5 điểm): Một lượng khí lí tưởng biến đổi từ trạng thái (1): $V_1 = 5\\text{ lít}, p_1 = 2\\cdot 10^5\\text{ Pa}, T_1 = 300\\text{ K}$ đẳng áp sang (2) có $V_2 = 8\\text{ lít}$, rồi đẳng nhiệt sang (3) có $V_3 = 5\\text{ lít}$ (Đề Chuyên Bình Long).\na) Tính nhiệt độ $T_2$ và áp suất $p_3$ ở trạng thái (3).\nb) Biết khối lượng riêng của khí ở trạng thái (1) là $\\rho_1 = 0,06\\text{ kg/m}^3$, tính trung bình bình phương tốc độ $\\overline{v^2}$ của các phân tử khí ở trạng thái (1).',
+          maxPts: 1.5,
+          guide: `<b>a) (1,0đ):</b><br>
+          • Quá trình (1) $\\to$ (2) đẳng áp: $\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2} \\Rightarrow T_2 = 300 \\cdot \\dfrac{8}{5} = \\mathbf{480\\text{ K}}$.<br>
+          • Quá trình (2) $\\to$ (3) đẳng nhiệt ($T_3 = T_2 = 480\\text{ K}$): $p_2 V_2 = p_3 V_3 \\Rightarrow p_3 = 2\\cdot 10^5 \\cdot \\dfrac{8}{5} = \\mathbf{3,2\\cdot 10^5\\text{ Pa}}$.<br>
+          <b>b) (0,5đ):</b> $p_1 = \\dfrac{1}{3}\\rho_1 \\overline{v^2} \\Rightarrow \\overline{v^2} = \\dfrac{3 p_1}{\\rho_1} = \\dfrac{3 \\cdot 2\\cdot 10^5}{0,06} = \\mathbf{10^7\\text{ m}^2/\\text{s}^2}$.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
      5. LỊCH SỬ 12 (SÁT 100% MA TRẬN HK1 – ĐẾN HẾT CÁCH MẠNG THÁNG TÁM 1945)
      -------------------------------------------------------------------------- */
   {
