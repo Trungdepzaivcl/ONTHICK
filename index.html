@@ -217,621 +217,7 @@
    ============================================================================ */
 const SUBJECTS = [
   /* --------------------------------------------------------------------------
-     1. HÓA HỌC 12
-     -------------------------------------------------------------------------- */
-  {
-    id: 'hoa',
-    name: 'Hóa học 12',
-    shortName: 'Hóa học',
-    icon: '🧪',
-    color: 'emerald',
-    duration: 45,
-    structure: '18 TNKQ (4,5đ) • 2 Đ/S (2,0đ) • 6 TLN (1,5đ) • 2 Tự luận (2,0đ)',
-    strategy: 'Dành 10 phút đầu khoanh chắc 18 câu Phần I (chú ý bẫy từ "không đúng"). Dành 20 phút cho Chương 4 & 5 ở Phần II, III (chiếm 75% tổng điểm!). Dành 15 phút cuối trình bày trọn vẹn 2 câu Tự luận.',
-    matrix: [
-      { topic: 'Ch1: Ester – Lipid (Bài 1–3)', p1: '3 câu (0,75đ)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
-      { topic: 'Ch2: Carbohydrate (Bài 4–7)', p1: '3 câu (0,75đ)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
-      { topic: 'Ch3: Hợp chất chứa Nitrogen (Bài 8–11)', p1: '4 câu (1,0đ)', p2: '—', p3: '—', p4: '—', total: '1,00đ (10%)' },
-      { topic: 'Ch4: Polymer (Bài 12–14)', p1: '4 câu (1,0đ)', p2: '1 câu (1,0đ)', p3: '3 câu (0,75đ)', p4: '1 câu (1,0đ)', total: '3,75đ (37,5%)' },
-      { topic: 'Ch5: Pin điện & Điện phân (Bài 15)', p1: '4 câu (1,0đ)', p2: '1 câu (1,0đ)', p3: '3 câu (0,75đ)', p4: '1 câu (1,0đ)', total: '3,75đ (37,5%)' },
-    ],
-    knowledge: [
-      {
-        id: 'hoa_c1',
-        title: 'Chương 1: Ester – Lipid & Chất giặt rửa (0,75đ)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Ester ($-COO-$):</b> Tạo thành khi thay nhóm $-OH$ ở nhóm carboxyl ($-COOH$) của carboxylic acid bằng nhóm $-OR'$.</li>
-            <li><b>Chất béo (Triglyceride):</b> Triester của acid béo với <b>glycerol</b>.</li>
-            <li><b>Tính chất vật lí:</b> Ester và chất béo <b>nhẹ hơn nước, không tan trong nước</b>; ester có nhiệt độ sôi <b>thấp hơn</b> alcohol và acid cùng phân tử khối (không có liên kết hydrogen giữa các phân tử).</li>
-            <li><b>Thí nghiệm xà phòng hóa:</b> Đun mỡ/dầu với $NaOH$ 40% $\\to$ thêm dung dịch <b>$NaCl$ bão hòa</b> nhằm <b>làm giảm độ tan của xà phòng</b>, giúp xà phòng tách lớp rắn nổi lên trên.</li>
-          </ul>
-          <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300">
-            <b>⚠️ Bẫy thường gặp:</b> Chất giặt rửa tổng hợp dùng được với nước cứng và môi trường acid, nhưng <b>khó phân hủy sinh học</b> hơn xà phòng (nếu đề nói "dễ phân hủy, thân thiện môi trường" là SAI).
-          </div>
-        `
-      },
-      {
-        id: 'hoa_c2',
-        title: 'Chương 2: Carbohydrate (0,75đ)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Khái niệm:</b> Hợp chất hữu cơ <b>tạp chức</b>, thường có công thức chung $C_n(H_2O)_m$.</li>
-            <li><b>Phân loại & Nguồn gốc:</b>
-              <ul class="list-circle pl-5 mt-1 space-y-1">
-                <li><i>Monosaccharide:</i> Glucose (nhiều trong quả nho chín), Fructose.</li>
-                <li><i>Disaccharide:</i> Saccharose (cây mía, củ cải đường, hoa thốt nốt), Maltose.</li>
-                <li><i>Polysaccharide:</i> Tinh bột (~80% trong hạt gạo, nguồn lương thực chính, hầu như không tan trong nước lạnh), Cellulose (dạng sợi, màu trắng, <b>không tan trong nước kể cả khi đun nóng</b> và dung môi hữu cơ thông thường).</li>
-              </ul>
-            </li>
-          </ul>
-        `
-      },
-      {
-        id: 'hoa_c3',
-        title: 'Chương 3: Hợp chất chứa Nitrogen (1,0đ)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Amine:</b> Bậc amine = số gốc hydrocarbon gắn trực tiếp vào N. $CH_3NH_2, C_2H_5NH_2, (CH_3)_2NH$ là <b>chất khí</b> ở $25^\\circ C$; Aniline là chất lỏng ít tan trong nước, tạo <b>kết tủa trắng</b> với nước $Br_2$.</li>
-            <li><b>Tính base của $CH_3NH_2$:</b> Làm xanh quỳ tím; $+ FeCl_3 \\to Fe(OH)_3\\downarrow$ nâu đỏ không tan; $+ CuSO_4 \\to Cu(OH)_2\\downarrow$ xanh, sau đó <b>tan tạo phức xanh lam</b> khi dư amine.</li>
-            <li><b>Amino acid:</b> Hợp chất tạp chức ($-NH_2$ và $-COOH$), tồn tại chủ yếu ở dạng <b>ion lưỡng cực</b> $\\Rightarrow$ chất rắn kết tinh, $t^\\circ_{nc}$ cao, dễ tan trong nước.</li>
-            <li><b>Peptide & Protein:</b> Số liên kết peptide ($-CO-NH-$) $= \\text{số mắt xích} - 1$. Protein phản ứng với $HNO_3$ đặc tạo sản phẩm rắn màu vàng (nitro hóa vòng benzene + đông tụ).</li>
-          </ul>
-        `
-      },
-      {
-        id: 'hoa_c4',
-        title: 'Chương 4: Polymer – TRỌNG TÂM 37,5% (3,75đ)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Khái niệm & TCVL:</b> Phân tử khối <b>lớn</b> do nhiều <b>mắt xích</b> liên kết tạo nên. Hầu hết là chất rắn, không bay hơi, không tan trong nước.</li>
-            <li><b>Phân loại tơ:</b>
-              <br>• <i>Thiên nhiên:</i> Tơ tằm, sợi bông, len lông cừu (không giặt xà phòng kiềm cao).
-              <br>• <i>Bán tổng hợp (nhân tạo):</i> <b>Tơ visco, tơ cellulose acetate</b>.
-              <br>• <i>Tổng hợp:</i> <b>Nylon-6,6, tơ capron</b> (polyamide có $-CO-NH-$, kém bền trong acid/kiềm đun nóng), <b>tơ nitron/olon</b>.
-            </li>
-            <li><b>Composite:</b> Gồm <b>vật liệu nền</b> (liên kết, định hình) + <b>vật liệu cốt</b> (tăng độ bền cơ học, chịu nhiệt, chịu lực).</li>
-            <li><b>Phản ứng polymer:</b> Giữ nguyên mạch (cộng $HCl/Br_2$, thủy phân nhóm thế ngoài); Cắt mạch (thủy phân tinh bột, cellulose, tơ tằm, nylon, PET; nhiệt phân PS); Tăng mạch (lưu hóa cao su tạo cầu nối disulfide).</li>
-          </ul>
-          <div class="mt-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm">
-            <b>📌 Công thức bắt buộc nhớ:</b><br>
-            • Hệ số polymer hóa: $n = \\dfrac{M_{\\text{polymer}}}{M_{\\text{mắt xích}}}$ (PE = 28; PVC = 62,5; Nitron = 53; Capron = 113; Nylon-6,6 = 226; PET = 192).<br>
-            • Hiệu suất: <b>Tính xuôi (nguyên liệu $\\to$ SP) nhân $H\\%$</b>; <b>Tính ngược (SP $\\to$ nguyên liệu) chia $H\\%$</b>.<br>
-            • Nguyên tắc <b>3R</b>: Reduce (tiết giảm) – Reuse (tái sử dụng) – Recycle (tái chế).
-          </div>
-        `
-      },
-      {
-        id: 'hoa_c5',
-        title: 'Chương 5: Pin điện & Thế điện cực – TRỌNG TÂM 37,5% (3,75đ)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Quy tắc thế điện cực chuẩn ($E^\\circ$):</b> $E^\\circ$ <b>càng nhỏ</b> $\\Rightarrow$ dạng khử ($M$) có tính khử <b>càng mạnh</b>, dạng oxi hóa ($M^{n+}$) có tính oxi hóa <b>càng yếu</b>.</li>
-            <li><b>Điều kiện phản ứng tự xảy ra:</b> Kim loại có $E^\\circ$ nhỏ hơn khử được ion kim loại có $E^\\circ$ lớn hơn.</li>
-            <li><b>Pin Galvani:</b>
-              <br>• <b>Anode (cực âm):</b> $E^\\circ$ nhỏ hơn $\\to$ xảy ra <b>quá trình oxi hóa</b> ($M \\to M^{n+} + ne$).
-              <br>• <b>Cathode (cực dương):</b> $E^\\circ$ lớn hơn $\\to$ xảy ra <b>quá trình khử</b> ($X^{m+} + me \\to X$).
-              <br>• <b>Chiều dòng $e^-$:</b> Qua dây dẫn từ <b>Anode $\\to$ Cathode</b>.
-              <br>• <b>Cầu muối:</b> Trung hòa điện tích, đóng kín mạch (không cho $e^-$ đi qua). <b>Anion ($NO_3^-, Cl^-$) về Anode</b>; <b>Cation ($K^+, NH_4^+$) về Cathode</b>.
-            </li>
-          </ul>
-          <div class="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm">
-            <b>📌 Sức điện động chuẩn:</b> $E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = E^\\circ_{\\text{lớn}} - E^\\circ_{\\text{nhỏ}}$.<br>
-            • Pin Mặt Trời: quang năng $\\to$ điện năng, sạch, vô tận, giá thành cao.<br>
-            • Acquy chì: dễ sản xuất, giá thấp, hoạt động ổn định (nhưng nặng, độc hại).
-          </div>
-        `
-      }
-    ],
-    flashcards: [
-      { front: 'Mục đích thêm dung dịch $NaCl$ bão hòa trong thí nghiệm xà phòng hóa?', back: 'Làm giảm độ tan của xà phòng trong dung dịch, giúp xà phòng tách thành lớp rắn nổi lên trên.' },
-      { front: 'Kể tên 2 loại tơ bán tổng hợp (tơ nhân tạo) hay gặp nhất?', back: 'Tơ visco và tơ cellulose acetate (đều sản xuất từ cellulose).' },
-      { front: 'Phân tử khối mắt xích ($M_{\\text{mắt xích}}$) của PE, PVC, Nylon-6,6 và PET?', back: 'PE = 28 • PVC = 62,5 • Nylon-6,6 = 226 • PET = 192.' },
-      { front: 'Công thức tính sức điện động chuẩn của pin Galvani?', back: '$E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = E^\\circ_{\\text{lớn}} - E^\\circ_{\\text{nhỏ}}$.' },
-      { front: 'Trong pin Galvani, cực nào là Anode, xảy ra quá trình gì?', back: 'Anode là cực âm (có $E^\\circ$ nhỏ hơn), xảy ra quá trình OXI HÓA (nhường electron).' },
-      { front: 'Chiều di chuyển của các ion trong cầu muối $KNO_3$ của pin $Zn-Cu$?', back: 'Anion $NO_3^-$ về cốc Anode ($ZnSO_4$); Cation $K^+$ về cốc Cathode ($CuSO_4$).' },
-      { front: 'Thế điện cực chuẩn $E^\\circ$ càng nhỏ thì tính khử và tính oxi hóa như thế nào?', back: 'Dạng khử ($M$) có tính khử càng MẠNH; dạng oxi hóa ($M^{n+}$) có tính oxi hóa càng YẾU.' },
-      { front: 'Nguyên tắc 3R trong giảm thiểu rác thải nhựa là gì?', back: 'Reduce (Tiết giảm) – Reuse (Tái sử dụng) – Recycle (Tái chế).' }
-    ],
-    exam: {
-      title: 'Đề thi thử Hóa học 12 (Chuẩn Đề tham khảo 06)',
-      p1: [
-        { q: 'Khi thay thế nhóm $-OH$ ở nhóm carboxyl ($-COOH$) của carboxylic acid bằng nhóm $-OR\'$ (với $R\'$ là gốc hydrocarbon) thì thu được chất nào sau đây?', opts: ['Alcohol.', 'Ether.', 'Ester.', 'Ketone.'], ans: 2, exp: 'Định nghĩa ester: thay $-OH$ trong $-COOH$ bằng $-OR\'$ thu được ester ($R-COO-R\'$).' },
-        { q: 'Về tính chất vật lí, các chất béo có đặc điểm chung là:', opts: ['Dễ tan trong nước và nhẹ hơn nước.', 'Dễ tan trong nước và nặng hơn nước.', 'Không tan trong nước và nhẹ hơn nước.', 'Ít tan trong nước và nặng hơn nước.'], ans: 2, exp: 'Chất béo không tan trong nước và nhẹ hơn nước (nổi trên mặt nước).' },
-        { q: 'Từ phổ khối lượng, xác định được phân tử khối của ester X là 88. Khi thuỷ phân X trong dung dịch $NaOH$, thu được $C_2H_5OH$. Công thức phù hợp với X là', opts: ['$C_2H_5COOCH_3$.', '$CH_3COOC_2H_5$.', '$C_3H_7COOH$.', '$HCOOC_2H_5$.'], ans: 1, exp: 'Ester có $M = 88 \\Rightarrow C_4H_8O_2$. Thủy phân ra $C_2H_5OH$ nên X là $CH_3COOC_2H_5$.' },
-        { q: 'Chất nào sau đây thuộc loại disaccharide?', opts: ['Saccharose.', 'Cellulose.', 'Glucose.', 'Fructose.'], ans: 0, exp: 'Saccharose và maltose thuộc loại disaccharide.' },
-        { q: 'Carbohydrate là hợp chất hữu cơ:', opts: ['đa chức, thường có công thức chung là $C_n(H_2O)_m$.', 'chứa đồng thời nhóm hydroxy và nhóm carboxyl.', 'tạp chức, thường có công thức chung là $C_n(H_2O)_m$.', 'đa chức, chứa nhiều nhóm hydroxy liền kề.'], ans: 2, exp: 'Carbohydrate là hợp chất hữu cơ tạp chức, thường có công thức chung $C_n(H_2O)_m$.' },
-        { q: 'Carbohydrate nào sau đây là chất rắn, màu trắng, hầu như không tan trong nước lạnh, đóng vai trò là nguồn lương thực chính của con người và có nhiều trong hạt ngũ cốc?', opts: ['Cellulose.', 'Tinh bột.', 'Maltose.', 'Saccharose.'], ans: 1, exp: 'Tinh bột có nhiều trong gạo, ngô, khoai, sắn và là nguồn lương thực chính.' },
-        { q: 'Ở nhiệt độ phòng ($25^\\circ C$), chất nào sau đây tồn tại ở trạng thái khí?', opts: ['Ethylamine.', 'Methyl acetate.', 'Ethyl acetate.', 'Aniline.'], ans: 0, exp: 'Các amine đầu dãy như methylamine, ethylamine, dimethylamine là chất khí ở điều kiện thường.' },
-        { q: 'Amino acid là hợp chất hữu cơ tạp chức trong phân tử chứa đồng thời hai loại nhóm chức nào sau đây?', opts: ['$-OH$ và $-CHO$.', '$-COOH$ và $-CHO$.', '$-NH_2$ và $-COOH$.', '$-NH_2$ và $-OH$.'], ans: 2, exp: 'Amino acid chứa đồng thời nhóm amino ($-NH_2$) và nhóm carboxyl ($-COOH$).' },
-        { q: 'Ở điều kiện thường, chất nào sau đây là chất rắn?', opts: ['$H_2NCH_2COOH$.', '$CH_3NH_2$.', '$CH_3NHCH_3$.', '$CH_3COOH$.'], ans: 0, exp: 'Glycine ($H_2NCH_2COOH$) tồn tại ở dạng ion lưỡng cực nên là chất rắn kết tinh.' },
-        { q: 'Trong một phân tử tetrapeptide mạch hở (gồm 4 đơn vị $\\alpha$-amino acid) có bao nhiêu liên kết peptide?', opts: ['2.', '4.', '3.', '1.'], ans: 2, exp: 'Số liên kết peptide = số mắt xích $- 1 = 4 - 1 = 3$.' },
-        { q: '“Polymer là những hợp chất có phân tử khối ...(1)... do nhiều đơn vị nhỏ (còn gọi là ...(2)...) liên kết với nhau tạo nên”. Nội dung phù hợp lần lượt là', opts: ['lớn và mắt xích.', 'trung bình và monomer.', 'trung bình và mắt xích.', 'lớn và monomer.'], ans: 0, exp: 'Polymer có phân tử khối lớn, gồm nhiều mắt xích liên kết với nhau.' },
-        { q: 'Tính chất vật lí chung của polymer là', opts: ['hầu hết là chất rắn, không bay hơi, dễ tan trong nước.', 'hầu hết là chất lỏng, không màu, không tan trong nước.', 'hầu hết là chất lỏng, không màu, tan tốt trong nước.', 'hầu hết là chất rắn, không bay hơi, không tan trong nước.'], ans: 3, exp: 'Hầu hết polymer là chất rắn, không bay hơi, không tan trong nước.' },
-        { q: 'Dưới tác dụng của ngoại lực hoặc nhiệt độ, các vật liệu bị biến dạng và giữ nguyên biến dạng đó khi ngừng tác dụng. Tính chất này là', opts: ['tính dẻo.', 'tính cứng.', 'tính dẫn nhiệt.', 'tính đàn hồi.'], ans: 0, exp: 'Tính dẻo là tính bị biến dạng khi chịu tác dụng nhiệt/lực và giữ nguyên biến dạng khi ngừng tác dụng.' },
-        { q: 'Trong các loại polymer dưới đây, chất nào thuộc loại tơ bán tổng hợp (tơ nhân tạo)?', opts: ['Tơ tằm.', 'Tơ nitron.', 'Tơ capron.', 'Tơ cellulose acetate.'], ans: 3, exp: 'Tơ visco và tơ cellulose acetate là tơ bán tổng hợp.' },
-        { q: 'Theo bảng giá trị thế điện cực chuẩn, giá trị thế điện cực chuẩn của một cặp oxi hoá – khử càng nhỏ thì:', opts: ['dạng khử có tính khử càng mạnh, dạng oxi hoá có tính oxi hoá càng yếu.', 'dạng khử có tính khử càng yếu, dạng oxi hoá có tính oxi hoá càng mạnh.', 'dạng khử có tính acid mạnh, dạng oxi hoá có tính base yếu.', 'dạng khử có tính khử càng mạnh, dạng oxi hoá có tính oxi hoá càng mạnh.'], ans: 0, exp: '$E^\\circ$ càng nhỏ $\\Rightarrow$ tính khử càng mạnh, tính oxi hóa càng yếu.' },
-        { q: 'Pin Galvani có cấu tạo cơ bản gồm:', opts: ['hai điện cực (anode và cathode) tiếp xúc với các dung dịch chất điện li tương ứng và cầu muối (hoặc màng ngăn) nối kín mạch.', 'một thanh kim loại duy nhất ngâm trong nước cất tinh khiết.', 'dây dẫn điện nối trực tiếp hai thanh kim loại giống hệt nhau.', 'một nguồn điện một chiều bên ngoài nối với các điện cực trơ.'], ans: 0, exp: 'Cấu tạo chuẩn của pin Galvani gồm 2 điện cực nhúng trong 2 dung dịch điện li nối bằng cầu muối.' },
-        { q: 'Phát biểu nào sau đây nêu đúng ưu điểm chính của acquy chì được sử dụng phổ biến trong thực tế?', opts: ['Dễ sản xuất, giá thành thấp và hoạt động ổn định.', 'Là nguồn năng lượng hoàn toàn sạch, tuyệt đối không phát thải chất độc hại.', 'Hiệu suất chuyển đổi năng lượng tuyệt đối 100% và không bao giờ hỏng.', 'Trọng lượng cực nhẹ, không chứa chì hay acid.'], ans: 0, exp: 'Acquy chì có ưu điểm dễ sản xuất, giá thành thấp, hoạt động ổn định.' },
-        { q: 'Cho các phát biểu về ưu điểm của pin Mặt Trời: (1) Là nguồn năng lượng sạch; (2) Không phát thải khí gây ô nhiễm; (3) Tận dụng năng lượng vô tận của Mặt Trời; (4) Dễ sản xuất, giá thành thấp. Số phát biểu đúng là', opts: ['4.', '1.', '2.', '3.'], ans: 3, exp: 'Các phát biểu đúng là (1), (2), (3). Pin Mặt Trời có nhược điểm là giá thành còn cao nên (4) sai.' }
-      ],
-      p2: [
-        {
-          stem: 'Cho các phát biểu liên quan đến tính chất vật lý, hóa học và ứng dụng của polymer:',
-          items: [
-            { text: 'Một số polymer khi đun nóng không nóng chảy mà bị phân hủy được gọi là polymer nhiệt rắn (PPF,...).', ans: true, exp: 'Đúng theo định nghĩa polymer nhiệt rắn.' },
-            { text: 'Quần áo được dệt bằng sợi len lông cừu, tơ tằm không nên giặt với xà phòng có độ kiềm cao.', ans: true, exp: 'Đúng vì len, tơ tằm chứa liên kết peptide/amide dễ bị thủy phân trong môi trường kiềm.' },
-            { text: 'Phân loại rác tại nguồn giúp tách biệt rác thải nhựa có khả năng tái chế với rác hữu cơ, nâng cao hiệu quả xử lý.', ans: true, exp: 'Đúng.' },
-            { text: 'Nếu một đoạn mạch phân tử PET ($M_{\\text{mắt xích}} = 192$) có khối lượng $48000\\text{ amu}$ thì hệ số polymer hóa của đoạn mạch đó là $200$.', ans: false, exp: 'Sai. Hệ số polymer hóa $n = 48000 / 192 = 250$.' }
-          ]
-        },
-        {
-          stem: 'Một pin Galvani $Zn-Cu$ ở $25^\\circ C$ (cầu muối $KNO_3$). Cho $E^\\circ(Zn^{2+}/Zn) = -0,763\\text{ V}$; $E^\\circ(Cu^{2+}/Cu) = +0,340\\text{ V}$; $E^\\circ(Ag^+/Ag) = +0,799\\text{ V}$.',
-          items: [
-            { text: 'Ở cực âm (anode) xảy ra quá trình oxi hoá: $Zn \\to Zn^{2+} + 2e$.', ans: true, exp: 'Đúng vì $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Cu^{2+}/Cu)$ nên Zn là anode.' },
-            { text: 'Khi pin hoạt động, trong cầu muối ion $K^+$ di chuyển về cốc $ZnSO_4$ còn ion $NO_3^-$ di chuyển về cốc $CuSO_4$.', ans: false, exp: 'Sai. Ngược lại: anion $NO_3^-$ về cốc $ZnSO_4$ (anode), cation $K^+$ về cốc $CuSO_4$ (cathode).' },
-            { text: 'Nếu thay điện cực Cu bằng điện cực Ag nhúng trong dung dịch $AgNO_3$ 1 M thì sức điện động chuẩn của pin tăng thêm $0,459\\text{ V}$.', ans: true, exp: 'Đúng. Độ tăng $= 0,799 - 0,340 = 0,459\\text{ V}$.' },
-            { text: 'Cu có tính khử mạnh hơn Zn ở điều kiện chuẩn.', ans: false, exp: 'Sai. Zn có $E^\\circ$ nhỏ hơn nên Zn có tính khử mạnh hơn Cu.' }
-          ]
-        }
-      ],
-      p3: [
-        { q: 'Nomex (cấu tạo từ m-phenylenediamine và isophthalic acid) được tổng hợp từ bao nhiêu monomer?', ans: '2', pts: 0.25, exp: 'Nomex được tổng hợp bằng phản ứng trùng ngưng từ 2 monomer (1 diamine và 1 diacid).' },
-        { q: 'Cho các polymer: tinh bột; tơ nitron; tơ tằm; polypropylene; poly(vinyl chloride); nylon-6,6. Có bao nhiêu polymer tổng hợp?', ans: '4', pts: 0.25, exp: 'Gồm 4 chất: tơ nitron, polypropylene (PP), PVC và nylon-6,6. (Tinh bột và tơ tằm là tự nhiên).' },
-        { q: 'Việt Nam dùng 30 tỉ túi nylon (PE), mỗi túi nặng 5 g. Hiệu suất trùng hợp ethylene là 82%. Khối lượng ethylene cần dùng là bao nhiêu nghìn tấn? (Làm tròn đến hàng đơn vị)', ans: '183', pts: 0.25, exp: 'Tổng $m_{PE} = 30\\times 10^9 \\times 5\\text{ g} = 150\\text{ nghìn tấn}$. Suy ra $m_{C_2H_4} = 150 / 0,82 \\approx 182,93 \\approx 183$ nghìn tấn.' },
-        { q: 'Cho $E^\\circ$: $Na^+/Na (-2,713V)$, $Cr^{2+}/Cr (-0,91V)$, $Zn^{2+}/Zn (-0,762V)$, $Cu^{2+}/Cu (+0,340V)$, $Ag^+/Ag (+0,799V)$. Trong các ion $Na^+, Cr^{2+}, Zn^{2+}, Ag^+$, có bao nhiêu ion có tính oxi hóa yếu hơn $Cu^{2+}$?', ans: '3', pts: 0.25, exp: 'Các ion có $E^\\circ < +0,340\\text{ V}$ có tính oxi hóa yếu hơn $Cu^{2+}$, gồm: $Na^+, Cr^{2+}, Zn^{2+}$ (3 ion).' },
-        { q: 'Sức điện động chuẩn của pin Galvani tạo bởi $Al^{3+}/Al (-1,676\\text{ V})$ và $Cu^{2+}/Cu (+0,340\\text{ V})$ là bao nhiêu volt? (Làm tròn đến hàng phần trăm)', ans: '2.02', pts: 0.25, exp: '$E^\\circ_{\\text{pin}} = 0,340 - (-1,676) = 2,016\\text{ V} \\approx 2,02\\text{ V}$.' },
-        { q: 'Xét 4 phản ứng ở đk chuẩn: (a) $Zn + Fe^{2+}$; (b) $Ag^+ + Fe$; (c) $Fe + Mg^{2+}$; (d) $Au + Cu^{2+}$. Có bao nhiêu phản ứng tự xảy ra?', ans: '2', pts: 0.25, exp: 'Chỉ có (a) $Zn + Fe^{2+}$ và (b) $Ag^+ + Fe$ tự xảy ra vì kim loại có $E^\\circ$ nhỏ hơn ion.' }
-      ],
-      p4: [
-        {
-          q: 'PVC được sản xuất từ ethylene theo sơ đồ: $C_2H_4 \\to CH_2=CHCl \\to (-CH_2-CHCl-)_n$ với hiệu suất toàn quá trình $75\\%$.\na) Tính khối lượng ethylene (tấn) cần dùng để sản xuất $7,5$ tấn PVC (0,75đ).\nb) Nêu 2 biện pháp giảm ô nhiễm rác thải nhựa theo nguyên tắc 3R (0,25đ).',
-          maxPts: 1.0,
-          guide: `<b>a) Tính khối lượng ethylene (0,75đ):</b><br>
-          Tỉ lệ mol $C_2H_4 : \\text{mắt xích PVC} = 1 : 1$. Với $M_{C_2H_4} = 28$ và $M_{\\text{PVC}} = 62,5$:<br>
-          $m_{C_2H_4} = \\dfrac{7,5}{62,5} \\times 28 \\div 75\\% = 0,12 \\times 28 \\div 0,75 = \\mathbf{4,48\\text{ tấn}}$.<br><br>
-          <b>b) 2 biện pháp theo nguyên tắc 3R (0,25đ):</b><br>
-          • <i>Reduce (Tiết giảm):</i> Mang bình nước cá nhân, túi vải khi đi mua sắm thay vì dùng túi nylon/chai nhựa 1 lần.<br>
-          • <i>Reuse/Recycle (Tái sử dụng/Tái chế):</i> Tái sử dụng chai nhựa làm chậu cây; phân loại rác nhựa tại nguồn để gửi đi tái chế.`
-        },
-        {
-          q: 'Pin Galvani thiết lập ở điều kiện chuẩn từ $Zn^{2+}/Zn (-0,763\\text{ V})$ và $Ag^+/Ag (+0,799\\text{ V})$.\na) Xác định cực âm, cực dương của pin (0,25đ).\nb) Viết PTHH xảy ra khi pin hoạt động, cho biết chiều di chuyển của electron trong dây dẫn và tính sức điện động chuẩn của pin (0,75đ).',
-          maxPts: 1.0,
-          guide: `<b>a) Xác định cực (0,25đ):</b><br>
-          Vì $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Ag^+/Ag)$ nên <b>cực âm (anode) là thanh Zn</b>, <b>cực dương (cathode) là thanh Ag</b>.<br><br>
-          <b>b) PTHH, chiều electron & $E^\\circ_{\\text{pin}}$ (0,75đ):</b><br>
-          • PTHH: $Zn(s) + 2Ag^+(aq) \\to Zn^{2+}(aq) + 2Ag(s)$.<br>
-          • Chiều dòng electron: di chuyển qua dây dẫn mạch ngoài từ <b>cực âm (Zn) sang cực dương (Ag)</b>.<br>
-          • Sức điện động chuẩn: $E^\\circ_{\\text{pin}} = 0,799 - (-0,763) = \\mathbf{1,562\\text{ V}}$.`
-        }
-      ]
-    }
-  },
-
-  /* --------------------------------------------------------------------------
-     2. CÔNG NGHỆ CÔNG NGHIỆP 12
-     -------------------------------------------------------------------------- */
-  {
-    id: 'cncn',
-    name: 'Công nghệ CN 12',
-    shortName: 'Công nghệ CN',
-    icon: '⚡',
-    color: 'amber',
-    duration: 45,
-    structure: '24 TNKQ (6,0đ) • 2 Đ/S (2,0đ) • 2 Tự luận (2,0đ)',
-    strategy: 'Phần I chiếm 6,0 điểm (24 câu) nên cần nắm chắc lý thuyết các bài 1–12. Đặc biệt học kỹ Bài 3 & Bài 9 cho Phần II (Đúng/Sai) và Bài 5 & Bài 11 cho Phần Tự luận.',
-    matrix: [
-      { topic: 'CĐ1: Giới thiệu chung KT điện (Bài 1–2)', p1: '2 câu', p2: '—', p3: '—', p4: '—', total: '2 câu' },
-      { topic: 'CĐ2: Hệ thống điện quốc gia (Bài 3–7)', p1: '10 câu', p2: '1 câu (Bài 3)', p3: '—', p4: '1 câu (Bài 5)', total: '12 câu' },
-      { topic: 'CĐ3: Hệ thống điện gia đình (Bài 8–10)', p1: '9 câu', p2: '1 câu (Bài 9)', p3: '—', p4: '—', total: '10 câu' },
-      { topic: 'CĐ4: An toàn & Tiết kiệm điện (Bài 11–12)', p1: '3 câu', p2: '—', p3: '—', p4: '1 câu (Bài 11)', total: '4 câu' },
-    ],
-    knowledge: [
-      {
-        id: 'cncn_1',
-        title: 'CĐ1 & CĐ2: Kĩ thuật điện, Mạch 3 pha & Hệ thống điện QG (Bài 1–7)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Kĩ thuật điện:</b> Là ngành kĩ thuật nghiên cứu và ứng dụng công nghệ điện, điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng. Kĩ sư điện cần trình độ <b>đại học</b>.</li>
-            <li><b>Mạch điện 3 pha (Bài 3 – Trọng tâm Đ/S):</b> Gồm 3 thành phần (nguồn 3 pha, đường dây, tải 3 pha). Dây trung tính nối từ điểm trung tính nguồn đến điểm trung tính tải.
-              <br>• <i>Nối hình sao (Y):</i> $U_d = \\sqrt{3}U_p$; $I_d = I_p$ (ví dụ $U_p = 220\\text{ V} \\Rightarrow U_d \\approx 380\\text{ V}$).
-              <br>• <i>Nối hình tam giác ($\\Delta$):</i> $U_d = U_p$; $I_d = \\sqrt{3}I_p$.
-            </li>
-            <li><b>Hệ thống điện QG:</b> Trước năm 1994 chia 3 hệ thống độc lập; đường dây 500 kV Bắc – Nam dài khoảng <b>1 487 km</b>. Trạm giảm áp: 220/110 kV; 110/22 kV; 22/0,4 kV. Mạng hạ áp VN dùng <b>220V – 50Hz</b> (Bắc Mỹ không dùng 220V).</li>
-            <li><b>Sản xuất điện (Bài 5 – Trọng tâm TL):</b> Tái tạo (nước, gió, mặt trời, sóng biển) vs Không tái tạo (than đá, dầu mỏ, khí tự nhiên). Nhiệt điện dùng <b>hơi nước</b> làm quay tuabin; Thủy điện chuyển <b>thế năng $\\to$ động năng $\\to$ điện năng</b>.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'cncn_2',
-        title: 'CĐ3: Hệ thống điện & Thiết bị điện gia đình (Bài 8–10)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Mạng điện sản xuất quy mô nhỏ:</b> Cấp điện cho tải từ <b>vài chục kW đến vài trăm kW</b>.</li>
-            <li><b>Sơ đồ hệ thống điện gia đình:</b> Thiết bị đóng cắt nguồn $\\to$ <b>Công tơ điện</b> (đo điện năng) $\\to$ Tủ điện tổng $\\to$ Tủ điện nhánh $\\to$ Dây dẫn, công tắc, ổ cắm, tải.</li>
-            <li><b>Thiết bị điện (Bài 9 – Trọng tâm Đ/S):</b> Aptomat đóng cắt và tự động cắt khi quá tải/ngắn mạch; Công tắc mắc nối tiếp trên dây pha; Công thức tính dòng điện chọn dây dẫn:
-              $$I = \\frac{P}{U \\cdot \\cos\\varphi}$$
-            </li>
-            <li><b>Mạch 2 công tắc 3 cực điều khiển 1 đèn:</b> Hai công tắc ở <b>cùng vị trí (1-1 hoặc 2-2) $\\to$ Đèn sáng</b>; ở <b>vị trí đối nhau (1-2 hoặc 2-1) $\\to$ Đèn tắt</b>.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'cncn_3',
-        title: 'CĐ4: An toàn điện & Tiết kiệm điện năng (Bài 11–12)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>An toàn điện (Bài 11 – Trọng tâm TL):</b> Ngắt nguồn điện trước khi lắp đặt/sửa chữa; đi giày dép khô ráo; chỉ bật nguồn khi đảm bảo không hở điện; lắp aptomat/cầu chì đúng công suất.</li>
-            <li><b>Tiết kiệm điện:</b> Thực hiện xuyên suốt từ <b>giai đoạn thiết kế đến sử dụng, vận hành</b>. Chọn <b>đèn LED</b> thay đèn sợi đốt, chọn thiết bị tích hợp cảm biến bật/tắt tự động, tận dụng ánh sáng tự nhiên.</li>
-          </ul>
-        `
-      }
-    ],
-    flashcards: [
-      { front: 'Quan hệ $U_d, U_p$ và $I_d, I_p$ khi tải 3 pha đối xứng nối hình sao (Y)?', back: '$U_d = \\sqrt{3}U_p$ và $I_d = I_p$. (Nếu $U_p = 220\\text{ V} \\Rightarrow U_d = 380\\text{ V}$).' },
-      { front: 'Đường dây truyền tải 500 kV Bắc – Nam dài khoảng bao nhiêu km?', back: 'Khoảng 1 487 km (thống nhất hệ thống điện toàn quốc từ năm 1994).' },
-      { front: 'Mạng điện hạ áp sinh hoạt tại Việt Nam có điện áp và tần số bao nhiêu?', back: 'Điện áp 220 V (0,4 kV cho lưới 3 pha) và tần số 50 Hz.' },
-      { front: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tuabin là gì?', back: 'Hơi nước (áp suất và nhiệt độ cao).' },
-      { front: 'Công thức tính dòng điện qua dây dẫn để chọn tiết diện dây?', back: '$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$ (P: W, U: V).' },
-      { front: 'Mạch 2 công tắc 3 cực điều khiển 1 đèn: khi nào đèn sáng, khi nào đèn tắt?', back: 'Cùng vị trí (1-1 hoặc 2-2) $\\to$ Đèn SÁNG. Đối nhau (1-2 hoặc 2-1) $\\to$ Đèn TẮT.' },
-      { front: 'Thiết bị nào đo lượng điện năng tiêu thụ trong gia đình?', back: 'Công tơ điện (điện kế).' },
-      { front: 'Tiết kiệm điện năng cần thực hiện từ giai đoạn nào?', back: 'Từ giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.' }
-    ],
-    exam: {
-      title: 'Đề thi thử Công nghệ Công nghiệp 12',
-      p1: [
-        { q: 'Kĩ thuật điện là ngành', opts: ['kĩ thuật.', 'chế tạo.', 'gia công.', 'tái chế.'], ans: 0, exp: 'Kĩ thuật điện là ngành kĩ thuật.' },
-        { q: 'Yêu cầu về trình độ đối với kĩ sư thiết kế điện là:', opts: ['Trình độ đại học ngành kĩ thuật điện.', 'Trình độ cao đẳng nghề kĩ thuật điện.', 'Trình độ trung cấp nghề kĩ thuật điện.', 'Tốt nghiệp THPT.'], ans: 0, exp: 'Kĩ sư thiết kế điện cần trình độ đại học.' },
-        { q: 'Bộ phận nào có chức năng nối từ điểm trung tính của nguồn đến điểm trung tính của tải?', opts: ['Dây pha.', 'Dây trung tính.', 'Điện áp dây.', 'Điện áp pha.'], ans: 1, exp: 'Dây trung tính nối điểm trung tính nguồn với điểm trung tính tải.' },
-        { q: 'Mạch điện xoay chiều ba pha có mấy thành phần chính?', opts: ['1.', '2.', '3.', '4.'], ans: 2, exp: 'Gồm 3 thành phần: nguồn điện 3 pha, đường dây truyền tải 3 pha và tải 3 pha.' },
-        { q: 'Trạm giảm áp có trong sơ đồ lưới điện là:', opts: ['22/220 kV; 220/110 kV; 110/22 kV.', '220/110 kV; 110/22 kV; 22/0,4 kV.', '220/110 kV; 22/110 kV; 10,5/110 kV.', '10,5/220 kV; 22/110 kV; 22/0,4 kV.'], ans: 1, exp: 'Trạm giảm áp có điện áp đầu ra nhỏ hơn đầu vào: 220/110 kV; 110/22 kV; 22/0,4 kV.' },
-        { q: 'Tải tiêu thụ sinh hoạt được nối với mạng điện', opts: ['Hạ áp 22 kV.', 'Tăng áp 110 kV.', 'Hạ áp 0,4 kV.', 'Tăng áp 220 kV.'], ans: 2, exp: 'Tải tiêu thụ nối với mạng hạ áp 0,4 kV (380/220 V).' },
-        { q: 'Hệ thống điện nước ta được chia thành ba hệ thống điện độc lập trong khoảng thời gian nào?', opts: ['Sau năm 1994.', 'Trước năm 1994.', 'Hiện nay.', 'Không xác định.'], ans: 1, exp: 'Trước năm 1994 (trước khi có đường dây 500 kV Bắc – Nam).' },
-        { q: 'Đường dây truyền tải điện năng Bắc – Nam 500 kV có chiều dài khoảng:', opts: ['1 487 km.', '1 478 km.', '1 487 m.', '1 478 m.'], ans: 0, exp: 'Chiều dài khoảng 1 487 km.' },
-        { q: 'Nguồn năng lượng tái tạo được sử dụng để sản xuất điện năng là:', opts: ['Than đá.', 'Dầu mỏ.', 'Sóng biển.', 'Khí tự nhiên.'], ans: 2, exp: 'Sóng biển là nguồn năng lượng tái tạo.' },
-        { q: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tuabin là:', opts: ['nhiên liệu.', 'nước.', 'hơi nước.', 'quạt gió.'], ans: 2, exp: 'Hơi nước áp suất cao làm quay tuabin.' },
-        { q: 'Ở nhà máy thủy điện:', opts: ['nhiệt năng biến thành cơ năng, rồi thành điện năng.', 'thế năng chuyển hóa thành động năng, rồi thành điện năng.', 'quang năng biến thành điện năng.', 'hóa năng biến thành điện năng.'], ans: 1, exp: 'Thế năng nước trên cao $\\to$ động năng quay tuabin $\\to$ điện năng.' },
-        { q: 'Mạng điện sản xuất quy mô nhỏ cấp điện cho tải tiêu thụ khoảng:', opts: ['Vài chục kW đến vài trăm kW.', 'Vài trăm kW đến vài nghìn kW.', 'Vài nghìn kW đến vài trăm nghìn kW.', 'Vài trăm nghìn kW đến vài triệu kW.'], ans: 0, exp: 'Công suất từ vài chục kW đến vài trăm kW.' },
-        { q: 'Cấp điện áp nào thường được sử dụng trong mạng điện hạ áp sinh hoạt ở Việt Nam?', opts: ['500 V.', '100 V.', '220 V.', '320 V.'], ans: 2, exp: 'Mạng điện sinh hoạt ở Việt Nam sử dụng điện áp 220 V.' },
-        { q: 'Mạng điện hạ áp dùng trong sinh hoạt ở Việt Nam có tần số điện lưới là bao nhiêu?', opts: ['20 Hz.', '30 Hz.', '40 Hz.', '50 Hz.'], ans: 3, exp: 'Tần số chuẩn ở Việt Nam là 50 Hz.' },
-        { q: 'Điện áp loại 220 V không được sử dụng phổ biến ở khu vực nào sau đây?', opts: ['Việt Nam.', 'Các nước châu Âu.', 'Khu vực Bắc Mỹ.', 'Các nước châu Phi.'], ans: 2, exp: 'Khu vực Bắc Mỹ dùng chuẩn 110–120 V (60 Hz).' },
-        { q: 'Thiết bị điện có chức năng đo lượng điện năng tiêu thụ trong hệ thống điện gia đình là?', opts: ['Công tơ điện.', 'Công tắc điện.', 'Dây dẫn điện.', 'Aptomat.'], ans: 0, exp: 'Công tơ điện dùng để đo điện năng tiêu thụ (kWh).' },
-        { q: 'Tủ điện nhánh trong các tầng nhà hoặc các phòng có chức năng chính là gì?', opts: ['Điều khiển hệ thống điều hòa nhiệt độ.', 'Cung cấp nguồn điện cho toàn bộ tòa nhà.', 'Bảo vệ chống quá tải và đóng cắt nguồn điện cho mạch nhánh cấp cho các thiết bị điện.', 'Lắp đặt các thiết bị an ninh trong nhà.'], ans: 2, exp: 'Tủ điện nhánh đóng cắt và bảo vệ quá tải cho từng mạch nhánh.' },
-        { q: 'Chức năng của dây dẫn điện là:', opts: ['Đóng – cắt điện bằng tay.', 'Kết nối các thiết bị trong mạng điện và dẫn điện từ nguồn tới tải tiêu thụ.', 'Tự động cắt điện khi ngắn mạch.', 'Đo lượng điện năng tiêu thụ.'], ans: 1, exp: 'Dây dẫn dùng để kết nối và truyền tải điện năng.' },
-        { q: 'Hướng dẫn nào sau đây KHÔNG đảm bảo an toàn điện?', opts: ['Đi giày, dép và thực hiện lắp đặt mạch tại nơi khô ráo.', 'Lắp đặt mạch điện hoàn chỉnh trước khi đấu nối vào nguồn.', 'Đóng nguồn điện trước khi lắp đặt mạch điện.', 'Chỉ bật nguồn khi đảm bảo mạch không có phần hở điện.'], ans: 2, exp: 'Phải ngắt nguồn điện trước khi lắp đặt, tuyệt đối không đóng nguồn trước.' },
-        { q: 'Trong sơ đồ nguyên lí mạch hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở cùng 1 vị trí (1-1 hoặc 2-2) thì:', opts: ['Đèn sáng.', 'Đèn tắt.', 'Đèn nhấp nháy.', 'Đèn cháy đứt.'], ans: 0, exp: 'Khi cùng vị trí 1-1 hoặc 2-2, mạch kín nên đèn sáng.' },
-        { q: 'Trong mạch hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở vị trí đối nhau (1-2 hoặc 2-1) thì:', opts: ['Đèn tắt.', 'Đèn sáng.', 'Đèn sáng mờ.', 'Đèn cháy đứt.'], ans: 0, exp: 'Ở vị trí đối nhau, mạch hở nên đèn tắt.' },
-        { q: 'Chọn dây dẫn cho 1 tủ lạnh trong gia đình có công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, hệ số công suất $0,8$. Dòng điện qua dây dẫn là:', opts: ['12,5 A.', '13,75 A.', '15,25 A.', '12,25 A.'], ans: 0, exp: '$I = \\dfrac{P}{U \\cdot \\cos\\varphi} = \\dfrac{2200}{220 \\times 0,8} = 12,5\\text{ A}$.' },
-        { q: 'Tiết kiệm điện năng cần thực hiện từ giai đoạn nào sau đây?', opts: ['Giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.', 'Chỉ giai đoạn thiết kế.', 'Chỉ giai đoạn vận hành.', 'Chỉ giai đoạn sử dụng.'], ans: 0, exp: 'Thực hiện xuyên suốt từ thiết kế đến sử dụng và vận hành.' },
-        { q: 'Khi thiết kế hệ thống chiếu sáng trong gia đình, với cùng độ sáng nên chọn loại đèn nào để tiết kiệm điện nhất?', opts: ['Đèn compact.', 'Đèn sợi đốt.', 'Đèn LED.', 'Đèn halogen.'], ans: 2, exp: 'Đèn LED có hiệu suất phát sáng cao nhất và tiết kiệm điện nhất.' }
-      ],
-      p2: [
-        {
-          stem: 'Câu 1 (Bài 3 – Mạch điện xoay chiều ba pha): Xét các phát biểu sau về mạch điện 3 pha:',
-          items: [
-            { text: 'Nguồn điện 3 pha gồm 3 sức điện động xoay chiều cùng biên độ, cùng tần số và lệch pha nhau $120^\\circ$.', ans: true, exp: 'Đúng theo định nghĩa nguồn điện 3 pha đối xứng.' },
-            { text: 'Dây trung tính nối từ điểm trung tính của nguồn đến điểm trung tính của tải.', ans: true, exp: 'Đúng.' },
-            { text: 'Khi tải 3 pha đối xứng nối hình sao (Y), ta có $U_d = U_p$ và $I_d = \\sqrt{3}I_p$.', ans: false, exp: 'Sai. Nối hình sao có $U_d = \\sqrt{3}U_p$ và $I_d = I_p$.' },
-            { text: 'Nguồn 3 pha nối sao có điện áp pha $U_p = 220\\text{ V}$ thì điện áp dây $U_d \\approx 380\\text{ V}$.', ans: true, exp: 'Đúng. $U_d = 220\\sqrt{3} \\approx 381\\text{ V} \\approx 380\\text{ V}$.' }
-          ]
-        },
-        {
-          stem: 'Câu 2 (Bài 9 – Thiết bị điện trong hệ thống điện gia đình): Xét các phát biểu sau:',
-          items: [
-            { text: 'Công tơ điện có chức năng đo lượng điện năng tiêu thụ của gia đình.', ans: true, exp: 'Đúng.' },
-            { text: 'Aptomat chỉ có chức năng đóng cắt điện bằng tay, không có khả năng tự động cắt khi xảy ra ngắn mạch.', ans: false, exp: 'Sai. Aptomat tự động cắt mạch khi xảy ra quá tải hoặc ngắn mạch.' },
-            { text: 'Công tắc điện được mắc nối tiếp trên dây pha để đảm bảo an toàn khi sửa chữa, thay thế bóng đèn.', ans: true, exp: 'Đúng.' },
-            { text: 'Một thiết bị có công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, $\\cos\\varphi = 0,8$ có dòng điện định mức chạy qua dây dẫn là $12,5\\text{ A}$.', ans: true, exp: 'Đúng. $I = 2200 / (220 \\times 0,8) = 12,5\\text{ A}$.' }
-          ]
-        }
-      ],
-      p3: [],
-      p4: [
-        {
-          q: 'Câu 1 (Bài 5 – Sản xuất điện năng): Trình bày nguyên lí hoạt động, ưu điểm và nhược điểm của nhà máy thủy điện và nhà máy điện mặt trời.',
-          maxPts: 1.0,
-          guide: `<b>1. Nhà máy thủy điện (0,5đ):</b><br>
-          • <i>Nguyên lí:</i> Chuyển hóa thế năng nước trên cao $\\to$ động năng làm quay tuabin $\\to$ máy phát điện tạo điện năng.<br>
-          • <i>Ưu điểm:</i> Năng lượng tái tạo, chi phí vận hành thấp, không phát thải khí nhà kính.<br>
-          • <i>Nhược điểm:</i> Chi phí đầu tư ban đầu lớn, phụ thuộc lượng mưa, ảnh hưởng hệ sinh thái dòng chảy.<br><br>
-          <b>2. Nhà máy điện mặt trời (0,5đ):</b><br>
-          • <i>Nguyên lí:</i> Các tấm pin quang điện biến đổi trực tiếp quang năng (ánh sáng Mặt Trời) thành điện năng.<br>
-          • <i>Ưu điểm:</i> Năng lượng sạch, vô tận, dễ lắp đặt phân tán.<br>
-          • <i>Nhược điểm:</i> Phụ thuộc thời tiết/ngày đêm, cần diện tích lớn, xử lí pin hết hạn sử dụng.`
-        },
-        {
-          q: 'Câu 2 (Bài 11 – An toàn điện năng): Nêu các nguyên nhân chính gây tai nạn điện và đề xuất 4 biện pháp đảm bảo an toàn điện khi lắp đặt và sử dụng điện trong gia đình.',
-          maxPts: 1.0,
-          guide: `<b>1. Nguyên nhân gây tai nạn điện (0,4đ):</b><br>
-          • Chạm trực tiếp vào vật mang điện (dây trần, ổ cắm hở).<br>
-          • Chạm gián tiếp vào vỏ kim loại thiết bị bị rò điện.<br>
-          • Sửa chữa điện khi chưa ngắt nguồn, vi phạm khoảng cách an toàn lưới điện.<br><br>
-          <b>2. 4 biện pháp an toàn điện (0,6đ):</b><br>
-          • Ngắt nguồn điện (aptomat/cầu dao) trước khi kiểm tra, sửa chữa.<br>
-          • Lắp đặt aptomat chống giật (RCD/ELCB) và nối đất vỏ kim loại thiết bị.<br>
-          • Kiểm tra, bọc cách điện kín các mối nối, không dùng dây dẫn nứt hở.<br>
-          • Sử dụng dụng cụ bảo hộ cách điện, giữ tay và nơi thao tác luôn khô ráo.`
-        }
-      ]
-    }
-  },
-
-  /* --------------------------------------------------------------------------
-     3. TIN HỌC 12 CHUYÊN (KHMT)
-     -------------------------------------------------------------------------- */
-  {
-    id: 'tin',
-    name: 'Tin học 12 Chuyên',
-    shortName: 'Tin học Chuyên',
-    icon: '💻',
-    color: 'sky',
-    duration: 60,
-    structure: '12 TNKQ (3,0đ) • 4 Đ/S (4,0đ) • 2 Tự luận (3,0đ)',
-    strategy: 'HTML (20%) và CSS (22,5%, có câu Tự luận 2,0đ) chiếm gần nửa số điểm! Chú ý kỹ phần độ ưu tiên CSS, Box Model và 4 câu Đúng/Sai (4,0đ) về Mạng LAN, DNS, HTML và Độ phức tạp thuật toán KHDL.',
-    matrix: [
-      { topic: 'CĐ A: Trí tuệ nhân tạo (AI)', p1: '3 câu (0,75đ)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
-      { topic: 'CĐ B & Bcs: Mạng máy tính & Thiết kế LAN', p1: '1 câu (0,25đ)', p2: '2 câu (2,0đ)', p3: '—', p4: '—', total: '2,25đ (22,5%)' },
-      { topic: 'CĐ D: Tính nhân văn thế giới ảo', p1: '1 câu (0,25đ)', p2: '—', p3: '—', p4: '—', total: '0,25đ (2,5%)' },
-      { topic: 'CĐ F: HTML & CSS (Tạo trang web)', p1: '5 câu (1,25đ)', p2: '1 câu (1,0đ)', p3: '—', p4: '1 câu CSS (2,0đ)', total: '4,25đ (42,5%)' },
-      { topic: 'CĐ Fcs: Học máy & Khoa học dữ liệu', p1: '1 câu (0,25đ)', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '1,25đ (12,5%)' },
-      { topic: 'CĐ G: Hướng nghiệp Dịch vụ & Quản trị', p1: '1 câu (0,25đ)', p2: '—', p3: '—', p4: '1 câu (1,0đ)', total: '1,25đ (12,5%)' },
-    ],
-    knowledge: [
-      {
-        id: 'tin_1',
-        title: 'AI, Học máy & Khoa học dữ liệu (CĐ A & Fcs)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>5 khả năng đặc trưng của AI:</b> Học, suy luận, nhận thức, hiểu ngôn ngữ, giải quyết vấn đề. Phân biệt <b>AI hẹp (ANI)</b> (chuyên 1 việc) vs <b>AI tổng quát (AGI)</b>.</li>
-            <li><b>Học máy (Machine Learning):</b> Hệ thống học từ dữ liệu mà không cần lập trình tường minh (lọc thư rác, dịch tự động, chẩn đoán bệnh).</li>
-            <li><b>Khoa học dữ liệu:</b> Quy trình 4 bước: <b>Thu thập $\\to$ Làm sạch (loại nhiễu/trùng/thiếu) $\\to$ Phân tích $\\to$ Trực quan hóa</b>.</li>
-            <li><b>Thuật toán trên dữ liệu lớn ($n = 10^9$):</b> Tìm kiếm tuần tự $O(n)$ mất tới $10^9$ phép so sánh; Tìm kiếm nhị phân $O(\\log_2 n)$ chỉ mất tối đa $\\lceil \\log_2(10^9) \\rceil = 30$ phép so sánh!</li>
-          </ul>
-        `
-      },
-      {
-        id: 'tin_2',
-        title: 'Mạng máy tính, Giao thức & Thiết kế LAN (CĐ B & Bcs)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Thiết bị mạng:</b> <b>Switch</b> (chuyển tiếp khung theo MAC trong LAN), <b>Router</b> (định tuyến giữa các mạng theo IP), <b>Access Point</b> (phát Wi-Fi), <b>Modem</b> (điều chế/giải điều chế tín hiệu).</li>
-            <li><b>Giao thức:</b> <b>IP</b> (định địa chỉ, định tuyến gói tin), <b>TCP</b> (chia gói, đánh số, xác nhận, gửi lại $\\Rightarrow$ đảm bảo tin cậy), <b>DNS</b> (phân giải tên miền $\\leftrightarrow$ địa chỉ IP).</li>
-            <li><b>Đường truyền:</b> Cáp xoắn đôi (Cat5e/Cat6) truyền tối đa <b>100 m</b>; <b>Cáp quang</b> truyền xa hàng km, tốc độ cao, chống nhiễu điện từ (dùng nối giữa các tòa nhà).</li>
-          </ul>
-        `
-      },
-      {
-        id: 'tin_3',
-        title: 'HTML, CSS (Tự luận 2,0đ) & Hướng nghiệp (Tự luận 1,0đ)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>HTML:</b> Bảng <code>&lt;table&gt;</code> dùng <code>colspan</code> (gộp cột), <code>rowspan</code> (gộp dòng). Form: <code>input type="radio"</code> có <b>cùng thuộc tính <code>name</code></b> chỉ chọn được 1; <code>checkbox</code> chọn nhiều. Liên kết mở trong iframe: <code>&lt;a href="..." target="ten_iframe"&gt;</code>.</li>
-            <li><b>Độ ưu tiên CSS (Specificity):</b> <code>inline style (1000) &gt; #id (100) &gt; .class (10) &gt; tag (1)</code>. Cùng độ ưu tiên $\\to$ quy tắc viết sau thắng.</li>
-            <li><b>Box Model (<code>content-box</code>):</b> Tổng chiều rộng hiển thị $= \\text{width} + 2 \\times \\text{padding} + 2 \\times \\text{border}$.</li>
-            <li><b>Nhóm nghề Dịch vụ & Quản trị:</b> Sửa chữa & bảo trì máy tính; Quản trị mạng; Bảo mật hệ thống thông tin; Quản trị & bảo trì hệ thống.</li>
-          </ul>
-        `
-      }
-    ],
-    flashcards: [
-      { front: 'Truy cập được web bằng địa chỉ IP nhưng không vào được bằng tên miền là lỗi gì?', back: 'Lỗi dịch vụ DNS (không phân giải được tên miền sang địa chỉ IP).' },
-      { front: 'Khoảng cách tối đa của cáp xoắn đôi Cat5e/Cat6 và giải pháp nối 2 tòa nhà cách nhau 350 m?', back: 'Cat5e/Cat6 tối đa 100 m. Nối 2 tòa nhà 350 m bắt buộc dùng CÁP QUANG.' },
-      { front: 'Thứ tự mức độ ưu tiên (Specificity) của bộ chọn CSS?', back: 'Inline style (1000) > #id (100) > .class (10) > thẻ tag (1).' },
-      { front: 'Tính chiều rộng hiển thị thực của hộp có <code>width: 200px; padding: 15px; border: 5px solid;</code> (content-box)?', back: '$200 + 2\\times 15 + 2\\times 5 = 240\\text{ px}$.' },
-      { front: 'So sánh số bước tối đa của Tìm kiếm tuần tự và Nhị phân với $n = 10^9$?', back: 'Tuần tự $O(n)$: $10^9$ bước. Nhị phân $O(\\log_2 n)$: chỉ 30 bước.' },
-      { front: 'Sự khác nhau giữa <code>input type="radio"</code> và <code>checkbox</code> trong HTML?', back: 'Radio (cùng thuộc tính name) chỉ chọn 1 phương án; Checkbox cho phép chọn nhiều phương án.' },
-      { front: 'Phân biệt vai trò của IP và TCP trong bộ giao thức TCP/IP?', back: 'IP: định địa chỉ và định tuyến gói tin. TCP: chia gói, đánh số, xác nhận, gửi lại để đảm bảo tin cậy.' },
-      { front: '4 nghề chính thuộc nhóm nghề Dịch vụ và Quản trị trong Tin học?', back: 'Sửa chữa & bảo trì máy tính; Quản trị mạng; Bảo mật HTTT; Quản trị & bảo trì hệ thống.' }
-    ],
-    exam: {
-      title: 'Đề thi thử Tin học 12 Chuyên (Chuẩn Ma trận 60 phút)',
-      p1: [
-        { q: 'Trí tuệ nhân tạo hẹp (ANI) là hệ thống AI có đặc điểm:', opts: ['Có khả năng giải quyết mọi vấn đề như con người.', 'Được thiết kế để thực hiện tốt một nhiệm vụ cụ thể.', 'Tự có ý thức và cảm xúc.', 'Không cần dữ liệu để huấn luyện.'], ans: 1, exp: 'AI hẹp (ANI) chuyên sâu vào một nhiệm vụ cụ thể như nhận diện khuôn mặt, dịch máy.' },
-        { q: 'Cảnh báo nào sau đây thường được đặt ra về sự phát triển của AI trong tương lai?', opts: ['AI sẽ làm giảm tốc độ xử lí máy tính.', 'Nguy cơ mất việc làm, xâm phạm quyền riêng tư và đạo đức.', 'AI không thể hoạt động trên Internet.', 'AI làm tăng chi phí lưu trữ dữ liệu.'], ans: 1, exp: 'Các cảnh báo lớn của AI gồm mất việc làm, quyền riêng tư, thiên lệch dữ liệu và an ninh.' },
-        { q: 'Một hệ thống chẩn đoán bệnh qua ảnh X-quang có thể tự cải thiện độ chính xác sau khi phân tích thêm 100.000 ảnh mới. Khả năng nào của AI được thể hiện rõ nhất?', opts: ['Khả năng hiểu ngôn ngữ.', 'Khả năng học.', 'Khả năng vận động cơ học.', 'Khả năng giao tiếp cảm xúc.'], ans: 1, exp: 'Tự cải thiện hiệu suất từ dữ liệu mới thể hiện khả năng học của AI.' },
-        { q: 'Khi chia sẻ một thư mục trong mạng LAN trên Windows, quyền nào cho phép người dùng khác chỉ xem và sao chép tệp mà không được sửa hay xóa?', opts: ['Full Control.', 'Read (Chỉ đọc).', 'Change (Thay đổi).', 'Write (Ghi).'], ans: 1, exp: 'Quyền Read (Chỉ đọc) chỉ cho phép xem và sao chép, không cho sửa/xóa.' },
-        { q: 'Hành động nào sau đây thể hiện tính nhân văn trong giao tiếp ở thế giới ảo?', opts: ['Chia sẻ tin đồn chưa kiểm chứng về bạn học.', 'Tôn trọng sự khác biệt, lắng nghe và dùng ngôn từ lịch sự khi tranh luận.', 'Dùng tài khoản ẩn danh để công kích người khác.', 'Đăng ảnh riêng tư của người khác không xin phép.'], ans: 1, exp: 'Ứng xử nhân văn đòi hỏi sự tôn trọng, thấu hiểu và ngôn từ văn minh.' },
-        { q: 'Trong tài liệu HTML, phần nội dung hiển thị chính của trang web nằm trong cặp thẻ nào?', opts: ['<code>&lt;head&gt;...&lt;/head&gt;</code>', '<code>&lt;title&gt;...&lt;/title&gt;</code>', '<code>&lt;body&gt;...&lt;/body&gt;</code>', '<code>&lt;meta&gt;</code>'], ans: 2, exp: 'Nội dung hiển thị trên trang web nằm trong thẻ <body>.' },
-        { q: 'Thẻ và thuộc tính nào dùng để tạo liên kết mở trong một tab trình duyệt mới?', opts: ['<code>&lt;a href="..." target="_blank"&gt;</code>', '<code>&lt;link src="..." target="_new"&gt;</code>', '<code>&lt;a src="..." open="blank"&gt;</code>', '<code>&lt;url href="..."&gt;</code>'], ans: 0, exp: 'Thẻ <a> với href và target="_blank" dùng để mở liên kết ở tab mới.' },
-        { q: 'Thẻ nào sau đây dùng để nhúng một trang web khác vào bên trong trang web hiện tại?', opts: ['<code>&lt;img&gt;</code>', '<code>&lt;iframe&gt;</code>', '<code>&lt;audio&gt;</code>', '<code>&lt;table&gt;</code>'], ans: 1, exp: 'Thẻ <iframe> tạo khung nội tuyến để nhúng trang web khác.' },
-        { q: 'Trong biểu mẫu HTML, để người dùng chỉ được chọn duy nhất 1 giới tính (Nam hoặc Nữ), các thẻ <code>&lt;input type="radio"&gt;</code> bắt buộc phải:', opts: ['Có cùng thuộc tính <code>id</code>.', 'Có cùng thuộc tính <code>name</code>.', 'Có cùng thuộc tính <code>value</code>.', 'Đặt trong thẻ <code>&lt;select&gt;</code>.'], ans: 1, exp: 'Các nút radio cùng nhóm phải có cùng thuộc tính name.' },
-        { q: 'Cho khai báo CSS: <code>#banner .title { color: red; }</code>. Khai báo này áp dụng màu đỏ cho:', opts: ['Mọi thẻ có class là <code>title</code> trên toàn trang.', 'Thẻ có class <code>title</code> nằm bên trong phần tử có id <code>banner</code>.', 'Thẻ có id <code>banner</code> nằm trong class <code>title</code>.', 'Tất cả các thẻ tiêu đề <code>h1</code>.'], ans: 1, exp: 'Bộ chọn hậu duệ #banner .title chọn phần tử .title nằm bên trong #banner.' },
-        { q: 'Học máy (Machine Learning) là lĩnh vực nghiên cứu giúp máy tính:', opts: ['Học từ dữ liệu để tự cải thiện mà không cần lập trình tường minh từng quy tắc.', 'Chỉ thực hiện các phép tính số học cơ bản.', 'Thay thế hoàn toàn phần cứng mạng.', 'Thiết kế giao diện trang web bằng HTML.'], ans: 0, exp: 'Định nghĩa cốt lõi của Học máy.' },
-        { q: 'Công việc chính của nghề Quản trị mạng là gì?', opts: ['Thiết kế nhân vật hoạt hình 3D.', 'Cài đặt, cấu hình, giám sát và đảm bảo hệ thống mạng hoạt động ổn định, an toàn.', 'Viết sách giáo khoa Tin học.', 'Chỉ thay thế màn hình điện thoại.'], ans: 1, exp: 'Quản trị mạng chịu trách nhiệm vận hành, giám sát và khắc phục sự cố hệ thống mạng.' }
-      ],
-      p2: [
-        {
-          stem: 'Câu 1 (Thiết bị & Giao thức mạng): Một nhân viên văn phòng gặp sự cố: máy tính vẫn truy cập được Google khi gõ trực tiếp địa chỉ IP <code>142.250.190.46</code> nhưng báo lỗi không tìm thấy trang khi gõ <code>google.com</code>.',
-          items: [
-            { text: 'Router có chức năng định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP.', ans: true, exp: 'Đúng.' },
-            { text: 'Giao thức TCP chịu trách nhiệm chia dữ liệu thành gói tin, đánh số và gửi lại nếu bị mất.', ans: true, exp: 'Đúng.' },
-            { text: 'Switch hoạt động ở tầng ứng dụng để chuyển đổi tên miền thành địa chỉ IP.', ans: false, exp: 'Sai. Switch chuyển tiếp khung theo địa chỉ MAC trong LAN; việc phân giải tên miền là của DNS.' },
-            { text: 'Nguyên nhân chính của sự cố trên liên quan đến cấu hình hoặc máy chủ DNS bị lỗi.', ans: true, exp: 'Đúng. Vào được IP tức là kết nối mạng & định tuyến IP bình thường, chỉ lỗi phân giải tên miền DNS.' }
-          ]
-        },
-        {
-          stem: 'Câu 2 (Thiết kế mạng LAN): Một trường THPT gồm 2 tòa nhà A và B cách nhau 350 m. Tòa A có 40 máy tính, tòa B có 30 máy tính.',
-          items: [
-            { text: 'Access Point dùng để cung cấp kết nối mạng không dây (Wi-Fi) cho các thiết bị di động.', ans: true, exp: 'Đúng.' },
-            { text: 'Cáp quang truyền tín hiệu bằng xung ánh sáng nên có khả năng chống nhiễu điện từ rất tốt.', ans: true, exp: 'Đúng.' },
-            { text: 'Có thể kéo trực tiếp một sợi cáp xoắn đôi Cat5e dài 350 m nối Switch tòa A với Switch tòa B mà không suy hao tín hiệu.', ans: false, exp: 'Sai. Cáp xoắn đôi Cat5e chỉ hỗ trợ tối đa 100 m; khoảng cách 350 m phải dùng cáp quang.' },
-            { text: 'Mô hình hình sao phân tầng với 1 Switch lõi và các Switch nhánh cho từng phòng máy giúp dễ quản lí và cô lập sự cố.', ans: true, exp: 'Đúng.' }
-          ]
-        },
-        {
-          stem: 'Câu 3 (HTML): Xét đoạn mã HTML tạo bảng và khung nội tuyến cho trang giới thiệu CLB.',
-          items: [
-            { text: 'Thuộc tính <code>colspan="2"</code> dùng để gộp 2 ô liên tiếp trên cùng một hàng (gộp 2 cột).', ans: true, exp: 'Đúng.' },
-            { text: 'Thẻ <code>&lt;img src="anh.jpg" alt="Mô tả"&gt;</code> là thẻ đơn dùng để chèn hình ảnh.', ans: true, exp: 'Đúng.' },
-            { text: 'Thuộc tính <code>rowspan="3"</code> dùng để gộp 3 cột liên tiếp nhau.', ans: false, exp: 'Sai. rowspan dùng để gộp các hàng (dòng), không phải cột.' },
-            { text: 'Để liên kết <code>&lt;a href="gt.html"&gt;</code> mở nội dung bên trong <code>&lt;iframe name="khung"&gt;</code>, cần thêm thuộc tính <code>target="khung"</code> vào thẻ <code>&lt;a&gt;</code>.', ans: true, exp: 'Đúng.' }
-          ]
-        },
-        {
-          stem: 'Câu 4 (Khoa học dữ liệu): Một hệ thống thương mại điện tử cần tìm kiếm mã đơn hàng trong cơ sở dữ liệu đã sắp xếp gồm $n = 10^9$ bản ghi.',
-          items: [
-            { text: 'Mục tiêu của Khoa học dữ liệu là trích rút thông tin và tri thức hữu ích từ dữ liệu.', ans: true, exp: 'Đúng.' },
-            { text: 'Điện toán đám mây và tính toán song song giúp xử lí khối dữ liệu lớn nhanh chóng hơn.', ans: true, exp: 'Đúng.' },
-            { text: 'Bước làm sạch dữ liệu có thể bỏ qua vì thuật toán phân tích tự động loại bỏ mọi dữ liệu sai lệch.', ans: false, exp: 'Sai. Dữ liệu bẩn (thiếu, trùng, nhiễu) sẽ làm sai lệch kết quả phân tích.' },
-            { text: 'Trên $10^9$ bản ghi đã sắp xếp, tìm kiếm nhị phân $O(\\log_2 n)$ chỉ cần tối đa khoảng 30 phép so sánh, vượt trội hoàn toàn so với tìm kiếm tuần tự $O(n)$.', ans: true, exp: 'Đúng vì $2^{30} \\approx 1,07 \\times 10^9$.' }
-          ]
-        }
-      ],
-      p3: [],
-      p4: [
-        {
-          q: 'Câu 1 (1,0đ – Hướng nghiệp): Một công ty đăng tin tuyển dụng: "Cấu hình tường lửa, phát hiện và ngăn chặn tấn công mạng, đánh giá lỗ hổng hệ thống, mã hóa dữ liệu".\na) Vị trí này thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị? Giải thích.\nb) So sánh yêu cầu kiến thức/kĩ năng của nghề này với nghề Sửa chữa và bảo trì máy tính, và nêu 2 ngành học đại học liên quan.',
-          maxPts: 1.0,
-          guide: `<b>a) Xác định nghề (0,4đ):</b> Thuộc nghề <b>Bảo mật hệ thống thông tin</b> (An toàn thông tin), vì các công việc chính xoay quanh tường lửa, phòng chống tấn công mạng, kiểm thử lỗ hổng và mã hóa.<br><br>
-          <b>b) So sánh & Ngành học (0,6đ):</b><br>
-          • <i>Bảo mật HTTT:</i> Đòi hỏi kiến thức sâu về mạng máy tính, mật mã học, hệ điều hành, pháp luật an ninh mạng và tư duy phân tích rủi ro.<br>
-          • <i>Sửa chữa & bảo trì máy tính:</i> Tập trung vào kiến thức phần cứng (lắp ráp, thay linh kiện), cài đặt hệ điều hành và phần mềm cơ bản.<br>
-          • <i>Ngành học liên quan:</i> An toàn thông tin, Mạng máy tính và truyền thông dữ liệu, Công nghệ thông tin.`
-        },
-        {
-          q: 'Câu 2 (2,0đ – CSS): Cho phần tử HTML: <code>&lt;div id="main-card" class="card" style="color: green;"&gt;CLB Tin học&lt;/div&gt;</code> và CSS ngoài:\n<code>div { color: black; }</code>\n<code>.card { color: blue; width: 200px; padding: 15px; border: 5px solid #333; box-sizing: content-box; }</code>\n<code>#main-card { color: red; }</code>\na) Chữ "CLB Tin học" hiển thị màu gì? Giải thích dựa trên mức độ ưu tiên CSS.\nb) Tính tổng chiều rộng hiển thị thực tế (theo px) của khối div trên.\nc) Để định dạng thống nhất cho 50 thẻ tin CLB mà không lặp mã, nên tổ chức CSS như thế nào?',
-          maxPts: 2.0,
-          guide: `<b>a) Màu chữ hiển thị (0,75đ):</b> Hiển thị màu <b>xanh lá (green)</b>. Vì thứ tự ưu tiên: <code>inline style (1000) &gt; #id (100) &gt; .class (10) &gt; tag (1)</code>, nên <code>style="color: green;"</code> thắng tất cả.<br><br>
-          <b>b) Tổng chiều rộng thực tế (0,75đ):</b> Với <code>box-sizing: content-box</code>:<br>
-          $\\text{Tổng width} = \\text{width} + 2\\times\\text{padding} + 2\\times\\text{border} = 200 + 2\\times 15 + 2\\times 5 = \\mathbf{240\\text{ px}}$.<br><br>
-          <b>c) Tối ưu cho 50 thẻ tin (0,5đ):</b> Đưa toàn bộ quy tắc chung vào <b>tệp CSS ngoài</b> (<code>style.css</code>), dùng chung một <b>bộ chọn class</b> (ví dụ <code>.card</code>) và bộ chọn nhóm/kết hợp thay vì dùng inline style hay id riêng lẻ.`
-        }
-      ]
-    }
-  },
-
-  /* --------------------------------------------------------------------------
-     4. VẬT LÍ 12
-     -------------------------------------------------------------------------- */
-  {
-    id: 'li',
-    name: 'Vật lí 12',
-    shortName: 'Vật lí',
-    icon: '⚛️',
-    color: 'violet',
-    duration: 45,
-    structure: '12 TNKQ (3,0đ) • 2 Đ/S (2,0đ) • 4 TLN (2,0đ) • 2 Tự luận (3,0đ)',
-    strategy: 'Đổi đơn vị chuẩn ngay từ đầu: $T(K) = t(^\\circ C) + 273$; $1\\text{ lít} = 10^{-3}\\text{ m}^3$; $1\\text{ atm} = 1,013\\times 10^5\\text{ Pa}$. Tự luận chiếm 3,0đ tập trung vào Phương trình trạng thái khí lí tưởng và Cân bằng nhiệt.',
-    matrix: [
-      { topic: 'Vật lí nhiệt (Chuyển thể, Nội năng, Nhiệt dung/nóng chảy/hóa hơi)', p1: '4 câu (1,0đ)', p2: '1 câu (1,0đ)', p3: '2 câu (1,0đ)', p4: '1 bài (1,5đ)', total: '4,50đ (45%)' },
-      { topic: 'Khí lí tưởng (ĐHPT, PT trạng thái, Áp suất, Động năng)', p1: '8 câu (2,0đ)', p2: '1 câu (1,0đ)', p3: '2 câu (1,0đ)', p4: '1 bài (1,5đ)', total: '5,50đ (55%)' },
-    ],
-    knowledge: [
-      {
-        id: 'li_1',
-        title: 'Chương 1: Vật lí nhiệt (4,5 điểm)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Nội năng & Định luật 1 NĐLH:</b> $\\Delta U = A + Q$ (Nhận nhiệt $Q > 0$, truyền nhiệt $Q < 0$; Nhận công $A > 0$, sinh công $A < 0$).</li>
-            <li><b>Thang nhiệt độ:</b> $T(\\text{K}) = t(^\\circ\\text{C}) + 273$. Độ biến thiên nhiệt độ: $\\Delta T(\\text{K}) = \\Delta t(^\\circ\\text{C})$.</li>
-            <li><b>Các công thức nhiệt lượng:</b>
-              <br>• Thay đổi nhiệt độ: $Q = m \\cdot c \\cdot \\Delta t$.
-              <br>• Nóng chảy hoàn toàn ở $t_{nc}$: $Q = \\lambda \\cdot m$ ($\\lambda$: nhiệt nóng chảy riêng, J/kg).
-              <br>• Hóa hơi hoàn toàn ở $t_s$: $Q = L \\cdot m$ ($L$: nhiệt hóa hơi riêng, J/kg).
-            </li>
-            <li><b>Đồ thị chuyển thể:</b> Đoạn nằm ngang là lúc chất đang chuyển thể (nóng chảy hoặc sôi) — nhiệt độ không đổi nhưng <b>nội năng vẫn tăng</b> (do nhận nhiệt để phá vỡ liên kết).</li>
-          </ul>
-        `
-      },
-      {
-        id: 'li_2',
-        title: 'Chương 2: Khí lí tưởng (5,5 điểm)',
-        content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Các đẳng quá trình & PT trạng thái:</b>
-              <br>• Đẳng nhiệt (Boyle): $p_1 V_1 = p_2 V_2$.
-              <br>• Đẳng áp (Charles): $\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$.
-              <br>• PT trạng thái khí lí tưởng: $\\dfrac{p_1 V_1}{T_1} = \\dfrac{p_2 V_2}{T_2}$ và Clapeyron: $pV = nRT = \\dfrac{m}{M}RT$ ($R = 8,31\\text{ J/mol.K}$).
-            </li>
-            <li><b>Áp suất khí theo mô hình ĐHPT:</b>
-              $$p = \\frac{1}{3}\\mu m \\overline{v^2} = \\frac{1}{3}\\rho \\overline{v^2} = \\frac{1}{3}\\frac{N m \\overline{v^2}}{V}$$
-            </li>
-            <li><b>Động năng tịnh tiến trung bình của phân tử khí:</b>
-              $$E_d = \\frac{3}{2}kT \\quad (k = 1,38 \\times 10^{-23}\\text{ J/K})$$
-              Chỉ phụ thuộc vào nhiệt độ tuyệt đối $T$ (tỉ lệ thuận với $T$).
-            </li>
-          </ul>
-        `
-      }
-    ],
-    flashcards: [
-      { front: 'Công thức chuyển đổi giữa thang Celsius và thang Kelvin?', back: '$T(\\text{K}) = t(^\\circ\\text{C}) + 273$.' },
-      { front: '3 công thức tính nhiệt lượng trong Vật lí nhiệt?', back: '$Q = mc\\Delta t$ (tăng/giảm nhiệt) • $Q = \\lambda m$ (nóng chảy) • $Q = Lm$ (hóa hơi).' },
-      { front: 'Trong quá trình nóng chảy (đoạn nằm ngang trên đồ thị), nội năng của vật thay đổi thế nào?', back: 'Nội năng TĂNG (nhiệt độ không đổi nên động năng không đổi, nhưng thế năng phân tử tăng).' },
-      { front: 'Phương trình Clapeyron cho $n$ mol khí lí tưởng?', back: '$pV = nRT = \\dfrac{m}{M}RT$ với $R = 8,31\\text{ J/(mol.K)}$.' },
-      { front: 'Công thức áp suất khí theo mật độ phân tử $\\mu$ và khối lượng riêng $\\rho$?', back: '$p = \\dfrac{1}{3}\\mu m \\overline{v^2} = \\dfrac{1}{3}\\rho \\overline{v^2}$.' },
-      { front: 'Công thức động năng tịnh tiến trung bình của phân tử khí lí tưởng?', back: '$E_d = \\dfrac{3}{2}kT$ với $k = 1,38 \\times 10^{-23}\\text{ J/K}$.' },
-      { front: 'Khi nén khí đẳng nhiệt, mật độ phân tử khí thay đổi thế nào theo áp suất?', back: 'Tăng tỉ lệ thuận với áp suất ($\\mu = \\dfrac{N}{V} \\propto p$).' },
-      { front: 'Phát biểu hệ thức Wien đo nhiệt độ bề mặt thiên thể?', back: '$\\lambda_{\\max} \\cdot T = \\text{const}$ (nhiệt độ tuyệt đối tỉ lệ nghịch với bước sóng cực đại).' }
-    ],
-    exam: {
-      title: 'Đề thi thử Vật lí 12 (Tổng hợp Đề ôn tập 1 & Chuyên Bình Long)',
-      p1: [
-        { q: 'Khí hydrogen ($M = 2\\text{ g/mol}$) ở nhiệt độ $27^\\circ\\text{C}$, áp suất $2,46\\text{ atm}$ chứa trong bình kín dung tích 1 lít. Khối lượng khí hydrogen trong bình là', opts: ['0,4 g.', '0,2 g.', '0,3 g.', '0,1 g.'], ans: 1, exp: '$n = \\dfrac{pV}{RT} = \\dfrac{2,46 \\times 1,013\\times 10^5 \\times 10^{-3}}{8,31 \\times 300} \\approx 0,1\\text{ mol} \\Rightarrow m = 0,1 \\times 2 = 0,2\\text{ g}$.' },
-        { q: 'Trên đồ thị nhiệt độ – thời gian của nước khi đun nóng, đoạn nằm ngang ở $100^\\circ\\text{C}$ kéo dài từ phút thứ 10 đến phút thứ 14. Thời gian nước sôi là', opts: ['8 phút.', '6 phút.', '2 phút.', '4 phút.'], ans: 3, exp: 'Thời gian nước sôi là $14 - 10 = 4$ phút.' },
-        { q: 'Quá trình biến đổi trạng thái khí trong đó áp suất được giữ không đổi gọi là quá trình', opts: ['đẳng tích.', 'đẳng nhiệt.', 'đoạn nhiệt.', 'đẳng áp.'], ans: 3, exp: 'Áp suất không đổi là quá trình đẳng áp.' },
-        { q: 'Hai bình cùng dung tích chứa cùng một loại khí với khối lượng $m_1, m_2$. Trên đồ thị $p-T$, đường biểu diễn của $m_2$ nằm dốc hơn (ở trên) đường của $m_1$. Mối quan hệ giữa $m_1$ và $m_2$ là', opts: ['$m_1 > m_2$.', '$m_1 \\le m_2$.', '$m_1 = m_2$.', '$m_1 < m_2$.'], ans: 3, exp: 'Cùng $T$ và $V$, $p = \\dfrac{mRT}{MV}$ nên $p_2 > p_1 \\Rightarrow m_2 > m_1$ hay $m_1 < m_2$.' },
-        { q: 'Động năng trung bình của phân tử khí lí tưởng ở $30^\\circ\\text{C}$ có giá trị là', opts: ['$6,21\\times 10^{-22}\\text{ J}$.', '$6,11\\times 10^{-22}\\text{ J}$.', '$6,17\\times 10^{-21}\\text{ J}$.', '$6,27\\times 10^{-21}\\text{ J}$.'], ans: 3, exp: '$E_d = \\dfrac{3}{2}kT = 1,5 \\times 1,38\\times 10^{-23} \\times (30 + 273) \\approx 6,27\\times 10^{-21}\\text{ J}$.' },
-        { q: 'Cho nhiệt hóa hơi riêng của nước là $2,3\\times 10^6\\text{ J/kg}$. Nhiệt lượng cần thiết để $100\\text{ g}$ nước sôi hóa thành hơi là', opts: ['230 kJ.', '767 kJ.', '690 kJ.', '460 kJ.'], ans: 0, exp: '$Q = L \\cdot m = 2,3\\times 10^6 \\times 0,1 = 230\\,000\\text{ J} = 230\\text{ kJ}$.' },
-        { q: 'Trong thí nghiệm Brown, các hạt phấn hoa chuyển động hỗn độn không ngừng vì', opts: ['các phân tử nước chuyển động không ngừng.', 'chúng là các thực thể sống.', 'giữa chúng có khoảng cách.', 'chúng là các phân tử.'], ans: 0, exp: 'Các phân tử nước chuyển động nhiệt hỗn loạn va chạm không cân bằng vào hạt phấn hoa.' },
-        { q: 'Động năng trung bình của phân tử khí lí tưởng có mối liên hệ như thế nào với nhiệt độ tuyệt đối?', opts: ['Tỉ lệ thuận với nhiệt độ tuyệt đối.', 'Không tỉ lệ với nhiệt độ tuyệt đối.', 'Tỉ lệ nghịch với nhiệt độ tuyệt đối.', 'Tỉ lệ thuận với bình phương nhiệt độ tuyệt đối.'], ans: 0, exp: '$E_d = \\dfrac{3}{2}kT$ tỉ lệ thuận với $T$.' },
-        { q: 'Trên đồ thị $pOV$ với lưới ô vuông, 4 trạng thái có tọa độ $(V; p)$ là $a(1;2)$, $b(2;5)$, $c(5;2)$, $d(3;1)$. Khối khí có nhiệt độ nhỏ nhất ứng với điểm', opts: ['b.', 'd.', 'a.', 'c.'], ans: 2, exp: 'Vì $T \\propto pV$: $pV_a = 2$, $pV_b = 10$, $pV_c = 10$, $pV_d = 3$. Nhỏ nhất tại điểm a.' },
-        { q: 'Khi nén khí đẳng nhiệt trong xi lanh thì số phân tử trong một đơn vị thể tích', opts: ['không đổi.', 'tăng tỉ lệ thuận với áp suất.', 'tăng tỉ lệ với bình phương áp suất.', 'giảm tỉ lệ nghịch với áp suất.'], ans: 1, exp: 'Nén đẳng nhiệt $\\Rightarrow pV = \\text{const} \\Rightarrow \\mu = N/V \\propto p$.' },
-        { q: 'Hơ nóng một khối khí trong ống nghiệm có nút đậy kín làm nút bị đẩy bật ra khỏi ống là do', opts: ['Nội năng của chất khí tăng lên.', 'Nội năng của chất khí giảm xuống.', 'Nội năng của chất khí bị mất đi.', 'Nội năng của chất khí không thay đổi.'], ans: 0, exp: 'Khí nhận nhiệt làm nội năng tăng, áp suất tăng mạnh đẩy nút bật ra.' },
-        { q: 'Một lượng khí ở $2\\text{ at}$, $15\\text{ lít}$, $300\\text{ K}$ bị nén tới áp suất $3,5\\text{ at}$, thể tích giảm còn $12\\text{ lít}$. Nhiệt độ khí nén bằng', opts: ['400 K.', '600 K.', '420 K.', '150 K.'], ans: 2, exp: '$T_2 = T_1 \\dfrac{p_2 V_2}{p_1 V_1} = 300 \\times \\dfrac{3,5 \\times 12}{2 \\times 15} = 420\\text{ K}$.' }
-      ],
-      p2: [
-        {
-          stem: 'Câu 1: Nung nóng một thỏi kim loại bằng lò điện công suất không đổi. Đồ thị: từ 0–2 phút tăng từ $100^\\circ\\text{C}$ lên $300^\\circ\\text{C}$; từ 2–12 phút nằm ngang ở $300^\\circ\\text{C}$; từ 12–15 phút tăng từ $300^\\circ\\text{C}$ lên $500^\\circ\\text{C}$.',
-          items: [
-            { text: 'Nội năng của kim loại trong khoảng thời gian từ 5 phút đến 10 phút không thay đổi.', ans: false, exp: 'Sai. Kim loại vẫn đang nhận nhiệt lượng để nóng chảy nên nội năng tăng.' },
-            { text: 'Gọi nhiệt dung riêng thể rắn là $c_1$, thể lỏng là $c_2$, thì $c_1 < c_2$.', ans: true, exp: 'Đúng. Cùng tăng $\\Delta t = 200^\\circ\\text{C}$, thể rắn mất 2 phút còn thể lỏng mất 3 phút $\\Rightarrow Q_1 < Q_2 \\Rightarrow c_1 < c_2$.' },
-            { text: 'Nhiệt độ nóng chảy của kim loại bằng $300^\\circ\\text{C}$.', ans: true, exp: 'Đúng, ứng với đoạn nằm ngang.' },
-            { text: 'Trong khoảng thời gian từ 5 phút đến 10 phút có cả kim loại rắn lẫn kim loại lỏng.', ans: true, exp: 'Đúng, kim loại đang trong quá trình nóng chảy.' }
-          ]
-        },
-        {
-          stem: 'Câu 2: Thí nghiệm "Quả trứng luộc đã bóc vỏ tự chui vào chai cổ hẹp và lấy ra không bị vỡ":',
-          items: [
-            { text: 'Để đưa quả trứng vào chai, ta đặt chai vào tủ lạnh, sau đó lấy ra đặt trứng lên miệng chai rồi rót nước nóng lên thành chai.', ans: false, exp: 'Sai. Rót nước nóng làm khí trong chai nở ra, áp suất tăng sẽ đẩy trứng ra chứ không hút vào.' },
-            { text: 'Rót nước nóng lên thành chai làm áp suất khí trong chai tăng lớn hơn áp suất bên ngoài và đẩy trứng đi vào trong chai.', ans: false, exp: 'Sai. Áp suất trong lớn hơn ngoài sẽ đẩy trứng ra ngoài.' },
-            { text: 'Để lấy trứng ra khỏi chai, ta dốc ngược miệng chai để trứng nằm sát miệng chai và dội nước nóng quanh chai.', ans: true, exp: 'Đúng.' },
-            { text: 'Khi dội nước nóng quanh chai, áp suất khí trong chai tăng lớn hơn áp suất khí quyển bên ngoài sẽ đẩy trứng ra khỏi miệng chai.', ans: true, exp: 'Đúng.' }
-          ]
-        }
-      ],
-      p3: [
-        { q: 'Để hóa lỏng khí $CO_2$ ở $20^\\circ\\text{C}$ cần áp suất $56\\text{ atm}$. Muốn có bình chứa 4 lít $CO_2$ lỏng cần ít nhất bao nhiêu lít khí $CO_2$ ở $30^\\circ\\text{C}$ và $1\\text{ atm}$? (Làm tròn đến hàng đơn vị)', ans: '232', pts: 0.5, exp: '$V_1 = \\dfrac{p_2 V_2 T_1}{p_1 T_2} = \\dfrac{56 \\times 4 \\times 303}{1 \\times 293} \\approx 231,6 \\approx 232\\text{ lít}$.' },
-        { q: 'Tính nhiệt lượng (kJ) cần cung cấp để làm nóng chảy hoàn toàn $500\\text{ g}$ nước đá ở $0^\\circ\\text{C}$. Biết $\\lambda = 3,4\\times 10^5\\text{ J/kg}$.', ans: '170', pts: 0.5, exp: '$Q = \\lambda m = 3,4\\times 10^5 \\times 0,5 = 170\\,000\\text{ J} = 170\\text{ kJ}$.' },
-        { q: 'Theo hệ thức Wien $\\lambda_{\\max} T = \\text{const}$, Mặt Trời phát xạ cực đại ở $550\\text{ nm}$, một ngôi sao ở $137,5\\text{ nm}$. Nhiệt độ tuyệt đối bề mặt ngôi sao đó cao gấp bao nhiêu lần Mặt Trời?', ans: '4', pts: 0.5, exp: '$\\dfrac{T_{\\text{sao}}}{T_{\\text{MT}}} = \\dfrac{550}{137,5} = 4$.' },
-        { q: 'Để động năng tịnh tiến trung bình của phân tử khí bằng $1,0\\text{ eV}$ ($1\\text{ eV} = 1,6\\times 10^{-19}\\text{ J}$) thì nhiệt độ khối khí bằng bao nhiêu K? (Làm tròn hàng đơn vị)', ans: '7729', pts: 0.5, exp: '$T = \\dfrac{2 E_d}{3 k} = \\dfrac{2 \\times 1,6\\times 10^{-19}}{3 \\times 1,38\\times 10^{-23}} \\approx 7729\\text{ K}$.' }
-      ],
-      p4: [
-        {
-          q: 'Câu 1 (1,5đ): Một lượng khí xác định có $V_1 = 100\\text{ cm}^3$, $t_1 = 27^\\circ\\text{C}$, $p_1 = 10^5\\text{ Pa}$.\na) Tính số mol của khối khí.\nb) Giữ nhiệt độ không đổi, tăng áp suất tới $1,25\\times 10^5\\text{ Pa}$ thì thể tích khí bằng bao nhiêu?\nc) Từ trạng thái ban đầu, nén khí để thể tích giảm đi $20\\text{ cm}^3$, nhiệt độ tăng lên đến $39^\\circ\\text{C}$ thì áp suất lúc này là bao nhiêu?',
-          maxPts: 1.5,
-          guide: `<b>a) Số mol khí (0,5đ):</b> $V_1 = 10^{-4}\\text{ m}^3$, $T_1 = 300\\text{ K}$.<br>
-          $n = \\dfrac{p_1 V_1}{R T_1} = \\dfrac{10^5 \\times 10^{-4}}{8,31 \\times 300} \\approx \\mathbf{4,01\\times 10^{-3}\\text{ mol}}$.<br><br>
-          <b>b) Quá trình đẳng nhiệt (0,5đ):</b> $p_1 V_1 = p_2 V_2 \\Rightarrow V_2 = \\dfrac{10^5 \\times 100}{1,25\\times 10^5} = \\mathbf{80\\text{ cm}^3}$.<br><br>
-          <b>c) Áp suất trạng thái 3 (0,5đ):</b> $V_3 = 100 - 20 = 80\\text{ cm}^3$; $T_3 = 39 + 273 = 312\\text{ K}$.<br>
-          $p_3 = p_1 \\dfrac{V_1 T_3}{V_3 T_1} = 10^5 \\times \\dfrac{100 \\times 312}{80 \\times 300} = \\mathbf{1,3\\times 10^5\\text{ Pa}}$.`
-        },
-        {
-          q: 'Câu 2 (1,5đ – Đề Chuyên Bình Long): Dẫn $10\\text{ g}$ hơi nước ở $100^\\circ\\text{C}$ vào nhiệt lượng kế có nhiệt dung $C_k = 46\\text{ J/K}$ chứa $290\\text{ g}$ nước ở $20^\\circ\\text{C}$. Nhiệt độ cuối của hệ là $40^\\circ\\text{C}$. Cho $c_{\\text{nước}} = 4,18\\text{ J/(g.K)}$.\na) Tính nhiệt lượng mà nước trong nhiệt lượng kế thu vào.\nb) Xác định nhiệt hóa hơi riêng $L$ của nước.',
-          maxPts: 1.5,
-          guide: `<b>a) Nhiệt lượng nước thu vào (0,5đ):</b><br>
-          $Q_{\\text{nước}} = m_n c_n (40 - 20) = 290 \\times 4,18 \\times 20 = \\mathbf{24\\,244\\text{ J}}$.<br><br>
-          <b>b) Nhiệt hóa hơi riêng $L$ (1,0đ):</b><br>
-          • Nhiệt lượng nhiệt lượng kế thu vào: $Q_k = 46 \\times (40 - 20) = 920\\text{ J}$.<br>
-          • Nhiệt lượng $10\\text{ g}$ hơi nước tỏa ra (ngưng tụ + nguội từ $100^\\circ\\text{C}$ về $40^\\circ\\text{C}$): $Q_{\\text{tỏa}} = m_h L + m_h c_n (100 - 40) = 0,01 L + 10 \\times 4,18 \\times 60 = 0,01 L + 2508$.<br>
-          • Cân bằng nhiệt $Q_{\\text{tỏa}} = Q_{\\text{nước}} + Q_k \\Rightarrow 0,01 L + 2508 = 24244 + 920 = 25164 \\Rightarrow L = \\mathbf{2,2656\\times 10^6\\text{ J/kg}}$.`
-        }
-      ]
-    }
-  },
-
-  /* --------------------------------------------------------------------------
-     5. LỊCH SỬ 12
+     5. LỊCH SỬ 12 (SÁT 100% MA TRẬN HK1 – ĐẾN HẾT CÁCH MẠNG THÁNG TÁM 1945)
      -------------------------------------------------------------------------- */
   {
     id: 'su',
@@ -840,370 +226,478 @@ const SUBJECTS = [
     icon: '📜',
     color: 'rose',
     duration: 45,
-    structure: '3 Bộ đề thi thử (Đề cương HK1 • Đề chuẩn 2026–2027 • Đề tổng hợp 1930–1954)',
-    strategy: 'Nắm chắc 3 trục chính: (1) Thế giới hiện đại & ASEAN (1945–nay); (2) Cách mạng tháng Tám 1945 (chiếm 4,25đ & Tự luận đề cương); (3) Kháng chiến chống Pháp, chống Mĩ & Bảo vệ Tổ quốc sau 1975 (chiếm trọn Đề 02 chuẩn 2026–2027). Khi làm phần Đúng/Sai, đọc thật kỹ từ khóa tuyệt đối ("chỉ", "hoàn toàn", "duy nhất") để tránh bẫy.',
+    structure: '20 TNKQ (5,0đ) • 2 Đ/S (2,0đ) • 2 Tự luận CMT8 (3,0đ) — 3 Bộ đề chuẩn ma trận',
+    strategy: 'Phạm vi thi HK1 chỉ gồm 3 Chủ đề (hết Cách mạng tháng Tám 1945). Phân bổ 45 phút chuẩn: 15 phút làm chắc 20 câu TNKQ (5,0đ) • 10 phút đọc kĩ tư liệu 2 câu Đ/S (2,0đ – rơi vào Trật tự trong Chiến tranh lạnh & Sự ra đời phát triển ASEAN) • 20 phút viết thật sâu 2 câu Tự luận về Cách mạng tháng Tám 1945 (3,0đ – chiếm tới 30% tổng điểm!).',
     matrix: [
-      { topic: 'CĐ1: Thế giới trong & sau Chiến tranh lạnh (LHQ, I-an-ta)', p1: '6 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '3,00đ (30%)' },
-      { topic: 'CĐ2: ASEAN – Những chặng đường lịch sử & Cộng đồng', p1: '4 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '2,75đ (27,5%)' },
-      { topic: 'CĐ3: Cách mạng tháng Tám năm 1945', p1: '5–8 câu', p2: '1 câu (Đề 2)', p3: '—', p4: 'Tự luận (3,0đ)', total: '4,25đ (42,5%)' },
-      { topic: 'CĐ4 (Mở rộng 26–27): Kháng chiến chống Pháp (1945–1954)', p1: '6–10 câu', p2: '1 câu (Đề 2)', p3: '—', p4: 'Tự luận (Đề 3)', total: 'Trọng tâm Đề 2 & 3' },
-      { topic: 'CĐ5 (Mở rộng 26–27): Chống Mĩ (1954–1975) & Bảo vệ TQ sau 1975', p1: '10 câu', p2: '2 câu (Đề 2)', p3: '—', p4: '—', total: 'Trọng tâm Đề 2' },
+      { topic: 'CĐ1 – Bài 1: Liên Hợp Quốc', p1: '2 câu (1B, 1H)', p2: '—', p3: '—', p4: '—', total: '0,50đ (5,0%)' },
+      { topic: 'CĐ1 – Bài 2: Trật tự thế giới trong Chiến tranh lạnh', p1: '3 câu (2B, 1VD)', p2: '1 câu (1B, 1H, 2VD)', p3: '—', p4: '—', total: '1,75đ (17,5%)' },
+      { topic: 'CĐ1 – Bài 3: Trật tự thế giới sau Chiến tranh lạnh', p1: '3 câu (2B, 1VD)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'CĐ2 – Bài 4: Sự ra đời và phát triển của ASEAN', p1: '3 câu (3B)', p2: '1 câu (1B, 1H, 2VD)', p3: '—', p4: '—', total: '1,75đ (17,5%)' },
+      { topic: 'CĐ2 – Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực', p1: '4 câu (2B, 2H)', p2: '—', p3: '—', p4: '—', total: '1,00đ (10,0%)' },
+      { topic: 'CĐ3 – Bài 6: Cách mạng tháng Tám năm 1945 (TRỌNG TÂM)', p1: '5 câu (4B, 1H)', p2: '—', p3: '—', p4: '2 câu (1H, 1VD)', total: '4,25đ (42,5%)' },
     ],
     knowledge: [
       {
         id: 'su_1',
-        title: 'Chuyên đề 1: Liên Hợp Quốc & Trật tự thế giới (1945 – nay)',
+        title: 'Chủ đề 1 – Bài 1: Liên Hợp Quốc (0,50đ | 2 câu TNKQ)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Liên Hợp Quốc (1945):</b> Trụ sở tại New York (Hoa Kì). 3 cường quốc giữ vai trò quan trọng nhất thành lập là <b>Mĩ, Anh, Liên Xô</b>. Cơ quan trọng yếu nhất giữ gìn hòa bình – an ninh thế giới là <b>Hội đồng Bảo an</b>.</li>
-            <li><b>Hội nghị I-an-ta (2/1945):</b> Thống nhất <b>tiêu diệt tận gốc chủ nghĩa phát xít Đức và quân phiệt Nhật</b>; phân chia phạm vi ảnh hưởng:
-              <br>• Châu Á: Mĩ chiếm đóng Nhật Bản và <b>phía Nam vĩ tuyến 38</b> Triều Tiên; Liên Xô chiếm đóng <b>phía Bắc vĩ tuyến 38</b> Triều Tiên; Đông Nam Á vẫn thuộc phạm vi ảnh hưởng của các nước phương Tây (tạo điều kiện để Pháp quay lại Đông Dương).
+            <li><b>Quá trình hình thành (1941 – 1945):</b>
+              <br>• <i>3 cường quốc giữ vai trò quan trọng nhất thành lập:</i> <b>Liên Xô, Mĩ, Anh</b>.
+              <br>• <i>Các mốc chính:</i> Tuyên bố Liên Hợp Quốc (1/1942) $\\to$ Hội nghị Tê-hê-ran (1943) $\\to$ Hội nghị I-an-ta (2/1945: thống nhất thành lập LHQ) $\\to$ Hội nghị Xan Phran-xi-xcô (4–6/1945: thông qua Hiến chương LHQ) $\\to$ <b>24/10/1945:</b> Hiến chương có hiệu lực, LHQ chính thức thành lập (trụ sở tại New York, Mĩ).
             </li>
-            <li><b>Trật tự 2 cực I-an-ta & Chiến tranh lạnh:</b> 1947 (Mĩ phát động Chiến tranh lạnh) $\\to$ 1949 (lập NATO) $\\to$ 1950 (Chiến tranh Triều Tiên, Đông Dương) $\\to$ 1955 (lập Vác-sa-va — dấu mốc <b>xác lập</b> đỉnh cao cục diện 2 cực, 2 phe).</li>
-            <li><b>Sau Chiến tranh lạnh (từ 1991):</b> Trật tự <b>đa cực</b> hình thành (Mĩ, Trung Quốc, EU, Nhật Bản, Nga, Ấn Độ...); xu thế hòa bình, hợp tác phát triển (thời cơ cho VN: thu hút vốn, KHKT; <b>thách thức</b>: cạnh tranh gay gắt).</li>
+            <li><b>Mục tiêu & Nguyên tắc hoạt động:</b>
+              <br>• <i>Mục tiêu hàng đầu:</i> Duy trì hòa bình và an ninh quốc tế; thúc đẩy quan hệ hữu nghị, hợp tác phát triển và tôn trọng quyền con người.
+              <br>• <i>5 nguyên tắc cơ bản:</i> Bình đẳng chủ quyền; tôn trọng toàn vẹn lãnh thổ và độc lập chính trị; không can thiệp công việc nội bộ; giải quyết tranh chấp bằng biện pháp hòa bình; chung sống hòa bình và <b>sự nhất trí giữa 5 nước lớn</b> (Liên Xô/Nga, Mĩ, Anh, Pháp, Trung Quốc – Ủy viên thường trực Hội đồng Bảo an).
+            </li>
+            <li><b>3 Vai trò chính của Liên Hợp Quốc:</b>
+              <br>1. <b>Duy trì hòa bình, an ninh quốc tế:</b> Ngăn chặn không để xảy ra CTTG III; giải quyết nhiều xung đột, gìn giữ hòa bình; thúc đẩy giải trừ quân bị (cơ quan trọng yếu nhất là <b>Hội đồng Bảo an</b>).
+              <br>2. <b>Thúc đẩy phát triển kinh tế – tài chính – thương mại:</b> Hỗ trợ vốn, tri thức cho các nước đang phát triển; đề ra Mục tiêu phát triển bền vững (SDGs).
+              <br>3. <b>Bảo đảm quyền con người, phát triển văn hóa, xã hội:</b> Thông qua Tuyên ngôn Quốc tế Nhân quyền (1948), cứu trợ nhân đạo, xóa đói giảm nghèo, bảo vệ di sản (UNESCO), chăm sóc y tế (WHO), trẻ em (UNICEF).
+            </li>
+            <li><b>Việt Nam – LHQ:</b> Việt Nam gia nhập LHQ ngày <b>20/9/1977</b> (thành viên thứ 149); 2 lần đảm nhiệm Ủy viên không thường trực HĐBA (2008–2009 và 2020–2021).</li>
           </ul>
         `
       },
       {
         id: 'su_2',
-        title: 'Chuyên đề 2: ASEAN – Những chặng đường lịch sử & Cộng đồng ASEAN',
+        title: 'Chủ đề 1 – Bài 2: Trật tự thế giới trong Chiến tranh lạnh (1,75đ | 3 TNKQ + 1 Đ/S)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Thành lập (8/8/1967 tại Băng Cốc – Thái Lan):</b> Bối cảnh các nước Đông Nam Á mới giành độc lập nhưng gặp khó khăn về phát triển kinh tế – xã hội. <b>5 nước sáng lập:</b> Thái Lan, Indonesia, Malaysia, Singapore, Philippines.</li>
-            <li><b>Mốc phát triển quan trọng:</b>
-              <br>• 1976: Kí <b>Hiệp ước Bali</b> (Hiệp ước Thân thiện và Hợp tác) — đánh dấu sự khởi sắc của ASEAN.
-              <br>• Nửa sau TK XX: Giải quyết "vấn đề Campuchia" bằng <b>giải pháp chính trị</b>.
-              <br>• <b>28/7/1995:</b> Việt Nam gia nhập ASEAN (thành viên thứ 7) — dấu mốc hội nhập khu vực quan trọng; 1997 kết nạp Lào & Myanmar; 1999 kết nạp Campuchia (ASEAN-10).
+            <li><b>Sự hình thành Trật tự thế giới hai cực I-an-ta:</b>
+              <br>• <i>Hội nghị I-an-ta (2/1945, Liên Xô)</i> và <i>Hội nghị Pốt-xđam (7–8/1945, Đức)</i> do 3 cường quốc Liên Xô, Mĩ, Anh họp khi CTTG II bước vào giai đoạn kết thúc.
+              <br>• <i>3 quyết định trọng yếu tại I-an-ta:</i> (1) <b>Tiêu diệt tận gốc chủ nghĩa phát xít Đức và quân phiệt Nhật</b> để nhanh chóng kết thúc chiến tranh; (2) Thành lập tổ chức Liên Hợp Quốc; (3) Thỏa thuận đóng quân và phân chia phạm vi ảnh hưởng ở châu Âu và châu Á.
+              <br>• <i>Phân chia phạm vi ảnh hưởng (rất hay hỏi trắc nghiệm):</i>
+                <br>– <b>Châu Âu:</b> Liên Xô kiểm soát Đông Đức, Đông Béc-lin và Đông Âu; Mĩ – Anh – Pháp kiểm soát Tây Đức, Tây Béc-lin và Tây Âu; Áo và Phần Lan trung lập.
+                <br>– <b>Châu Á:</b> Mĩ chiếm đóng Nhật Bản và <b>phía Nam vĩ tuyến 38</b> trên bán đảo Triều Tiên; Liên Xô chiếm đóng <b>phía Bắc vĩ tuyến 38</b> Triều Tiên; giữ nguyên trạng Mông Cổ; Trung Quốc thành quốc gia thống nhất, dân chủ; <b>Đông Nam Á, Nam Á, Tây Á vẫn thuộc phạm vi ảnh hưởng của phương Tây</b>.
             </li>
-            <li><b>Cộng đồng ASEAN (thành lập 31/12/2015) gồm 3 trụ cột:</b>
-              <br>• <i>Chính trị – An ninh (APSC):</i> Môi trường hòa bình, an ninh, gắn kết, tự cường (<b>không phải</b> liên minh quân sự).
-              <br>• <i>Kinh tế (AEC):</i> Tạo ra <b>thị trường và cơ sở sản xuất chung</b>.
-              <br>• <i>Văn hóa – Xã hội (ASCC):</i> Lấy con người làm trung tâm, phát triển bền vững.
+            <li><b>2 giai đoạn tồn tại & sụp đổ của Trật tự hai cực I-an-ta:</b>
+              <br>• <b>Giai đoạn 1 (1945 – đầu những năm 70): Xác lập và phát triển đỉnh cao.</b>
+                <br>– Mối quan hệ Liên Xô – Mĩ chuyển từ <b>đồng minh sang đối đầu</b>: Năm <b>1947</b> Mĩ phát động <b>Chiến tranh lạnh</b> (Học thuyết Tru-man, Kế hoạch Mác-san).
+                <br>– Đối đầu về kinh tế & quân sự: 1949 Liên Xô lập SEV, Mĩ lập <b>NATO</b>; <b>1955</b> Liên Xô lập <b>Tổ chức Hiệp ước Vác-sa-va</b> $\\Rightarrow$ dấu mốc <b>xác lập chính thức</b> cục diện hai cực, hai phe (KHÔNG phải xói mòn!).
+                <br>– Nhiều cuộc <b>chiến tranh cục bộ</b> bùng nổ trong thập niên 50–70: Chiến tranh Triều Tiên (1950–1953), Chiến tranh Đông Dương (1945–1954), Chiến tranh Việt Nam (1954–1975).
+              <br>• <b>Giai đoạn 2 (đầu những năm 70 – 1991): Xói mòn và sụp đổ.</b>
+                <br>– Xuất hiện xu thế <b>hòa hoãn Đông – Tây</b> (Liên Xô và Mĩ kí hiệp ước hạn chế vũ khí chiến lược SALT I, Định ước Hen-xin-ki 1975).
+                <br>– Tháng 12/1989 (tại đảo Man-ta), Liên Xô và Mĩ tuyên bố <b>chấm dứt Chiến tranh lạnh</b>.
+                <br>– Năm <b>1991</b>, chế độ XHCN ở Đông Âu và Liên Xô tan rã $\\Rightarrow$ <b>Trật tự hai cực I-an-ta hoàn toàn sụp đổ</b>.
             </li>
+            <li><b>Nguyên nhân sụp đổ & Tác động:</b> Cuộc chạy đua vũ trang kéo dài làm cả hai siêu cường suy giảm thế mạnh; sự vươn lên của Tây Âu, Nhật Bản, Trung Quốc và phong trào giải phóng dân tộc; khủng hoảng kinh tế – xã hội ở Liên Xô và Đông Âu. Tác động: Mở ra thời kì phát triển mới trong quan hệ quốc tế theo hướng đa cực, hòa bình, hợp tác.</li>
           </ul>
         `
       },
       {
         id: 'su_3',
-        title: 'Chuyên đề 3: Cách mạng tháng Tám năm 1945 (TRỌNG TÂM ĐỀ CƯƠNG)',
+        title: 'Chủ đề 1 – Bài 3: Trật tự thế giới sau Chiến tranh lạnh (0,75đ | 3 câu TNKQ)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Bước chuẩn bị chiến lược:</b>
-              <br>• <b>Hội nghị TW 6 (11/1939):</b> Bước chuyển hướng đầu tiên, đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.
-              <br>• <b>Hội nghị TW 8 (5/1941 – Nguyễn Ái Quốc chủ trì):</b> Hoàn chỉnh chuyển hướng, giải quyết vấn đề dân tộc trong phạm vi từng nước, thành lập <b>Mặt trận Việt Minh</b> (lực lượng chính trị nòng cốt), tạm gác khẩu hiệu cách mạng ruộng đất.
-              <br>• <b>22/12/1944:</b> Thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (chiến thắng đầu tiên: Phay Khắt – Nà Ngần).
-              <br>• <b>9/3/1945 (Nhật đảo chính Pháp):</b> Ban Thường vụ TW Đảng ra Chỉ thị <i>"Nhật – Pháp bắn nhau và hành động của chúng ta"</i> (12/3/1945), thay khẩu hiệu thành "Đánh đuổi phát xít Nhật", phát động cao trào <b>kháng Nhật cứu nước</b>.
+            <li><b>4 xu thế phát triển chính sau Chiến tranh lạnh (từ 1991 đến nay):</b>
+              <br>1. <b>Xu thế phát triển lấy kinh tế làm trung tâm:</b> Các quốc gia tập trung nguồn lực phát triển kinh tế, coi kinh tế là nền tảng sức mạnh tổng hợp quốc gia (thay vì chạy đua vũ trang).
+              <br>2. <b>Xu thế đa cực:</b> Không còn một hay hai siêu cường chi phối tuyệt đối; nhiều trung tâm quyền lực cùng tồn tại và cân bằng lẫn nhau.
+              <br>3. <b>Xu thế đối thoại, hợp tác trong quan hệ quốc tế:</b> Giải quyết mâu thuẫn bằng thương lượng, cùng tồn tại hòa bình (tuy vẫn còn xung đột cục bộ, khủng bố, tranh chấp chủ quyền).
+              <br>4. <b>Xu thế toàn cầu hóa:</b> Tăng cường liên kết kinh tế, thương mại, tài chính, khoa học – công nghệ giữa các quốc gia, khu vực.
             </li>
-            <li><b>Thời cơ "ngàn năm có một":</b> Tồn tại từ khi <b>Nhật đầu hàng Đồng minh (8/1945) đến trước khi quân Đồng minh vào Đông Dương</b> giải giáp quân Nhật.</li>
-            <li><b>Diễn biến chính:</b> Từ <b>khởi nghĩa từng phần tiến lên tổng khởi nghĩa</b> theo 3 nguyên tắc: <b>Tập trung – Thống nhất – Kịp thời</b> (Hội nghị toàn quốc Tân Trào 14–15/8/1945; 23h ngày 13/8 Ủy ban Khởi nghĩa toàn quốc ra Quân lệnh số 1).
-              <br>• <b>4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18/8):</b> Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.
-              <br>• <b>3 đô thị quyết định:</b> Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8). Ngày 30/8 vua Bảo Đại thoái vị (chế độ phong kiến sụp đổ hoàn toàn). Ngày 2/9/1945 Bác Hồ đọc Tuyên ngôn Độc lập.
+            <li><b>Các trung tâm quyền lực lớn trong xu thế đa cực:</b> <b>Mĩ</b> (vẫn là cường quốc số 1 nhưng suy giảm tương đối), <b>Trung Quốc</b> (vươn lên mạnh mẽ về kinh tế, quân sự, chính trị), <b>Liên minh châu Âu (EU)</b>, <b>Nhật Bản</b>, <b>Liên bang Nga</b> (phục hồi mạnh mẽ), <b>Ấn Độ</b>...</li>
+            <li><b>Thời cơ và Thách thức đối với Việt Nam (hay ra câu VD):</b>
+              <br>• <i>Thời cơ:</i> Thu hút vốn đầu tư nước ngoài (FDI), tiếp thu và ứng dụng thành tựu khoa học – kĩ thuật tiên tiến, mở rộng thị trường xuất khẩu, hợp tác kinh tế quốc tế, nâng cao vị thế đất nước.
+              <br>• <i>Thách thức:</i> <b>Cạnh tranh gay gắt</b> với các nước trong khu vực và trên thế giới; nguy cơ tụt hậu về kinh tế, đánh mất bản sắc văn hóa dân tộc và các vấn đề an ninh phi truyền thống.
             </li>
-            <li><b>Tính chất, Nguyên nhân & Ý nghĩa:</b> Là cuộc cách mạng <b>giải phóng dân tộc</b> mang tính <b>dân chủ</b> (lật đổ quân chủ, lập nhà nước dân chủ nhân dân, góp phần chống phát xít). Nguyên nhân quyết định nhất: <b>sự lãnh đạo tài tình của Đảng đứng đầu là Chủ tịch Hồ Chí Minh</b>. Đưa Đảng trở thành <b>Đảng cầm quyền</b>.</li>
           </ul>
         `
       },
       {
         id: 'su_4',
-        title: 'Chuyên đề 4: Kháng chiến chống thực dân Pháp (1945 – 1954)',
+        title: 'Chủ đề 2 – Bài 4: Sự ra đời và phát triển của ASEAN (1,75đ | 3 TNKQ + 1 Đ/S)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Năm đầu sau CM tháng Tám ("Ngàn cân treo sợi tóc"):</b>
-              <br>• Khó khăn: Chính quyền non trẻ, nạn đói, nạn dốt, tài chính trống rỗng, ngoại xâm & nội phản (kẻ thù chủ yếu là thực dân Pháp).
-              <br>• Giải pháp: Tổng tuyển cử 6/1/1946 (>90% cử tri, bầu 333 đại biểu); Diệt đói cấp bách ("Hũ gạo cứu đói") & lâu dài ("Tăng gia sản xuất"); Diệt dốt (Nha Bình dân học vụ); Tài chính ("Quỹ Độc lập", "Tuần lễ vàng").
-              <br>• Sách lược ngoại giao: Trước 6/3/1946 hòa với Trung Hoa Dân quốc để đánh Pháp ở Nam Bộ $\\to$ Từ 6/3/1946 kí <b>Hiệp định Sơ bộ</b> và <b>Tạm ước 14/9/1946</b> hòa với Pháp để đuổi quân Tưởng, kéo dài thời gian chuẩn bị.
+            <li><b>Bối cảnh & Sự thành lập:</b>
+              <br>• <i>Bối cảnh:</i> Các nước Đông Nam Á đã giành độc lập dân tộc nhưng <b>gặp nhiều khó khăn trong phát triển</b> kinh tế – xã hội; muốn hợp tác giúp nhau phát triển và hạn chế ảnh hưởng của các cường quốc bên ngoài; ảnh hưởng từ sự thành công của các tổ chức liên kết khu vực (như EEC).
+              <br>• <i>Thành lập:</i> Ngày <b>8/8/1967</b> tại Băng Cốc (Thái Lan) thông qua Tuyên bố ASEAN với <b>5 nước sáng lập</b>: <b>Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Xin-ga-po, Phi-líp-pin</b>.
+              <br>• <i>Mục đích:</i> Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội, phát triển văn hóa và thúc đẩy hòa bình, ổn định khu vực.
             </li>
-            <li><b>Toàn quốc kháng chiến (19/12/1946):</b> Nguyên nhân trực tiếp là Pháp gửi tối hậu thư (18/12) đòi giải tán lực lượng tự vệ ở Hà Nội. Đường lối: <b>Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế</b>.</li>
-            <li><b>3 chiến dịch quân sự cột mốc:</b>
-              <br>• <b>Việt Bắc thu – đông 1947:</b> Làm phá sản hoàn toàn âm mưu <i>"đánh nhanh thắng nhanh"</i> của Pháp, bảo vệ cơ quan đầu não kháng chiến.
-              <br>• <b>Biên giới thu – đông 1950:</b> Mở màn trận Đông Khê $\\to$ tiêu diệt sinh lực địch, khai thông biên giới Việt – Trung, ta <b>giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ</b>.
-              <br>• <b>Đông – Xuân 1953–1954 & Điện Biên Phủ (7/5/1954):</b> Đập tan hoàn toàn kế hoạch Na-va, buộc Pháp kí <b>Hiệp định Giơ-ne-vơ (21/7/1954)</b>. Mở đầu thời kì sụp đổ của <b>chủ nghĩa thực dân kiểu cũ</b> trên thế giới.
+            <li><b>Quá trình mở rộng từ ASEAN-5 lên ASEAN-10:</b>
+              <br>• <b>1984:</b> Bru-nây (thành viên thứ 6).
+              <br>• <b>28/7/1995:</b> <b>Việt Nam</b> gia nhập ASEAN (thành viên thứ 7) — dấu mốc quan trọng của Việt Nam trong tiến trình hội nhập khu vực, góp phần thúc đẩy hòa bình, ổn định và nâng cao vị thế ASEAN lẫn Việt Nam.
+              <br>• <b>1997:</b> Lào và Mi-an-ma (thứ 8, 9) $\\to$ <b>1999:</b> Cam-pu-chia (thành viên thứ 10).
+            </li>
+            <li><b>4 giai đoạn phát triển chính của ASEAN:</b>
+              <br>1. <i>1967 – 1976:</i> Thành lập, bước đầu phát triển cơ cấu, đặt nền móng hợp tác; đỉnh cao là <b>Hiệp ước Thân thiện và Hợp tác (Hiệp ước Ba-li, 2/1976)</b> đánh dấu sự khởi sắc của ASEAN.
+              <br>2. <i>1976 – 1999:</i> Thiết lập quan hệ chính trị ổn định, <b>giải quyết “vấn đề Cam-pu-chia” bằng một giải pháp chính trị</b> (Hiệp định Pa-ri 1991), mở rộng thành ASEAN-10.
+              <br>3. <i>1999 – 2015:</i> Hoàn thiện cơ cấu, thông qua <b>Hiến chương ASEAN (2007)</b> (tạo cơ sở pháp lí vững chắc) và chuẩn bị thành lập Cộng đồng ASEAN.
+              <br>4. <i>2015 – nay:</i> Cộng đồng ASEAN chính thức ra đời và phát triển, triển khai Tầm nhìn Cộng đồng ASEAN 2025 và sau 2025.
             </li>
           </ul>
         `
       },
       {
         id: 'su_5',
-        title: 'Chuyên đề 5: Kháng chiến chống Mĩ (1954–1975) & Bảo vệ Tổ quốc sau 1975',
+        title: 'Chủ đề 2 – Bài 5: Cộng đồng ASEAN – Từ ý tưởng đến hiện thực (1,00đ | 4 câu TNKQ)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Các mốc vàng Kháng chiến chống Mĩ (1954 – 1975):</b>
-              <br>• <b>Phong trào Đồng khởi (1959–1960):</b> Khẳng định con đường bạo lực cách mạng (Nghị quyết 15), đưa CM miền Nam từ thế giữ gìn lực lượng sang <b>thế tiến công</b>.
-              <br>• <b>Chiến thắng Ấp Bắc (2/1/1963 – Mĩ Tho):</b> Thắng lợi quân sự mở đầu đánh bại chiến lược <i>"Chiến tranh đặc biệt"</i> (1961–1965).
-              <br>• <b>Vạn Tường (1965) & Tổng tiến công Xuân Mậu Thân 1968:</b> Đánh bại <i>"Chiến tranh cục bộ"</i>, buộc Mĩ phải tuyên bố <b>"phi Mĩ hóa"</b> chiến tranh và ngồi vào bàn đàm phán Pa-ri.
-              <br>• <b>Hè 1972 (81 ngày đêm Thành cổ Quảng Trị – sông Thạch Hãn) & "Điện Biên Phủ trên không" (12/1972):</b> Buộc Mĩ kí Hiệp định Pa-ri (27/1/1973).
-              <br>• <b>Tổng tiến công Xuân 1975:</b> Chiến dịch Tây Nguyên (mở đầu) $\\to$ Huế – Đà Nẵng $\\to$ <b>Chiến dịch Hồ Chí Minh (30/4/1975)</b> quyết định thắng lợi cuối cùng, giải phóng hoàn toàn miền Nam, thống nhất đất nước.
+            <li><b>Quá trình hình thành:</b>
+              <br>• <b>1997:</b> Thông qua <i>Tầm nhìn ASEAN 2020</i> (khởi nguồn ý tưởng xây dựng Cộng đồng).
+              <br>• <b>2003:</b> Kí <i>Tuyên bố Hòa hợp ASEAN II (Ba-li II)</i> xác định xây dựng Cộng đồng dựa trên 3 trụ cột.
+              <br>• <b>2007:</b> Thông qua <i>Hiến chương ASEAN</i> $\\to$ <b>2009–2015:</b> Lộ trình xây dựng Cộng đồng $\\to$ <b>31/12/2015:</b> Cộng đồng ASEAN chính thức có hiệu lực.
             </li>
-            <li><b>Bảo vệ Tổ quốc từ sau tháng 4/1975 đến nay:</b>
-              <br>• Bối cảnh khác biệt nổi bật: Tiến hành trong điều kiện <b>đất nước đã thống nhất về mặt lãnh thổ</b>, đi lên CNXH.
-              <br>• Hai cuộc <b>chiến tranh bảo vệ Tổ quốc</b>: Biên giới Tây Nam (1975–1979) và Biên giới phía Bắc (2/1979 – bài hát <i>"Chiến đấu vì độc lập tự do"</i> của Phạm Tuyên).
-              <br>• <b>Bảo vệ chủ quyền Biển Đông:</b> Tuyên bố vùng biển (5/1977), thành lập huyện đảo Trường Sa & Hoàng Sa (1982), Hải quân chiến đấu ở Gạc Ma – Cô Lin – Len Đao (3/1988), phê chuẩn <b>UNCLOS 1982</b> (1994), thông qua <b>Luật Biển Việt Nam (2012)</b>, đấu tranh vụ giàn khoan HD-981 (2014). $\\Rightarrow$ Kết hợp đa dạng biện pháp: <b>pháp lí, hành chính, ngoại giao và quốc phòng</b> (không chỉ ngoại giao).
+            <li><b>3 Trụ cột của Cộng đồng ASEAN (Cực hay hỏi phân biệt trong TNKQ!):</b>
+              <br>1. <b>Cộng đồng Chính trị – An ninh ASEAN (APSC):</b> Tạo dựng <b>môi trường hòa bình và an ninh</b> ở khu vực; nâng cao hợp tác chính trị – an ninh lên nấc thang mới; xây dựng khu vực <b>gắn kết, hòa bình và tự cường</b> (<i>Lưu ý:</i> KHÔNG phải liên minh quân sự, KHÔNG gồm nội dung thị trường chung).
+              <br>2. <b>Cộng đồng Kinh tế ASEAN (AEC):</b> Tạo ra <b>thị trường và cơ sở sản xuất chung</b>, khu vực kinh tế cạnh tranh cao, phát triển đồng đều và hội nhập vào kinh tế toàn cầu (tự do lưu chuyển hàng hóa, dịch vụ, đầu tư, lao động có tay nghề).
+              <br>3. <b>Cộng đồng Văn hóa – Xã hội ASEAN (ASCC):</b> Xây dựng cộng đồng <b>lấy con người làm trung tâm</b>, có trách nhiệm xã hội, tạo dựng bản sắc chung, thu hẹp khoảng cách phát triển.
+            </li>
+            <li><b>Thách thức và Triển vọng:</b>
+              <br>• <i>Thách thức nội khối:</i> Sự đa dạng về chế độ chính trị, tôn giáo, văn hóa; chênh lệch trình độ phát triển kinh tế giữa các nước thành viên.
+              <br>• <i>Thách thức ngoại khối:</i> Cạnh tranh chiến lược giữa các nước lớn (Mĩ – Trung), vấn đề chủ quyền ở Biển Đông, biến đổi khí hậu, dịch bệnh, an ninh mạng.
+              <br>• <i>Triển vọng:</i> Mức độ liên kết ngày càng sâu rộng, trở thành một trong những khu vực phát triển năng động hàng đầu thế giới, vị thế quốc tế ngày càng cao.
             </li>
           </ul>
         `
       },
       {
         id: 'su_6',
-        title: 'Chuyên đề 6: Bảng so sánh mốc vàng & Mẹo tránh bẫy đề thi Sử 12',
+        title: 'Chủ đề 3 – Bài 6: Cách mạng tháng Tám năm 1945 (SIÊU TRỌNG TÂM: 4,25đ = 5 TNKQ + 2 Tự luận)',
         content: `
-          <div class="overflow-x-auto text-xs sm:text-sm">
-            <table class="w-full text-left border-collapse border border-slate-200 dark:border-slate-700">
-              <thead class="bg-slate-100 dark:bg-slate-800">
-                <tr>
-                  <th class="p-2.5 border border-slate-200 dark:border-slate-700">Cặp khái niệm dễ nhầm</th>
-                  <th class="p-2.5 border border-slate-200 dark:border-slate-700">Phân biệt chuẩn để không mất điểm</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
-                <tr>
-                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Xóa bỏ chế độ phong kiến</td>
-                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Là ý nghĩa của <b>Cách mạng tháng Tám 1945</b> (vua Bảo Đại thoái vị), <b>KHÔNG phải</b> của kháng chiến chống Pháp 1954.</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Thực dân cũ vs Thực dân mới</td>
-                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Chống Pháp (1954) mở đầu sụp đổ <b>thực dân kiểu cũ</b>; Chống Mĩ (1975) đánh bại <b>thực dân kiểu mới</b>.</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Việt Bắc 1947 vs Biên giới 1950</td>
-                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Việt Bắc 1947: phá sản "đánh nhanh thắng nhanh" (ta bị động rồi phản công). Biên giới 1950: <b>chủ động tiến công</b>, giành thế chủ động chiến trường chính Bắc Bộ.</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Ấp Bắc vs Vạn Tường vs Mậu Thân</td>
-                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Ấp Bắc (1963): Chiến tranh đặc biệt • Vạn Tường (1965) & Mậu Thân (1968): Chiến tranh cục bộ (Mậu Thân buộc Mĩ "phi Mĩ hóa").</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Nguyên nhân quyết định nhất</td>
-                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Luôn thuộc về <b>nhân tố chủ quan bên trong</b> (sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh), không phải yếu tố quốc tế.</td>
-                </tr>
-              </tbody>
-            </table>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>1. Bối cảnh lịch sử & Thời cơ "ngàn năm có một":</b>
+              <br>• <i>Khách quan:</i> CTTG II bước vào giai đoạn kết thúc; ngày 9/5/1945 phát xít Đức đầu hàng; tháng 8/1945 Hồng quân Liên Xô tiêu diệt đội quân Quan Đông, Mĩ ném bom nguyên tử xuống Nhật $\\Rightarrow$ <b>15/8/1945 phát xít Nhật tuyên bố đầu hàng Đồng minh không điều kiện</b>. Quân Nhật ở Đông Dương rệu rã, chính phủ tay sai Trần Trọng Kim hoang mang cực độ.
+              <br>• <i>Chủ quan:</i> Trải qua 15 năm chuẩn bị chu đáo từ khi Đảng ra đời (1930) với 3 cuộc diễn tập (1930–1931, 1936–1939, 1939–1945):
+                <br>– <b>Hội nghị TW 8 (5/1941):</b> Đặt giải phóng dân tộc lên hàng đầu, thành lập <b>Mặt trận Việt Minh</b> (lực lượng chính trị hùng hậu, đóng vai trò nòng cốt, quyết định thắng lợi).
+                <br>– Lực lượng vũ trang (Đội VN Tuyên truyền Giải phóng quân 22/12/1944 $\\to$ VN Giải phóng quân 5/1945) và căn cứ địa Khu giải phóng Việt Bắc (6/1945).
+                <br>– Đêm 9/3/1945 Nhật đảo chính Pháp $\\to$ Chỉ thị <i>“Nhật – Pháp bắn nhau và hành động của chúng ta”</i> (12/3/1945) phát động <b>cao trào kháng Nhật cứu nước</b> (khởi nghĩa từng phần ở nhiều nơi, phá kho thóc Nhật giải quyết nạn đói).
+              <br>• <i>Thời cơ "ngàn năm có một":</i> Tồn tại trong khoảng thời gian rất ngắn — <b>từ khi Nhật đầu hàng Đồng minh (15/8/1945) đến TRƯỚC khi quân Đồng minh vào Đông Dương</b> giải giáp quân Nhật.
+            </li>
+            <li><b>2. Quá trình phát triển & Diễn biến chính:</b>
+              <br>• <i>Hình thái phát triển cơ bản:</i> <b>Từ khởi nghĩa từng phần tiến lên Tổng khởi nghĩa</b> (kết hợp lực lượng chính trị với lực lượng vũ trang, khởi nghĩa ở cả nông thôn và thành thị).
+              <br>• <b>13/8/1945 (23 giờ):</b> Ủy ban Khởi nghĩa toàn quốc ban bố <b>Quân lệnh số 1</b>, chính thức phát lệnh Tổng khởi nghĩa.
+              <br>• <b>14–15/8/1945:</b> Hội nghị toàn quốc của Đảng tại Tân Trào quyết định phát động Tổng khởi nghĩa theo 3 nguyên tắc: <b>Tập trung – Thống nhất – Kịp thời</b>.
+              <br>• <b>16–17/8/1945:</b> Đại hội Quốc dân tại Tân Trào tán thành Tổng khởi nghĩa, thông qua 10 chính sách Việt Minh, cử <b>Ủy ban Dân tộc giải phóng Việt Nam</b> do Hồ Chí Minh làm Chủ tịch.
+              <br>• <b>18/8/1945:</b> 4 tỉnh giành chính quyền ở tỉnh lị sớm nhất: <b>Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam</b>.
+              <br>• <b>3 đô thị có tác động quyết định tới cả nước:</b> <b>Hà Nội (19/8) $\\to$ Huế (23/8) $\\to$ Sài Gòn (25/8)</b>.
+              <br>• <b>28/8/1945:</b> Hai tỉnh cuối cùng (Đồng Nai Thượng, Hà Tiên) giành chính quyền $\\to$ <b>30/8:</b> Vua Bảo Đại thoái vị $\\to$ <b>2/9/1945:</b> Chủ tịch Hồ Chí Minh đọc <b>Tuyên ngôn Độc lập</b> tại Quảng trường Ba Đình, khai sinh nước <b>Việt Nam Dân chủ Cộng hòa</b>.
+            </li>
+            <li><b>3. Nguyên nhân thắng lợi, Ý nghĩa lịch sử & Bài học kinh nghiệm:</b>
+              <br>• <i>Chủ quan (Quyết định):</i> (1) <b>Sự lãnh đạo đúng đắn, tài tình của Đảng đứng đầu là Chủ tịch Hồ Chí Minh</b> (yếu tố quyết định hàng đầu); (2) Truyền thống yêu nước, tinh thần đoàn kết bất khuất của toàn dân tộc; (3) Quá trình chuẩn bị lâu dài, chu đáo suốt 15 năm (1930–1945) và nghệ thuật chớp thời cơ linh hoạt.
+              <br>• <i>Khách quan:</i> Thắng lợi của Hồng quân Liên Xô và phe Đồng minh đánh bại phát xít Đức – Nhật tạo điều kiện thuận lợi.
+              <br>• <i>Ý nghĩa trong nước:</i> Phá tan xiềng xích nô lệ của thực dân Pháp (gần 1 thế kỉ), phát xít Nhật và lật đổ chế độ phong kiến hàng nghìn năm; khai sinh nước VNDCCH; mở ra kỉ nguyên mới — <b>độc lập, tự do, nhân dân làm chủ</b>; đưa Đảng Cộng sản Đông Dương trở thành <b>Đảng cầm quyền</b>.
+              <br>• <i>Ý nghĩa quốc tế:</i> Góp phần vào chiến thắng chống phát xít; chọc thủng khâu yếu nhất của hệ thống thuộc địa; cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới.
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'su_7',
+        title: 'Barem ăn trọn 3,0đ Tự luận (Bài 6) & Mẹo tránh bẫy Đúng/Sai',
+        content: `
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+              <b>✍️ 3 Câu Tự luận tủ trong Đề cương (Phải viết đủ ý theo gạch đầu dòng):</b>
+              <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm">
+                <li><b>Dạng 1 – Điều kiện khách quan & chủ quan của Tổng khởi nghĩa tháng Tám 1945:</b> Tách rõ 2 mục: <i>(a) Khách quan:</i> Nhật đầu hàng Đồng minh (15/8), quân Nhật & tay sai ở Đông Dương rệu rã, quân Đồng minh chưa kịp vào; <i>(b) Chủ quan:</i> Đường lối đúng đắn của Đảng, sự chuẩn bị lực lượng chính trị (Việt Minh), vũ trang & căn cứ địa trong 15 năm, quần chúng sẵn sàng nổi dậy.</li>
+                <li><b>Dạng 2 – Nguyên nhân thắng lợi & Ý nghĩa lịch sử:</b> Nêu đủ cả <i>chủ quan</i> (nhấn mạnh vai trò lãnh đạo của Đảng là quyết định nhất) + <i>khách quan</i>; <i>ý nghĩa trong nước</i> (kỉ nguyên độc lập, Đảng cầm quyền) + <i>ý nghĩa quốc tế</i>.</li>
+                <li><b>Dạng 3 – Bài học kinh nghiệm & Vận dụng hiện nay:</b> Nêu 4 bài học: (1) Sự lãnh đạo đúng đắn của Đảng; (2) Phát huy sức mạnh đại đoàn kết toàn dân tộc trong mặt trận thống nhất; (3) Nắm bắt, tận dụng thời cơ, đẩy lùi nguy cơ; (4) Kết hợp sức mạnh dân tộc với sức mạnh thời đại. <i>Vận dụng hiện nay:</i> Củng cố đại đoàn kết xây dựng & bảo vệ Tổ quốc, chủ động hội nhập quốc tế, nắm bắt cơ hội CMCN 4.0 & chuyển đổi số để phát triển kinh tế.</li>
+              </ul>
+            </div>
+            <div class="overflow-x-auto text-xs sm:text-sm">
+              <table class="w-full text-left border-collapse border border-slate-200 dark:border-slate-700">
+                <thead class="bg-slate-100 dark:bg-slate-800">
+                  <tr>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Câu hay gài bẫy (Đúng/Sai & TNKQ)</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Cách nhận diện chuẩn xác</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr>
+                    <td class="p-2 font-semibold border border-slate-200 dark:border-slate-700">NATO (1949) & Vác-sa-va (1955)</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">Thể hiện sự <b>XÁC LẬP</b> cục diện hai cực, hai phe (nói “xói mòn” là <b>SAI</b>).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold border border-slate-200 dark:border-slate-700">Cạnh tranh quốc tế sau CTL</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">Là <b>THÁCH THỨC</b> đối với Việt Nam, không phải thời cơ.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold border border-slate-200 dark:border-slate-700">Liên minh quân sự ASEAN</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">ASEAN <b>KHÔNG phải</b> liên minh quân sự; APSC hợp tác an ninh – hòa bình.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold border border-slate-200 dark:border-slate-700">Thị trường & cơ sở SX chung</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">Thuộc Cộng đồng Kinh tế (<b>AEC</b>), KHÔNG thuộc Chính trị – An ninh (APSC).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold border border-slate-200 dark:border-slate-700">Lực lượng quyết định CMT8</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700"><b>Lực lượng chính trị</b> (Mặt trận Việt Minh) đóng vai trò quyết định, vũ trang hỗ trợ.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         `
       }
     ],
     flashcards: [
-      { front: '3 cường quốc giữ vai trò quan trọng nhất thành lập Liên Hợp Quốc (1945)?', back: 'Mĩ, Anh và Liên Xô. (Cơ quan quan trọng nhất giữ hòa bình là Hội đồng Bảo an).' },
-      { front: 'Theo Hội nghị I-an-ta (2/1945), vùng ảnh hưởng của Mĩ trên bán đảo Triều Tiên ở đâu?', back: 'Phía Nam vĩ tuyến 38.' },
-      { front: '5 quốc gia sáng lập tổ chức ASEAN (8/8/1967)?', back: 'Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
-      { front: 'ASEAN giải quyết "vấn đề Campuchia" bằng giải pháp nào?', back: 'Giải pháp chính trị (Hiệp định Paris 1991).' },
-      { front: 'Nội dung "tạo ra thị trường và cơ sở sản xuất chung" thuộc trụ cột nào của ASEAN?', back: 'Cộng đồng Kinh tế ASEAN (AEC) — không thuộc Cộng đồng Chính trị – An ninh (APSC).' },
-      { front: '4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18/8/1945) và 3 đô thị quyết định?', back: '4 tỉnh sớm nhất: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam. 3 đô thị quyết định: Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
-      { front: 'Thời cơ "ngàn năm có một" của Tổng khởi nghĩa tháng Tám 1945 tồn tại trong khoảng nào?', back: 'Từ khi phát xít Nhật đầu hàng Đồng minh (8/1945) đến TRƯỚC khi quân Đồng minh vào Đông Dương.' },
-      { front: '3 nguyên tắc chỉ đạo Tổng khởi nghĩa tháng Tám trong Nghị quyết Tân Trào?', back: 'Tập trung – Thống nhất – Kịp thời.' },
-      { front: 'Biện pháp cấp bách vs lâu dài giải quyết nạn đói sau CM tháng Tám 1945?', back: 'Cấp bách: quyên góp, "Hũ gạo cứu đói", "Ngày đồng tâm". Lâu dài: "Tăng gia sản xuất", "Tấc đất tấc vàng".' },
-      { front: 'Ý nghĩa lớn nhất của Chiến dịch Việt Bắc (1947) và Chiến dịch Biên giới (1950)?', back: 'Việt Bắc 1947: phá sản "đánh nhanh thắng nhanh". Biên giới 1950: giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.' },
-      { front: 'Thắng lợi quân sự mở đầu đánh bại chiến lược "Chiến tranh đặc biệt" (1961–1965)?', back: 'Chiến thắng Ấp Bắc (Mĩ Tho, 2/1/1963).' },
-      { front: 'Cuộc chiến đấu nào buộc Mĩ tuyên bố "phi Mĩ hóa" chiến tranh xâm lược?', back: 'Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968.' },
-      { front: 'Địa danh "Đò xuôi Thạch Hãn..." mùa hè 1972 gắn với trận chiến nào?', back: 'Cuộc chiến đấu 81 ngày đêm bảo vệ Thành cổ Quảng Trị (1972).' },
-      { front: 'Chiến dịch nào có ý nghĩa quyết định thắng lợi của Tổng tiến công Xuân 1975?', back: 'Chiến dịch Hồ Chí Minh (kết thúc ngày 30/4/1975).' },
-      { front: 'Điểm khác biệt nổi bật về bối cảnh của cuộc đấu tranh bảo vệ Tổ quốc sau tháng 4/1975?', back: 'Được tiến hành trong điều kiện đất nước đã thống nhất về mặt lãnh thổ, đi lên CNXH.' },
-      { front: 'Việt Nam đã phê chuẩn văn kiện pháp lí quốc tế quan trọng nào để bảo vệ chủ quyền Biển Đông?', back: 'Công ước của Liên Hợp Quốc về Luật Biển năm 1982 (UNCLOS 1982, phê chuẩn năm 1994) và ban hành Luật Biển Việt Nam (2012).' }
+      { front: 'Ba cường quốc giữ vai trò quan trọng nhất thành lập Liên Hợp Quốc (1945)?', back: 'Liên Xô, Mĩ và Anh.' },
+      { front: 'Ngày thành lập chính thức của Liên Hợp Quốc và ngày Việt Nam gia nhập LHQ?', back: 'LHQ thành lập: 24/10/1945 (trụ sở New York). Việt Nam gia nhập: 20/9/1977 (thành viên 149).' },
+      { front: 'Cơ quan nào của LHQ giữ vai trò trọng yếu nhất trong duy trì hòa bình, an ninh quốc tế?', back: 'Hội đồng Bảo an (gồm 5 nước Ủy viên thường trực có quyền phủ quyết: Nga, Mĩ, Anh, Pháp, Trung Quốc).' },
+      { front: 'Mục tiêu hàng đầu thống nhất tại Hội nghị I-an-ta (2/1945) để nhanh kết thúc CTTG II?', back: 'Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.' },
+      { front: 'Phạm vi ảnh hưởng của Mĩ và Liên Xô tại bán đảo Triều Tiên theo Hội nghị I-an-ta?', back: 'Liên Xô kiểm soát phía Bắc vĩ tuyến 38; Mĩ kiểm soát phía Nam vĩ tuyến 38.' },
+      { front: 'Sự ra đời của NATO (1949) và Vác-sa-va (1955) đánh dấu điều gì?', back: 'Đánh dấu sự XÁC LẬP chính thức của cục diện hai cực, hai phe trong Chiến tranh lạnh (không phải sự xói mòn).' },
+      { front: 'Hai sự kiện đánh dấu chấm dứt Chiến tranh lạnh và sụp đổ hoàn toàn Trật tự hai cực I-an-ta?', back: '12/1989 (Gặp gỡ Man-ta): tuyên bố chấm dứt Chiến tranh lạnh. 1991 (Liên Xô tan rã): Trật tự hai cực I-an-ta sụp đổ hoàn toàn.' },
+      { front: '4 xu thế phát triển chính của thế giới sau Chiến tranh lạnh?', back: '(1) Lấy kinh tế làm trung tâm; (2) Xu thế đa cực; (3) Đối thoại, hợp tác hòa bình; (4) Toàn cầu hóa.' },
+      { front: 'Trong xu thế hội nhập sau Chiến tranh lạnh, “cạnh tranh với các nước” là thời cơ hay thách thức?', back: 'Là THÁCH THỨC (còn thu hút vốn, ứng dụng KHKT, hợp tác kinh tế là thời cơ).' },
+      { front: 'Bối cảnh, thời gian thành lập và 5 nước sáng lập ASEAN?', back: 'Thành lập 8/8/1967 tại Băng Cốc (các nước mới độc lập nhưng khó khăn phát triển). 5 nước: Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
+      { front: 'Văn kiện nào năm 1976 đánh dấu sự khởi sắc của ASEAN? Văn kiện nào năm 2007 tạo cơ sở pháp lí vững chắc?', back: '1976: Hiệp ước Thân thiện và Hợp tác (Hiệp ước Ba-li). 2007: Hiến chương ASEAN.' },
+      { front: 'Nửa sau TK XX, ASEAN giải quyết “vấn đề Cam-pu-chia” bằng giải pháp nào?', back: 'Bằng một giải pháp CHÍNH TRỊ (Hiệp định Pa-ri năm 1991).' },
+      { front: 'Việt Nam gia nhập ASEAN vào ngày tháng năm nào? Ý nghĩa quan trọng nhất?', back: '28/7/1995 (thành viên thứ 7) — dấu mốc quan trọng của Việt Nam trong hội nhập khu vực, thúc đẩy hòa bình và phát triển ASEAN.' },
+      { front: 'Phân biệt 3 trụ cột Cộng đồng ASEAN (chính thức 31/12/2015)?', back: 'APSC (Chính trị – An ninh): hòa bình, tự cường • AEC (Kinh tế): thị trường & cơ sở sản xuất chung • ASCC (Văn hóa – Xã hội): lấy con người làm trung tâm.' },
+      { front: 'Lực lượng chính trị nòng cốt quyết định thắng lợi Cách mạng tháng Tám 1945 và hình thái phát triển?', back: 'Lực lượng chính trị nòng cốt: Mặt trận Việt Minh. Hình thái: Từ khởi nghĩa từng phần tiến lên Tổng khởi nghĩa.' },
+      { front: 'Thời cơ “ngàn năm có một” của Tổng khởi nghĩa tháng Tám 1945 tồn tại trong khoảng nào?', back: 'Từ khi Nhật đầu hàng Đồng minh (15/8/1945) đến TRƯỚC khi quân Đồng minh vào Đông Dương giải giáp quân Nhật.' },
+      { front: '4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18/8) và 3 đô thị tác động quyết định tới cả nước?', back: '4 tỉnh sớm nhất: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam. 3 đô thị quyết định: Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
+      { front: 'Thắng lợi Cách mạng tháng Tám 1945 đưa Đảng Cộng sản Đông Dương trở thành gì? Nguyên nhân quyết định nhất?', back: 'Trở thành ĐẢNG CẦM QUYỀN. Nguyên nhân quyết định nhất: Sự lãnh đạo đúng đắn, tài tình của Đảng đứng đầu là Chủ tịch Hồ Chí Minh.' }
     ],
     exams: [
-      /* ---------------- ĐỀ 01: CHUẨN ĐỀ CƯƠNG HK1 ---------------- */
+      /* ======================================================================
+         ĐỀ 01: SÁT 100% ĐỀ CƯƠNG HK1 (20 TNKQ = 5đ • 2 Đ/S = 2đ • 2 TL = 3đ)
+         Phân bổ TNKQ chuẩn ma trận: Bài 1 (2) - Bài 2 (3) - Bài 3 (3) - Bài 4 (3) - Bài 5 (4) - Bài 6 (5)
+         ====================================================================== */
       {
-        title: 'Đề 01: Chuẩn Đề cương HK1 (15 TNKQ + 2 Đ/S + 3 Tự luận)',
-        shortLabel: 'Đề 01 (Đề cương HK1)',
-        p1Unit: 5 / 15,
+        title: 'Đề 01: Sát 100% Đề cương & Ma trận HK1 (20 TNKQ + 2 Đ/S + 2 Tự luận)',
+        shortLabel: 'Đề 01 (Sát Đề cương)',
+        p1Unit: 0.25,
         p1: [
+          // Bài 1: Liên Hợp Quốc (2 câu: 1B, 1H)
           { q: 'Ba cường quốc giữ vai trò quan trọng nhất trong việc thành lập Liên Hợp Quốc là', opts: ['Mĩ, Liên Xô, Đức.', 'Anh, Mĩ, Italia.', 'Mĩ, Anh, Liên Xô.', 'Anh, Liên Xô, Nhật Bản.'], ans: 2, exp: 'Mĩ, Anh, Liên Xô là ba cường quốc giữ vai trò nòng cốt thành lập Liên Hợp Quốc.' },
-          { q: 'Liên Hợp Quốc là tổ chức quốc tế được thành lập vào năm nào?', opts: ['1946.', '1943.', '1925.', '1945.'], ans: 3, exp: 'Liên Hợp Quốc chính thức thành lập năm 1945.' },
-          { q: 'Để nhanh chóng kết thúc Chiến tranh thế giới thứ hai, ba cường quốc Liên Xô, Mĩ, Anh đã thống nhất nội dung nào?', opts: ['Sử dụng bom nguyên tử tiêu diệt Nhật.', 'Liên Xô giải giáp Nhật ở Bắc Triều Tiên.', 'Hồng quân Liên Xô tấn công Béc-lin.', 'Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.'], ans: 3, exp: 'Mục tiêu hàng đầu của Hội nghị I-an-ta là tiêu diệt tận gốc phát xít Đức và quân phiệt Nhật.' },
-          { q: 'Vùng ảnh hưởng của Mĩ ở châu Á theo quyết định Hội nghị I-an-ta (2-1945) là', opts: ['phía bắc vĩ tuyến 38 Triều Tiên.', 'phía nam vĩ tuyến 38 trên bán đảo Triều Tiên.', 'khu vực Tây Á, Nam Á.', 'Trung Đông.'], ans: 1, exp: 'Mĩ chiếm đóng phía nam vĩ tuyến 38 bán đảo Triều Tiên.' },
-          { q: 'Sau Chiến tranh lạnh, quốc gia nào sau đây là một trong những trung tâm quyền lực đang vươn lên khẳng định sức mạnh về kinh tế, quân sự và chính trị?', opts: ['Nam Phi.', 'Trung Quốc.', 'Thái Lan.', 'Mông Cổ.'], ans: 1, exp: 'Trung Quốc là một trong những cực quyền lực lớn đang vươn lên trong trật tự đa cực.' },
-          { q: 'Trong xu thế hòa bình ổn định và hợp tác phát triển, Việt Nam KHÔNG có thời cơ nào sau đây?', opts: ['Ứng dụng thành tựu khoa học – kĩ thuật.', 'Hợp tác kinh tế, thu hút vốn đầu tư.', 'Cạnh tranh với các nước trong khu vực và trên thế giới.', 'Nâng cao trình độ, kêu gọi nguồn vốn.'], ans: 2, exp: 'Cạnh tranh gay gắt là THÁCH THỨC, không phải thời cơ.' },
-          { q: 'ASEAN được thành lập trong bối cảnh nào sau đây?', opts: ['Các nước đã hoàn thành công nghiệp hóa.', 'Nhiều nước đã thành "con rồng" kinh tế.', 'Các nước có độc lập dân tộc nhưng gặp khó khăn trong phát triển.', 'Xu thế toàn cầu hóa đã phát triển mạnh mẽ.'], ans: 2, exp: 'Các nước Đông Nam Á mới giành độc lập và gặp nhiều khó khăn về kinh tế – xã hội.' },
-          { q: 'Một trong những quốc gia tham gia sáng lập tổ chức ASEAN là', opts: ['Thái Lan.', 'Campuchia.', 'Brunei.', 'Myanmar.'], ans: 0, exp: '5 nước sáng lập ASEAN (1967): Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
-          { q: 'Một trong những thành tựu của ASEAN nửa sau thế kỉ XX là giải quyết "vấn đề Campuchia" bằng một giải pháp về', opts: ['chính trị.', 'văn hóa.', 'kinh tế.', 'quân sự.'], ans: 0, exp: 'Giải quyết bằng giải pháp chính trị (Hiệp định Paris 1991).' },
-          { q: 'Cộng đồng Chính trị – An ninh ASEAN được xây dựng KHÔNG có nội dung nào sau đây?', opts: ['Tạo dựng môi trường hòa bình và an ninh.', 'Nâng cao hợp tác chính trị – an ninh lên nấc thang mới.', 'Tạo dựng một khu vực gắn kết, hòa bình và tự cường.', 'Tạo ra thị trường và cơ sở sản xuất chung.'], ans: 3, exp: 'Tạo thị trường và cơ sở sản xuất chung thuộc Cộng đồng Kinh tế ASEAN (AEC).' },
-          { q: 'Khởi nghĩa lần lượt ở các đô thị nào sau đây đã tác động lớn đến các địa phương khác trong Cách mạng tháng Tám 1945?', opts: ['Đà Nẵng, Huế, Hà Nội.', 'Hà Nội, Sài Gòn, Đồng Nai Thượng.', 'Hà Nội, Sài Gòn, Hà Tiên.', 'Hà Nội, Huế, Sài Gòn.'], ans: 3, exp: 'Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
-          { q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 đã đưa Đảng Cộng sản Đông Dương trở thành', opts: ['đảng của tất cả công nhân.', 'chính đảng duy nhất.', 'chính đảng vô sản.', 'đảng cầm quyền.'], ans: 3, exp: 'Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành Đảng cầm quyền.' },
-          { q: 'Nội dung nào phản ánh quá trình phát triển cơ bản của Cách mạng tháng Tám năm 1945?', opts: ['Khởi nghĩa đồng loạt ở đô thị rồi lan về nông thôn.', 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.', 'Khởi nghĩa đồng loạt ở nông thôn bao vây đô thị.', 'Khởi nghĩa vũ trang đồng loạt chiếm giữ đô thị.'], ans: 1, exp: 'Từ khởi nghĩa từng phần (từ 3/1945) tiến lên Tổng khởi nghĩa (8/1945).' },
-          { q: 'Lực lượng chính trị hùng hậu, đóng vai trò nòng cốt quyết định thắng lợi Cách mạng tháng Tám 1945 là', opts: ['Việt Nam Giải phóng quân.', 'Việt Nam Tuyên truyền Giải phóng quân.', 'Mặt trận Liên Việt.', 'Mặt trận Việt Minh.'], ans: 3, exp: 'Mặt trận Việt Minh là lực lượng chính trị nòng cốt.' },
-          { q: 'Năm 1945, nhân dân Việt Nam có hoạt động nào sau đây?', opts: ['Tổng khởi nghĩa giành chính quyền.', 'Tiến hành cách mạng xã hội chủ nghĩa.', 'Bài trừ lực lượng nội phản thân Mĩ.', 'Xây dựng làng chiến đấu chống Mĩ.'], ans: 0, exp: 'Tháng 8/1945 nhân dân Việt Nam tiến hành Tổng khởi nghĩa giành chính quyền.' }
+          { q: 'Liên Hợp Quốc là tổ chức quốc tế được thành lập vào năm nào?', opts: ['1946.', '1943.', '1925.', '1945.'], ans: 3, exp: 'Ngày 24/10/1945, Hiến chương có hiệu lực, Liên Hợp Quốc chính thức thành lập.' },
+          // Bài 2: Trật tự TG trong CTL (3 câu: 2B, 1VD)
+          { q: 'Để nhanh chóng kết thúc Chiến tranh thế giới thứ hai, ba cường quốc Liên Xô, Mĩ, Anh tại Hội nghị I-an-ta đã thống nhất nội dung nào dưới đây?', opts: ['Sử dụng bom nguyên tử tiêu diệt phát xít Nhật.', 'Liên Xô sẽ vào giải giáp quân phiệt Nhật ở Bắc Triều Tiên.', 'Hồng quân Liên Xô tấn công vào sào huyệt Béc-lin của Đức.', 'Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.'], ans: 3, exp: 'Mục tiêu hàng đầu của Hội nghị I-an-ta (2/1945) là tiêu diệt tận gốc phát xít Đức và quân phiệt Nhật.' },
+          { q: 'Vùng ảnh hưởng của Mĩ ở châu Á theo quyết định của các cường quốc tại Hội nghị I-an-ta (2-1945) là', opts: ['phía bắc vĩ tuyến 38 trên bán đảo Triều Tiên.', 'phía nam vĩ tuyến 38 trên bán đảo Triều Tiên.', 'khu vực Tây Á, Nam Á và Đông Nam Á.', 'khu vực Trung Đông và bán đảo Triều Tiên.'], ans: 1, exp: 'Tại bán đảo Triều Tiên, Liên Xô kiểm soát phía Bắc vĩ tuyến 38, Mĩ kiểm soát phía Nam vĩ tuyến 38.' },
+          { q: 'Quyết định nào của Hội nghị I-an-ta (2/1945) đã tạo điều kiện cho thực dân Pháp quay trở lại xâm lược Đông Dương sau Chiến tranh thế giới thứ hai?', opts: ['Giữ nguyên trạng Mông Cổ.', 'Đông Nam Á vẫn thuộc phạm vi ảnh hưởng của các nước phương Tây.', 'Mĩ chiếm đóng Nhật Bản và Nam Triều Tiên.', 'Thành lập tổ chức Liên Hợp Quốc để duy trì hòa bình.'], ans: 1, exp: 'Việc quy định Đông Nam Á vẫn thuộc phạm vi ảnh hưởng truyền thống của các nước phương Tây đã tạo kẽ hở cho thực dân Pháp quay lại Đông Dương.' },
+          // Bài 3: Trật tự TG sau CTL (3 câu: 2B, 1VD)
+          { q: 'Sau Chiến tranh lạnh, quốc gia nào sau đây là một trong những trung tâm quyền lực đang vươn lên khẳng định sức mạnh về kinh tế, quân sự và chính trị đối với quốc tế?', opts: ['Nam Phi.', 'Trung Quốc.', 'Thái Lan.', 'Mông Cổ.'], ans: 1, exp: 'Trung Quốc là một trong những cực quyền lực lớn đang vươn lên mạnh mẽ trong trật tự đa cực.' },
+          { q: 'Một trong những xu thế phát triển chính của thế giới sau khi Chiến tranh lạnh chấm dứt (từ năm 1991) là', opts: ['đối đầu quân sự quyết liệt giữa hai hệ thống xã hội đối lập.', 'chạy đua vũ trang hạt nhân là nhiệm vụ số một.', 'lấy phát triển kinh tế làm trung tâm.', 'trật tự thế giới đơn cực do một cường quốc chi phối tuyệt đối.'], ans: 2, exp: 'Sau Chiến tranh lạnh, các quốc gia điều chỉnh chiến lược lấy phát triển kinh tế làm trung tâm.' },
+          { q: 'Trong xu thế hòa bình, ổn định và hợp tác phát triển hiện nay, Việt Nam KHÔNG có thời cơ nào sau đây?', opts: ['Ứng dụng thành tựu khoa học – kĩ thuật vào sản xuất.', 'Hợp tác kinh tế, thu hút vốn đầu tư nước ngoài.', 'Cạnh tranh với các nước trong khu vực và trên thế giới.', 'Nâng cao trình độ và mở rộng thị trường xuất khẩu.'], ans: 2, exp: 'Cạnh tranh gay gắt với các nước trong khu vực và thế giới là THÁCH THỨC, không phải thời cơ.' },
+          // Bài 4: Sự ra đời và phát triển ASEAN (3 câu: 3B)
+          { q: 'ASEAN được thành lập (8/8/1967) trong bối cảnh nào sau đây?', opts: ['Các nước trong khu vực đã hoàn thành công nghiệp hóa.', 'Nhiều nước Đông Nam Á đã trở thành “con rồng” kinh tế.', 'Các nước có độc lập dân tộc nhưng gặp khó khăn trong phát triển.', 'Xu thế toàn cầu hóa đã phát triển mạnh mẽ trên toàn cầu.'], ans: 2, exp: 'Các nước Đông Nam Á mới giành độc lập gặp nhiều khó khăn về kinh tế – xã hội và cần hợp tác cùng phát triển.' },
+          { q: 'Một trong những quốc gia tham gia sáng lập tổ chức ASEAN (năm 1967) là', opts: ['Thái Lan.', 'Cam-pu-chia.', 'Bru-nây.', 'Mi-an-ma.'], ans: 0, exp: '5 nước sáng lập ASEAN gồm: Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Xin-ga-po và Phi-líp-pin.' },
+          { q: 'Một trong những thành tựu của tổ chức Hiệp hội các quốc gia Đông Nam Á (ASEAN) ở nửa sau thế kỉ XX là giải quyết được “vấn đề Cam-pu-chia” bằng một giải pháp về', opts: ['chính trị.', 'văn hóa.', 'kinh tế.', 'quân sự.'], ans: 0, exp: 'Vấn đề Cam-pu-chia được giải quyết bằng giải pháp chính trị (Hiệp định Pa-ri năm 1991).' },
+          // Bài 5: Cộng đồng ASEAN (4 câu: 2B, 2H)
+          { q: 'Cộng đồng Chính trị – An ninh ASEAN (APSC) được xây dựng KHÔNG có nội dung nào sau đây?', opts: ['Tạo dựng môi trường hòa bình và an ninh ở khu vực.', 'Nâng cao hợp tác chính trị – an ninh lên một nấc thang mới.', 'Tạo dựng một khu vực gắn kết, hòa bình và tự cường.', 'Tạo ra thị trường và cơ sở sản xuất chung.'], ans: 3, exp: 'Tạo ra thị trường và cơ sở sản xuất chung thuộc trụ cột Cộng đồng Kinh tế ASEAN (AEC).' },
+          { q: 'Cộng đồng ASEAN chính thức được thành lập và có hiệu lực vào thời gian nào?', opts: ['Ngày 8/8/1967.', 'Ngày 28/7/1995.', 'Ngày 31/12/2015.', 'Ngày 20/11/2007.'], ans: 2, exp: 'Ngày 31/12/2015, Cộng đồng ASEAN chính thức được thành lập trên cơ sở 3 trụ cột.' },
+          { q: 'Ý tưởng xây dựng Cộng đồng ASEAN lần đầu tiên được khởi nguồn trong văn kiện nào sau đây?', opts: ['Tầm nhìn ASEAN 2020 (năm 1997).', 'Tuyên bố Băng Cốc (năm 1967).', 'Hiệp ước Ba-li (năm 1976).', 'Tuyên bố Cua-la Lăm-pơ (năm 2015).'], ans: 0, exp: 'Văn kiện Tầm nhìn ASEAN 2020 (1997) lần đầu đề xuất ý tưởng xây dựng Cộng đồng ASEAN.' },
+          { q: 'Mục tiêu cốt lõi của trụ cột Cộng đồng Văn hóa – Xã hội ASEAN (ASCC) là', opts: ['thiết lập khối liên minh quân sự phòng thủ chung.', 'xây dựng một cộng đồng lấy con người làm trung tâm và có trách nhiệm xã hội.', 'tạo lập một đồng tiền chung duy nhất cho Đông Nam Á.', 'xóa bỏ hoàn toàn biên giới quốc gia giữa các nước thành viên.'], ans: 1, exp: 'ASCC hướng tới xây dựng cộng đồng lấy con người làm trung tâm, phát triển bền vững và bản sắc chung.' },
+          // Bài 6: Cách mạng tháng Tám 1945 (5 câu: 4B, 1H)
+          { q: 'Khởi nghĩa lần lượt ở các đô thị nào sau đây đã có tác động lớn đến các địa phương khác trên cả nước trong Cách mạng tháng Tám năm 1945?', opts: ['Đà Nẵng, Huế, Hà Nội.', 'Hà Nội, Sài Gòn, Đồng Nai Thượng.', 'Hà Nội, Sài Gòn, Hà Tiên.', 'Hà Nội, Huế, Sài Gòn.'], ans: 3, exp: 'Thắng lợi ở 3 đô thị lớn: Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8) có tác động quyết định tới cả nước.' },
+          { q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 đã đưa Đảng Cộng sản Đông Dương trở thành', opts: ['đảng của tất cả công nhân.', 'chính đảng duy nhất.', 'chính đảng vô sản.', 'đảng cầm quyền.'], ans: 3, exp: 'Từ hoạt động bí mật, bất hợp pháp, Đảng Cộng sản Đông Dương trở thành Đảng cầm quyền.' },
+          { q: 'Nội dung nào sau đây phản ánh quá trình phát triển cơ bản của Cách mạng tháng Tám năm 1945?', opts: ['Khởi nghĩa đồng loạt ở đô thị rồi lan về nông thôn.', 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.', 'Khởi nghĩa đồng loạt ở nông thôn rồi bao vây đô thị.', 'Khởi nghĩa vũ trang đồng loạt chiếm giữ các đô thị.'], ans: 1, exp: 'Cách mạng tháng Tám phát triển từ khởi nghĩa từng phần (từ 3/1945) tiến lên Tổng khởi nghĩa (8/1945).' },
+          { q: 'Lực lượng chính trị hùng hậu, đóng vai trò nòng cốt, có ý nghĩa quyết định đối với thắng lợi của Cách mạng tháng Tám năm 1945 là', opts: ['Việt Nam Giải phóng quân.', 'Việt Nam Tuyên truyền Giải phóng quân.', 'Mặt trận Liên Việt.', 'Mặt trận Việt Minh.'], ans: 3, exp: 'Mặt trận Việt Minh (thành lập 5/1941) tập hợp rộng rãi lực lượng chính trị toàn dân tộc.' },
+          { q: 'Tháng 8 năm 1945, nhân dân Việt Nam đã tiến hành hoạt động lịch sử nào sau đây?', opts: ['Tổng khởi nghĩa giành chính quyền trên cả nước.', 'Tiến hành cách mạng xã hội chủ nghĩa ở cả hai miền.', 'Chiến đấu đánh bại chiến tranh cục bộ của Mĩ.', 'Xây dựng hậu phương lớn chi viện tiền tuyến.'], ans: 0, exp: 'Tháng 8/1945, toàn dân Việt Nam vùng lên Tổng khởi nghĩa giành chính quyền, lập nước VNDCCH.' }
         ],
         p2: [
           {
-            stem: 'Câu 1: Cho bảng thông tin: 1945 (Hội nghị I-an-ta, Pốt-xđam); 1947 (Mĩ phát động Chiến tranh lạnh); 1949 (thành lập NATO); 1950 (Chiến tranh Triều Tiên, Đông Dương); 1955 (thành lập Vác-sa-va).',
+            stem: 'Câu 1 (Chủ đề 1 – Trật tự thế giới trong Chiến tranh lạnh): Cho bảng thông tin sự kiện: Năm 1945 (Hội nghị I-an-ta và Hội nghị Pốt-xđam được tổ chức); Năm 1947 (Mĩ phát động Chiến tranh lạnh chống Liên Xô); Năm 1949 (Tổ chức Hiệp ước Bắc Đại Tây Dương NATO được thành lập); Năm 1950 (Chiến tranh Triều Tiên bùng nổ, chiến tranh Đông Dương lan rộng); Năm 1955 (Tổ chức Hiệp ước Vác-sa-va được thành lập).',
             items: [
-              { text: 'Bảng thông tin trên thể hiện các sự kiện của Trật tự thế giới trước và trong Chiến tranh lạnh.', ans: true, exp: 'Đúng.' },
-              { text: 'Mối quan hệ giữa Liên Xô và Mĩ chuyển từ đồng minh sang cạnh tranh và đối đầu.', ans: true, exp: 'Đúng.' },
-              { text: 'Sự thành lập NATO và Vác-sa-va thể hiện sự xói mòn của Trật tự thế giới hai cực I-an-ta.', ans: false, exp: 'Sai. Đây là biểu hiện sự XÁC LẬP đỉnh cao của cục diện hai cực, hai phe.' },
-              { text: 'Các cuộc chiến tranh cục bộ trong thập niên 50 đã làm thay đổi thế và lực hoàn toàn theo hướng có lợi cho Mĩ.', ans: false, exp: 'Sai. Mĩ thất bại ở nhiều nơi (Đông Dương, Triều Tiên bất phân thắng bại).' }
+              { text: 'Bảng thông tin trên thể hiện các sự kiện của Trật tự thế giới trước và trong Chiến tranh lạnh.', ans: true, exp: 'Đúng. Gồm các hội nghị thiết lập trật tự (1945) và các mốc đối đầu trong Chiến tranh lạnh (1947–1955).' },
+              { text: 'Mối quan hệ giữa Liên Xô và Mĩ chuyển từ đồng minh sang cạnh tranh và đối đầu.', ans: true, exp: 'Đúng. Từ đồng minh chống phát xít (1945) chuyển sang đối đầu gay gắt trong Chiến tranh lạnh (từ 1947).' },
+              { text: 'Sự thành lập Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO) và Tổ chức Hiệp ước Vác-sa-va thể hiện sự xói mòn của Trật tự thế giới hai cực I-an-ta.', ans: false, exp: 'Sai. Đây là sự kiện đánh dấu sự XÁC LẬP hoàn toàn cục diện hai cực, hai phe đối đầu về quân sự (giai đoạn xói mòn chỉ bắt đầu từ thập niên 70).' },
+              { text: 'Các cuộc chiến tranh cục bộ trong thập niên 50 của thế kỉ XX đã làm thay đổi thế và lực theo hướng có lợi hoàn toàn cho Mĩ.', ans: false, exp: 'Sai. Chiến tranh Triều Tiên bất phân thắng bại, Pháp (có Mĩ viện trợ) thất bại ở Đông Dương (1954) nên không làm thay đổi thế và lực theo hướng có lợi cho Mĩ.' }
             ]
           },
           {
-            stem: 'Câu 2: Đọc đoạn tư liệu của Nguyễn Đình Bin về sự kiện Việt Nam trở thành thành viên đầy đủ của ASEAN (1995), thúc đẩy xu thế hòa bình, ổn định, hợp tác và nâng cao vị thế của Việt Nam tại Đông Nam Á.',
+            stem: 'Câu 2 (Chủ đề 2 – Sự ra đời & phát triển ASEAN): Đọc đoạn tư liệu: “Việc Việt Nam trở thành thành viên đầy đủ của ASEAN là một mốc lịch sử trong quan hệ quốc tế ở Đông Nam Á, đã tăng cường vai trò, vị trí của ASEAN với tư cách một tổ chức khu vực quan trọng, góp phần thúc đẩy xu thế hòa bình, ổn định, hợp tác, phát triển và thịnh vượng chung ở Đông Nam Á. Việt Nam gia nhập ASEAN đã góp phần tạo môi trường khu vực thuận lợi cho sự phát triển của Việt Nam..., nâng cao vị trí và vai trò của Việt Nam tại Đông Nam Á.” (Nguyễn Đình Bin).',
             items: [
-              { text: 'Đoạn tư liệu đề cập ý nghĩa và tác động của sự kiện Việt Nam gia nhập ASEAN năm 1995.', ans: true, exp: 'Đúng.' },
-              { text: 'Việt Nam gia nhập ASEAN là sự kiện quyết định, đưa đến thay đổi căn bản và toàn diện cho ASEAN.', ans: false, exp: 'Sai. Chỉ là mốc quan trọng tăng cường vai trò ASEAN, không phải yếu tố duy nhất thay đổi toàn diện.' },
-              { text: 'Việt Nam gia nhập ASEAN là dấu mốc quan trọng của Việt Nam trong quá trình hội nhập khu vực.', ans: true, exp: 'Đúng.' },
-              { text: 'Đoạn tư liệu cho thấy bài học Việt Nam cần liên minh quân sự chặt chẽ với các nước trong khu vực.', ans: false, exp: 'Sai. ASEAN là tổ chức hợp tác kinh tế – chính trị – văn hóa, không phải liên minh quân sự.' }
+              { text: 'Đoạn tư liệu đề cập ý nghĩa và tác động của sự kiện Việt Nam gia nhập ASEAN năm 1995.', ans: true, exp: 'Đúng. Việt Nam chính thức trở thành thành viên thứ 7 của ASEAN ngày 28/7/1995.' },
+              { text: 'Việt Nam gia nhập ASEAN là sự kiện quyết định, đưa đến thay đổi căn bản và toàn diện cho ASEAN.', ans: false, exp: 'Sai. Sự kiện này tăng cường vai trò, vị trí của ASEAN nhưng không phải nhân tố duy nhất quyết định làm thay đổi căn bản và toàn diện bản chất ASEAN.' },
+              { text: 'Việt Nam gia nhập ASEAN là dấu mốc quan trọng của Việt Nam trong quá trình hội nhập khu vực.', ans: true, exp: 'Đúng. Đây là bước ngoặt mở đầu tiến trình hội nhập khu vực và quốc tế sâu rộng của Việt Nam.' },
+              { text: 'Đoạn tư liệu cho thấy bài học Việt Nam cần liên minh quân sự chặt chẽ với các nước trong khu vực.', ans: false, exp: 'Sai. ASEAN là tổ chức hợp tác khu vực về kinh tế – chính trị – văn hóa hướng tới hòa bình, KHÔNG phải liên minh quân sự.' }
             ]
           }
         ],
         p3: [],
         p4: [
           {
-            q: 'Câu 1 (1,0đ): Phân tích điều kiện khách quan và chủ quan của Tổng khởi nghĩa tháng Tám năm 1945.',
-            maxPts: 1.0,
-            guide: `<b>• Điều kiện khách quan (0,5đ):</b> Tháng 8/1945, phát xít Nhật đầu hàng Đồng minh không điều kiện; quân Nhật ở Đông Dương rệu rã, chính phủ Trần Trọng Kim hoang mang cực độ $\\Rightarrow$ Thời cơ "ngàn năm có một" xuất hiện (trước khi quân Đồng minh vào giải giáp).<br>
-            <b>• Điều kiện chủ quan (0,5đ):</b> Đảng và Chủ tịch Hồ Chí Minh đã chuẩn bị chu đáo suốt 15 năm (lực lượng chính trị qua Mặt trận Việt Minh, lực lượng vũ trang, căn cứ địa Việt Bắc); toàn dân sẵn sàng vùng dậy giành độc lập.`
+            q: 'Câu 1 (1,5 điểm – Thông hiểu): Phân tích điều kiện khách quan và điều kiện chủ quan dẫn tới thắng lợi của Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam.',
+            maxPts: 1.5,
+            guide: `<b>1. Điều kiện khách quan thuận lợi (0,75 điểm):</b><br>
+            • Tháng 8/1945, chiến tranh thế giới thứ hai đi vào hồi kết: Hồng quân Liên Xô đánh tan đội quân Quan Đông, Mĩ ném bom nguyên tử xuống Nhật Bản $\\Rightarrow$ <b>ngày 15/8/1945, phát xít Nhật tuyên bố đầu hàng Đồng minh không điều kiện</b>.<br>
+            • Kẻ thù trực tiếp của nhân dân ta bị đánh gục; quân Nhật ở Đông Dương mất tinh thần, rệu rã; chính phủ tay sai Trần Trọng Kim hoang mang, tê liệt.<br>
+            • Quân Đồng minh chưa kịp tiến vào Đông Dương giải giáp quân Nhật $\\Rightarrow$ xuất hiện <b>thời cơ “ngàn năm có một”</b>.<br><br>
+            <b>2. Điều kiện chủ quan chín muồi (0,75 điểm):</b><br>
+            • Đảng Cộng sản Đông Dương và Chủ tịch Hồ Chí Minh đã chuẩn bị chu đáo suốt 15 năm (1930–1945) với đường lối giải phóng dân tộc đúng đắn (đỉnh cao là Hội nghị TW 8 tháng 5/1941 và Chỉ thị 12/3/1945).<br>
+            • Lực lượng chính trị hùng hậu (Mặt trận Việt Minh), lực lượng vũ trang (Việt Nam Giải phóng quân) và căn cứ địa (Khu giải phóng Việt Bắc) đã sẵn sàng.<br>
+            • Tầng lớp trung gian đã ngả hẳn về phía cách mạng; toàn thể nhân dân sẵn sàng vùng dậy tổng khởi nghĩa.`
           },
           {
-            q: 'Câu 2 (1,0đ): Phân tích nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.',
-            maxPts: 1.0,
-            guide: `<b>• Nguyên nhân thắng lợi (0,5đ):</b> Truyền thống yêu nước của dân tộc; sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh; quá trình chuẩn bị chu đáo và chớp đúng thời cơ; hoàn cảnh quốc tế thuận lợi (Đồng minh đánh bại phát xít).<br>
-            <b>• Ý nghĩa lịch sử (0,5đ):</b> Mở ra bước ngoặt lớn, lập nên nước Việt Nam Dân chủ Cộng hòa; xóa bỏ chế độ thực dân – phong kiến, đưa nhân dân lên làm chủ; đưa Đảng trở thành Đảng cầm quyền; cổ vũ phong trào giải phóng dân tộc trên thế giới.`
-          },
-          {
-            q: 'Câu 3 (1,0đ): Nêu các bài học kinh nghiệm của Tổng khởi nghĩa tháng Tám 1945 và phân tích bài học vận dụng trong giai đoạn hiện nay.',
-            maxPts: 1.0,
-            guide: `<b>• Các bài học kinh nghiệm (0,5đ):</b> (1) Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội; (2) Phát huy sức mạnh đại đoàn kết toàn dân tộc; (3) Nắm bắt, tận dụng thời cơ và đẩy lùi nguy cơ; (4) Kết hợp sức mạnh dân tộc với sức mạnh thời đại.<br>
-            <b>• Vận dụng hiện nay (0,5đ):</b> Phát huy khối đại đoàn kết toàn dân để xây dựng và bảo vệ Tổ quốc; chủ động nắm bắt thời cơ từ hội nhập quốc tế và chuyển đổi số để phát triển kinh tế – xã hội bền vững.`
+            q: 'Câu 2 (1,5 điểm – Vận dụng): Phân tích nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.',
+            maxPts: 1.5,
+            guide: `<b>1. Nguyên nhân thắng lợi (0,75 điểm):</b><br>
+            • <i>Nguyên nhân chủ quan (quyết định):</i><br>
+              – <b>Sự lãnh đạo đúng đắn, sáng suốt, tài tình của Đảng Cộng sản Đông Dương đứng đầu là Chủ tịch Hồ Chí Minh</b> (yếu tố quyết định hàng đầu).<br>
+              – Truyền thống yêu nước nồng nàn, tinh thần đoàn kết đấu tranh kiên cường bất khuất của dân tộc Việt Nam.<br>
+              – Quá trình chuẩn bị lâu dài, chu đáo suốt 15 năm và nghệ thuật chớp đúng thời cơ, chỉ đạo linh hoạt.<br>
+            • <i>Nguyên nhân khách quan:</i> Chiến thắng của Hồng quân Liên Xô và phe Đồng minh đối với chủ nghĩa phát xít Đức – Nhật.<br><br>
+            <b>2. Ý nghĩa lịch sử (0,75 điểm):</b><br>
+            • <i>Đối với Việt Nam:</i> Lật đổ ách thống trị của thực dân Pháp (gần 1 thế kỉ), phát xít Nhật và chế độ phong kiến hàng nghìn năm; lập nên nước <b>Việt Nam Dân chủ Cộng hòa</b>; mở ra kỉ nguyên mới (độc lập, tự do, nhân dân làm chủ); đưa Đảng trở thành <b>Đảng cầm quyền</b>.<br>
+            • <i>Đối với thế giới:</i> Góp phần vào chiến thắng chống phát xít; chọc thủng khâu yếu nhất trong hệ thống thuộc địa; cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên toàn thế giới.`
           }
         ]
       },
 
-      /* ---------------- ĐỀ 02: ĐỀ ÔN TẬP CUỐI HK1 2026–2027 (ĐỀ 03 MỚI GỬI) ---------------- */
+      /* ======================================================================
+         ĐỀ 02: CHUẨN MA TRẬN – NÂNG CAO TƯ LIỆU & VẬN DỤNG (20 TNKQ + 2 Đ/S + 2 TL)
+         ====================================================================== */
       {
-        title: 'Đề 02: Đề ôn tập Cuối HK1 2026–2027 (24 TNKQ + 4 Đ/S – Trắc nghiệm 100%)',
-        shortLabel: 'Đề 02 (24 TNKQ + 4 Đ/S)',
+        title: 'Đề 02: Chuẩn Ma trận HK1 – Luyện tư liệu & Vận dụng (20 TNKQ + 2 Đ/S + 2 TL)',
+        shortLabel: 'Đề 02 (Tư liệu & VD)',
         p1Unit: 0.25,
         p1: [
-          { q: 'Thắng lợi nào là thắng lợi mở đầu trên mặt trận quân sự của quân dân ta trong cuộc chiến đấu chống chiến lược “Chiến tranh đặc biệt” (1961 – 1965) của Mĩ?', opts: ['Mỏ Cày (Bến Tre).', 'Vạn Tường (Quảng Ngãi).', 'Ấp Bắc (Mĩ Tho).', 'Bình Giã (Bà Rịa).'], ans: 2, exp: 'Ngày 2/1/1963, chiến thắng Ấp Bắc (Mĩ Tho) chứng tỏ quân dân miền Nam có khả năng đánh bại chiến lược “Chiến tranh đặc biệt”.' },
-          { q: 'Chiến dịch nào có ý nghĩa quyết định thắng lợi của cuộc Tổng tiến công và nổi dậy Xuân 1975?', opts: ['Chiến dịch Hồ Chí Minh.', 'Chiến dịch Đường 14 – Phước Long.', 'Chiến dịch Tây Nguyên.', 'Chiến dịch Huế – Đà Nẵng.'], ans: 0, exp: 'Chiến dịch Hồ Chí Minh kết thúc ngày 30/4/1975, giải phóng Sài Gòn, làm sụp đổ hoàn toàn chính quyền Sài Gòn.' },
-          { q: 'Trong cuộc kháng chiến chống Mĩ (1954 – 1975), cuộc chiến đấu nào của quân dân miền Nam đã buộc Mĩ phải “phi Mĩ hóa” chiến tranh xâm lược?', opts: ['Phong trào “Đồng khởi” năm 1959 – 1960.', 'Cuộc Tiến công chiến lược năm 1972.', 'Cuộc Tổng tiến công và nổi dậy xuân Mậu Thân năm 1968.', 'Trận “Điện Biên Phủ trên không” năm 1972.'], ans: 2, exp: 'Tổng tiến công Xuân Mậu Thân 1968 làm lung lay ý chí xâm lược, buộc Mĩ tuyên bố “phi Mĩ hóa” chiến tranh và đàm phán ở Pa-ri.' },
-          { q: 'Những câu hát của nhạc sĩ Phạm Tuyên: “Tiếng súng đã vang trên bầu trời biên giới / Gọi toàn dân ta vào cuộc chiến đấu mới” gợi đến cuộc chiến tranh nào?', opts: ['Cuộc chiến tranh bảo vệ biên giới Tây Nam.', 'Cuộc chiến tranh bảo vệ biên giới phía Bắc.', 'Cuộc kháng chiến chống Mĩ, cứu nước.', 'Cuộc đấu tranh bảo vệ chủ quyền trên Biển Đông.'], ans: 1, exp: 'Ca khúc “Chiến đấu vì độc lập tự do” ra đời gắn liền với cuộc chiến đấu bảo vệ biên giới phía Bắc năm 1979.' },
-          { q: 'Nội dung nào phản ánh đúng tính chất dân chủ của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) ở Việt Nam?', opts: ['Chấm dứt sự bóc lột của giai cấp địa chủ ở vùng căn cứ du kích.', 'Xóa bỏ toàn bộ sự bóc lột giai cấp trong quá trình kháng chiến.', 'Chống đế quốc kết hợp với từng bước đem lại quyền lợi cho nông dân.', 'Hoàn thành mục tiêu “người cày có ruộng” ngay trong kháng chiến.'], ans: 2, exp: 'Kháng chiến chống Pháp vừa chống đế quốc giành độc lập, vừa từng bước giảm tô, giảm tức, cải cách ruộng đất đem lại quyền lợi cho nông dân.' },
-          { q: 'Một trong những nguyên nhân chủ quan dẫn tới thắng lợi của Cách mạng tháng Tám (1945) là', opts: ['tinh thần đoàn kết của nhân dân ba nước Đông Dương.', 'những thắng lợi của phe Đồng minh chống phát xít.', 'sự giúp đỡ của Liên Xô, Trung Quốc và bạn bè quốc tế.', 'truyền thống yêu nước, tinh thần đoàn kết của nhân dân.'], ans: 3, exp: 'Truyền thống yêu nước và tinh thần đoàn kết của nhân dân là nhân tố nội lực (chủ quan).' },
-          { q: 'Điểm tương đồng về nguyên nhân thắng lợi của Cách mạng tháng Tám với cuộc kháng chiến chống Pháp (1945 – 1954) là', opts: ['có chính quyền dân chủ nhân dân.', 'truyền thống yêu nước, ý chí của nhân dân.', 'có sự giúp đỡ của các nước XHCN ngay từ đầu.', 'quá trình chuẩn bị lực lượng trong 15 năm (1930 – 1945).'], ans: 1, exp: 'Cả hai thắng lợi đều bắt nguồn từ truyền thống yêu nước, ý chí bất khuất và sức mạnh đoàn kết của nhân dân.' },
-          { q: 'Đâu KHÔNG phải là ý nghĩa của cuộc kháng chiến chống thực dân Pháp (1945 – 1954)?', opts: ['Miền Bắc được giải phóng, chuyển sang CM XHCN, tạo cơ sở giải phóng miền Nam.', 'Chấm dứt sự tồn tại của chế độ phong kiến một ngàn năm.', 'Góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa đế quốc sau CTTG II.', 'Chấm dứt cuộc chiến tranh xâm lược và ách thống trị của thực dân Pháp gần 1 thế kỉ.'], ans: 1, exp: 'Chế độ quân chủ phong kiến Việt Nam chấm dứt trong Cách mạng tháng Tám năm 1945 (vua Bảo Đại thoái vị).' },
-          { q: 'Vì sao tháng 8 năm 1945, Đảng Cộng sản Đông Dương quyết định phát động quần chúng đứng lên Tổng khởi nghĩa giành chính quyền?', opts: ['Nhiều lực lượng đối lập thể hiện thái độ trung lập.', 'Cao trào kháng Nhật đã hoàn thành nhiệm vụ.', 'Chính quyền thân Nhật đã đầu hàng vô điều kiện.', 'Những điều kiện để đảm bảo thắng lợi đã hội tụ.'], ans: 3, exp: 'Tháng 8/1945 hội tụ đầy đủ cả điều kiện khách quan (Nhật đầu hàng) và chủ quan (lực lượng đã chuẩn bị chu đáo).' },
-          { q: 'Tính chất hai cuộc chiến tranh biên giới Tây Nam và biên giới phía Bắc của nhân dân Việt Nam là', opts: ['để xác lập địa vị số một châu Á.', 'chiến tranh thống nhất đất nước.', 'xung đột, tranh chấp biên giới.', 'cuộc chiến tranh bảo vệ Tổ quốc.'], ans: 3, exp: 'Cả hai đều là cuộc chiến tranh chính nghĩa bảo vệ độc lập, chủ quyền và toàn vẹn lãnh thổ Tổ quốc.' },
-          { q: 'Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) có tác động như thế nào đến chủ nghĩa thực dân trên thế giới?', opts: ['Mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu cũ trên thế giới.', 'Đánh dấu bước chuyển từ thực dân kiểu cũ sang kiểu mới.', 'Đánh dấu sự sụp đổ hoàn toàn của chủ nghĩa thực dân kiểu cũ.', 'Mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu mới.'], ans: 0, exp: 'Chiến thắng Điện Biên Phủ 1954 mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu cũ, cổ vũ mạnh mẽ phong trào giải phóng dân tộc.' },
-          { q: 'Cuộc đấu tranh bảo vệ Tổ quốc Việt Nam từ sau tháng 4/1975 đến nay có điểm khác biệt nổi bật nào so với giai đoạn 1945 – 1975?', opts: ['Được sự ủng hộ mạnh mẽ từ toàn bộ khối XHCN.', 'Đối mặt với sự chia rẽ nội bộ và mất độc lập.', 'Được tiến hành trong điều kiện đất nước đã thống nhất về mặt lãnh thổ.', 'Chủ yếu dựa vào chiến tranh chính quy toàn dân.'], ans: 2, exp: 'Sau 30/4/1975 đất nước đã thống nhất về lãnh thổ, vừa xây dựng CNXH vừa bảo vệ Tổ quốc.' },
-          { q: 'Để bảo vệ chủ quyền quốc gia ở Biển Đông, Việt Nam đã có hoạt động nào sau đây?', opts: ['Tiến hành cơ khí hóa trên các đảo phía Tây.', 'Thành lập ngư trường trên tất cả quần đảo.', 'Là thành viên thường trực Hội đồng Bảo an LHQ.', 'Phê chuẩn Công ước của Liên Hợp Quốc về Luật Biển năm 1982.'], ans: 3, exp: 'Việt Nam phê chuẩn UNCLOS 1982 vào năm 1994, tạo cơ sở pháp lí quốc tế bảo vệ chủ quyền biển đảo.' },
-          { q: 'Cách mạng tháng Tám 1945 được đánh giá là cuộc cách mạng giải phóng dân tộc, đồng thời mang tính dân chủ vì lí do nào sau đây?', opts: ['Đã xóa bỏ hoàn toàn mọi tàn tích của chế độ cũ.', 'Hoàn thành mục tiêu ruộng đất cho dân cày.', 'Lật đổ chế độ quân chủ, thành lập nhà nước dân chủ nhân dân và góp phần vào thắng lợi chống phát xít.', 'Thực hiện thành công khẩu hiệu “Người cày có ruộng” trên cả nước.'], ans: 2, exp: 'CM tháng Tám lật đổ chế độ quân chủ, lập nhà nước dân chủ nhân dân và góp phần vào thắng lợi của phe Đồng minh chống phát xít.' },
-          { q: 'So với chiến dịch Điện Biên Phủ 1954, chiến dịch Hồ Chí Minh 1975 có điểm khác biệt về kết quả và ý nghĩa là:', opts: ['Làm xoay chuyển cục diện chiến tranh.', 'Là dấu mốc kết thúc cuộc chiến tranh giải phóng dân tộc, bảo vệ Tổ quốc, chấm dứt ách thống trị thực dân đế quốc.', 'Giải phóng hoàn toàn miền Bắc tạo tiền đề cho cả nước.', 'Đập tan hoàn toàn kế hoạch quân sự của địch.'], ans: 1, exp: 'Chiến dịch Hồ Chí Minh kết thúc trọn vẹn 30 năm chiến tranh giải phóng dân tộc, thống nhất đất nước.' },
-          { q: 'Trong năm đầu sau Cách mạng tháng Tám 1945, nước Việt Nam Dân chủ Cộng hòa đứng trước khó khăn nào?', opts: ['Khối đoàn kết dân tộc bị chia rẽ sâu sắc.', 'Tất cả đảng phái trong nước câu kết với quân Tưởng.', 'Quân Pháp trở lại Đông Dương theo Hội nghị Pốt-xđam.', 'Nạn đói, nạn dốt, khó khăn về tài chính, giặc ngoại xâm và nội phản.'], ans: 3, exp: 'Tình thế “ngàn cân treo sợi tóc”: giặc đói, giặc dốt, tài chính kiệt quệ, giặc ngoại xâm và nội phản.' },
-          { q: 'Âm mưu “đánh nhanh, thắng nhanh” của Pháp bị thất bại hoàn toàn bởi chiến thắng nào của ta?', opts: ['Chiến dịch Việt Bắc thu – đông 1947.', 'Cuộc Tiến công chiến lược đông – xuân 1953 – 1954.', 'Chiến dịch Điện Biên Phủ 1954.', 'Chiến dịch Biên giới thu – đông 1950.'], ans: 0, exp: 'Chiến thắng Việt Bắc thu – đông 1947 làm phá sản hoàn toàn kế hoạch “đánh nhanh thắng nhanh” của Pháp.' },
-          { q: 'Nội dung nào sau đây là bối cảnh trong nước của các cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4/1975 ở Việt Nam?', opts: ['Đất nước bị chia cắt thành hai miền Nam – Bắc.', 'Xu thế hòa hoãn Đông – Tây tiếp tục diễn ra.', 'Đất nước thống nhất, đi lên chủ nghĩa xã hội.', 'Trật tự thế giới đa cực đang hình thành.'], ans: 2, exp: 'Bối cảnh trong nước sau 4/1975 là đất nước đã thống nhất và cả nước đi lên CNXH.' },
-          { q: 'Những câu thơ: “Đò xuôi Thạch Hãn xin chèo nhẹ / Đáy sông còn đó bạn tôi nằm...” đề cập đến trận chiến lịch sử nào mùa hè 1972?', opts: ['Trận đường 9 – Nam Lào.', 'Tổng tiến công Xuân Mậu Thân.', 'Trận Khe Sanh.', 'Trận thành cổ Quảng Trị.'], ans: 3, exp: 'Sông Thạch Hãn gắn liền với 81 ngày đêm bảo vệ Thành cổ Quảng Trị mùa hè năm 1972.' },
-          { q: 'Trong thời kì 1954 – 1960, thắng lợi nào chứng tỏ sự đúng đắn của Đảng khi xác định con đường duy nhất của cách mạng miền Nam là bạo lực cách mạng?', opts: ['Hoàn thành cải cách ruộng đất (1954 – 1957).', 'Kí Hiệp định Giơ-ne-vơ (1954).', 'Đại hội Đảng toàn quốc lần thứ III (1960).', 'Phong trào Đồng khởi (1959 – 1960).'], ans: 3, exp: 'Phong trào Đồng khởi (1959–1960) thực hiện Nghị quyết 15, đưa cách mạng miền Nam chuyển sang thế tiến công.' },
-          { q: 'Bài học kinh nghiệm từ chiến tranh giải phóng dân tộc (1945 – 1975) được vận dụng thành công trong công cuộc Đổi mới từ 1986 là', opts: ['không ngừng phát huy tinh thần yêu nước của các tầng lớp nhân dân.', 'phát triển chiến tranh nhân dân lấy lực lượng chính trị làm nòng cốt.', 'củng cố khối đoàn kết trên cơ sở liên minh tư sản – địa chủ.', 'dựa vào sức mạnh thời đại là chủ yếu kết hợp sức mạnh dân tộc.'], ans: 0, exp: 'Phát huy tinh thần yêu nước, đại đoàn kết toàn dân và nội lực là bài học xuyên suốt.' },
-          { q: 'Thời cơ của Tổng khởi nghĩa tháng Tám được xác định trong khoảng thời gian từ khi', opts: ['Nhật đảo chính Pháp đến trước khi quân Đồng minh vào Đông Dương.', 'Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào Đông Dương.', 'Nhật đảo chính Pháp đến sau khi quân Đồng minh vào Đông Dương.', 'Mĩ tuyên chiến với Nhật đến trước khi quân Đồng minh vào Đông Dương.'], ans: 1, exp: 'Từ khi Nhật đầu hàng Đồng minh (8/1945) đến trước khi quân Đồng minh vào Đông Dương.' },
-          { q: 'Một trong những nét độc đáo về nghệ thuật giành chính quyền trong Tổng khởi nghĩa tháng Tám 1945 là', opts: ['đồng loạt tổng công kích trên toàn quốc.', 'kết hợp lực lượng chính trị với lực lượng vũ trang ba thứ quân.', 'chớp đúng thời cơ, kết hợp lực lượng chính trị với lực lượng vũ trang để giành chính quyền nhanh chóng, ít đổ máu.', 'tiến hành Tổng khởi nghĩa ngay khi Nhật đảo chính Pháp.'], ans: 2, exp: 'Chớp đúng thời cơ, kết hợp chính trị (quyết định) và vũ trang (hỗ trợ) giành chính quyền nhanh, ít đổ máu.' },
-          { q: 'Những địa phương giành được chính quyền ở tỉnh lị sớm nhất cả nước trong Tổng khởi nghĩa tháng Tám 1945 là', opts: ['Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.', 'Thái Nguyên, Bắc Giang, Hải Dương, Hà Nội.', 'Hà Nội, Huế, Sài Gòn, Quảng Nam, Đà Nẵng.', 'Cao Bằng, Hà Giang, Bắc Giang, Hải Dương.'], ans: 0, exp: 'Ngày 18/8/1945: Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam giành chính quyền ở tỉnh lị sớm nhất.' }
+          // Bài 1: LHQ (2 câu)
+          { q: 'Cơ quan nào của Liên Hợp Quốc giữ vai trò trọng yếu nhất trong việc duy trì hòa bình và an ninh quốc tế?', opts: ['Đại hội đồng.', 'Hội đồng Bảo an.', 'Tòa án Quốc tế.', 'Ban Thư kí.'], ans: 1, exp: 'Hội đồng Bảo an (với 5 nước Ủy viên thường trực) giữ trách nhiệm chính về hòa bình và an ninh quốc tế.' },
+          { q: 'Việc Liên Hợp Quốc đề ra các Mục tiêu phát triển bền vững (SDGs) đến năm 2030 thể hiện rõ vai trò nào sau đây?', opts: ['Duy trì hòa bình, giải trừ quân bị.', 'Thúc đẩy phát triển kinh tế – xã hội toàn cầu.', 'Phân chia lại phạm vi ảnh hưởng giữa các cường quốc.', 'Xây dựng khối liên minh quân sự toàn cầu.'], ans: 1, exp: 'SDGs nhằm xóa đói giảm nghèo, thúc đẩy phát triển kinh tế – xã hội bền vững trên toàn thế giới.' },
+          // Bài 2: Trật tự TG trong CTL (3 câu)
+          { q: 'Sự kiện nào năm 1947 được xem là mốc khởi đầu chính thức cuộc Chiến tranh lạnh do Mĩ phát động chống Liên Xô?', opts: ['Thông điệp của Tổng thống Tru-man tại Quốc hội Mĩ.', 'Thành lập Tổ chức Hiệp ước Vác-sa-va.', 'Thành lập Hội đồng Tương trợ Kinh tế (SEV).', 'Hội nghị I-an-ta tại Liên Xô.'], ans: 0, exp: 'Tháng 3/1947, Thông điệp của Tổng thống Tru-man chính thức phát động Chiến tranh lạnh.' },
+          { q: 'Sự kiện nào sau đây đánh dấu sự sụp đổ hoàn toàn của Trật tự thế giới hai cực I-an-ta?', opts: ['Cuộc gặp gỡ không chính thức tại đảo Man-ta (12/1989).', 'Định ước Hen-xin-ki được kí kết (1975).', 'Sự tan rã của Liên Xô (năm 1991).', 'Bức tường Béc-lin được xây dựng (1961).'], ans: 2, exp: 'Sự tan rã của Liên Xô năm 1991 khiến một cực không còn tồn tại, đánh dấu Trật tự hai cực I-an-ta hoàn toàn sụp đổ.' },
+          { q: 'Điểm khác biệt cơ bản của Chiến tranh lạnh (1947 – 1989) so với hai cuộc Chiến tranh thế giới trước đó là', opts: ['không diễn ra bất kì cuộc xung đột quân sự nào trên thế giới.', 'không xảy ra xung đột quân sự trực tiếp giữa hai siêu cường Liên Xô và Mĩ.', 'chỉ diễn ra trên lĩnh vực kinh tế và thương mại.', 'có sự tham gia của tất cả các quốc gia trên toàn cầu.'], ans: 1, exp: 'Liên Xô và Mĩ không đụng độ quân sự trực tiếp mà đối đầu gián tiếp qua chạy đua vũ trang và chiến tranh cục bộ.' },
+          // Bài 3: Trật tự TG sau CTL (3 câu)
+          { q: 'Khái niệm “đa cực” trong quan hệ quốc tế sau Chiến tranh lạnh dùng để chỉ', opts: ['một trật tự chỉ có duy nhất Mĩ lãnh đạo thế giới.', 'một trật tự có sự tham gia, cân bằng quyền lực giữa nhiều quốc gia, trung tâm lớn.', 'sự đối đầu gay gắt giữa hai khối quân sự NATO và Vác-sa-va.', 'sự tách biệt hoàn toàn về kinh tế giữa các châu lục.'], ans: 1, exp: 'Trật tự đa cực là trạng thái nhiều trung tâm quyền lực (Mĩ, Trung Quốc, EU, Nga, Nhật Bản, Ấn Độ...) cùng tồn tại và chi phối.' },
+          { q: 'Lĩnh vực nào trở thành trọng tâm trong chiến lược phát triển của hầu hết các quốc gia sau Chiến tranh lạnh?', opts: ['Quân sự.', 'Kinh tế.', 'Thể thao.', 'Tôn giáo.'], ans: 1, exp: 'Các quốc gia đều điều chỉnh chiến lược lấy phát triển kinh tế làm trung tâm.' },
+          { q: 'Trước xu thế toàn cầu hóa sau Chiến tranh lạnh, bài học lớn nhất đối với các nước đang phát triển như Việt Nam là', opts: ['đóng cửa nền kinh tế để tránh cạnh tranh.', 'chủ động hội nhập quốc tế gắn với giữ vững độc lập, tự chủ và bản sắc văn hóa.', 'chỉ hợp tác với một cường quốc duy nhất.', 'tập trung toàn bộ ngân sách cho quốc phòng.'], ans: 1, exp: 'Việt Nam cần chủ động hội nhập để tận dụng thời cơ, đồng thời giữ vững độc lập tự chủ và bản sắc dân tộc.' },
+          // Bài 4: ASEAN ra đời và phát triển (3 câu)
+          { q: 'Văn kiện nào năm 1976 đã xác định những nguyên tắc cơ bản trong quan hệ giữa các nước thành viên, đánh dấu sự khởi sắc của ASEAN?', opts: ['Tuyên bố Băng Cốc.', 'Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (Hiệp ước Ba-li).', 'Hiến chương ASEAN.', 'Tuyên bố Hòa hợp ASEAN II.'], ans: 1, exp: 'Hiệp ước Ba-li (2/1976) đánh dấu bước ngoặt khởi sắc của tổ chức ASEAN.' },
+          { q: 'Quốc gia nào gia nhập ASEAN năm 1999, hoàn thành quá trình mở rộng thành ASEAN-10?', opts: ['Việt Nam.', 'Lào.', 'Mi-an-ma.', 'Cam-pu-chia.'], ans: 3, exp: 'Ngày 30/4/1999, Cam-pu-chia gia nhập ASEAN, hoàn thiện ý tưởng ASEAN-10.' },
+          { q: 'Văn kiện nào được thông qua năm 2007 nhằm tạo cơ sở pháp lí và khung thể chế vững chắc cho tổ chức ASEAN?', opts: ['Hiến chương ASEAN.', 'Tuyên bố Băng Cốc.', 'Tầm nhìn ASEAN 2020.', 'Hiệp ước Ba-li.'], ans: 0, exp: 'Hiến chương ASEAN (thông qua tháng 11/2007) trao tư cách pháp nhân cho ASEAN.' },
+          // Bài 5: Cộng đồng ASEAN (4 câu)
+          { q: 'Ba trụ cột chính của Cộng đồng ASEAN bao gồm:', opts: ['Chính trị – An ninh, Kinh tế, Văn hóa – Xã hội.', 'Quân sự, Kinh tế, Ngoại giao.', 'Chính trị, Quân sự, Khoa học – Kĩ thuật.', 'Kinh tế, Giáo dục, Môi trường.'], ans: 0, exp: 'Ba trụ cột là APSC (Chính trị – An ninh), AEC (Kinh tế) và ASCC (Văn hóa – Xã hội).' },
+          { q: 'Nội dung “tạo ra một thị trường và cơ sở sản xuất chung, có sự lưu chuyển tự do của hàng hóa, dịch vụ, đầu tư” thuộc trụ cột nào của Cộng đồng ASEAN?', opts: ['Cộng đồng Chính trị – An ninh (APSC).', 'Cộng đồng Kinh tế (AEC).', 'Cộng đồng Văn hóa – Xã hội (ASCC).', 'Diễn đàn Khu vực ASEAN (ARF).'], ans: 1, exp: 'Đây là mục tiêu trọng tâm của Cộng đồng Kinh tế ASEAN (AEC).' },
+          { q: 'Một trong những thách thức nội khối lớn nhất hiện nay của Cộng đồng ASEAN là', opts: ['sự chênh lệch về trình độ phát triển kinh tế giữa các nước thành viên.', 'sự cạnh tranh chiến lược giữa các cường quốc ngoài khu vực.', 'tác động của biến đổi khí hậu toàn cầu.', 'tình trạng thiếu tài nguyên thiên nhiên.'], ans: 0, exp: 'Chênh lệch trình độ phát triển kinh tế và đa dạng thể chế chính trị là thách thức nội khối lớn.' },
+          { q: 'Việc Cộng đồng ASEAN giữ vững nguyên tắc đồng thuận và không can thiệp công việc nội bộ có ý nghĩa nào sau đây?', opts: ['Giúp ASEAN trở thành một nhà nước liên bang duy nhất.', 'Duy trì sự đoàn kết, thống nhất trong đa dạng của khu vực.', 'Buộc các nước thành viên từ bỏ chủ quyền quốc gia.', 'Loại bỏ hoàn toàn sự khác biệt về tôn giáo, văn hóa.'], ans: 1, exp: 'Nguyên tắc đồng thuận giúp duy trì sự đoàn kết và thống nhất trong một khu vực rất đa dạng.' },
+          // Bài 6: Cách mạng tháng Tám 1945 (5 câu)
+          { q: 'Hội nghị nào của Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương (5/1941) đã quyết định thành lập Mặt trận Việt Minh?', opts: ['Hội nghị lần thứ 6 (11/1939).', 'Hội nghị lần thứ 7 (11/1940).', 'Hội nghị lần thứ 8 (5/1941).', 'Hội nghị toàn quốc tại Tân Trào (8/1945).'], ans: 2, exp: 'Hội nghị TW 8 (5/1941) do Nguyễn Ái Quốc chủ trì quyết định thành lập Mặt trận Việt Minh.' },
+          { q: 'Đêm ngày 9/3/1945, sự kiện nào đã tạo ra cuộc khủng hoảng chính trị sâu sắc ở Đông Dương, mở đầu cao trào kháng Nhật cứu nước?', opts: ['Nhật đầu hàng Đồng minh không điều kiện.', 'Nhật đảo chính lật đổ thực dân Pháp trên toàn Đông Dương.', 'Hội nghị toàn quốc của Đảng họp tại Tân Trào.', 'Đội Việt Nam Tuyên truyền Giải phóng quân thành lập.'], ans: 1, exp: 'Đêm 9/3/1945 Nhật đảo chính Pháp $\\to$ ngày 12/3/1945 Đảng ra Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”.' },
+          { q: 'Bốn tỉnh giành được chính quyền ở tỉnh lị sớm nhất trong Tổng khởi nghĩa tháng Tám năm 1945 (ngày 18/8/1945) là', opts: ['Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.', 'Hà Nội, Huế, Sài Gòn, Đà Nẵng.', 'Cao Bằng, Bắc Kạn, Lạng Sơn, Thái Nguyên.', 'Bắc Ninh, Hải Phòng, Nghệ An, Quảng Ngãi.'], ans: 0, exp: 'Ngày 18/8/1945: Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam giành chính quyền ở tỉnh lị sớm nhất.' },
+          { q: 'Sự kiện nào ngày 30/8/1945 đánh dấu chế độ quân chủ phong kiến tồn tại hàng nghìn năm ở Việt Nam hoàn toàn sụp đổ?', opts: ['Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.', 'Vua Bảo Đại tuyên bố thoái vị tại Huế.', 'Khởi nghĩa giành chính quyền thắng lợi ở Hà Nội.', 'Ủy ban Khởi nghĩa ban bố Quân lệnh số 1.'], ans: 1, exp: 'Ngày 30/8/1945, vua Bảo Đại thoái vị, chấm dứt hoàn toàn chế độ quân chủ ở Việt Nam.' },
+          { q: 'Vì sao thời cơ Tổng khởi nghĩa tháng Tám năm 1945 được gọi là thời cơ “ngàn năm có một”?', opts: ['Vì kéo dài suốt nhiều năm liền không bị gián đoạn.', 'Vì xuất hiện trong khoảng ngắn từ khi Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào Đông Dương.', 'Vì thực dân Pháp và phát xít Nhật cùng nhau rút khỏi Việt Nam từ đầu năm 1945.', 'Vì lực lượng Đồng minh trực tiếp giúp Việt Nam đánh đuổi phát xít Nhật.'], ans: 1, exp: 'Thời cơ chỉ tồn tại ngắn ngủi giữa hai mốc: sau khi Nhật đầu hàng (15/8) và trước khi quân Đồng minh kéo vào Đông Dương.' }
         ],
         p2: [
           {
-            stem: 'Câu 1: Đọc tư liệu về ý nghĩa quốc tế của Chiến tranh cách mạng Việt Nam 1945–1975: cổ vũ hàng trăm triệu người châu Á, châu Phi, Mĩ La-tinh đấu tranh chống chủ nghĩa thực dân cũ và mới, làm suy yếu chủ nghĩa đế quốc, làm phá sản một bước quan trọng chiến lược toàn cầu phản cách mạng của chúng.',
+            stem: 'Câu 1 (Chủ đề 1 – Xu thế hòa hoãn và sụp đổ Trật tự hai cực I-an-ta): Đọc đoạn tư liệu: “Bước sang đầu thập niên 70 của thế kỉ XX, sau hàng chục năm chạy đua vũ trang tốn kém và bị tổn thất nặng nề trong chiến tranh Việt Nam, Mĩ bắt đầu điều chỉnh chiến lược, thúc đẩy hòa hoãn với Liên Xô và Trung Quốc. Tháng 12/1989, tại đảo Man-ta (Địa Trung Hải), lãnh đạo Liên Xô và Mĩ chính thức tuyên bố chấm dứt Chiến tranh lạnh. Đến cuối năm 1991, Liên Xô tan rã, khép lại gần nửa thế kỉ tồn tại của Trật tự hai cực I-an-ta.”',
             items: [
-              { text: 'Nhân dân Việt Nam đã đánh bại toàn bộ chiến lược toàn cầu của Pháp và Mĩ, làm suy yếu chủ nghĩa đế quốc.', ans: false, exp: 'Sai. Tư liệu chỉ nêu làm phá sản “một bước quan trọng” chiến lược toàn cầu, không phải đánh bại toàn bộ chiến lược của cả Pháp và Mĩ.' },
-              { text: 'Cuộc chiến tranh cách mạng của nhân dân Việt Nam trong thế kỉ XX mang tầm vóc quốc tế.', ans: true, exp: 'Đúng. Cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi và Mĩ La-tinh.' },
-              { text: 'Cuộc kháng chiến của nhân dân Việt Nam đã đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỉ XX.', ans: true, exp: 'Đúng.' },
-              { text: 'Thắng lợi của cuộc kháng chiến chống Mĩ ở Việt Nam đã đánh bại cả chủ nghĩa thực dân cũ và mới.', ans: false, exp: 'Sai. Chống Pháp đánh bại thực dân cũ; chống Mĩ đánh bại thực dân kiểu mới — không thể gộp cả hai cho riêng chống Mĩ.' }
+              { text: 'Xu thế hòa hoãn Đông – Tây bắt đầu xuất hiện từ đầu những năm 70 của thế kỉ XX.', ans: true, exp: 'Đúng, nêu trực tiếp trong tư liệu.' },
+              { text: 'Cuộc gặp gỡ tại đảo Man-ta (12/1989) đã chính thức chấm dứt cuộc Chiến tranh lạnh giữa Liên Xô và Mĩ.', ans: true, exp: 'Đúng.' },
+              { text: 'Trật tự hai cực I-an-ta sụp đổ hoàn toàn ngay sau cuộc gặp gỡ tại đảo Man-ta năm 1989.', ans: false, exp: 'Sai. Cuộc gặp Man-ta (1989) chấm dứt Chiến tranh lạnh; Trật tự hai cực chỉ sụp đổ hoàn toàn khi Liên Xô tan rã năm 1991.' },
+              { text: 'Sự suy giảm thế mạnh do chạy đua vũ trang kéo dài là một trong những nguyên nhân quan trọng dẫn đến việc chấm dứt Chiến tranh lạnh.', ans: true, exp: 'Đúng. Chạy đua vũ trang làm suy kiệt nguồn lực của cả hai siêu cường.' }
             ]
           },
           {
-            stem: 'Câu 2: Đọc Nghị quyết Hội nghị toàn quốc Đảng Cộng sản Đông Dương (8/1945): “Cơ hội rất tốt cho ta giành chính quyền... Tất cả nhằm vào 3 nguyên tắc: Tập trung – Thống nhất – Kịp thời... Đánh chiếm ngay những nơi chắc thắng, không kể thành phố hay thôn quê.”',
+            stem: 'Câu 2 (Chủ đề 2 – Phát triển ASEAN): Cho bảng mốc sự kiện ASEAN: 8/1967 (Thành lập ASEAN với 5 nước); 2/1976 (Kí Hiệp ước Ba-li); 7/1995 (Việt Nam gia nhập ASEAN); 4/1999 (Cam-pu-chia gia nhập, hoàn thành ASEAN-10); 11/2007 (Thông qua Hiến chương ASEAN); 12/2015 (Thành lập Cộng đồng ASEAN).',
             items: [
-              { text: 'Đoạn tư liệu cho biết Đảng Cộng sản Đông Dương xác định thời cơ giành chính quyền đã đến.', ans: true, exp: 'Đúng.' },
-              { text: 'Tư tưởng chủ đạo của Đảng là tiến hành khởi nghĩa ở cả nông thôn và thành thị, trong đó ưu tiên khởi nghĩa ở nông thôn.', ans: false, exp: 'Sai. Tư liệu nêu rõ đánh chiếm ngay nơi chắc thắng “không kể thành phố hay thôn quê”, không ưu tiên cứng nhắc nông thôn.' },
-              { text: 'Quyết định trong Hội nghị toàn quốc của Đảng đánh dấu bước ngoặt chuyển từ khởi nghĩa từng phần lên tổng khởi nghĩa trên quy mô toàn quốc.', ans: true, exp: 'Đúng.' },
-              { text: 'Một nét đặc sắc về chỉ đạo của Đảng là xác định ba nguyên tắc hành động: tập trung, thống nhất và kịp thời.', ans: true, exp: 'Đúng.' }
-            ]
-          },
-          {
-            stem: 'Câu 3: Đọc Văn kiện Đảng về chiến dịch Điện Biên Phủ (1954): “Chúng ta thắng lợi lớn vì có sự lãnh đạo sáng suốt của Trung ương Đảng, Chính phủ và Hồ Chủ tịch... Bộ đội trên mặt trận Điện Biên Phủ quyết tâm tiêu diệt địch... Bộ đội và dân quân toàn quốc tích cực phối hợp. Ta được nhân dân Miên – Lào và thế giới ủng hộ.”',
-            items: [
-              { text: 'Thắng lợi Điện Biên Phủ cho thấy sự đoàn kết của nhân dân ba nước Đông Dương là yếu tố quyết định thắng lợi cách mạng.', ans: false, exp: 'Sai. Đoàn kết 3 nước là yếu tố quan trọng nhưng yếu tố QUYẾT ĐỊNH thuộc về sự lãnh đạo của Đảng và nội lực dân tộc.' },
-              { text: 'Chiến dịch Điện Biên Phủ (1954) và chiến dịch Hồ Chí Minh (1975) đều là các chiến dịch chủ động tiến công nhằm giành độc lập dân tộc.', ans: true, exp: 'Đúng.' },
-              { text: 'Đoạn tư liệu trên nêu rõ một số nguyên nhân thắng lợi của chiến dịch Điện Biên Phủ (1954).', ans: true, exp: 'Đúng.' },
-              { text: 'Sự phối hợp chặt chẽ giữa các chiến trường trên toàn quốc đã góp phần làm nên thắng lợi của chiến dịch Điện Biên Phủ.', ans: true, exp: 'Đúng.' }
-            ]
-          },
-          {
-            stem: 'Câu 4: Bảng thống kê bảo vệ Biển Đông: 5/1977 (Tuyên bố vùng biển & thềm lục địa); 1982 (thành lập huyện đảo Trường Sa, Hoàng Sa); 3/1988 (Hải quân chiến đấu ở Cô Lin, Len Đao, Gạc Ma); 2012 (Luật Biển Việt Nam); 2014 (đấu tranh ngoại giao vụ giàn khoan HD-981).',
-            items: [
-              { text: 'Cuộc đấu tranh bảo vệ chủ quyền quốc gia ở Biển Đông để lại nhiều bài học cho sự nghiệp xây dựng và bảo vệ Tổ quốc.', ans: true, exp: 'Đúng.' },
-              { text: 'Tư liệu trên đề cập đến cuộc đấu tranh bảo vệ chủ quyền quốc gia của Việt Nam ở Biển Đông.', ans: true, exp: 'Đúng.' },
-              { text: 'Trong cuộc đấu tranh bảo vệ chủ quyền ở Biển Đông, Việt Nam luôn kiên định nguyên tắc giữ vững độc lập, chủ quyền quốc gia.', ans: true, exp: 'Đúng.' },
-              { text: 'Trong cuộc đấu tranh bảo vệ chủ quyền biển đảo, chính phủ Việt Nam chỉ sử dụng biện pháp ngoại giao.', ans: false, exp: 'Sai. Bảng tư liệu cho thấy ta kết hợp cả pháp lí (Luật Biển), hành chính (lập huyện đảo), ngoại giao và quân sự (Hải quân 1988).' }
-            ]
-          }
-        ],
-        p3: [],
-        p4: []
-      },
-
-      /* ---------------- ĐỀ 03: TỔNG HỢP LỊCH SỬ VN 1930–1954 & TỰ LUẬN MỞ RỘNG ---------------- */
-      {
-        title: 'Đề 03: Tổng hợp Lịch sử VN 1930–1954 & Tự luận mở rộng (20 TNKQ + 2 Đ/S + 2 TL)',
-        shortLabel: 'Đề 03 (Tổng hợp 1930–1954)',
-        p1Unit: 0.25,
-        p1: [
-          { q: 'Tổ chức nào dưới đây được xem là tiền thân của Đảng Cộng sản Việt Nam?', opts: ['Hội Việt Nam Cách mạng Thanh niên.', 'Việt Nam Quốc dân Đảng.', 'Nhóm “Cộng sản đoàn”.', 'Tâm tâm xã.'], ans: 0, exp: 'Hội Việt Nam Cách mạng Thanh niên (6/1925) chuẩn bị tư tưởng, chính trị và tổ chức cho sự ra đời của Đảng.' },
-          { q: 'Tư tưởng cốt lõi trong Cương lĩnh chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo (2/1930) là', opts: ['độc lập, tự do.', 'ruộng đất dân cày.', 'đoàn kết cách mạng thế giới.', 'tự do, dân chủ.'], ans: 0, exp: 'Tư tưởng cốt lõi của Cương lĩnh đầu tiên là “Độc lập, tự do”.' },
-          { q: 'Sự kiện đánh dấu phong trào công nhân Việt Nam chuyển từ đấu tranh “tự phát” sang đấu tranh “tự giác” là', opts: ['Năm 1920, công nhân Sài Gòn lập Công hội.', 'Năm 1922, công nhân Bắc Kì bãi công.', 'Năm 1925, cuộc bãi công của công nhân xưởng đóng tàu Ba Son (Sài Gòn).', 'Năm 1928, phong trào “Vô sản hóa”.'], ans: 2, exp: 'Cuộc bãi công của công nhân Ba Son (8/1925) đánh dấu bước chuyển sang đấu tranh tự giác.' },
-          { q: 'Điểm mới trong chủ trương giải quyết vấn đề dân tộc tại Hội nghị TW 8 (5/1941) so với Hội nghị tháng 11/1939 là', opts: ['giương cao ngọn cờ giải phóng dân tộc.', 'đặt vấn đề giải phóng dân tộc trong phạm vi từng nước Đông Dương.', 'đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.', 'đẩy mạnh đấu tranh vũ trang.'], ans: 1, exp: 'Hội nghị TW 8 giải quyết vấn đề dân tộc trong khuôn khổ từng nước (Việt Nam, Lào, Campuchia) và lập Mặt trận Việt Minh.' },
-          { q: 'Mặt trận Việt Minh (thành lập 5/1941) là tên gọi tắt của tổ chức nào?', opts: ['Đội cứu quốc dân.', 'Việt Nam độc lập đồng minh.', 'Mặt trận Dân chủ Đông Dương.', 'Mặt trận Nhân dân phản đế Đông Dương.'], ans: 1, exp: 'Mặt trận Việt Minh là tên gọi tắt của Việt Nam độc lập đồng minh.' },
-          { q: 'Chiến thắng đầu tiên của Đội Việt Nam Tuyên truyền Giải phóng quân (thành lập 22/12/1944) là', opts: ['Vũ Lăng – Đình Bảng.', 'Bắc Sơn – Võ Nhai.', 'Phay Khắt – Nà Ngần.', 'Chợ Rạng – Đô Lương.'], ans: 2, exp: 'Ngay sau khi thành lập, Đội đã thắng hai trận đầu tiên ở Phay Khắt và Nà Ngần (Cao Bằng).' },
-          { q: 'Sự kiện nào đã tạo nên cuộc khủng hoảng chính trị sâu sắc ở Đông Dương trong năm 1945?', opts: ['Phát xít Đức đầu hàng Đồng minh.', 'Quân Pháp âm mưu phản công Nhật.', 'Nhật đảo chính Pháp (9/3/1945).', 'Nhật nhảy vào Đông Dương (1940).'], ans: 2, exp: 'Đêm 9/3/1945, Nhật đảo chính hất cẳng Pháp, tạo nên cuộc khủng hoảng chính trị sâu sắc.' },
-          { q: 'Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta” (12/3/1945) có nội dung cơ bản là', opts: ['kêu gọi sửa soạn khởi nghĩa.', 'kêu gọi toàn dân tổng khởi nghĩa ngay lập tức.', 'phát động cao trào “kháng Nhật cứu nước”.', 'phát động chiến tranh toàn quốc.'], ans: 2, exp: 'Chỉ thị xác định kẻ thù chính là phát xít Nhật và phát động cao trào kháng Nhật cứu nước.' },
-          { q: '23 giờ ngày 13/8/1945, cơ quan nào đã ban bố “Quân lệnh số 1”, chính thức phát lệnh Tổng khởi nghĩa trong cả nước?', opts: ['Ủy ban Khởi nghĩa toàn quốc.', 'Trung ương Đảng.', 'Tổng bộ Việt Minh.', 'Ủy ban Dân tộc giải phóng Việt Nam.'], ans: 0, exp: 'Ủy ban Khởi nghĩa toàn quốc thành lập và ban bố Quân lệnh số 1 đêm 13/8/1945.' },
-          { q: 'Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa được cải tổ từ tổ chức nào?', opts: ['Ủy ban Quân sự cách mạng Bắc Kì.', 'Ủy ban Khởi nghĩa toàn quốc.', 'Ủy ban Dân tộc giải phóng Việt Nam.', 'Tổng bộ Việt Minh.'], ans: 2, exp: 'Ủy ban Dân tộc giải phóng Việt Nam (lập tại Đại hội Quốc dân Tân Trào) được cải tổ thành Chính phủ lâm thời.' },
-          { q: '“Tôi thà làm dân một nước tự do còn hơn làm vua một nước nô lệ” là câu nói của ai khi thoái vị ngày 30/8/1945?', opts: ['Huỳnh Thúc Kháng.', 'Vua Bảo Đại.', 'Chủ tịch Hồ Chí Minh.', 'Phạm Văn Đồng.'], ans: 1, exp: 'Câu nói nổi tiếng của vua Bảo Đại khi tuyên bố thoái vị tại Huế ngày 30/8/1945.' },
-          { q: 'Để giải quyết nạn dốt ngay sau Cách mạng tháng Tám 1945, Chủ tịch Hồ Chí Minh đã kí sắc lệnh thành lập cơ quan nào?', opts: ['Hũ gạo cứu đói.', 'Ty Bình dân học vụ.', 'Nha Bình dân học vụ.', 'Quỹ Độc lập.'], ans: 2, exp: 'Ngày 8/9/1945, Chủ tịch Hồ Chí Minh kí sắc lệnh thành lập Nha Bình dân học vụ.' },
-          { q: 'Trước ngày 6/3/1946, Đảng, Chính phủ và Chủ tịch Hồ Chí Minh thực hiện sách lược ngoại giao gì?', opts: ['Hòa với Trung Hoa Dân quốc để đánh Pháp ở miền Nam.', 'Hòa với Pháp để đuổi Trung Hoa Dân quốc.', 'Hòa với cả Pháp và Trung Hoa Dân quốc.', 'Đánh cả Pháp và Trung Hoa Dân quốc cùng lúc.'], ans: 0, exp: 'Trước 6/3/1946: tạm hòa hoãn với quân Tưởng ở miền Bắc để tập trung chống Pháp ở miền Nam.' },
-          { q: 'Nội dung nào sau đây KHÔNG thuộc Hiệp định Sơ bộ (6/3/1946)?', opts: ['Pháp công nhận Việt Nam là quốc gia tự do trong khối Liên hiệp Pháp.', 'Ta đồng ý cho 15.000 quân Pháp ra Bắc thay thế quân Tưởng.', 'Nhượng cho Pháp một số quyền lợi kinh tế, văn hóa ở Việt Nam.', 'Hai bên cùng ngừng bắn ở Nam Bộ.'], ans: 2, exp: 'Nhượng cho Pháp một số quyền lợi kinh tế, văn hóa là nội dung của Tạm ước 14/9/1946.' },
-          { q: 'Sự kiện trực tiếp dẫn đến bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp (19/12/1946) là', opts: ['Pháp tấn công Nam Bộ.', 'Pháp khiêu khích ở Hải Phòng, Lạng Sơn.', 'Pháp lập Chính phủ Nam Kì tự trị.', 'Pháp gửi tối hậu thư (18/12) đòi giải tán lực lượng tự vệ và trao quyền kiểm soát Hà Nội.'], ans: 3, exp: 'Tối hậu thư ngày 18/12/1946 của Pháp buộc ta phải phát động toàn quốc kháng chiến đêm 19/12/1946.' },
-          { q: 'Nội dung đường lối kháng chiến chống thực dân Pháp của Đảng ta là', opts: ['Toàn dân, toàn diện, tranh thủ ủng hộ quốc tế.', 'Tránh đối đầu nhiều kẻ thù, hòa hoãn với Pháp.', 'Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.', 'Đánh chắc, tiến chắc, tự lực cánh sinh.'], ans: 2, exp: 'Đường lối kháng chiến chống Pháp: toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.' },
-          { q: 'Trận đánh mở màn, ác liệt nhất trong chiến dịch Biên giới thu – đông năm 1950 là', opts: ['Thất Khê.', 'Cao Bằng.', 'Đông Khê.', 'Đình Lập.'], ans: 2, exp: 'Ta chọn Đông Khê làm điểm mở màn (16/9/1950) để chia cắt Cao Bằng với Thất Khê.' },
-          { q: 'Ý nghĩa lớn nhất trong thắng lợi Chiến dịch Biên giới thu – đông năm 1950 của ta là', opts: ['làm thất bại âm mưu “đánh nhanh thắng nhanh” của Pháp.', 'giành được quyền chủ động chiến lược trên chiến trường chính (Bắc Bộ).', 'buộc Pháp chấm dứt chiến tranh ở Đông Dương.', 'bảo vệ an toàn cơ quan đầu não kháng chiến.'], ans: 1, exp: 'Chiến dịch Biên giới 1950 giúp ta giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.' },
-          { q: 'Thắng lợi quân sự nào của ta đã làm kế hoạch Na-va bước đầu bị phá sản?', opts: ['Chiến dịch Điện Biên Phủ (1954).', 'Chiến dịch Biên giới (1950).', 'Cuộc tiến công chiến lược Đông – Xuân 1953 – 1954.', 'Chiến dịch Việt Bắc (1947).'], ans: 2, exp: 'Cuộc tiến công Đông – Xuân 1953–1954 làm kế hoạch Na-va bước đầu phá sản; Điện Biên Phủ đập tan hoàn toàn.' },
-          { q: 'Cuộc kháng chiến chống thực dân Pháp (1945 – 1954) của dân tộc Việt Nam kết thúc bằng sự kiện nào?', opts: ['Hiệp định Giơ-ne-vơ về Đông Dương được kí kết (21/7/1954).', 'Chiến dịch Biên giới thu – đông 1950.', 'Cuộc tiến công Đông – Xuân 1953 – 1954.', 'Chiến dịch Điện Biên Phủ (7/5/1954).'], ans: 0, exp: 'Hiệp định Giơ-ne-vơ (21/7/1954) là văn bản pháp lí quốc tế chính thức kết thúc cuộc kháng chiến chống Pháp.' }
-        ],
-        p2: [
-          {
-            stem: 'Câu 1: Xét bối cảnh và giải pháp của nước Việt Nam Dân chủ Cộng hòa năm đầu sau Cách mạng tháng Tám (9/1945 – 12/1946):',
-            items: [
-              { text: 'Để khắc phục tình trạng trống rỗng về ngân sách, nhân dân ta đã hưởng ứng phong trào “Quỹ Độc lập” và “Tuần lễ vàng”.', ans: true, exp: 'Đúng.' },
-              { text: 'Biện pháp lâu dài, căn bản nhất để giải quyết nạn đói là phong trào “Tăng gia sản xuất”.', ans: true, exp: 'Đúng. Còn “Hũ gạo cứu đói” là biện pháp cấp bách trước mắt.' },
-              { text: 'Việc kí Hiệp định Sơ bộ (6/3/1946) chứng tỏ sự suy yếu và thỏa hiệp mất nguyên tắc của Chính phủ ta.', ans: false, exp: 'Sai. Đây là chủ trương sáng suốt, kịp thời nhằm đẩy 20 vạn quân Tưởng về nước và có thêm thời gian chuẩn bị kháng chiến.' },
-              { text: 'Bản Tạm ước ngày 14/9/1946 tiếp tục nhượng thêm cho Pháp một số quyền lợi kinh tế – văn hóa để kéo dài thời gian hòa bình.', ans: true, exp: 'Đúng.' }
-            ]
-          },
-          {
-            stem: 'Câu 2: Xét quá trình diễn biến và ý nghĩa cuộc kháng chiến chống thực dân Pháp (1946 – 1954):',
-            items: [
-              { text: 'Những chiến thắng lớn của ta trong chiến dịch Việt Bắc thu – đông 1947 gồm Đoan Hùng, Khe Lau, Bông Lau.', ans: true, exp: 'Đúng.' },
-              { text: 'Chiến dịch Việt Bắc 1947 giúp quân ta giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.', ans: false, exp: 'Sai. Chiến dịch Biên giới 1950 mới giúp ta giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.' },
-              { text: 'Chiến dịch Biên giới thu – đông 1950 nhằm tiêu diệt sinh lực địch và khai thông biên giới Việt – Trung.', ans: true, exp: 'Đúng.' },
-              { text: 'Chiến thắng Điện Biên Phủ (7/5/1954) giáng đòn quyết định vào ý chí xâm lược của Pháp, buộc Pháp kí Hiệp định Giơ-ne-vơ.', ans: true, exp: 'Đúng.' }
+              { text: 'Bảng tư liệu phản ánh quá trình hình thành, mở rộng thành viên và nâng tầm hợp tác của ASEAN.', ans: true, exp: 'Đúng.' },
+              { text: 'Hiệp ước Ba-li (1976) đánh dấu sự hoàn thành quá trình mở rộng từ ASEAN-5 lên ASEAN-10.', ans: false, exp: 'Sai. Hiệp ước Ba-li (1976) đánh dấu sự khởi sắc của ASEAN; ASEAN-10 chỉ hoàn thành năm 1999 khi Cam-pu-chia gia nhập.' },
+              { text: 'Quá trình mở rộng thành viên của ASEAN diễn ra lâu dài và trải qua nhiều trở ngại (Chiến tranh lạnh, vấn đề Cam-pu-chia) trước khi thống nhất 10 nước.', ans: true, exp: 'Đúng. Phải mất 32 năm (1967–1999) ASEAN mới quy tụ đủ 10 nước.' },
+              { text: 'Hiến chương ASEAN (2007) là cơ sở pháp lí quan trọng để ASEAN tiến tới xây dựng Cộng đồng ASEAN năm 2015.', ans: true, exp: 'Đúng.' }
             ]
           }
         ],
         p3: [],
         p4: [
           {
-            q: 'Câu 1 (1,5đ): Tại sao Đảng ta quyết định phát động cuộc kháng chiến toàn quốc chống thực dân Pháp (19/12/1946)? Trình bày nội dung đường lối kháng chiến chống Pháp của Đảng.',
+            q: 'Câu 1 (1,5 điểm – Thông hiểu): Trình bày nét độc đáo trong nghệ thuật chỉ đạo Tổng khởi nghĩa tháng Tám năm 1945 của Đảng (chú trọng quá trình từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa và 3 nguyên tắc hành động tại Hội nghị Tân Trào).',
             maxPts: 1.5,
-            guide: `<b>1. Nguyên nhân phát động toàn quốc kháng chiến (0,75đ):</b><br>
-            • Ta chủ trương hòa bình, nhân nhượng (kí Hiệp định Sơ bộ 6/3 và Tạm ước 14/9/1946).<br>
-            • Pháp liên tục bội ước, khiêu khích ở Nam Bộ, Hải Phòng, Lạng Sơn và Hà Nội; đỉnh điểm ngày 18/12/1946 gửi tối hậu thư đòi ta giải tán lực lượng tự vệ, giao quyền kiểm soát Thủ đô.<br>
-            • Trước dã tâm xâm lược của Pháp, đêm 19/12/1946 Đảng phát động toàn quốc kháng chiến.<br><br>
-            <b>2. Đường lối kháng chiến (0,75đ):</b><br>
-            • Thể hiện qua 3 văn kiện: <i>Chỉ thị Toàn dân kháng chiến</i>, <i>Lời kêu gọi toàn quốc kháng chiến</i>, tác phẩm <i>Kháng chiến nhất định thắng lợi</i>.<br>
-            • Nội dung: <b>Toàn dân</b> (mọi người dân tham gia), <b>toàn diện</b> (quân sự, chính trị, kinh tế, văn hóa, ngoại giao), <b>trường kì</b> (đánh lâu dài để chuyển hóa lực lượng), <b>tự lực cánh sinh</b> và <b>tranh thủ sự ủng hộ quốc tế</b>.`
+            guide: `<b>1. Hình thái phát triển độc đáo (0,75 điểm):</b><br>
+            • Đi <b>từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa</b>: từ tháng 3/1945 (sau Nhật đảo chính Pháp), ta phát động cao trào kháng Nhật cứu nước, giành chính quyền từng phần ở nhiều vùng nông thôn và thành lập Khu giải phóng Việt Bắc.<br>
+            • Khi thời cơ chín muồi (8/1945), nhanh chóng chuyển sang Tổng khởi nghĩa đồng loạt ở cả nông thôn và thành thị; thắng lợi ở 3 đô thị lớn (Hà Nội 19/8, Huế 23/8, Sài Gòn 25/8) tạo hiệu ứng quyết định.<br><br>
+            <b>2. 3 nguyên tắc hành động & Kết hợp lực lượng (0,75 điểm):</b><br>
+            • Hội nghị toàn quốc của Đảng tại Tân Trào (14–15/8/1945) xác định 3 nguyên tắc: <b>Tập trung</b> (vào những nơi chính yếu) – <b>Thống nhất</b> (quân sự, chính trị, chỉ huy) – <b>Kịp thời</b> (hành động ngay, không bỏ lỡ thời cơ).<br>
+            • Kết hợp chặt chẽ <b>lực lượng chính trị</b> (Mặt trận Việt Minh – giữ vai trò quyết định) với <b>lực lượng vũ trang</b> (hỗ trợ), nhờ đó giành chính quyền nhanh chóng (trong 15 ngày) và ít đổ máu.`
           },
           {
-            q: 'Câu 2 (1,5đ): Trình bày âm mưu của Pháp, chủ trương của ta và ý nghĩa lịch sử của Chiến dịch Việt Bắc thu – đông năm 1947.',
+            q: 'Câu 2 (1,5 điểm – Vận dụng): Nêu các bài học kinh nghiệm cơ bản của Cách mạng tháng Tám năm 1945. Phân tích một bài học có thể vận dụng thiết thực trong giai đoạn xây dựng và phát triển đất nước hiện nay.',
             maxPts: 1.5,
-            guide: `<b>1. Âm mưu của Pháp (0,5đ):</b> Huy động lực lượng lớn tấn công căn cứ địa Việt Bắc nhằm phá tan cơ quan đầu não kháng chiến, tiêu diệt bộ đội chủ lực của ta, khóa chặt biên giới Việt – Trung để mau chóng kết thúc chiến tranh (kế hoạch “đánh nhanh thắng nhanh”).<br><br>
-            <b>2. Chủ trương của ta (0,5đ):</b> Ban Thường vụ TW Đảng ra chỉ thị <i>“Phải phá tan cuộc tấn công mùa đông của giặc Pháp”</i>; tổ chức bao vây, chia cắt, phục kích địch trên cả đường bộ (Bông Lau, đèo Giàng) và đường thủy (Đoan Hùng, Khe Lau trên sông Lô).<br><br>
-            <b>3. Ý nghĩa lịch sử (0,5đ):</b> Bảo vệ an toàn cơ quan đầu não kháng chiến và căn cứ địa Việt Bắc; làm phá sản hoàn toàn chiến lược “đánh nhanh thắng nhanh” của Pháp, buộc Pháp phải chuyển sang đánh lâu dài với ta.`
+            guide: `<b>1. 4 Bài học kinh nghiệm cơ bản (0,75 điểm):</b><br>
+            • Giương cao ngọn cờ độc lập dân tộc gắn liền với sự lãnh đạo đúng đắn, sáng suốt của Đảng.<br>
+            • Xây dựng và phát huy sức mạnh <b>khối đại đoàn kết toàn dân tộc</b> trên nền tảng Mặt trận dân tộc thống nhất.<br>
+            • <b>Nắm bắt, tận dụng đúng thời cơ</b> và kiên quyết đẩy lùi nguy cơ.<br>
+            • Kết hợp sức mạnh dân tộc với sức mạnh thời đại.<br><br>
+            <b>2. Phân tích vận dụng trong giai đoạn hiện nay (0,75 điểm):</b><br>
+            • <i>Gợi ý chọn bài học “Nắm bắt thời cơ” hoặc “Đại đoàn kết toàn dân”:</i> Trong bối cảnh hội nhập quốc tế và Cách mạng công nghiệp 4.0, Việt Nam cần chủ động nắm bắt thời cơ về chuyển đổi số, thu hút đầu tư công nghệ cao, đồng thời phát huy sức mạnh đại đoàn kết toàn dân để bảo vệ vững chắc chủ quyền, giữ vững ổn định chính trị và phát triển kinh tế bền vững.`
+          }
+        ]
+      },
+
+      /* ======================================================================
+         ĐỀ 03: CHUẨN MA TRẬN – TỔNG ÔN CHỐNG BẪY (20 TNKQ + 2 Đ/S + 2 TL)
+         ====================================================================== */
+      {
+        title: 'Đề 03: Chuẩn Ma trận HK1 – Tổng ôn chống bẫy 3 Chủ đề (20 TNKQ + 2 Đ/S + 2 TL)',
+        shortLabel: 'Đề 03 (Tổng ôn chống bẫy)',
+        p1Unit: 0.25,
+        p1: [
+          // Bài 1: LHQ (2 câu)
+          { q: 'Nguyên tắc hoạt động nào của Liên Hợp Quốc nhằm đảm bảo sự cân bằng và tránh đối đầu trực tiếp giữa các cường quốc trong Hội đồng Bảo an?', opts: ['Không can thiệp vào công việc nội bộ của bất kì nước nào.', 'Giải quyết tranh chấp bằng biện pháp hòa bình.', 'Chung sống hòa bình và sự nhất trí giữa 5 nước lớn.', 'Tôn trọng toàn vẹn lãnh thổ và độc lập chính trị.'], ans: 2, exp: 'Nguyên tắc nhất trí (quyền phủ quyết) giữa 5 nước Ủy viên thường trực HĐBA: Nga, Mĩ, Anh, Pháp, Trung Quốc.' },
+          { q: 'Nội dung nào sau đây KHÔNG phản ánh đúng vai trò của Liên Hợp Quốc từ khi thành lập đến nay?', opts: ['Góp phần ngăn chặn không để xảy ra Chiến tranh thế giới mới.', 'Thúc đẩy quá trình phi thực dân hóa, xóa bỏ chế độ phân biệt chủng tộc.', 'Trực tiếp điều hành nền kinh tế nội địa của mọi quốc gia thành viên.', 'Xây dựng và thúc đẩy nhiều công ước quốc tế về quyền con người.'], ans: 2, exp: 'Liên Hợp Quốc tôn trọng chủ quyền, không can thiệp hay trực tiếp điều hành kinh tế nội địa các nước.' },
+          // Bài 2: Trật tự trong CTL (3 câu)
+          { q: 'Theo thỏa thuận của Hội nghị I-an-ta (2/1945), hai quốc gia nào ở châu Âu được quy định trở thành những nước trung lập?', opts: ['Đức và Pháp.', 'Áo và Phần Lan.', 'Ba Lan và Tiệp Khắc.', 'Anh và Italia.'], ans: 1, exp: 'Hội nghị I-an-ta quy định Áo và Phần Lan là hai nước trung lập ở châu Âu.' },
+          { q: 'Liên minh quân sự nào do Liên Xô và các nước Đông Âu thành lập năm 1955 nhằm đối trọng với khối NATO của Mĩ?', opts: ['Hội đồng Tương trợ Kinh tế (SEV).', 'Tổ chức Hiệp ước Vác-sa-va.', 'Khối quân sự SEATO.', 'Liên minh châu Âu (EU).'], ans: 1, exp: 'Tháng 5/1955, Liên Xô và các nước Đông Âu thành lập Tổ chức Hiệp ước Vác-sa-va.' },
+          { q: 'Hệ quả tích cực quan trọng nhất đối với thế giới khi Trật tự hai cực I-an-ta sụp đổ (năm 1991) là', opts: ['chấm dứt tình trạng đối đầu Đông – Tây kéo dài, mở ra xu thế hòa bình, hợp tác.', 'xóa bỏ hoàn toàn mọi xung đột sắc tộc, tôn giáo trên thế giới.', 'Mĩ thiết lập thành công trật tự đơn cực tuyệt đối lâu dài.', 'Liên Hợp Quốc chấm dứt vai trò hoạt động của mình.'], ans: 0, exp: 'Trật tự hai cực sụp đổ giúp chấm dứt đối đầu căng thẳng kéo dài, tạo điều kiện giải quyết hòa bình nhiều tranh chấp.' },
+          // Bài 3: Trật tự sau CTL (3 câu)
+          { q: 'Yếu tố nào sau đây KHÔNG phải là một cực (trung tâm quyền lực lớn) nổi bật trong xu thế đa cực hiện nay?', opts: ['Liên minh châu Âu (EU).', 'Trung Quốc.', 'Ấn Độ.', 'Tổ chức Hiệp ước Vác-sa-va.'], ans: 3, exp: 'Tổ chức Hiệp ước Vác-sa-va đã giải thể năm 1991.' },
+          { q: 'Trong trật tự thế giới sau Chiến tranh lạnh, sức mạnh tổng hợp của mỗi quốc gia dựa trên nền tảng cốt lõi nào?', opts: ['Kinh tế phát triển, khoa học – công nghệ hiện đại kết hợp quốc phòng vững mạnh.', 'Chỉ dựa vào số lượng vũ khí hạt nhân dự trữ.', 'Chỉ dựa vào diện tích lãnh thổ và dân số đông.', 'Chỉ dựa vào hệ thống căn cứ quân sự ở nước ngoài.'], ans: 0, exp: 'Kinh tế phồn vinh, tài chính vững chắc, KHKT cao cùng quốc phòng vững mạnh tạo nên sức mạnh tổng hợp.' },
+          { q: 'Mĩ KHÔNG thể thiết lập được trật tự thế giới “đơn cực” sau Chiến tranh lạnh chủ yếu là do', opts: ['Mĩ đã hoàn toàn suy yếu về quân sự từ năm 1991.', 'sự vươn lên mạnh mẽ của nhiều cường quốc và trung tâm kinh tế – chính trị khác.', 'Mĩ tự nguyện rút khỏi mọi tổ chức quốc tế.', 'Liên Hợp Quốc cấm Mĩ tham gia quan hệ quốc tế.'], ans: 1, exp: 'Sự vươn lên của Trung Quốc, EU, Nhật Bản, Nga, Ấn Độ... khiến Mĩ không thể đơn phương chi phối thế giới.' },
+          // Bài 4: ASEAN ra đời và phát triển (3 câu)
+          { q: 'Trong giai đoạn 1967 – 1976, tổ chức ASEAN còn non trẻ và hợp tác lỏng lẻo chủ yếu do', opts: ['chưa có cơ chế hợp tác chặt chẽ và còn nhiều khác biệt, nghi kị trong bối cảnh Chiến tranh lạnh.', 'tất cả các nước Đông Nam Á đều đã gia nhập ASEAN quá nhanh.', 'Cộng đồng ASEAN đã được thành lập quá sớm.', 'các nước thành viên không có nhu cầu phát triển kinh tế.'], ans: 0, exp: 'Giai đoạn 1967–1976, ASEAN mới bước đầu đặt nền móng hợp tác trong bối cảnh Chiến tranh lạnh còn căng thẳng.' },
+          { q: 'Quốc gia thứ 6 gia nhập ASEAN (năm 1984) là', opts: ['Việt Nam.', 'Bru-nây.', 'Lào.', 'Mi-an-ma.'], ans: 1, exp: 'Năm 1984, ngay sau khi giành độc lập, Bru-nây gia nhập ASEAN (thành viên thứ 6).' },
+          { q: 'Trong giai đoạn 1999 – 2015, trọng tâm hoạt động của ASEAN là', opts: ['đấu tranh giành độc lập từ thực dân phương Tây.', 'mở rộng kết nạp thêm các nước thành viên mới.', 'hoàn thiện cơ cấu tổ chức, ban hành Hiến chương và chuẩn bị thành lập Cộng đồng ASEAN.', 'giải quyết xung đột biên giới giữa các nước sáng lập.'], ans: 2, exp: 'Sau khi hoàn thành ASEAN-10 (1999), giai đoạn 1999–2015 tập trung ban hành Hiến chương (2007) và xây dựng Cộng đồng.' },
+          // Bài 5: Cộng đồng ASEAN (4 câu)
+          { q: 'Văn kiện nào năm 2003 đã chính thức xác định lộ trình xây dựng Cộng đồng ASEAN dựa trên 3 trụ cột?', opts: ['Tuyên bố Băng Cốc.', 'Tuyên bố Hòa hợp ASEAN II (Tuyên bố Ba-li II).', 'Hiệp ước Thân thiện và Hợp tác (Ba-li I).', 'Tầm nhìn ASEAN sau năm 2025.'], ans: 1, exp: 'Tuyên bố Ba-li II (2003) chính thức đặt nền móng cho 3 trụ cột của Cộng đồng ASEAN.' },
+          { q: 'Nội dung nào sau đây thuộc trụ cột Cộng đồng Văn hóa – Xã hội ASEAN (ASCC)?', opts: ['Xóa bỏ hàng rào thuế quan để lưu chuyển hàng hóa tự do.', 'Đẩy mạnh hợp tác giáo dục, bảo vệ môi trường, phúc lợi xã hội và bản sắc chung.', 'Thiết lập cơ chế phòng chống khủng bố và giải quyết tranh chấp trên biển.', 'Thành lập thị trường đầu tư tự do cho doanh nghiệp.'], ans: 1, exp: 'Giáo dục, phúc lợi xã hội, bảo vệ môi trường, bản sắc chung thuộc trụ cột Văn hóa – Xã hội (ASCC).' },
+          { q: 'Một trong những thách thức NGOẠI KHỐI tác động trực tiếp đến sự ổn định của Cộng đồng ASEAN hiện nay là', opts: ['chênh lệch thu nhập giữa các nước trong khối.', 'cạnh tranh chiến lược giữa các nước lớn và diễn biến phức tạp ở Biển Đông.', 'sự đa dạng ngôn ngữ trong nội bộ ASEAN.', 'khác biệt về hệ thống chính trị giữa các nước thành viên.'], ans: 1, exp: 'Cạnh tranh chiến lược nước lớn và vấn đề Biển Đông là thách thức từ bên ngoài (ngoại khối).' },
+          { q: 'Điểm giống nhau trong mục tiêu của cả 3 trụ cột Cộng đồng ASEAN (APSC, AEC, ASCC) là', opts: ['hướng tới xây dựng một khu vực Đông Nam Á hòa bình, ổn định, gắn kết và thịnh vượng.', 'biến ASEAN thành một khối liên minh quân sự phòng thủ tập thể.', 'thống nhất toàn bộ các nước Đông Nam Á thành một quốc gia duy nhất.', 'chỉ tập trung vào lợi ích thương mại của 5 nước sáng lập.'], ans: 0, exp: 'Cả 3 trụ cột bổ trợ lẫn nhau vì mục tiêu chung: hòa bình, ổn định, hợp tác và thịnh vượng.' },
+          // Bài 6: Cách mạng tháng Tám 1945 (5 câu)
+          { q: 'Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta” (12/3/1945) của Ban Thường vụ Trung ương Đảng đã thay đổi khẩu hiệu đấu tranh thành', opts: ['“Đánh đuổi thực dân Pháp và tay sai”.', '“Đánh đuổi phát xít Nhật”.', '“Tịch thu ruộng đất của đế quốc và địa chủ”.', '“Thành lập chính quyền Xô viết công – nông”.'], ans: 1, exp: 'Sau khi Nhật đảo chính hất cẳng Pháp (9/3/1945), kẻ thù chính trước mắt là phát xít Nhật $\\Rightarrow$ khẩu hiệu “Đánh đuổi phát xít Nhật”.' },
+          { q: 'Cơ quan nào đã ban bố “Quân lệnh số 1” lúc 23 giờ ngày 13/8/1945, chính thức phát lệnh Tổng khởi nghĩa trong cả nước?', opts: ['Đại hội Quốc dân Tân Trào.', 'Ủy ban Khởi nghĩa toàn quốc.', 'Chính phủ lâm thời.', 'Đội Việt Nam Tuyên truyền Giải phóng quân.'], ans: 1, exp: 'Ủy ban Khởi nghĩa toàn quốc thành lập và ra Quân lệnh số 1 đêm 13/8/1945.' },
+          { q: 'Tổ chức nào được bầu ra tại Đại hội Quốc dân Tân Trào (16–17/8/1945) và sau đó cải tổ thành Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa?', opts: ['Ủy ban Khởi nghĩa toàn quốc.', 'Ủy ban Dân tộc giải phóng Việt Nam.', 'Tổng bộ Việt Minh.', 'Hội Việt Nam Cách mạng Thanh niên.'], ans: 1, exp: 'Ủy ban Dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch được lập tại Đại hội Quốc dân Tân Trào.' },
+          { q: 'Nguyên nhân chủ quan có ý nghĩa QUYẾT ĐỊNH nhất làm nên thắng lợi của Cách mạng tháng Tám năm 1945 là', opts: ['sự lãnh đạo đúng đắn, tài tình của Đảng đứng đầu là Chủ tịch Hồ Chí Minh.', 'quân Đồng minh đánh bại phát xít Nhật trên chiến trường Thái Bình Dương.', 'chính phủ tay sai Trần Trọng Kim tự giải tán trước ngày 19/8.', 'sự giúp đỡ trực tiếp về vũ khí của phe Đồng minh.'], ans: 0, exp: 'Sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh là nhân tố chủ quan quyết định hàng đầu.' },
+          { q: 'Cách mạng tháng Tám năm 1945 ở Việt Nam mang tính chất dân chủ sâu sắc vì đã', opts: ['xóa bỏ hoàn toàn mọi giai cấp bóc lột và hoàn thành cải cách ruộng đất cả nước.', 'lật đổ chế độ quân chủ chuyên chế, lập nhà nước dân chủ nhân dân và góp phần tiêu diệt phát xít.', 'thực hiện thành công công cuộc công nghiệp hóa xã hội chủ nghĩa.', 'buộc thực dân Pháp phải kí hiệp định công nhận toàn vẹn lãnh thổ ngay năm 1945.'], ans: 1, exp: 'CMT8 lật đổ chế độ quân chủ hàng nghìn năm, đưa nhân dân lên làm chủ đất nước và góp phần vào thắng lợi chung chống phát xít.' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Chủ đề 1 – Hội nghị I-an-ta & Trật tự hai cực): Đọc đoạn tư liệu: “Những quyết định của Hội nghị I-an-ta (2/1945) và Hội nghị Pốt-xđam (7–8/1945) đã trở thành khuôn khổ của một trật tự thế giới mới sau Chiến tranh thế giới thứ hai, thường gọi là Trật tự hai cực I-an-ta. Trật tự này có hai đặc trưng nổi bật: thế giới bị chia thành hai phe TBCN và XHCN do hai siêu cường Mĩ và Liên Xô đứng đầu; đồng thời các cường quốc đã thỏa thuận phân chia phạm vi ảnh hưởng trên khắp châu Âu và châu Á.”',
+            items: [
+              { text: 'Khuôn khổ Trật tự thế giới hai cực I-an-ta được định hình từ những quyết định tại Hội nghị I-an-ta và Hội nghị Pốt-xđam năm 1945.', ans: true, exp: 'Đúng, khớp với nội dung tư liệu.' },
+              { text: 'Hai siêu cường đứng đầu hai cực đối lập trong trật tự thế giới mới là Mĩ và Anh.', ans: false, exp: 'Sai. Hai siêu cường đứng đầu hai cực là Mĩ và Liên Xô.' },
+              { text: 'Sự phân chia phạm vi ảnh hưởng tại I-an-ta mang nặng tính áp đặt của các nước lớn, tác động sâu sắc đến tình hình nhiều quốc gia châu Âu và châu Á.', ans: true, exp: 'Đúng. Ví dụ nước Đức và bán đảo Triều Tiên bị chia cắt; Đông Nam Á bị đặt lại vào phạm vi ảnh hưởng phương Tây.' },
+              { text: 'Trật tự hai cực I-an-ta hoàn toàn không chịu sự tác động nào từ phong trào giải phóng dân tộc ở châu Á, châu Phi và Mĩ La-tinh.', ans: false, exp: 'Sai. Thắng lợi của phong trào giải phóng dân tộc (như Trung Quốc 1949, Việt Nam, châu Phi...) đã làm xói mòn mạnh mẽ Trật tự hai cực.' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Chủ đề 2 – Tuyên bố Băng Cốc 1967 & Hiệp ước Ba-li 1976): Đọc đoạn tư liệu: “Tuyên bố ASEAN ngày 8/8/1967 khẳng định mục tiêu thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hóa trong khu vực thông qua các nỗ lực chung trên tinh thần bình đẳng và hợp tác. Tiếp đó, Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (Hiệp ước Ba-li, 2/1976) đề ra các nguyên tắc cơ bản như tôn trọng độc lập, chủ quyền, không can thiệp vào công việc nội bộ của nhau và giải quyết các bất đồng bằng biện pháp hòa bình.”',
+            items: [
+              { text: 'Tuyên bố ASEAN (8/8/1967) xác định mục tiêu hợp tác phát triển kinh tế, xã hội và văn hóa trên tinh thần bình đẳng.', ans: true, exp: 'Đúng.' },
+              { text: 'Hiệp ước Ba-li (1976) quy định các nước ASEAN phải sử dụng biện pháp quân sự để giải quyết mọi bất đồng trong khu vực.', ans: false, exp: 'Sai. Hiệp ước Ba-li xác định nguyên tắc giải quyết bất đồng bằng biện pháp HÒA BÌNH.' },
+              { text: 'Các nguyên tắc của Hiệp ước Ba-li phù hợp với nguyên tắc cơ bản của Hiến chương Liên Hợp Quốc.', ans: true, exp: 'Đúng. Cả hai đều đề cao tôn trọng chủ quyền, không can thiệp nội bộ và giải quyết tranh chấp hòa bình.' },
+              { text: 'Những nguyên tắc nền tảng từ Hiệp ước Ba-li (1976) vẫn tiếp tục có giá trị định hướng trong quan hệ giữa các nước ASEAN và đối tác hiện nay.', ans: true, exp: 'Đúng. Nhiều nước lớn ngoài khu vực cũng đã tham gia kí kết Hiệp ước Thân thiện và Hợp tác (TAC/Ba-li).' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,5 điểm – Thông hiểu): Chứng minh Cách mạng tháng Tám năm 1945 là một cuộc cách mạng giải phóng dân tộc điển hình, đồng thời mang tính dân chủ sâu sắc.',
+            maxPts: 1.5,
+            guide: `<b>1. Tính chất giải phóng dân tộc điển hình (0,9 điểm):</b><br>
+            • <i>Nhiệm vụ hàng đầu:</i> Tập trung hoàn thành nhiệm vụ giải phóng dân tộc khỏi ách thống trị của phát xít Nhật và thực dân Pháp (tạm gác khẩu hiệu cách mạng ruộng đất từ Hội nghị TW 8).<br>
+            • <i>Lực lượng tham gia:</i> Tập hợp rộng rãi mọi giai cấp, tầng lớp yêu nước trong Mặt trận Việt Minh.<br>
+            • <i>Kết quả:</i> Giành lại độc lập dân tộc, thành lập nhà nước của toàn dân tộc — nước Việt Nam Dân chủ Cộng hòa.<br><br>
+            <b>2. Tính chất dân chủ sâu sắc (0,6 điểm):</b><br>
+            • Lật đổ chế độ quân chủ chuyên chế tồn tại hàng nghìn năm (vua Bảo Đại thoái vị), xóa bỏ ách áp bức phong kiến tay sai.<br>
+            • Thành lập chính quyền dân chủ nhân dân, đưa người dân từ thân phận nô lệ trở thành người làm chủ đất nước, bước đầu mang lại quyền tự do dân chủ và quyền lợi cho nông dân.<br>
+            • Đứng về phía phe Đồng minh góp phần tiêu diệt chủ nghĩa phát xít bảo vệ hòa bình, dân chủ thế giới.`
+          },
+          {
+            q: 'Câu 2 (1,5 điểm – Vận dụng): Vì sao nói thời cơ của Tổng khởi nghĩa tháng Tám năm 1945 là thời cơ “ngàn năm có một”? Từ bài học nắm bắt thời cơ đó, hãy liên hệ trách nhiệm của thế hệ trẻ Việt Nam hôm nay.',
+            maxPts: 1.5,
+            guide: `<b>1. Lí giải thời cơ “ngàn năm có một” (0,9 điểm):</b><br>
+            • Thời cơ chỉ tồn tại trong một khoảng thời gian cực ngắn (giữa tháng 8/1945): <b>từ sau khi Nhật đầu hàng Đồng minh (15/8) đến trước khi quân Đồng minh kéo vào Đông Dương</b> giải giáp quân Nhật.<br>
+            • Kẻ thù trực tiếp (phát xít Nhật & tay sai) đã tê liệt, rệu rã trong khi kẻ thù mới (thực dân Pháp núp bóng quân Anh, quân Trung Hoa Dân quốc) chưa kịp kéo vào $\\Rightarrow$ nếu khởi nghĩa sớm hơn sẽ tổn thất lớn, nếu muộn hơn sẽ cực kì phức tạp.<br>
+            • Đảng đã chớp đúng thời cơ, phát động Tổng khởi nghĩa giành chính quyền trọn vẹn trong vòng 15 ngày, đón quân Đồng minh với tư thế của một quốc gia độc lập.<br><br>
+            <b>2. Liên hệ thế hệ trẻ hôm nay (0,6 điểm):</b><br>
+            • Chủ động học tập, trang bị ngoại ngữ, công nghệ số và kĩ năng tư duy để nắm bắt cơ hội từ hội nhập quốc tế và CMCN 4.0.<br>
+            • Bản lĩnh, quyết đoán trong hành động, không ỷ lại hay bỏ lỡ cơ hội phát triển bản thân, góp phần xây dựng đất nước hùng cường.`
           }
         ]
       }
@@ -3876,7 +3370,7 @@ function checkShortAnswer(userVal, correctVal) {
 
 function calculateExamScores(subj) {
   const ex = getActiveExam(subj);
-  const p1Unit = ex.p1Unit !== undefined ? ex.p1Unit : (subj.id === 'su' ? (5 / 15) : 0.25);
+  const p1Unit = ex.p1Unit !== undefined ? ex.p1Unit : 0.25;
   let s1 = 0, p1Right = 0;
   ex.p1.forEach((q, i) => {
     if (examSession.answers.p1[i] === q.ans) {
