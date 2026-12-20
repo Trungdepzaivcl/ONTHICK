@@ -840,120 +840,374 @@ const SUBJECTS = [
     icon: '📜',
     color: 'rose',
     duration: 45,
-    structure: '15 TNKQ (5,0đ) • 2 Đ/S (2,0đ) • 3 Tự luận (3,0đ)',
-    strategy: 'Chủ đề 3 (Cách mạng tháng Tám 1945) chiếm tới 4,25 điểm và 100% phần Tự luận (3,0đ)! Cần học thuộc chắc dàn ý Điều kiện, Nguyên nhân thắng lợi, Ý nghĩa lịch sử và Bài học kinh nghiệm.',
+    structure: '3 Bộ đề thi thử (Đề cương HK1 • Đề chuẩn 2026–2027 • Đề tổng hợp 1930–1954)',
+    strategy: 'Nắm chắc 3 trục chính: (1) Thế giới hiện đại & ASEAN (1945–nay); (2) Cách mạng tháng Tám 1945 (chiếm 4,25đ & Tự luận đề cương); (3) Kháng chiến chống Pháp, chống Mĩ & Bảo vệ Tổ quốc sau 1975 (chiếm trọn Đề 02 chuẩn 2026–2027). Khi làm phần Đúng/Sai, đọc thật kỹ từ khóa tuyệt đối ("chỉ", "hoàn toàn", "duy nhất") để tránh bẫy.',
     matrix: [
-      { topic: 'CĐ1: Thế giới trong & sau Chiến tranh lạnh', p1: '6 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '3,00đ (30%)' },
-      { topic: 'CĐ2: ASEAN – Những chặng đường lịch sử', p1: '4 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '2,75đ (27,5%)' },
-      { topic: 'CĐ3: Cách mạng tháng Tám năm 1945', p1: '5 câu', p2: '—', p3: '—', p4: 'Tự luận (3,0đ)', total: '4,25đ (42,5%)' },
+      { topic: 'CĐ1: Thế giới trong & sau Chiến tranh lạnh (LHQ, I-an-ta)', p1: '6 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '3,00đ (30%)' },
+      { topic: 'CĐ2: ASEAN – Những chặng đường lịch sử & Cộng đồng', p1: '4 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '2,75đ (27,5%)' },
+      { topic: 'CĐ3: Cách mạng tháng Tám năm 1945', p1: '5–8 câu', p2: '1 câu (Đề 2)', p3: '—', p4: 'Tự luận (3,0đ)', total: '4,25đ (42,5%)' },
+      { topic: 'CĐ4 (Mở rộng 26–27): Kháng chiến chống Pháp (1945–1954)', p1: '6–10 câu', p2: '1 câu (Đề 2)', p3: '—', p4: 'Tự luận (Đề 3)', total: 'Trọng tâm Đề 2 & 3' },
+      { topic: 'CĐ5 (Mở rộng 26–27): Chống Mĩ (1954–1975) & Bảo vệ TQ sau 1975', p1: '10 câu', p2: '2 câu (Đề 2)', p3: '—', p4: '—', total: 'Trọng tâm Đề 2' },
     ],
     knowledge: [
       {
         id: 'su_1',
-        title: 'CĐ1: Liên Hợp Quốc & Trật tự thế giới trong/sau Chiến tranh lạnh (3,0đ)',
+        title: 'Chuyên đề 1: Liên Hợp Quốc & Trật tự thế giới (1945 – nay)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Liên Hợp Quốc:</b> Thành lập năm <b>1945</b>; 3 cường quốc giữ vai trò quan trọng nhất là <b>Mĩ, Anh, Liên Xô</b>.</li>
-            <li><b>Hội nghị I-an-ta (2/1945):</b> Thống nhất tiêu diệt tận gốc chủ nghĩa phát xít Đức và quân phiệt Nhật; phân chia phạm vi ảnh hưởng (Mĩ chiếm đóng phía <b>nam vĩ tuyến 38</b> bán đảo Triều Tiên, Tây Âu...).</li>
-            <li><b>Chiến tranh lạnh (1947–1989):</b> Mĩ phát động (1947), thành lập NATO (1949), Liên Xô lập Vác-sa-va (1955). Hai siêu cường chuyển từ đồng minh sang đối đầu.</li>
-            <li><b>Sau Chiến tranh lạnh:</b> Trật tự đa cực hình thành (Trung Quốc, EU, Nhật Bản, Ấn Độ vươn lên); xu thế hòa bình, hợp tác phát triển.</li>
+            <li><b>Liên Hợp Quốc (1945):</b> Trụ sở tại New York (Hoa Kì). 3 cường quốc giữ vai trò quan trọng nhất thành lập là <b>Mĩ, Anh, Liên Xô</b>. Cơ quan trọng yếu nhất giữ gìn hòa bình – an ninh thế giới là <b>Hội đồng Bảo an</b>.</li>
+            <li><b>Hội nghị I-an-ta (2/1945):</b> Thống nhất <b>tiêu diệt tận gốc chủ nghĩa phát xít Đức và quân phiệt Nhật</b>; phân chia phạm vi ảnh hưởng:
+              <br>• Châu Á: Mĩ chiếm đóng Nhật Bản và <b>phía Nam vĩ tuyến 38</b> Triều Tiên; Liên Xô chiếm đóng <b>phía Bắc vĩ tuyến 38</b> Triều Tiên; Đông Nam Á vẫn thuộc phạm vi ảnh hưởng của các nước phương Tây (tạo điều kiện để Pháp quay lại Đông Dương).
+            </li>
+            <li><b>Trật tự 2 cực I-an-ta & Chiến tranh lạnh:</b> 1947 (Mĩ phát động Chiến tranh lạnh) $\\to$ 1949 (lập NATO) $\\to$ 1950 (Chiến tranh Triều Tiên, Đông Dương) $\\to$ 1955 (lập Vác-sa-va — dấu mốc <b>xác lập</b> đỉnh cao cục diện 2 cực, 2 phe).</li>
+            <li><b>Sau Chiến tranh lạnh (từ 1991):</b> Trật tự <b>đa cực</b> hình thành (Mĩ, Trung Quốc, EU, Nhật Bản, Nga, Ấn Độ...); xu thế hòa bình, hợp tác phát triển (thời cơ cho VN: thu hút vốn, KHKT; <b>thách thức</b>: cạnh tranh gay gắt).</li>
           </ul>
         `
       },
       {
         id: 'su_2',
-        title: 'CĐ2: ASEAN – Những chặng đường lịch sử (2,75đ)',
+        title: 'Chuyên đề 2: ASEAN – Những chặng đường lịch sử & Cộng đồng ASEAN',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Thành lập (8/8/1967):</b> Trong bối cảnh các nước Đông Nam Á đã giành độc lập nhưng gặp khó khăn trong phát triển kinh tế. 5 nước sáng lập: <b>Thái Lan, Indonesia, Malaysia, Singapore, Philippines</b>.</li>
-            <li><b>Thành tựu nửa sau TK XX:</b> Giải quyết "vấn đề Campuchia" bằng <b>giải pháp chính trị</b>; kết nạp <b>Việt Nam (28/7/1995)</b> đánh dấu bước ngoặt hội nhập khu vực.</li>
-            <li><b>Cộng đồng ASEAN (2015):</b> 3 trụ cột: <i>Chính trị – An ninh (APSC)</i> (môi trường hòa bình, an ninh), <i>Kinh tế (AEC)</i> (tạo thị trường và cơ sở sản xuất chung), <i>Văn hóa – Xã hội (ASCC)</i>.</li>
+            <li><b>Thành lập (8/8/1967 tại Băng Cốc – Thái Lan):</b> Bối cảnh các nước Đông Nam Á mới giành độc lập nhưng gặp khó khăn về phát triển kinh tế – xã hội. <b>5 nước sáng lập:</b> Thái Lan, Indonesia, Malaysia, Singapore, Philippines.</li>
+            <li><b>Mốc phát triển quan trọng:</b>
+              <br>• 1976: Kí <b>Hiệp ước Bali</b> (Hiệp ước Thân thiện và Hợp tác) — đánh dấu sự khởi sắc của ASEAN.
+              <br>• Nửa sau TK XX: Giải quyết "vấn đề Campuchia" bằng <b>giải pháp chính trị</b>.
+              <br>• <b>28/7/1995:</b> Việt Nam gia nhập ASEAN (thành viên thứ 7) — dấu mốc hội nhập khu vực quan trọng; 1997 kết nạp Lào & Myanmar; 1999 kết nạp Campuchia (ASEAN-10).
+            </li>
+            <li><b>Cộng đồng ASEAN (thành lập 31/12/2015) gồm 3 trụ cột:</b>
+              <br>• <i>Chính trị – An ninh (APSC):</i> Môi trường hòa bình, an ninh, gắn kết, tự cường (<b>không phải</b> liên minh quân sự).
+              <br>• <i>Kinh tế (AEC):</i> Tạo ra <b>thị trường và cơ sở sản xuất chung</b>.
+              <br>• <i>Văn hóa – Xã hội (ASCC):</i> Lấy con người làm trung tâm, phát triển bền vững.
+            </li>
           </ul>
         `
       },
       {
         id: 'su_3',
-        title: 'CĐ3: Cách mạng tháng Tám 1945 – TRỌNG TÂM TỰ LUẬN (4,25đ)',
+        title: 'Chuyên đề 3: Cách mạng tháng Tám năm 1945 (TRỌNG TÂM ĐỀ CƯƠNG)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Diễn biến cơ bản:</b> Từ <b>khởi nghĩa từng phần tiến lên tổng khởi nghĩa</b>. Thắng lợi ở 3 đô thị lớn <b>Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8)</b> có tác động quyết định trên cả nước.</li>
-            <li><b>Lực lượng chính trị nòng cốt:</b> <b>Mặt trận Việt Minh</b>. Kết quả đưa Đảng Cộng sản Đông Dương trở thành <b>Đảng cầm quyền</b>.</li>
-            <li><b>Điều kiện Tổng khởi nghĩa:</b> <i>Khách quan:</i> Phát xít Nhật đầu hàng Đồng minh (8/1945), chính quyền tay sai rệu rã. <i>Chủ quan:</i> Sự chuẩn bị chu đáo suốt 15 năm của Đảng và Mặt trận Việt Minh.</li>
+            <li><b>Bước chuẩn bị chiến lược:</b>
+              <br>• <b>Hội nghị TW 6 (11/1939):</b> Bước chuyển hướng đầu tiên, đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.
+              <br>• <b>Hội nghị TW 8 (5/1941 – Nguyễn Ái Quốc chủ trì):</b> Hoàn chỉnh chuyển hướng, giải quyết vấn đề dân tộc trong phạm vi từng nước, thành lập <b>Mặt trận Việt Minh</b> (lực lượng chính trị nòng cốt), tạm gác khẩu hiệu cách mạng ruộng đất.
+              <br>• <b>22/12/1944:</b> Thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (chiến thắng đầu tiên: Phay Khắt – Nà Ngần).
+              <br>• <b>9/3/1945 (Nhật đảo chính Pháp):</b> Ban Thường vụ TW Đảng ra Chỉ thị <i>"Nhật – Pháp bắn nhau và hành động của chúng ta"</i> (12/3/1945), thay khẩu hiệu thành "Đánh đuổi phát xít Nhật", phát động cao trào <b>kháng Nhật cứu nước</b>.
+            </li>
+            <li><b>Thời cơ "ngàn năm có một":</b> Tồn tại từ khi <b>Nhật đầu hàng Đồng minh (8/1945) đến trước khi quân Đồng minh vào Đông Dương</b> giải giáp quân Nhật.</li>
+            <li><b>Diễn biến chính:</b> Từ <b>khởi nghĩa từng phần tiến lên tổng khởi nghĩa</b> theo 3 nguyên tắc: <b>Tập trung – Thống nhất – Kịp thời</b> (Hội nghị toàn quốc Tân Trào 14–15/8/1945; 23h ngày 13/8 Ủy ban Khởi nghĩa toàn quốc ra Quân lệnh số 1).
+              <br>• <b>4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18/8):</b> Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.
+              <br>• <b>3 đô thị quyết định:</b> Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8). Ngày 30/8 vua Bảo Đại thoái vị (chế độ phong kiến sụp đổ hoàn toàn). Ngày 2/9/1945 Bác Hồ đọc Tuyên ngôn Độc lập.
+            </li>
+            <li><b>Tính chất, Nguyên nhân & Ý nghĩa:</b> Là cuộc cách mạng <b>giải phóng dân tộc</b> mang tính <b>dân chủ</b> (lật đổ quân chủ, lập nhà nước dân chủ nhân dân, góp phần chống phát xít). Nguyên nhân quyết định nhất: <b>sự lãnh đạo tài tình của Đảng đứng đầu là Chủ tịch Hồ Chí Minh</b>. Đưa Đảng trở thành <b>Đảng cầm quyền</b>.</li>
           </ul>
+        `
+      },
+      {
+        id: 'su_4',
+        title: 'Chuyên đề 4: Kháng chiến chống thực dân Pháp (1945 – 1954)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Năm đầu sau CM tháng Tám ("Ngàn cân treo sợi tóc"):</b>
+              <br>• Khó khăn: Chính quyền non trẻ, nạn đói, nạn dốt, tài chính trống rỗng, ngoại xâm & nội phản (kẻ thù chủ yếu là thực dân Pháp).
+              <br>• Giải pháp: Tổng tuyển cử 6/1/1946 (>90% cử tri, bầu 333 đại biểu); Diệt đói cấp bách ("Hũ gạo cứu đói") & lâu dài ("Tăng gia sản xuất"); Diệt dốt (Nha Bình dân học vụ); Tài chính ("Quỹ Độc lập", "Tuần lễ vàng").
+              <br>• Sách lược ngoại giao: Trước 6/3/1946 hòa với Trung Hoa Dân quốc để đánh Pháp ở Nam Bộ $\\to$ Từ 6/3/1946 kí <b>Hiệp định Sơ bộ</b> và <b>Tạm ước 14/9/1946</b> hòa với Pháp để đuổi quân Tưởng, kéo dài thời gian chuẩn bị.
+            </li>
+            <li><b>Toàn quốc kháng chiến (19/12/1946):</b> Nguyên nhân trực tiếp là Pháp gửi tối hậu thư (18/12) đòi giải tán lực lượng tự vệ ở Hà Nội. Đường lối: <b>Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế</b>.</li>
+            <li><b>3 chiến dịch quân sự cột mốc:</b>
+              <br>• <b>Việt Bắc thu – đông 1947:</b> Làm phá sản hoàn toàn âm mưu <i>"đánh nhanh thắng nhanh"</i> của Pháp, bảo vệ cơ quan đầu não kháng chiến.
+              <br>• <b>Biên giới thu – đông 1950:</b> Mở màn trận Đông Khê $\\to$ tiêu diệt sinh lực địch, khai thông biên giới Việt – Trung, ta <b>giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ</b>.
+              <br>• <b>Đông – Xuân 1953–1954 & Điện Biên Phủ (7/5/1954):</b> Đập tan hoàn toàn kế hoạch Na-va, buộc Pháp kí <b>Hiệp định Giơ-ne-vơ (21/7/1954)</b>. Mở đầu thời kì sụp đổ của <b>chủ nghĩa thực dân kiểu cũ</b> trên thế giới.
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'su_5',
+        title: 'Chuyên đề 5: Kháng chiến chống Mĩ (1954–1975) & Bảo vệ Tổ quốc sau 1975',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Các mốc vàng Kháng chiến chống Mĩ (1954 – 1975):</b>
+              <br>• <b>Phong trào Đồng khởi (1959–1960):</b> Khẳng định con đường bạo lực cách mạng (Nghị quyết 15), đưa CM miền Nam từ thế giữ gìn lực lượng sang <b>thế tiến công</b>.
+              <br>• <b>Chiến thắng Ấp Bắc (2/1/1963 – Mĩ Tho):</b> Thắng lợi quân sự mở đầu đánh bại chiến lược <i>"Chiến tranh đặc biệt"</i> (1961–1965).
+              <br>• <b>Vạn Tường (1965) & Tổng tiến công Xuân Mậu Thân 1968:</b> Đánh bại <i>"Chiến tranh cục bộ"</i>, buộc Mĩ phải tuyên bố <b>"phi Mĩ hóa"</b> chiến tranh và ngồi vào bàn đàm phán Pa-ri.
+              <br>• <b>Hè 1972 (81 ngày đêm Thành cổ Quảng Trị – sông Thạch Hãn) & "Điện Biên Phủ trên không" (12/1972):</b> Buộc Mĩ kí Hiệp định Pa-ri (27/1/1973).
+              <br>• <b>Tổng tiến công Xuân 1975:</b> Chiến dịch Tây Nguyên (mở đầu) $\\to$ Huế – Đà Nẵng $\\to$ <b>Chiến dịch Hồ Chí Minh (30/4/1975)</b> quyết định thắng lợi cuối cùng, giải phóng hoàn toàn miền Nam, thống nhất đất nước.
+            </li>
+            <li><b>Bảo vệ Tổ quốc từ sau tháng 4/1975 đến nay:</b>
+              <br>• Bối cảnh khác biệt nổi bật: Tiến hành trong điều kiện <b>đất nước đã thống nhất về mặt lãnh thổ</b>, đi lên CNXH.
+              <br>• Hai cuộc <b>chiến tranh bảo vệ Tổ quốc</b>: Biên giới Tây Nam (1975–1979) và Biên giới phía Bắc (2/1979 – bài hát <i>"Chiến đấu vì độc lập tự do"</i> của Phạm Tuyên).
+              <br>• <b>Bảo vệ chủ quyền Biển Đông:</b> Tuyên bố vùng biển (5/1977), thành lập huyện đảo Trường Sa & Hoàng Sa (1982), Hải quân chiến đấu ở Gạc Ma – Cô Lin – Len Đao (3/1988), phê chuẩn <b>UNCLOS 1982</b> (1994), thông qua <b>Luật Biển Việt Nam (2012)</b>, đấu tranh vụ giàn khoan HD-981 (2014). $\\Rightarrow$ Kết hợp đa dạng biện pháp: <b>pháp lí, hành chính, ngoại giao và quốc phòng</b> (không chỉ ngoại giao).
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'su_6',
+        title: 'Chuyên đề 6: Bảng so sánh mốc vàng & Mẹo tránh bẫy đề thi Sử 12',
+        content: `
+          <div class="overflow-x-auto text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse border border-slate-200 dark:border-slate-700">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="p-2.5 border border-slate-200 dark:border-slate-700">Cặp khái niệm dễ nhầm</th>
+                  <th class="p-2.5 border border-slate-200 dark:border-slate-700">Phân biệt chuẩn để không mất điểm</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Xóa bỏ chế độ phong kiến</td>
+                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Là ý nghĩa của <b>Cách mạng tháng Tám 1945</b> (vua Bảo Đại thoái vị), <b>KHÔNG phải</b> của kháng chiến chống Pháp 1954.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Thực dân cũ vs Thực dân mới</td>
+                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Chống Pháp (1954) mở đầu sụp đổ <b>thực dân kiểu cũ</b>; Chống Mĩ (1975) đánh bại <b>thực dân kiểu mới</b>.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Việt Bắc 1947 vs Biên giới 1950</td>
+                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Việt Bắc 1947: phá sản "đánh nhanh thắng nhanh" (ta bị động rồi phản công). Biên giới 1950: <b>chủ động tiến công</b>, giành thế chủ động chiến trường chính Bắc Bộ.</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Ấp Bắc vs Vạn Tường vs Mậu Thân</td>
+                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Ấp Bắc (1963): Chiến tranh đặc biệt • Vạn Tường (1965) & Mậu Thân (1968): Chiến tranh cục bộ (Mậu Thân buộc Mĩ "phi Mĩ hóa").</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold border border-slate-200 dark:border-slate-700">Nguyên nhân quyết định nhất</td>
+                  <td class="p-2.5 border border-slate-200 dark:border-slate-700">Luôn thuộc về <b>nhân tố chủ quan bên trong</b> (sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh), không phải yếu tố quốc tế.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         `
       }
     ],
     flashcards: [
-      { front: '3 cường quốc giữ vai trò quan trọng nhất thành lập Liên Hợp Quốc (1945)?', back: 'Mĩ, Anh và Liên Xô.' },
-      { front: 'Theo Hội nghị I-an-ta (2/1945), vùng ảnh hưởng của Mĩ trên bán đảo Triều Tiên là ở đâu?', back: 'Phía Nam vĩ tuyến 38.' },
-      { front: '5 quốc gia sáng lập tổ chức ASEAN (1967)?', back: 'Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
-      { front: 'ASEAN giải quyết "vấn đề Campuchia" bằng giải pháp nào?', back: 'Giải pháp chính trị.' },
-      { front: 'Nội dung "tạo ra thị trường và cơ sở sản xuất chung" thuộc trụ cột nào của Cộng đồng ASEAN?', back: 'Cộng đồng Kinh tế ASEAN (AEC) — không thuộc Cộng đồng Chính trị – An ninh.' },
-      { front: 'Thắng lợi ở 3 đô thị nào có tác động quyết định trong Cách mạng tháng Tám 1945?', back: 'Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8).' },
-      { front: 'Lực lượng chính trị hùng hậu, nòng cốt trong Cách mạng tháng Tám 1945 là?', back: 'Mặt trận Việt Minh.' },
-      { front: 'Quá trình phát triển cơ bản của Cách mạng tháng Tám 1945?', back: 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.' }
+      { front: '3 cường quốc giữ vai trò quan trọng nhất thành lập Liên Hợp Quốc (1945)?', back: 'Mĩ, Anh và Liên Xô. (Cơ quan quan trọng nhất giữ hòa bình là Hội đồng Bảo an).' },
+      { front: 'Theo Hội nghị I-an-ta (2/1945), vùng ảnh hưởng của Mĩ trên bán đảo Triều Tiên ở đâu?', back: 'Phía Nam vĩ tuyến 38.' },
+      { front: '5 quốc gia sáng lập tổ chức ASEAN (8/8/1967)?', back: 'Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
+      { front: 'ASEAN giải quyết "vấn đề Campuchia" bằng giải pháp nào?', back: 'Giải pháp chính trị (Hiệp định Paris 1991).' },
+      { front: 'Nội dung "tạo ra thị trường và cơ sở sản xuất chung" thuộc trụ cột nào của ASEAN?', back: 'Cộng đồng Kinh tế ASEAN (AEC) — không thuộc Cộng đồng Chính trị – An ninh (APSC).' },
+      { front: '4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18/8/1945) và 3 đô thị quyết định?', back: '4 tỉnh sớm nhất: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam. 3 đô thị quyết định: Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
+      { front: 'Thời cơ "ngàn năm có một" của Tổng khởi nghĩa tháng Tám 1945 tồn tại trong khoảng nào?', back: 'Từ khi phát xít Nhật đầu hàng Đồng minh (8/1945) đến TRƯỚC khi quân Đồng minh vào Đông Dương.' },
+      { front: '3 nguyên tắc chỉ đạo Tổng khởi nghĩa tháng Tám trong Nghị quyết Tân Trào?', back: 'Tập trung – Thống nhất – Kịp thời.' },
+      { front: 'Biện pháp cấp bách vs lâu dài giải quyết nạn đói sau CM tháng Tám 1945?', back: 'Cấp bách: quyên góp, "Hũ gạo cứu đói", "Ngày đồng tâm". Lâu dài: "Tăng gia sản xuất", "Tấc đất tấc vàng".' },
+      { front: 'Ý nghĩa lớn nhất của Chiến dịch Việt Bắc (1947) và Chiến dịch Biên giới (1950)?', back: 'Việt Bắc 1947: phá sản "đánh nhanh thắng nhanh". Biên giới 1950: giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.' },
+      { front: 'Thắng lợi quân sự mở đầu đánh bại chiến lược "Chiến tranh đặc biệt" (1961–1965)?', back: 'Chiến thắng Ấp Bắc (Mĩ Tho, 2/1/1963).' },
+      { front: 'Cuộc chiến đấu nào buộc Mĩ tuyên bố "phi Mĩ hóa" chiến tranh xâm lược?', back: 'Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968.' },
+      { front: 'Địa danh "Đò xuôi Thạch Hãn..." mùa hè 1972 gắn với trận chiến nào?', back: 'Cuộc chiến đấu 81 ngày đêm bảo vệ Thành cổ Quảng Trị (1972).' },
+      { front: 'Chiến dịch nào có ý nghĩa quyết định thắng lợi của Tổng tiến công Xuân 1975?', back: 'Chiến dịch Hồ Chí Minh (kết thúc ngày 30/4/1975).' },
+      { front: 'Điểm khác biệt nổi bật về bối cảnh của cuộc đấu tranh bảo vệ Tổ quốc sau tháng 4/1975?', back: 'Được tiến hành trong điều kiện đất nước đã thống nhất về mặt lãnh thổ, đi lên CNXH.' },
+      { front: 'Việt Nam đã phê chuẩn văn kiện pháp lí quốc tế quan trọng nào để bảo vệ chủ quyền Biển Đông?', back: 'Công ước của Liên Hợp Quốc về Luật Biển năm 1982 (UNCLOS 1982, phê chuẩn năm 1994) và ban hành Luật Biển Việt Nam (2012).' }
     ],
-    exam: {
-      title: 'Đề thi thử Lịch sử 12 (Chuẩn Đề cương HK1)',
-      p1: [
-        { q: 'Ba cường quốc giữ vai trò quan trọng nhất trong việc thành lập Liên Hợp Quốc là', opts: ['Mĩ, Liên Xô, Đức.', 'Anh, Mĩ, Italia.', 'Mĩ, Anh, Liên Xô.', 'Anh, Liên Xô, Nhật Bản.'], ans: 2, exp: 'Mĩ, Anh, Liên Xô.' },
-        { q: 'Liên Hợp Quốc là tổ chức quốc tế được thành lập vào năm nào?', opts: ['1946.', '1943.', '1925.', '1945.'], ans: 3, exp: 'Liên Hợp Quốc thành lập năm 1945.' },
-        { q: 'Để nhanh chóng kết thúc Chiến tranh thế giới thứ hai, ba cường quốc Liên Xô, Mĩ, Anh đã thống nhất nội dung nào?', opts: ['Sử dụng bom nguyên tử tiêu diệt Nhật.', 'Liên Xô giải giáp Nhật ở Bắc Triều Tiên.', 'Hồng quân Liên Xô tấn công Béc-lin.', 'Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.'], ans: 3, exp: 'Mục tiêu hàng đầu của Hội nghị I-an-ta là tiêu diệt tận gốc phát xít Đức và quân phiệt Nhật.' },
-        { q: 'Vùng ảnh hưởng của Mĩ ở châu Á theo quyết định Hội nghị I-an-ta (2-1945) là', opts: ['phía bắc vĩ tuyến 38 Triều Tiên.', 'phía nam vĩ tuyến 38 trên bán đảo Triều Tiên.', 'khu vực Tây Á, Nam Á.', 'Trung Đông.'], ans: 1, exp: 'Mĩ chiếm đóng phía nam vĩ tuyến 38 Triều Tiên.' },
-        { q: 'Sau Chiến tranh lạnh, quốc gia nào sau đây là một trong những trung tâm quyền lực đang vươn lên khẳng định sức mạnh về kinh tế, quân sự và chính trị?', opts: ['Nam Phi.', 'Trung Quốc.', 'Thái Lan.', 'Mông Cổ.'], ans: 1, exp: 'Trung Quốc là một trong những cực quyền lực lớn đang vươn lên.' },
-        { q: 'Trong xu thế hòa bình ổn định và hợp tác phát triển, Việt Nam KHÔNG có thời cơ nào sau đây?', opts: ['Ứng dụng thành tựu khoa học – kĩ thuật.', 'Hợp tác kinh tế, thu hút vốn đầu tư.', 'Cạnh tranh với các nước trong khu vực và trên thế giới.', 'Nâng cao trình độ, kêu gọi nguồn vốn.'], ans: 2, exp: 'Cạnh tranh gay gắt là THÁCH THỨC, không phải thời cơ.' },
-        { q: 'ASEAN được thành lập trong bối cảnh nào sau đây?', opts: ['Các nước đã hoàn thành công nghiệp hóa.', 'Nhiều nước đã thành "con rồng" kinh tế.', 'Các nước có độc lập dân tộc nhưng gặp khó khăn trong phát triển.', 'Xu thế toàn cầu hóa đã phát triển mạnh mẽ.'], ans: 2, exp: 'Các nước Đông Nam Á mới giành độc lập và gặp nhiều khó khăn về kinh tế – xã hội.' },
-        { q: 'Một trong những quốc gia tham gia sáng lập tổ chức ASEAN là', opts: ['Thái Lan.', 'Campuchia.', 'Brunei.', 'Myanmar.'], ans: 0, exp: 'Thái Lan là một trong 5 nước sáng lập ASEAN.' },
-        { q: 'Một trong những thành tựu của ASEAN nửa sau thế kỉ XX là giải quyết "vấn đề Campuchia" bằng một giải pháp về', opts: ['chính trị.', 'văn hóa.', 'kinh tế.', 'quân sự.'], ans: 0, exp: 'Giải quyết bằng giải pháp chính trị (Hiệp định Paris 1991).' },
-        { q: 'Cộng đồng Chính trị – An ninh ASEAN được xây dựng KHÔNG có nội dung nào sau đây?', opts: ['Tạo dựng môi trường hòa bình và an ninh.', 'Nâng cao hợp tác chính trị – an ninh lên nấc thang mới.', 'Tạo dựng một khu vực gắn kết, hòa bình và tự cường.', 'Tạo ra thị trường và cơ sở sản xuất chung.'], ans: 3, exp: 'Tạo thị trường và cơ sở sản xuất chung thuộc Cộng đồng Kinh tế ASEAN (AEC).' },
-        { q: 'Khởi nghĩa lần lượt ở các đô thị nào sau đây đã tác động lớn đến các địa phương khác trong Cách mạng tháng Tám 1945?', opts: ['Đà Nẵng, Huế, Hà Nội.', 'Hà Nội, Sài Gòn, Đồng Nai Thượng.', 'Hà Nội, Sài Gòn, Hà Tiên.', 'Hà Nội, Huế, Sài Gòn.'], ans: 3, exp: 'Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
-        { q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 đã đưa Đảng Cộng sản Đông Dương trở thành', opts: ['đảng của tất cả công nhân.', 'chính đảng duy nhất.', 'chính đảng vô sản.', 'đảng cầm quyền.'], ans: 3, exp: 'Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành Đảng cầm quyền.' },
-        { q: 'Nội dung nào phản ánh quá trình phát triển cơ bản của Cách mạng tháng Tám năm 1945?', opts: ['Khởi nghĩa đồng loạt ở đô thị rồi lan về nông thôn.', 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.', 'Khởi nghĩa đồng loạt ở nông thôn bao vây đô thị.', 'Khởi nghĩa vũ trang đồng loạt chiếm giữ đô thị.'], ans: 1, exp: 'Từ khởi nghĩa từng phần (từ 3/1945) tiến lên Tổng khởi nghĩa (8/1945).' },
-        { q: 'Lực lượng chính trị hùng hậu, đóng vai trò nòng cốt quyết định thắng lợi Cách mạng tháng Tám 1945 là', opts: ['Việt Nam Giải phóng quân.', 'Việt Nam Tuyên truyền Giải phóng quân.', 'Mặt trận Liên Việt.', 'Mặt trận Việt Minh.'], ans: 3, exp: 'Mặt trận Việt Minh là lực lượng chính trị nòng cốt.' },
-        { q: 'Năm 1945, nhân dân Việt Nam có hoạt động nào sau đây?', opts: ['Tổng khởi nghĩa giành chính quyền.', 'Tiến hành cách mạng xã hội chủ nghĩa.', 'Bài trừ lực lượng nội phản thân Mĩ.', 'Xây dựng làng chiến đấu chống Mĩ.'], ans: 0, exp: 'Tháng 8/1945 nhân dân Việt Nam tiến hành Tổng khởi nghĩa giành chính quyền.' }
-      ],
-      p2: [
-        {
-          stem: 'Câu 1: Cho bảng thông tin: 1945 (Hội nghị I-an-ta, Pốt-xđam); 1947 (Mĩ phát động Chiến tranh lạnh); 1949 (thành lập NATO); 1950 (Chiến tranh Triều Tiên, Đông Dương); 1955 (thành lập Vác-sa-va).',
-          items: [
-            { text: 'Bảng thông tin trên thể hiện các sự kiện của Trật tự thế giới trước và trong Chiến tranh lạnh.', ans: true, exp: 'Đúng.' },
-            { text: 'Mối quan hệ giữa Liên Xô và Mĩ chuyển từ đồng minh sang cạnh tranh và đối đầu.', ans: true, exp: 'Đúng.' },
-            { text: 'Sự thành lập NATO và Vác-sa-va thể hiện sự xói mòn của Trật tự thế giới hai cực I-an-ta.', ans: false, exp: 'Sai. Đây là biểu hiện sự XÁC LẬP đỉnh cao của cục diện hai cực, hai phe.' },
-            { text: 'Các cuộc chiến tranh cục bộ trong thập niên 50 đã làm thay đổi thế và lực hoàn toàn theo hướng có lợi cho Mĩ.', ans: false, exp: 'Sai. Mĩ thất bại ở nhiều nơi (Đông Dương, Triều Tiên bất phân thắng bại).' }
-          ]
-        },
-        {
-          stem: 'Câu 2: Đọc đoạn tư liệu của Nguyễn Đình Bin về sự kiện Việt Nam trở thành thành viên đầy đủ của ASEAN (1995), thúc đẩy xu thế hòa bình, ổn định, hợp tác và nâng cao vị thế của Việt Nam tại Đông Nam Á.',
-          items: [
-            { text: 'Đoạn tư liệu đề cập ý nghĩa và tác động của sự kiện Việt Nam gia nhập ASEAN năm 1995.', ans: true, exp: 'Đúng.' },
-            { text: 'Việt Nam gia nhập ASEAN là sự kiện quyết định, đưa đến thay đổi căn bản và toàn diện cho ASEAN.', ans: false, exp: 'Sai. Chỉ là mốc quan trọng tăng cường vai trò ASEAN, không phải yếu tố duy nhất thay đổi toàn diện.' },
-            { text: 'Việt Nam gia nhập ASEAN là dấu mốc quan trọng của Việt Nam trong quá trình hội nhập khu vực.', ans: true, exp: 'Đúng.' },
-            { text: 'Đoạn tư liệu cho thấy bài học Việt Nam cần liên minh quân sự chặt chẽ với các nước trong khu vực.', ans: false, exp: 'Sai. ASEAN là tổ chức hợp tác kinh tế – chính trị – văn hóa, không phải liên minh quân sự.' }
-          ]
-        }
-      ],
-      p3: [],
-      p4: [
-        {
-          q: 'Câu 1 (1,0đ): Phân tích điều kiện khách quan và chủ quan của Tổng khởi nghĩa tháng Tám năm 1945.',
-          maxPts: 1.0,
-          guide: `<b>• Điều kiện khách quan (0,5đ):</b> Tháng 8/1945, phát xít Nhật đầu hàng Đồng minh không điều kiện; quân Nhật ở Đông Dương rệu rã, chính phủ Trần Trọng Kim hoang mang cực độ $\\Rightarrow$ Thời cơ "ngàn năm có một" xuất hiện (trước khi quân Đồng minh vào giải giáp).<br>
-          <b>• Điều kiện chủ quan (0,5đ):</b> Đảng và Chủ tịch Hồ Chí Minh đã chuẩn bị chu đáo suốt 15 năm (lực lượng chính trị qua Mặt trận Việt Minh, lực lượng vũ trang, căn cứ địa Việt Bắc); toàn dân sẵn sàng vùng dậy giành độc lập.`
-        },
-        {
-          q: 'Câu 2 (1,0đ): Phân tích nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.',
-          maxPts: 1.0,
-          guide: `<b>• Nguyên nhân thắng lợi (0,5đ):</b> Truyền thống yêu nước của dân tộc; sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh; quá trình chuẩn bị chu đáo và chớp đúng thời cơ; hoàn cảnh quốc tế thuận lợi (Đồng minh đánh bại phát xít).<br>
-          <b>• Ý nghĩa lịch sử (0,5đ):</b> Mở ra bước ngoặt lớn, lập nên nước Việt Nam Dân chủ Cộng hòa; xóa bỏ chế độ thực dân – phong kiến, đưa nhân dân lên làm chủ; đưa Đảng trở thành Đảng cầm quyền; cổ vũ phong trào giải phóng dân tộc trên thế giới.`
-        },
-        {
-          q: 'Câu 3 (1,0đ): Nêu các bài học kinh nghiệm của Tổng khởi nghĩa tháng Tám 1945 và phân tích bài học vận dụng trong giai đoạn hiện nay.',
-          maxPts: 1.0,
-          guide: `<b>• Các bài học kinh nghiệm (0,5đ):</b> (1) Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội; (2) Phát huy sức mạnh đại đoàn kết toàn dân tộc; (3) Nắm bắt, tận dụng thời cơ và đẩy lùi nguy cơ; (4) Kết hợp sức mạnh dân tộc với sức mạnh thời đại.<br>
-          <b>• Vận dụng hiện nay (0,5đ):</b> Phát huy khối đại đoàn kết toàn dân để xây dựng và bảo vệ Tổ quốc; chủ động nắm bắt thời cơ từ hội nhập quốc tế và chuyển đổi số để phát triển kinh tế – xã hội bền vững.`
-        }
-      ]
-    }
+    exams: [
+      /* ---------------- ĐỀ 01: CHUẨN ĐỀ CƯƠNG HK1 ---------------- */
+      {
+        title: 'Đề 01: Chuẩn Đề cương HK1 (15 TNKQ + 2 Đ/S + 3 Tự luận)',
+        shortLabel: 'Đề 01 (Đề cương HK1)',
+        p1Unit: 5 / 15,
+        p1: [
+          { q: 'Ba cường quốc giữ vai trò quan trọng nhất trong việc thành lập Liên Hợp Quốc là', opts: ['Mĩ, Liên Xô, Đức.', 'Anh, Mĩ, Italia.', 'Mĩ, Anh, Liên Xô.', 'Anh, Liên Xô, Nhật Bản.'], ans: 2, exp: 'Mĩ, Anh, Liên Xô là ba cường quốc giữ vai trò nòng cốt thành lập Liên Hợp Quốc.' },
+          { q: 'Liên Hợp Quốc là tổ chức quốc tế được thành lập vào năm nào?', opts: ['1946.', '1943.', '1925.', '1945.'], ans: 3, exp: 'Liên Hợp Quốc chính thức thành lập năm 1945.' },
+          { q: 'Để nhanh chóng kết thúc Chiến tranh thế giới thứ hai, ba cường quốc Liên Xô, Mĩ, Anh đã thống nhất nội dung nào?', opts: ['Sử dụng bom nguyên tử tiêu diệt Nhật.', 'Liên Xô giải giáp Nhật ở Bắc Triều Tiên.', 'Hồng quân Liên Xô tấn công Béc-lin.', 'Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.'], ans: 3, exp: 'Mục tiêu hàng đầu của Hội nghị I-an-ta là tiêu diệt tận gốc phát xít Đức và quân phiệt Nhật.' },
+          { q: 'Vùng ảnh hưởng của Mĩ ở châu Á theo quyết định Hội nghị I-an-ta (2-1945) là', opts: ['phía bắc vĩ tuyến 38 Triều Tiên.', 'phía nam vĩ tuyến 38 trên bán đảo Triều Tiên.', 'khu vực Tây Á, Nam Á.', 'Trung Đông.'], ans: 1, exp: 'Mĩ chiếm đóng phía nam vĩ tuyến 38 bán đảo Triều Tiên.' },
+          { q: 'Sau Chiến tranh lạnh, quốc gia nào sau đây là một trong những trung tâm quyền lực đang vươn lên khẳng định sức mạnh về kinh tế, quân sự và chính trị?', opts: ['Nam Phi.', 'Trung Quốc.', 'Thái Lan.', 'Mông Cổ.'], ans: 1, exp: 'Trung Quốc là một trong những cực quyền lực lớn đang vươn lên trong trật tự đa cực.' },
+          { q: 'Trong xu thế hòa bình ổn định và hợp tác phát triển, Việt Nam KHÔNG có thời cơ nào sau đây?', opts: ['Ứng dụng thành tựu khoa học – kĩ thuật.', 'Hợp tác kinh tế, thu hút vốn đầu tư.', 'Cạnh tranh với các nước trong khu vực và trên thế giới.', 'Nâng cao trình độ, kêu gọi nguồn vốn.'], ans: 2, exp: 'Cạnh tranh gay gắt là THÁCH THỨC, không phải thời cơ.' },
+          { q: 'ASEAN được thành lập trong bối cảnh nào sau đây?', opts: ['Các nước đã hoàn thành công nghiệp hóa.', 'Nhiều nước đã thành "con rồng" kinh tế.', 'Các nước có độc lập dân tộc nhưng gặp khó khăn trong phát triển.', 'Xu thế toàn cầu hóa đã phát triển mạnh mẽ.'], ans: 2, exp: 'Các nước Đông Nam Á mới giành độc lập và gặp nhiều khó khăn về kinh tế – xã hội.' },
+          { q: 'Một trong những quốc gia tham gia sáng lập tổ chức ASEAN là', opts: ['Thái Lan.', 'Campuchia.', 'Brunei.', 'Myanmar.'], ans: 0, exp: '5 nước sáng lập ASEAN (1967): Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
+          { q: 'Một trong những thành tựu của ASEAN nửa sau thế kỉ XX là giải quyết "vấn đề Campuchia" bằng một giải pháp về', opts: ['chính trị.', 'văn hóa.', 'kinh tế.', 'quân sự.'], ans: 0, exp: 'Giải quyết bằng giải pháp chính trị (Hiệp định Paris 1991).' },
+          { q: 'Cộng đồng Chính trị – An ninh ASEAN được xây dựng KHÔNG có nội dung nào sau đây?', opts: ['Tạo dựng môi trường hòa bình và an ninh.', 'Nâng cao hợp tác chính trị – an ninh lên nấc thang mới.', 'Tạo dựng một khu vực gắn kết, hòa bình và tự cường.', 'Tạo ra thị trường và cơ sở sản xuất chung.'], ans: 3, exp: 'Tạo thị trường và cơ sở sản xuất chung thuộc Cộng đồng Kinh tế ASEAN (AEC).' },
+          { q: 'Khởi nghĩa lần lượt ở các đô thị nào sau đây đã tác động lớn đến các địa phương khác trong Cách mạng tháng Tám 1945?', opts: ['Đà Nẵng, Huế, Hà Nội.', 'Hà Nội, Sài Gòn, Đồng Nai Thượng.', 'Hà Nội, Sài Gòn, Hà Tiên.', 'Hà Nội, Huế, Sài Gòn.'], ans: 3, exp: 'Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
+          { q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 đã đưa Đảng Cộng sản Đông Dương trở thành', opts: ['đảng của tất cả công nhân.', 'chính đảng duy nhất.', 'chính đảng vô sản.', 'đảng cầm quyền.'], ans: 3, exp: 'Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành Đảng cầm quyền.' },
+          { q: 'Nội dung nào phản ánh quá trình phát triển cơ bản của Cách mạng tháng Tám năm 1945?', opts: ['Khởi nghĩa đồng loạt ở đô thị rồi lan về nông thôn.', 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.', 'Khởi nghĩa đồng loạt ở nông thôn bao vây đô thị.', 'Khởi nghĩa vũ trang đồng loạt chiếm giữ đô thị.'], ans: 1, exp: 'Từ khởi nghĩa từng phần (từ 3/1945) tiến lên Tổng khởi nghĩa (8/1945).' },
+          { q: 'Lực lượng chính trị hùng hậu, đóng vai trò nòng cốt quyết định thắng lợi Cách mạng tháng Tám 1945 là', opts: ['Việt Nam Giải phóng quân.', 'Việt Nam Tuyên truyền Giải phóng quân.', 'Mặt trận Liên Việt.', 'Mặt trận Việt Minh.'], ans: 3, exp: 'Mặt trận Việt Minh là lực lượng chính trị nòng cốt.' },
+          { q: 'Năm 1945, nhân dân Việt Nam có hoạt động nào sau đây?', opts: ['Tổng khởi nghĩa giành chính quyền.', 'Tiến hành cách mạng xã hội chủ nghĩa.', 'Bài trừ lực lượng nội phản thân Mĩ.', 'Xây dựng làng chiến đấu chống Mĩ.'], ans: 0, exp: 'Tháng 8/1945 nhân dân Việt Nam tiến hành Tổng khởi nghĩa giành chính quyền.' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1: Cho bảng thông tin: 1945 (Hội nghị I-an-ta, Pốt-xđam); 1947 (Mĩ phát động Chiến tranh lạnh); 1949 (thành lập NATO); 1950 (Chiến tranh Triều Tiên, Đông Dương); 1955 (thành lập Vác-sa-va).',
+            items: [
+              { text: 'Bảng thông tin trên thể hiện các sự kiện của Trật tự thế giới trước và trong Chiến tranh lạnh.', ans: true, exp: 'Đúng.' },
+              { text: 'Mối quan hệ giữa Liên Xô và Mĩ chuyển từ đồng minh sang cạnh tranh và đối đầu.', ans: true, exp: 'Đúng.' },
+              { text: 'Sự thành lập NATO và Vác-sa-va thể hiện sự xói mòn của Trật tự thế giới hai cực I-an-ta.', ans: false, exp: 'Sai. Đây là biểu hiện sự XÁC LẬP đỉnh cao của cục diện hai cực, hai phe.' },
+              { text: 'Các cuộc chiến tranh cục bộ trong thập niên 50 đã làm thay đổi thế và lực hoàn toàn theo hướng có lợi cho Mĩ.', ans: false, exp: 'Sai. Mĩ thất bại ở nhiều nơi (Đông Dương, Triều Tiên bất phân thắng bại).' }
+            ]
+          },
+          {
+            stem: 'Câu 2: Đọc đoạn tư liệu của Nguyễn Đình Bin về sự kiện Việt Nam trở thành thành viên đầy đủ của ASEAN (1995), thúc đẩy xu thế hòa bình, ổn định, hợp tác và nâng cao vị thế của Việt Nam tại Đông Nam Á.',
+            items: [
+              { text: 'Đoạn tư liệu đề cập ý nghĩa và tác động của sự kiện Việt Nam gia nhập ASEAN năm 1995.', ans: true, exp: 'Đúng.' },
+              { text: 'Việt Nam gia nhập ASEAN là sự kiện quyết định, đưa đến thay đổi căn bản và toàn diện cho ASEAN.', ans: false, exp: 'Sai. Chỉ là mốc quan trọng tăng cường vai trò ASEAN, không phải yếu tố duy nhất thay đổi toàn diện.' },
+              { text: 'Việt Nam gia nhập ASEAN là dấu mốc quan trọng của Việt Nam trong quá trình hội nhập khu vực.', ans: true, exp: 'Đúng.' },
+              { text: 'Đoạn tư liệu cho thấy bài học Việt Nam cần liên minh quân sự chặt chẽ với các nước trong khu vực.', ans: false, exp: 'Sai. ASEAN là tổ chức hợp tác kinh tế – chính trị – văn hóa, không phải liên minh quân sự.' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0đ): Phân tích điều kiện khách quan và chủ quan của Tổng khởi nghĩa tháng Tám năm 1945.',
+            maxPts: 1.0,
+            guide: `<b>• Điều kiện khách quan (0,5đ):</b> Tháng 8/1945, phát xít Nhật đầu hàng Đồng minh không điều kiện; quân Nhật ở Đông Dương rệu rã, chính phủ Trần Trọng Kim hoang mang cực độ $\\Rightarrow$ Thời cơ "ngàn năm có một" xuất hiện (trước khi quân Đồng minh vào giải giáp).<br>
+            <b>• Điều kiện chủ quan (0,5đ):</b> Đảng và Chủ tịch Hồ Chí Minh đã chuẩn bị chu đáo suốt 15 năm (lực lượng chính trị qua Mặt trận Việt Minh, lực lượng vũ trang, căn cứ địa Việt Bắc); toàn dân sẵn sàng vùng dậy giành độc lập.`
+          },
+          {
+            q: 'Câu 2 (1,0đ): Phân tích nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.',
+            maxPts: 1.0,
+            guide: `<b>• Nguyên nhân thắng lợi (0,5đ):</b> Truyền thống yêu nước của dân tộc; sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh; quá trình chuẩn bị chu đáo và chớp đúng thời cơ; hoàn cảnh quốc tế thuận lợi (Đồng minh đánh bại phát xít).<br>
+            <b>• Ý nghĩa lịch sử (0,5đ):</b> Mở ra bước ngoặt lớn, lập nên nước Việt Nam Dân chủ Cộng hòa; xóa bỏ chế độ thực dân – phong kiến, đưa nhân dân lên làm chủ; đưa Đảng trở thành Đảng cầm quyền; cổ vũ phong trào giải phóng dân tộc trên thế giới.`
+          },
+          {
+            q: 'Câu 3 (1,0đ): Nêu các bài học kinh nghiệm của Tổng khởi nghĩa tháng Tám 1945 và phân tích bài học vận dụng trong giai đoạn hiện nay.',
+            maxPts: 1.0,
+            guide: `<b>• Các bài học kinh nghiệm (0,5đ):</b> (1) Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội; (2) Phát huy sức mạnh đại đoàn kết toàn dân tộc; (3) Nắm bắt, tận dụng thời cơ và đẩy lùi nguy cơ; (4) Kết hợp sức mạnh dân tộc với sức mạnh thời đại.<br>
+            <b>• Vận dụng hiện nay (0,5đ):</b> Phát huy khối đại đoàn kết toàn dân để xây dựng và bảo vệ Tổ quốc; chủ động nắm bắt thời cơ từ hội nhập quốc tế và chuyển đổi số để phát triển kinh tế – xã hội bền vững.`
+          }
+        ]
+      },
+
+      /* ---------------- ĐỀ 02: ĐỀ ÔN TẬP CUỐI HK1 2026–2027 (ĐỀ 03 MỚI GỬI) ---------------- */
+      {
+        title: 'Đề 02: Đề ôn tập Cuối HK1 2026–2027 (24 TNKQ + 4 Đ/S – Trắc nghiệm 100%)',
+        shortLabel: 'Đề 02 (24 TNKQ + 4 Đ/S)',
+        p1Unit: 0.25,
+        p1: [
+          { q: 'Thắng lợi nào là thắng lợi mở đầu trên mặt trận quân sự của quân dân ta trong cuộc chiến đấu chống chiến lược “Chiến tranh đặc biệt” (1961 – 1965) của Mĩ?', opts: ['Mỏ Cày (Bến Tre).', 'Vạn Tường (Quảng Ngãi).', 'Ấp Bắc (Mĩ Tho).', 'Bình Giã (Bà Rịa).'], ans: 2, exp: 'Ngày 2/1/1963, chiến thắng Ấp Bắc (Mĩ Tho) chứng tỏ quân dân miền Nam có khả năng đánh bại chiến lược “Chiến tranh đặc biệt”.' },
+          { q: 'Chiến dịch nào có ý nghĩa quyết định thắng lợi của cuộc Tổng tiến công và nổi dậy Xuân 1975?', opts: ['Chiến dịch Hồ Chí Minh.', 'Chiến dịch Đường 14 – Phước Long.', 'Chiến dịch Tây Nguyên.', 'Chiến dịch Huế – Đà Nẵng.'], ans: 0, exp: 'Chiến dịch Hồ Chí Minh kết thúc ngày 30/4/1975, giải phóng Sài Gòn, làm sụp đổ hoàn toàn chính quyền Sài Gòn.' },
+          { q: 'Trong cuộc kháng chiến chống Mĩ (1954 – 1975), cuộc chiến đấu nào của quân dân miền Nam đã buộc Mĩ phải “phi Mĩ hóa” chiến tranh xâm lược?', opts: ['Phong trào “Đồng khởi” năm 1959 – 1960.', 'Cuộc Tiến công chiến lược năm 1972.', 'Cuộc Tổng tiến công và nổi dậy xuân Mậu Thân năm 1968.', 'Trận “Điện Biên Phủ trên không” năm 1972.'], ans: 2, exp: 'Tổng tiến công Xuân Mậu Thân 1968 làm lung lay ý chí xâm lược, buộc Mĩ tuyên bố “phi Mĩ hóa” chiến tranh và đàm phán ở Pa-ri.' },
+          { q: 'Những câu hát của nhạc sĩ Phạm Tuyên: “Tiếng súng đã vang trên bầu trời biên giới / Gọi toàn dân ta vào cuộc chiến đấu mới” gợi đến cuộc chiến tranh nào?', opts: ['Cuộc chiến tranh bảo vệ biên giới Tây Nam.', 'Cuộc chiến tranh bảo vệ biên giới phía Bắc.', 'Cuộc kháng chiến chống Mĩ, cứu nước.', 'Cuộc đấu tranh bảo vệ chủ quyền trên Biển Đông.'], ans: 1, exp: 'Ca khúc “Chiến đấu vì độc lập tự do” ra đời gắn liền với cuộc chiến đấu bảo vệ biên giới phía Bắc năm 1979.' },
+          { q: 'Nội dung nào phản ánh đúng tính chất dân chủ của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) ở Việt Nam?', opts: ['Chấm dứt sự bóc lột của giai cấp địa chủ ở vùng căn cứ du kích.', 'Xóa bỏ toàn bộ sự bóc lột giai cấp trong quá trình kháng chiến.', 'Chống đế quốc kết hợp với từng bước đem lại quyền lợi cho nông dân.', 'Hoàn thành mục tiêu “người cày có ruộng” ngay trong kháng chiến.'], ans: 2, exp: 'Kháng chiến chống Pháp vừa chống đế quốc giành độc lập, vừa từng bước giảm tô, giảm tức, cải cách ruộng đất đem lại quyền lợi cho nông dân.' },
+          { q: 'Một trong những nguyên nhân chủ quan dẫn tới thắng lợi của Cách mạng tháng Tám (1945) là', opts: ['tinh thần đoàn kết của nhân dân ba nước Đông Dương.', 'những thắng lợi của phe Đồng minh chống phát xít.', 'sự giúp đỡ của Liên Xô, Trung Quốc và bạn bè quốc tế.', 'truyền thống yêu nước, tinh thần đoàn kết của nhân dân.'], ans: 3, exp: 'Truyền thống yêu nước và tinh thần đoàn kết của nhân dân là nhân tố nội lực (chủ quan).' },
+          { q: 'Điểm tương đồng về nguyên nhân thắng lợi của Cách mạng tháng Tám với cuộc kháng chiến chống Pháp (1945 – 1954) là', opts: ['có chính quyền dân chủ nhân dân.', 'truyền thống yêu nước, ý chí của nhân dân.', 'có sự giúp đỡ của các nước XHCN ngay từ đầu.', 'quá trình chuẩn bị lực lượng trong 15 năm (1930 – 1945).'], ans: 1, exp: 'Cả hai thắng lợi đều bắt nguồn từ truyền thống yêu nước, ý chí bất khuất và sức mạnh đoàn kết của nhân dân.' },
+          { q: 'Đâu KHÔNG phải là ý nghĩa của cuộc kháng chiến chống thực dân Pháp (1945 – 1954)?', opts: ['Miền Bắc được giải phóng, chuyển sang CM XHCN, tạo cơ sở giải phóng miền Nam.', 'Chấm dứt sự tồn tại của chế độ phong kiến một ngàn năm.', 'Góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa đế quốc sau CTTG II.', 'Chấm dứt cuộc chiến tranh xâm lược và ách thống trị của thực dân Pháp gần 1 thế kỉ.'], ans: 1, exp: 'Chế độ quân chủ phong kiến Việt Nam chấm dứt trong Cách mạng tháng Tám năm 1945 (vua Bảo Đại thoái vị).' },
+          { q: 'Vì sao tháng 8 năm 1945, Đảng Cộng sản Đông Dương quyết định phát động quần chúng đứng lên Tổng khởi nghĩa giành chính quyền?', opts: ['Nhiều lực lượng đối lập thể hiện thái độ trung lập.', 'Cao trào kháng Nhật đã hoàn thành nhiệm vụ.', 'Chính quyền thân Nhật đã đầu hàng vô điều kiện.', 'Những điều kiện để đảm bảo thắng lợi đã hội tụ.'], ans: 3, exp: 'Tháng 8/1945 hội tụ đầy đủ cả điều kiện khách quan (Nhật đầu hàng) và chủ quan (lực lượng đã chuẩn bị chu đáo).' },
+          { q: 'Tính chất hai cuộc chiến tranh biên giới Tây Nam và biên giới phía Bắc của nhân dân Việt Nam là', opts: ['để xác lập địa vị số một châu Á.', 'chiến tranh thống nhất đất nước.', 'xung đột, tranh chấp biên giới.', 'cuộc chiến tranh bảo vệ Tổ quốc.'], ans: 3, exp: 'Cả hai đều là cuộc chiến tranh chính nghĩa bảo vệ độc lập, chủ quyền và toàn vẹn lãnh thổ Tổ quốc.' },
+          { q: 'Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) có tác động như thế nào đến chủ nghĩa thực dân trên thế giới?', opts: ['Mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu cũ trên thế giới.', 'Đánh dấu bước chuyển từ thực dân kiểu cũ sang kiểu mới.', 'Đánh dấu sự sụp đổ hoàn toàn của chủ nghĩa thực dân kiểu cũ.', 'Mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu mới.'], ans: 0, exp: 'Chiến thắng Điện Biên Phủ 1954 mở đầu thời kì sụp đổ của chủ nghĩa thực dân kiểu cũ, cổ vũ mạnh mẽ phong trào giải phóng dân tộc.' },
+          { q: 'Cuộc đấu tranh bảo vệ Tổ quốc Việt Nam từ sau tháng 4/1975 đến nay có điểm khác biệt nổi bật nào so với giai đoạn 1945 – 1975?', opts: ['Được sự ủng hộ mạnh mẽ từ toàn bộ khối XHCN.', 'Đối mặt với sự chia rẽ nội bộ và mất độc lập.', 'Được tiến hành trong điều kiện đất nước đã thống nhất về mặt lãnh thổ.', 'Chủ yếu dựa vào chiến tranh chính quy toàn dân.'], ans: 2, exp: 'Sau 30/4/1975 đất nước đã thống nhất về lãnh thổ, vừa xây dựng CNXH vừa bảo vệ Tổ quốc.' },
+          { q: 'Để bảo vệ chủ quyền quốc gia ở Biển Đông, Việt Nam đã có hoạt động nào sau đây?', opts: ['Tiến hành cơ khí hóa trên các đảo phía Tây.', 'Thành lập ngư trường trên tất cả quần đảo.', 'Là thành viên thường trực Hội đồng Bảo an LHQ.', 'Phê chuẩn Công ước của Liên Hợp Quốc về Luật Biển năm 1982.'], ans: 3, exp: 'Việt Nam phê chuẩn UNCLOS 1982 vào năm 1994, tạo cơ sở pháp lí quốc tế bảo vệ chủ quyền biển đảo.' },
+          { q: 'Cách mạng tháng Tám 1945 được đánh giá là cuộc cách mạng giải phóng dân tộc, đồng thời mang tính dân chủ vì lí do nào sau đây?', opts: ['Đã xóa bỏ hoàn toàn mọi tàn tích của chế độ cũ.', 'Hoàn thành mục tiêu ruộng đất cho dân cày.', 'Lật đổ chế độ quân chủ, thành lập nhà nước dân chủ nhân dân và góp phần vào thắng lợi chống phát xít.', 'Thực hiện thành công khẩu hiệu “Người cày có ruộng” trên cả nước.'], ans: 2, exp: 'CM tháng Tám lật đổ chế độ quân chủ, lập nhà nước dân chủ nhân dân và góp phần vào thắng lợi của phe Đồng minh chống phát xít.' },
+          { q: 'So với chiến dịch Điện Biên Phủ 1954, chiến dịch Hồ Chí Minh 1975 có điểm khác biệt về kết quả và ý nghĩa là:', opts: ['Làm xoay chuyển cục diện chiến tranh.', 'Là dấu mốc kết thúc cuộc chiến tranh giải phóng dân tộc, bảo vệ Tổ quốc, chấm dứt ách thống trị thực dân đế quốc.', 'Giải phóng hoàn toàn miền Bắc tạo tiền đề cho cả nước.', 'Đập tan hoàn toàn kế hoạch quân sự của địch.'], ans: 1, exp: 'Chiến dịch Hồ Chí Minh kết thúc trọn vẹn 30 năm chiến tranh giải phóng dân tộc, thống nhất đất nước.' },
+          { q: 'Trong năm đầu sau Cách mạng tháng Tám 1945, nước Việt Nam Dân chủ Cộng hòa đứng trước khó khăn nào?', opts: ['Khối đoàn kết dân tộc bị chia rẽ sâu sắc.', 'Tất cả đảng phái trong nước câu kết với quân Tưởng.', 'Quân Pháp trở lại Đông Dương theo Hội nghị Pốt-xđam.', 'Nạn đói, nạn dốt, khó khăn về tài chính, giặc ngoại xâm và nội phản.'], ans: 3, exp: 'Tình thế “ngàn cân treo sợi tóc”: giặc đói, giặc dốt, tài chính kiệt quệ, giặc ngoại xâm và nội phản.' },
+          { q: 'Âm mưu “đánh nhanh, thắng nhanh” của Pháp bị thất bại hoàn toàn bởi chiến thắng nào của ta?', opts: ['Chiến dịch Việt Bắc thu – đông 1947.', 'Cuộc Tiến công chiến lược đông – xuân 1953 – 1954.', 'Chiến dịch Điện Biên Phủ 1954.', 'Chiến dịch Biên giới thu – đông 1950.'], ans: 0, exp: 'Chiến thắng Việt Bắc thu – đông 1947 làm phá sản hoàn toàn kế hoạch “đánh nhanh thắng nhanh” của Pháp.' },
+          { q: 'Nội dung nào sau đây là bối cảnh trong nước của các cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4/1975 ở Việt Nam?', opts: ['Đất nước bị chia cắt thành hai miền Nam – Bắc.', 'Xu thế hòa hoãn Đông – Tây tiếp tục diễn ra.', 'Đất nước thống nhất, đi lên chủ nghĩa xã hội.', 'Trật tự thế giới đa cực đang hình thành.'], ans: 2, exp: 'Bối cảnh trong nước sau 4/1975 là đất nước đã thống nhất và cả nước đi lên CNXH.' },
+          { q: 'Những câu thơ: “Đò xuôi Thạch Hãn xin chèo nhẹ / Đáy sông còn đó bạn tôi nằm...” đề cập đến trận chiến lịch sử nào mùa hè 1972?', opts: ['Trận đường 9 – Nam Lào.', 'Tổng tiến công Xuân Mậu Thân.', 'Trận Khe Sanh.', 'Trận thành cổ Quảng Trị.'], ans: 3, exp: 'Sông Thạch Hãn gắn liền với 81 ngày đêm bảo vệ Thành cổ Quảng Trị mùa hè năm 1972.' },
+          { q: 'Trong thời kì 1954 – 1960, thắng lợi nào chứng tỏ sự đúng đắn của Đảng khi xác định con đường duy nhất của cách mạng miền Nam là bạo lực cách mạng?', opts: ['Hoàn thành cải cách ruộng đất (1954 – 1957).', 'Kí Hiệp định Giơ-ne-vơ (1954).', 'Đại hội Đảng toàn quốc lần thứ III (1960).', 'Phong trào Đồng khởi (1959 – 1960).'], ans: 3, exp: 'Phong trào Đồng khởi (1959–1960) thực hiện Nghị quyết 15, đưa cách mạng miền Nam chuyển sang thế tiến công.' },
+          { q: 'Bài học kinh nghiệm từ chiến tranh giải phóng dân tộc (1945 – 1975) được vận dụng thành công trong công cuộc Đổi mới từ 1986 là', opts: ['không ngừng phát huy tinh thần yêu nước của các tầng lớp nhân dân.', 'phát triển chiến tranh nhân dân lấy lực lượng chính trị làm nòng cốt.', 'củng cố khối đoàn kết trên cơ sở liên minh tư sản – địa chủ.', 'dựa vào sức mạnh thời đại là chủ yếu kết hợp sức mạnh dân tộc.'], ans: 0, exp: 'Phát huy tinh thần yêu nước, đại đoàn kết toàn dân và nội lực là bài học xuyên suốt.' },
+          { q: 'Thời cơ của Tổng khởi nghĩa tháng Tám được xác định trong khoảng thời gian từ khi', opts: ['Nhật đảo chính Pháp đến trước khi quân Đồng minh vào Đông Dương.', 'Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào Đông Dương.', 'Nhật đảo chính Pháp đến sau khi quân Đồng minh vào Đông Dương.', 'Mĩ tuyên chiến với Nhật đến trước khi quân Đồng minh vào Đông Dương.'], ans: 1, exp: 'Từ khi Nhật đầu hàng Đồng minh (8/1945) đến trước khi quân Đồng minh vào Đông Dương.' },
+          { q: 'Một trong những nét độc đáo về nghệ thuật giành chính quyền trong Tổng khởi nghĩa tháng Tám 1945 là', opts: ['đồng loạt tổng công kích trên toàn quốc.', 'kết hợp lực lượng chính trị với lực lượng vũ trang ba thứ quân.', 'chớp đúng thời cơ, kết hợp lực lượng chính trị với lực lượng vũ trang để giành chính quyền nhanh chóng, ít đổ máu.', 'tiến hành Tổng khởi nghĩa ngay khi Nhật đảo chính Pháp.'], ans: 2, exp: 'Chớp đúng thời cơ, kết hợp chính trị (quyết định) và vũ trang (hỗ trợ) giành chính quyền nhanh, ít đổ máu.' },
+          { q: 'Những địa phương giành được chính quyền ở tỉnh lị sớm nhất cả nước trong Tổng khởi nghĩa tháng Tám 1945 là', opts: ['Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.', 'Thái Nguyên, Bắc Giang, Hải Dương, Hà Nội.', 'Hà Nội, Huế, Sài Gòn, Quảng Nam, Đà Nẵng.', 'Cao Bằng, Hà Giang, Bắc Giang, Hải Dương.'], ans: 0, exp: 'Ngày 18/8/1945: Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam giành chính quyền ở tỉnh lị sớm nhất.' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1: Đọc tư liệu về ý nghĩa quốc tế của Chiến tranh cách mạng Việt Nam 1945–1975: cổ vũ hàng trăm triệu người châu Á, châu Phi, Mĩ La-tinh đấu tranh chống chủ nghĩa thực dân cũ và mới, làm suy yếu chủ nghĩa đế quốc, làm phá sản một bước quan trọng chiến lược toàn cầu phản cách mạng của chúng.',
+            items: [
+              { text: 'Nhân dân Việt Nam đã đánh bại toàn bộ chiến lược toàn cầu của Pháp và Mĩ, làm suy yếu chủ nghĩa đế quốc.', ans: false, exp: 'Sai. Tư liệu chỉ nêu làm phá sản “một bước quan trọng” chiến lược toàn cầu, không phải đánh bại toàn bộ chiến lược của cả Pháp và Mĩ.' },
+              { text: 'Cuộc chiến tranh cách mạng của nhân dân Việt Nam trong thế kỉ XX mang tầm vóc quốc tế.', ans: true, exp: 'Đúng. Cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi và Mĩ La-tinh.' },
+              { text: 'Cuộc kháng chiến của nhân dân Việt Nam đã đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỉ XX.', ans: true, exp: 'Đúng.' },
+              { text: 'Thắng lợi của cuộc kháng chiến chống Mĩ ở Việt Nam đã đánh bại cả chủ nghĩa thực dân cũ và mới.', ans: false, exp: 'Sai. Chống Pháp đánh bại thực dân cũ; chống Mĩ đánh bại thực dân kiểu mới — không thể gộp cả hai cho riêng chống Mĩ.' }
+            ]
+          },
+          {
+            stem: 'Câu 2: Đọc Nghị quyết Hội nghị toàn quốc Đảng Cộng sản Đông Dương (8/1945): “Cơ hội rất tốt cho ta giành chính quyền... Tất cả nhằm vào 3 nguyên tắc: Tập trung – Thống nhất – Kịp thời... Đánh chiếm ngay những nơi chắc thắng, không kể thành phố hay thôn quê.”',
+            items: [
+              { text: 'Đoạn tư liệu cho biết Đảng Cộng sản Đông Dương xác định thời cơ giành chính quyền đã đến.', ans: true, exp: 'Đúng.' },
+              { text: 'Tư tưởng chủ đạo của Đảng là tiến hành khởi nghĩa ở cả nông thôn và thành thị, trong đó ưu tiên khởi nghĩa ở nông thôn.', ans: false, exp: 'Sai. Tư liệu nêu rõ đánh chiếm ngay nơi chắc thắng “không kể thành phố hay thôn quê”, không ưu tiên cứng nhắc nông thôn.' },
+              { text: 'Quyết định trong Hội nghị toàn quốc của Đảng đánh dấu bước ngoặt chuyển từ khởi nghĩa từng phần lên tổng khởi nghĩa trên quy mô toàn quốc.', ans: true, exp: 'Đúng.' },
+              { text: 'Một nét đặc sắc về chỉ đạo của Đảng là xác định ba nguyên tắc hành động: tập trung, thống nhất và kịp thời.', ans: true, exp: 'Đúng.' }
+            ]
+          },
+          {
+            stem: 'Câu 3: Đọc Văn kiện Đảng về chiến dịch Điện Biên Phủ (1954): “Chúng ta thắng lợi lớn vì có sự lãnh đạo sáng suốt của Trung ương Đảng, Chính phủ và Hồ Chủ tịch... Bộ đội trên mặt trận Điện Biên Phủ quyết tâm tiêu diệt địch... Bộ đội và dân quân toàn quốc tích cực phối hợp. Ta được nhân dân Miên – Lào và thế giới ủng hộ.”',
+            items: [
+              { text: 'Thắng lợi Điện Biên Phủ cho thấy sự đoàn kết của nhân dân ba nước Đông Dương là yếu tố quyết định thắng lợi cách mạng.', ans: false, exp: 'Sai. Đoàn kết 3 nước là yếu tố quan trọng nhưng yếu tố QUYẾT ĐỊNH thuộc về sự lãnh đạo của Đảng và nội lực dân tộc.' },
+              { text: 'Chiến dịch Điện Biên Phủ (1954) và chiến dịch Hồ Chí Minh (1975) đều là các chiến dịch chủ động tiến công nhằm giành độc lập dân tộc.', ans: true, exp: 'Đúng.' },
+              { text: 'Đoạn tư liệu trên nêu rõ một số nguyên nhân thắng lợi của chiến dịch Điện Biên Phủ (1954).', ans: true, exp: 'Đúng.' },
+              { text: 'Sự phối hợp chặt chẽ giữa các chiến trường trên toàn quốc đã góp phần làm nên thắng lợi của chiến dịch Điện Biên Phủ.', ans: true, exp: 'Đúng.' }
+            ]
+          },
+          {
+            stem: 'Câu 4: Bảng thống kê bảo vệ Biển Đông: 5/1977 (Tuyên bố vùng biển & thềm lục địa); 1982 (thành lập huyện đảo Trường Sa, Hoàng Sa); 3/1988 (Hải quân chiến đấu ở Cô Lin, Len Đao, Gạc Ma); 2012 (Luật Biển Việt Nam); 2014 (đấu tranh ngoại giao vụ giàn khoan HD-981).',
+            items: [
+              { text: 'Cuộc đấu tranh bảo vệ chủ quyền quốc gia ở Biển Đông để lại nhiều bài học cho sự nghiệp xây dựng và bảo vệ Tổ quốc.', ans: true, exp: 'Đúng.' },
+              { text: 'Tư liệu trên đề cập đến cuộc đấu tranh bảo vệ chủ quyền quốc gia của Việt Nam ở Biển Đông.', ans: true, exp: 'Đúng.' },
+              { text: 'Trong cuộc đấu tranh bảo vệ chủ quyền ở Biển Đông, Việt Nam luôn kiên định nguyên tắc giữ vững độc lập, chủ quyền quốc gia.', ans: true, exp: 'Đúng.' },
+              { text: 'Trong cuộc đấu tranh bảo vệ chủ quyền biển đảo, chính phủ Việt Nam chỉ sử dụng biện pháp ngoại giao.', ans: false, exp: 'Sai. Bảng tư liệu cho thấy ta kết hợp cả pháp lí (Luật Biển), hành chính (lập huyện đảo), ngoại giao và quân sự (Hải quân 1988).' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: []
+      },
+
+      /* ---------------- ĐỀ 03: TỔNG HỢP LỊCH SỬ VN 1930–1954 & TỰ LUẬN MỞ RỘNG ---------------- */
+      {
+        title: 'Đề 03: Tổng hợp Lịch sử VN 1930–1954 & Tự luận mở rộng (20 TNKQ + 2 Đ/S + 2 TL)',
+        shortLabel: 'Đề 03 (Tổng hợp 1930–1954)',
+        p1Unit: 0.25,
+        p1: [
+          { q: 'Tổ chức nào dưới đây được xem là tiền thân của Đảng Cộng sản Việt Nam?', opts: ['Hội Việt Nam Cách mạng Thanh niên.', 'Việt Nam Quốc dân Đảng.', 'Nhóm “Cộng sản đoàn”.', 'Tâm tâm xã.'], ans: 0, exp: 'Hội Việt Nam Cách mạng Thanh niên (6/1925) chuẩn bị tư tưởng, chính trị và tổ chức cho sự ra đời của Đảng.' },
+          { q: 'Tư tưởng cốt lõi trong Cương lĩnh chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo (2/1930) là', opts: ['độc lập, tự do.', 'ruộng đất dân cày.', 'đoàn kết cách mạng thế giới.', 'tự do, dân chủ.'], ans: 0, exp: 'Tư tưởng cốt lõi của Cương lĩnh đầu tiên là “Độc lập, tự do”.' },
+          { q: 'Sự kiện đánh dấu phong trào công nhân Việt Nam chuyển từ đấu tranh “tự phát” sang đấu tranh “tự giác” là', opts: ['Năm 1920, công nhân Sài Gòn lập Công hội.', 'Năm 1922, công nhân Bắc Kì bãi công.', 'Năm 1925, cuộc bãi công của công nhân xưởng đóng tàu Ba Son (Sài Gòn).', 'Năm 1928, phong trào “Vô sản hóa”.'], ans: 2, exp: 'Cuộc bãi công của công nhân Ba Son (8/1925) đánh dấu bước chuyển sang đấu tranh tự giác.' },
+          { q: 'Điểm mới trong chủ trương giải quyết vấn đề dân tộc tại Hội nghị TW 8 (5/1941) so với Hội nghị tháng 11/1939 là', opts: ['giương cao ngọn cờ giải phóng dân tộc.', 'đặt vấn đề giải phóng dân tộc trong phạm vi từng nước Đông Dương.', 'đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.', 'đẩy mạnh đấu tranh vũ trang.'], ans: 1, exp: 'Hội nghị TW 8 giải quyết vấn đề dân tộc trong khuôn khổ từng nước (Việt Nam, Lào, Campuchia) và lập Mặt trận Việt Minh.' },
+          { q: 'Mặt trận Việt Minh (thành lập 5/1941) là tên gọi tắt của tổ chức nào?', opts: ['Đội cứu quốc dân.', 'Việt Nam độc lập đồng minh.', 'Mặt trận Dân chủ Đông Dương.', 'Mặt trận Nhân dân phản đế Đông Dương.'], ans: 1, exp: 'Mặt trận Việt Minh là tên gọi tắt của Việt Nam độc lập đồng minh.' },
+          { q: 'Chiến thắng đầu tiên của Đội Việt Nam Tuyên truyền Giải phóng quân (thành lập 22/12/1944) là', opts: ['Vũ Lăng – Đình Bảng.', 'Bắc Sơn – Võ Nhai.', 'Phay Khắt – Nà Ngần.', 'Chợ Rạng – Đô Lương.'], ans: 2, exp: 'Ngay sau khi thành lập, Đội đã thắng hai trận đầu tiên ở Phay Khắt và Nà Ngần (Cao Bằng).' },
+          { q: 'Sự kiện nào đã tạo nên cuộc khủng hoảng chính trị sâu sắc ở Đông Dương trong năm 1945?', opts: ['Phát xít Đức đầu hàng Đồng minh.', 'Quân Pháp âm mưu phản công Nhật.', 'Nhật đảo chính Pháp (9/3/1945).', 'Nhật nhảy vào Đông Dương (1940).'], ans: 2, exp: 'Đêm 9/3/1945, Nhật đảo chính hất cẳng Pháp, tạo nên cuộc khủng hoảng chính trị sâu sắc.' },
+          { q: 'Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta” (12/3/1945) có nội dung cơ bản là', opts: ['kêu gọi sửa soạn khởi nghĩa.', 'kêu gọi toàn dân tổng khởi nghĩa ngay lập tức.', 'phát động cao trào “kháng Nhật cứu nước”.', 'phát động chiến tranh toàn quốc.'], ans: 2, exp: 'Chỉ thị xác định kẻ thù chính là phát xít Nhật và phát động cao trào kháng Nhật cứu nước.' },
+          { q: '23 giờ ngày 13/8/1945, cơ quan nào đã ban bố “Quân lệnh số 1”, chính thức phát lệnh Tổng khởi nghĩa trong cả nước?', opts: ['Ủy ban Khởi nghĩa toàn quốc.', 'Trung ương Đảng.', 'Tổng bộ Việt Minh.', 'Ủy ban Dân tộc giải phóng Việt Nam.'], ans: 0, exp: 'Ủy ban Khởi nghĩa toàn quốc thành lập và ban bố Quân lệnh số 1 đêm 13/8/1945.' },
+          { q: 'Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa được cải tổ từ tổ chức nào?', opts: ['Ủy ban Quân sự cách mạng Bắc Kì.', 'Ủy ban Khởi nghĩa toàn quốc.', 'Ủy ban Dân tộc giải phóng Việt Nam.', 'Tổng bộ Việt Minh.'], ans: 2, exp: 'Ủy ban Dân tộc giải phóng Việt Nam (lập tại Đại hội Quốc dân Tân Trào) được cải tổ thành Chính phủ lâm thời.' },
+          { q: '“Tôi thà làm dân một nước tự do còn hơn làm vua một nước nô lệ” là câu nói của ai khi thoái vị ngày 30/8/1945?', opts: ['Huỳnh Thúc Kháng.', 'Vua Bảo Đại.', 'Chủ tịch Hồ Chí Minh.', 'Phạm Văn Đồng.'], ans: 1, exp: 'Câu nói nổi tiếng của vua Bảo Đại khi tuyên bố thoái vị tại Huế ngày 30/8/1945.' },
+          { q: 'Để giải quyết nạn dốt ngay sau Cách mạng tháng Tám 1945, Chủ tịch Hồ Chí Minh đã kí sắc lệnh thành lập cơ quan nào?', opts: ['Hũ gạo cứu đói.', 'Ty Bình dân học vụ.', 'Nha Bình dân học vụ.', 'Quỹ Độc lập.'], ans: 2, exp: 'Ngày 8/9/1945, Chủ tịch Hồ Chí Minh kí sắc lệnh thành lập Nha Bình dân học vụ.' },
+          { q: 'Trước ngày 6/3/1946, Đảng, Chính phủ và Chủ tịch Hồ Chí Minh thực hiện sách lược ngoại giao gì?', opts: ['Hòa với Trung Hoa Dân quốc để đánh Pháp ở miền Nam.', 'Hòa với Pháp để đuổi Trung Hoa Dân quốc.', 'Hòa với cả Pháp và Trung Hoa Dân quốc.', 'Đánh cả Pháp và Trung Hoa Dân quốc cùng lúc.'], ans: 0, exp: 'Trước 6/3/1946: tạm hòa hoãn với quân Tưởng ở miền Bắc để tập trung chống Pháp ở miền Nam.' },
+          { q: 'Nội dung nào sau đây KHÔNG thuộc Hiệp định Sơ bộ (6/3/1946)?', opts: ['Pháp công nhận Việt Nam là quốc gia tự do trong khối Liên hiệp Pháp.', 'Ta đồng ý cho 15.000 quân Pháp ra Bắc thay thế quân Tưởng.', 'Nhượng cho Pháp một số quyền lợi kinh tế, văn hóa ở Việt Nam.', 'Hai bên cùng ngừng bắn ở Nam Bộ.'], ans: 2, exp: 'Nhượng cho Pháp một số quyền lợi kinh tế, văn hóa là nội dung của Tạm ước 14/9/1946.' },
+          { q: 'Sự kiện trực tiếp dẫn đến bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp (19/12/1946) là', opts: ['Pháp tấn công Nam Bộ.', 'Pháp khiêu khích ở Hải Phòng, Lạng Sơn.', 'Pháp lập Chính phủ Nam Kì tự trị.', 'Pháp gửi tối hậu thư (18/12) đòi giải tán lực lượng tự vệ và trao quyền kiểm soát Hà Nội.'], ans: 3, exp: 'Tối hậu thư ngày 18/12/1946 của Pháp buộc ta phải phát động toàn quốc kháng chiến đêm 19/12/1946.' },
+          { q: 'Nội dung đường lối kháng chiến chống thực dân Pháp của Đảng ta là', opts: ['Toàn dân, toàn diện, tranh thủ ủng hộ quốc tế.', 'Tránh đối đầu nhiều kẻ thù, hòa hoãn với Pháp.', 'Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.', 'Đánh chắc, tiến chắc, tự lực cánh sinh.'], ans: 2, exp: 'Đường lối kháng chiến chống Pháp: toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.' },
+          { q: 'Trận đánh mở màn, ác liệt nhất trong chiến dịch Biên giới thu – đông năm 1950 là', opts: ['Thất Khê.', 'Cao Bằng.', 'Đông Khê.', 'Đình Lập.'], ans: 2, exp: 'Ta chọn Đông Khê làm điểm mở màn (16/9/1950) để chia cắt Cao Bằng với Thất Khê.' },
+          { q: 'Ý nghĩa lớn nhất trong thắng lợi Chiến dịch Biên giới thu – đông năm 1950 của ta là', opts: ['làm thất bại âm mưu “đánh nhanh thắng nhanh” của Pháp.', 'giành được quyền chủ động chiến lược trên chiến trường chính (Bắc Bộ).', 'buộc Pháp chấm dứt chiến tranh ở Đông Dương.', 'bảo vệ an toàn cơ quan đầu não kháng chiến.'], ans: 1, exp: 'Chiến dịch Biên giới 1950 giúp ta giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.' },
+          { q: 'Thắng lợi quân sự nào của ta đã làm kế hoạch Na-va bước đầu bị phá sản?', opts: ['Chiến dịch Điện Biên Phủ (1954).', 'Chiến dịch Biên giới (1950).', 'Cuộc tiến công chiến lược Đông – Xuân 1953 – 1954.', 'Chiến dịch Việt Bắc (1947).'], ans: 2, exp: 'Cuộc tiến công Đông – Xuân 1953–1954 làm kế hoạch Na-va bước đầu phá sản; Điện Biên Phủ đập tan hoàn toàn.' },
+          { q: 'Cuộc kháng chiến chống thực dân Pháp (1945 – 1954) của dân tộc Việt Nam kết thúc bằng sự kiện nào?', opts: ['Hiệp định Giơ-ne-vơ về Đông Dương được kí kết (21/7/1954).', 'Chiến dịch Biên giới thu – đông 1950.', 'Cuộc tiến công Đông – Xuân 1953 – 1954.', 'Chiến dịch Điện Biên Phủ (7/5/1954).'], ans: 0, exp: 'Hiệp định Giơ-ne-vơ (21/7/1954) là văn bản pháp lí quốc tế chính thức kết thúc cuộc kháng chiến chống Pháp.' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1: Xét bối cảnh và giải pháp của nước Việt Nam Dân chủ Cộng hòa năm đầu sau Cách mạng tháng Tám (9/1945 – 12/1946):',
+            items: [
+              { text: 'Để khắc phục tình trạng trống rỗng về ngân sách, nhân dân ta đã hưởng ứng phong trào “Quỹ Độc lập” và “Tuần lễ vàng”.', ans: true, exp: 'Đúng.' },
+              { text: 'Biện pháp lâu dài, căn bản nhất để giải quyết nạn đói là phong trào “Tăng gia sản xuất”.', ans: true, exp: 'Đúng. Còn “Hũ gạo cứu đói” là biện pháp cấp bách trước mắt.' },
+              { text: 'Việc kí Hiệp định Sơ bộ (6/3/1946) chứng tỏ sự suy yếu và thỏa hiệp mất nguyên tắc của Chính phủ ta.', ans: false, exp: 'Sai. Đây là chủ trương sáng suốt, kịp thời nhằm đẩy 20 vạn quân Tưởng về nước và có thêm thời gian chuẩn bị kháng chiến.' },
+              { text: 'Bản Tạm ước ngày 14/9/1946 tiếp tục nhượng thêm cho Pháp một số quyền lợi kinh tế – văn hóa để kéo dài thời gian hòa bình.', ans: true, exp: 'Đúng.' }
+            ]
+          },
+          {
+            stem: 'Câu 2: Xét quá trình diễn biến và ý nghĩa cuộc kháng chiến chống thực dân Pháp (1946 – 1954):',
+            items: [
+              { text: 'Những chiến thắng lớn của ta trong chiến dịch Việt Bắc thu – đông 1947 gồm Đoan Hùng, Khe Lau, Bông Lau.', ans: true, exp: 'Đúng.' },
+              { text: 'Chiến dịch Việt Bắc 1947 giúp quân ta giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.', ans: false, exp: 'Sai. Chiến dịch Biên giới 1950 mới giúp ta giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ.' },
+              { text: 'Chiến dịch Biên giới thu – đông 1950 nhằm tiêu diệt sinh lực địch và khai thông biên giới Việt – Trung.', ans: true, exp: 'Đúng.' },
+              { text: 'Chiến thắng Điện Biên Phủ (7/5/1954) giáng đòn quyết định vào ý chí xâm lược của Pháp, buộc Pháp kí Hiệp định Giơ-ne-vơ.', ans: true, exp: 'Đúng.' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,5đ): Tại sao Đảng ta quyết định phát động cuộc kháng chiến toàn quốc chống thực dân Pháp (19/12/1946)? Trình bày nội dung đường lối kháng chiến chống Pháp của Đảng.',
+            maxPts: 1.5,
+            guide: `<b>1. Nguyên nhân phát động toàn quốc kháng chiến (0,75đ):</b><br>
+            • Ta chủ trương hòa bình, nhân nhượng (kí Hiệp định Sơ bộ 6/3 và Tạm ước 14/9/1946).<br>
+            • Pháp liên tục bội ước, khiêu khích ở Nam Bộ, Hải Phòng, Lạng Sơn và Hà Nội; đỉnh điểm ngày 18/12/1946 gửi tối hậu thư đòi ta giải tán lực lượng tự vệ, giao quyền kiểm soát Thủ đô.<br>
+            • Trước dã tâm xâm lược của Pháp, đêm 19/12/1946 Đảng phát động toàn quốc kháng chiến.<br><br>
+            <b>2. Đường lối kháng chiến (0,75đ):</b><br>
+            • Thể hiện qua 3 văn kiện: <i>Chỉ thị Toàn dân kháng chiến</i>, <i>Lời kêu gọi toàn quốc kháng chiến</i>, tác phẩm <i>Kháng chiến nhất định thắng lợi</i>.<br>
+            • Nội dung: <b>Toàn dân</b> (mọi người dân tham gia), <b>toàn diện</b> (quân sự, chính trị, kinh tế, văn hóa, ngoại giao), <b>trường kì</b> (đánh lâu dài để chuyển hóa lực lượng), <b>tự lực cánh sinh</b> và <b>tranh thủ sự ủng hộ quốc tế</b>.`
+          },
+          {
+            q: 'Câu 2 (1,5đ): Trình bày âm mưu của Pháp, chủ trương của ta và ý nghĩa lịch sử của Chiến dịch Việt Bắc thu – đông năm 1947.',
+            maxPts: 1.5,
+            guide: `<b>1. Âm mưu của Pháp (0,5đ):</b> Huy động lực lượng lớn tấn công căn cứ địa Việt Bắc nhằm phá tan cơ quan đầu não kháng chiến, tiêu diệt bộ đội chủ lực của ta, khóa chặt biên giới Việt – Trung để mau chóng kết thúc chiến tranh (kế hoạch “đánh nhanh thắng nhanh”).<br><br>
+            <b>2. Chủ trương của ta (0,5đ):</b> Ban Thường vụ TW Đảng ra chỉ thị <i>“Phải phá tan cuộc tấn công mùa đông của giặc Pháp”</i>; tổ chức bao vây, chia cắt, phục kích địch trên cả đường bộ (Bông Lau, đèo Giàng) và đường thủy (Đoan Hùng, Khe Lau trên sông Lô).<br><br>
+            <b>3. Ý nghĩa lịch sử (0,5đ):</b> Bảo vệ an toàn cơ quan đầu não kháng chiến và căn cứ địa Việt Bắc; làm phá sản hoàn toàn chiến lược “đánh nhanh thắng nhanh” của Pháp, buộc Pháp phải chuyển sang đánh lâu dài với ta.`
+          }
+        ]
+      }
+    ]
   },
 
   /* --------------------------------------------------------------------------
@@ -1214,10 +1468,11 @@ function createEmptyUserData() {
   return {
     activeView: 'hoa',      // Mặc định mở môn Hóa học 12
     activeTab: 'matrix',    // 'matrix' | 'knowledge' | 'flashcards' | 'exam'
+    activeExamIdx: {},      // { su: 0 | 1 | 2 } chọn bộ đề thi thử theo môn
     mastered: {},           // { hoa_c1: true }
     flashcardStatus: {},    // { hoa_0: 'known' | 'review' }
     drafts: {},             // { hoa: { mode, secondsLeft, answers, savedAt } }
-    history: [],            // [{ id, subjectId, subjectName, dateStr, total, s1, s2, s3, s4, p1Right, p1Total, timeSpentSec, answers }]
+    history: [],            // [{ id, subjectId, examIdx, subjectName, dateStr, total, s1, s2, s3, s4, p1Right, p1Total, answers }]
     bestScores: {},         // { hoa: 9.25 }
     codeTrack: 'thuong',    // 'thuong' | 'chuyen'
     codeActiveId: 't1',     // Bài tập code đang mở
@@ -1656,7 +1911,7 @@ function renderSidebar() {
 
   SUBJECTS.forEach(s => {
     const pct = getSubjectProgress(s);
-    const hasDraft = !!userData.drafts[s.id];
+    const hasDraft = subjectHasAnyDraft(s);
     const active = userData.activeView === s.id;
     html += `
       <button onclick="switchView('${s.id}')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
@@ -1816,7 +2071,7 @@ function renderDashboardHTML() {
           ${SUBJECTS.map(s => {
             const pct = getSubjectProgress(s);
             const best = userData.bestScores[s.id] !== undefined ? userData.bestScores[s.id].toFixed(2) + ' đ' : 'Chưa thi';
-            const hasDraft = !!userData.drafts[s.id];
+            const hasDraft = subjectHasAnyDraft(s);
             return `
               <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition shadow-sm flex flex-col justify-between">
                 <div>
@@ -1862,6 +2117,8 @@ function openReviewAttempt(attemptId) {
   stopTimer();
   userData.activeView = rec.subjectId;
   userData.activeTab = 'exam';
+  if (!userData.activeExamIdx) userData.activeExamIdx = {};
+  userData.activeExamIdx[rec.subjectId] = rec.examIdx || 0;
   examSession = {
     mode: 'real',
     timerId: null,
@@ -1876,6 +2133,52 @@ function openReviewAttempt(attemptId) {
   renderSidebar();
   renderMain();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================================
+   HELPER QUẢN LÝ NHIỀU BỘ ĐỀ THI THỬ CHO MỖI MÔN
+   ============================================================================ */
+function getSubjectExams(subj) {
+  if (subj.exams && subj.exams.length) return subj.exams;
+  return subj.exam ? [subj.exam] : [];
+}
+
+function getActiveExamIndex(subj) {
+  const list = getSubjectExams(subj);
+  const idx = (userData.activeExamIdx && userData.activeExamIdx[subj.id]) || 0;
+  return idx < list.length ? idx : 0;
+}
+
+function getActiveExam(subj) {
+  const list = getSubjectExams(subj);
+  return list[getActiveExamIndex(subj)] || list[0];
+}
+
+function getDraftKey(subj) {
+  const idx = getActiveExamIndex(subj);
+  return idx === 0 ? subj.id : `${subj.id}_ex${idx}`;
+}
+
+function subjectHasAnyDraft(subj) {
+  if (!userData.drafts) return false;
+  const count = getSubjectExams(subj).length;
+  for (let i = 0; i < count; i++) {
+    const key = i === 0 ? subj.id : `${subj.id}_ex${i}`;
+    if (userData.drafts[key]) return true;
+  }
+  return false;
+}
+
+function switchExamSet(subjId, idx) {
+  const subj = SUBJECTS.find(s => s.id === subjId);
+  if (!subj) return;
+  stopTimer();
+  if (!userData.activeExamIdx) userData.activeExamIdx = {};
+  userData.activeExamIdx[subjId] = idx;
+  examSession.reviewMode = false;
+  examSession.reviewRecord = null;
+  saveUserData();
+  initExamForSubject(subj, true);
 }
 
 /* ============================================================================
@@ -3212,10 +3515,12 @@ function getTimeStringNow() {
 
 function autoSaveDraft() {
   if (!currentUser || examSession.submitted || examSession.reviewMode) return;
-  const subjId = userData.activeView;
+  const subj = SUBJECTS.find(s => s.id === userData.activeView);
+  if (!subj) return;
+  const draftKey = getDraftKey(subj);
   const nowStr = getTimeStringNow();
   examSession.lastSavedAt = nowStr;
-  userData.drafts[subjId] = {
+  userData.drafts[draftKey] = {
     mode: examSession.mode,
     secondsLeft: examSession.secondsLeft,
     answers: examSession.answers,
@@ -3229,7 +3534,7 @@ function autoSaveDraft() {
 
 function initExamForSubject(subj, rerender = true) {
   stopTimer();
-  const draft = userData.drafts[subj.id];
+  const draft = userData.drafts[getDraftKey(subj)];
   if (draft) {
     examSession = {
       mode: draft.mode || 'practice',
@@ -3266,7 +3571,7 @@ function startRealTimer() {
 
 function resetExamSession(subj, mode = 'practice', rerender = true) {
   stopTimer();
-  delete userData.drafts[subj.id];
+  delete userData.drafts[getDraftKey(subj)];
   saveUserData();
   examSession = {
     mode,
@@ -3291,13 +3596,37 @@ function formatTime(sec) {
 }
 
 function renderExamTab(subj) {
-  const ex = subj.exam;
+  const examList = getSubjectExams(subj);
+  const activeIdx = getActiveExamIndex(subj);
+  const ex = getActiveExam(subj);
   const isReal = examSession.mode === 'real';
   const showAll = examSession.submitted;
-  const hasDraft = !!userData.drafts[subj.id] && !showAll;
+  const hasDraft = !!userData.drafts[getDraftKey(subj)] && !showAll;
 
   let html = `
     <div class="space-y-6">
+      ${examList.length > 1 ? `
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">📚 Chọn bộ đề thi thử (${examList.length} đề có sẵn)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${examList.map((eItem, eIdx) => {
+              const dKey = eIdx === 0 ? subj.id : `${subj.id}_ex${eIdx}`;
+              const eHasDraft = !!userData.drafts[dKey];
+              const isAct = eIdx === activeIdx;
+              return `
+                <button onclick="switchExamSet('${subj.id}', ${eIdx})" class="p-3 rounded-xl border-2 text-left transition ${isAct ? 'border-brand-600 bg-brand-50/70 dark:bg-brand-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold ${isAct ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-slate-200'}">${eItem.shortLabel || ('Đề ' + (eIdx + 1))}</span>
+                    ${eHasDraft ? '<span class="w-2 h-2 rounded-full bg-amber-500" title="Đang làm dở"></span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${eItem.p1.length} TNKQ • ${eItem.p2.length} Đ/S${eItem.p4.length ? ' • ' + eItem.p4.length + ' Tự luận' : ''}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
+
       ${examSession.reviewMode ? `
         <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 flex flex-wrap items-center justify-between gap-3">
           <div class="text-sm font-bold text-amber-800 dark:text-amber-300">🔍 Đang xem lại bài làm nộp lúc ${examSession.reviewRecord.dateStr} (Điểm: ${examSession.reviewRecord.total.toFixed(2)}đ)</div>
@@ -3498,7 +3827,7 @@ function inputP4Text(idx, val) {
   examSession.answers.p4Text[idx] = val;
   autoSaveDraft();
   const subj = SUBJECTS.find(s => s.id === userData.activeView);
-  const target = subj.exam.p4[idx]?.wordTarget;
+  const target = getActiveExam(subj).p4[idx]?.wordTarget;
   if (target) {
     const wc = countWords(val);
     const el = document.getElementById('wc-' + idx);
@@ -3546,8 +3875,8 @@ function checkShortAnswer(userVal, correctVal) {
 }
 
 function calculateExamScores(subj) {
-  const ex = subj.exam;
-  const p1Unit = subj.id === 'su' ? (5 / 15) : 0.25;
+  const ex = getActiveExam(subj);
+  const p1Unit = ex.p1Unit !== undefined ? ex.p1Unit : (subj.id === 'su' ? (5 / 15) : 0.25);
   let s1 = 0, p1Right = 0;
   ex.p1.forEach((q, i) => {
     if (examSession.answers.p1[i] === q.ans) {
@@ -3594,16 +3923,20 @@ function submitExam() {
   stopTimer();
   examSession.submitted = true;
   const subj = SUBJECTS.find(s => s.id === userData.activeView);
+  const ex = getActiveExam(subj);
+  const activeIdx = getActiveExamIndex(subj);
   const sc = calculateExamScores(subj);
 
   // Xóa bản nháp và lưu vào Lịch sử làm bài
-  delete userData.drafts[subj.id];
+  delete userData.drafts[getDraftKey(subj)];
   const now = new Date();
   const dateStr = `${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} – ${now.toLocaleDateString('vi-VN')}`;
+  const labelSuffix = getSubjectExams(subj).length > 1 ? ` (${ex.shortLabel || ('Đề ' + (activeIdx + 1))})` : '';
   userData.history.unshift({
     id: 'att_' + Date.now(),
     subjectId: subj.id,
-    subjectName: subj.name,
+    examIdx: activeIdx,
+    subjectName: subj.name + labelSuffix,
     dateStr,
     total: sc.total,
     s1: sc.s1,
@@ -3611,7 +3944,7 @@ function submitExam() {
     s3: sc.s3,
     s4: sc.s4,
     p1Right: sc.p1Right,
-    p1Total: subj.exam.p1.length,
+    p1Total: ex.p1.length,
     answers: JSON.parse(JSON.stringify(examSession.answers))
   });
 
