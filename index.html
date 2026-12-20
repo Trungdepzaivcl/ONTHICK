@@ -54,9 +54,81 @@
 
     /* KaTeX overflow fix on mobile */
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+    /* Spider-Man Subtle Theme Accent (chỉ kích hoạt cho THETRUNG) */
+    body.spider-theme {
+      --spider-red: #dc2626;
+      --spider-blue: #1d4ed8;
+    }
+    body.spider-theme .spider-accent-bg {
+      background: linear-gradient(135deg, #b91c1c 0%, #1e3a8a 100%) !important;
+    }
+    body.spider-theme .spider-badge {
+      background-color: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+    .dark body.spider-theme .spider-badge,
+    html.dark body.spider-theme .spider-badge {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Spider-Man Canvas Overlay (chỉ bật cho tài khoản THETRUNG) -->
+  <canvas id="spiderman-canvas" class="fixed inset-0 pointer-events-none hidden" style="z-index: 9999;"></canvas>
+
+  <!-- Login Screen Overlay -->
+  <div id="login-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-6">
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center text-2xl shadow-lg mb-3">🎓</div>
+        <h2 class="text-2xl font-extrabold tracking-tight">Cổng Ôn Thi HK1 – Lớp 12</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Đăng nhập để lưu tiến trình làm bài & lịch sử điểm riêng</p>
+      </div>
+
+      <!-- Quick Select Accounts -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chọn nhanh tài khoản</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="quickFillLogin('THETRUNG', 'depzai')" class="p-3 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 hover:border-red-500 text-left transition group">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🕷️</span>
+              <div>
+                <div class="text-xs font-extrabold text-red-700 dark:text-red-300">Thế Trung</div>
+                <div class="text-[11px] text-slate-500">THETRUNG</div>
+              </div>
+            </div>
+          </button>
+          <button type="button" onclick="quickFillLogin('beater01', '123')" class="p-3 rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/30 hover:border-blue-500 text-left transition group">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📘</span>
+              <div>
+                <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">Beater 01</div>
+                <div class="text-[11px] text-slate-500">beater01</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tên đăng nhập</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Nhập THETRUNG hoặc beater01" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Mật khẩu</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </div>
+        <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-600 dark:text-rose-300"></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition">Đăng nhập ngay</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl shadow-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-medium transition-all">
@@ -71,9 +143,13 @@
       </button>
       <span class="font-bold text-base tracking-tight text-brand-600 dark:text-brand-400">Ôn Thi HK1 – Lớp 12</span>
     </div>
-    <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Đổi giao diện">
-      <span class="theme-icon">🌙</span>
-    </button>
+    <div class="flex items-center gap-1.5">
+      <button id="mobile-spider-toggle" onclick="toggleSpiderEffect()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold border spider-badge" title="Bật/Tắt hiệu ứng Spider-Man">🕷️</button>
+      <button onclick="openLoginModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold" id="mobile-user-badge">Đăng nhập</button>
+      <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Đổi giao diện">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
   </header>
 
   <div class="flex min-h-screen">
@@ -90,6 +166,26 @@
         <button onclick="toggleTheme()" class="hidden lg:flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Chuyển chế độ Sáng/Tối">
           <span class="theme-icon text-base">🌙</span>
         </button>
+      </div>
+
+      <!-- User Account Card in Sidebar -->
+      <div class="px-3 pt-3">
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="sidebar-user-avatar" class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center text-base shrink-0">👤</div>
+              <div class="min-w-0">
+                <div id="sidebar-user-name" class="text-xs font-extrabold truncate">Chưa đăng nhập</div>
+                <div id="sidebar-user-id" class="text-[11px] text-slate-500 truncate">---</div>
+              </div>
+            </div>
+            <button onclick="logoutAccount()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:text-rose-600 transition shrink-0" title="Đổi tài khoản / Đăng xuất">Đổi TK</button>
+          </div>
+          <button id="sidebar-spider-toggle" onclick="toggleSpiderEffect()" class="hidden w-full py-1.5 px-3 rounded-xl text-[11px] font-bold border spider-badge flex items-center justify-between transition">
+            <span>🕷️ Hiệu ứng Spider-Man</span>
+            <span id="spider-status-label">Bật</span>
+          </button>
+        </div>
       </div>
 
       <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
@@ -1101,45 +1197,143 @@ const SUBJECTS = [
 ];
 
 /* ============================================================================
-   TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+   CẤU HÌNH TÀI KHOẢN & LƯU TRỮ RIÊNG BIỆT THEO TÀI KHOẢN
    ============================================================================ */
-const STORAGE_KEY = 'onthi_hk1_lop12_2026_state_v1';
-let appState = {
-  activeView: 'hoa', // Mặc định mở môn Hóa học theo yêu cầu
-  activeTab: 'knowledge', // 'knowledge' | 'flashcards' | 'exam'
-  mastered: {}, // { hoa_c1: true, ... }
-  bestScores: {}, // { hoa: 9.25, ... }
-  examsTaken: 0,
-  theme: 'light'
+const ACCOUNTS = {
+  THETRUNG: { username: 'THETRUNG', password: 'depzai', displayName: 'Thế Trung', avatar: '🕷️', isSpider: true },
+  beater01: { username: 'beater01', password: '123', displayName: 'Beater 01', avatar: '📘', isSpider: false }
 };
 
-// Biến phiên làm bài thi hiện tại
+const SESSION_KEY = 'onthi_hk1_lop12_current_user_v2';
+const DATA_PREFIX = 'onthi_hk1_lop12_user_data_v2_';
+
+let currentUser = null; // object từ ACCOUNTS
+let userData = createEmptyUserData();
+
+function createEmptyUserData() {
+  return {
+    activeView: 'hoa',      // Mặc định mở môn Hóa học 12
+    activeTab: 'matrix',    // 'matrix' | 'knowledge' | 'flashcards' | 'exam'
+    mastered: {},           // { hoa_c1: true }
+    flashcardStatus: {},    // { hoa_0: 'known' | 'review' }
+    drafts: {},             // { hoa: { mode, secondsLeft, answers, savedAt } }
+    history: [],            // [{ id, subjectId, subjectName, dateStr, total, s1, s2, s3, s4, p1Right, p1Total, timeSpentSec, answers }]
+    bestScores: {},         // { hoa: 9.25 }
+    theme: 'light',
+    spiderEnabled: true
+  };
+}
+
+// Phiên làm bài thi hiện tại
 let examSession = {
-  mode: 'practice', // 'practice' | 'real'
+  mode: 'practice',
   timerId: null,
   secondsLeft: 0,
+  startedAt: 0,
   submitted: false,
+  reviewMode: false,
+  reviewRecord: null,
+  lastSavedAt: '',
   answers: { p1: {}, p2: {}, p3: {}, p4Text: {}, p4Score: {} }
 };
 
 // Biến Flashcard hiện tại
 let fcState = { index: 0, flipped: false, cards: [] };
 
-function loadState() {
+function loadUserData(username) {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      appState = { ...appState, ...parsed };
+    const raw = localStorage.getItem(DATA_PREFIX + username);
+    if (raw) {
+      userData = { ...createEmptyUserData(), ...JSON.parse(raw) };
+    } else {
+      userData = createEmptyUserData();
     }
-  } catch (e) { console.error('Lỗi đọc localStorage:', e); }
+  } catch (e) {
+    userData = createEmptyUserData();
+  }
   applyTheme();
+  applySpiderThemeAndEffect();
 }
 
-function saveState() {
+function saveUserData() {
+  if (!currentUser) return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-  } catch (e) { console.error('Lỗi lưu localStorage:', e); }
+    localStorage.setItem(DATA_PREFIX + currentUser.username, JSON.stringify(userData));
+  } catch (e) { console.error('Lỗi lưu dữ liệu:', e); }
+}
+
+function quickFillLogin(u, p) {
+  document.getElementById('login-username').value = u;
+  document.getElementById('login-password').value = p;
+  document.getElementById('login-error').classList.add('hidden');
+}
+
+function openLoginModal() {
+  const el = document.getElementById('login-screen');
+  el.classList.remove('hidden');
+  el.classList.add('flex');
+  document.getElementById('login-error').classList.add('hidden');
+}
+
+function closeLoginModal() {
+  const el = document.getElementById('login-screen');
+  el.classList.add('hidden');
+  el.classList.remove('flex');
+}
+
+function handleLoginSubmit(e) {
+  e.preventDefault();
+  const u = document.getElementById('login-username').value.trim();
+  const p = document.getElementById('login-password').value.trim();
+  const errEl = document.getElementById('login-error');
+
+  const acc = ACCOUNTS[u];
+  if (!acc || acc.password !== p) {
+    errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu! (Thử THETRUNG / depzai hoặc beater01 / 123)';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  stopTimer();
+  currentUser = acc;
+  try { localStorage.setItem(SESSION_KEY, acc.username); } catch (err) {}
+  loadUserData(acc.username);
+  closeLoginModal();
+  updateUserUI();
+  renderSidebar();
+  renderMain();
+  showToast(`Chào mừng ${acc.displayName} quay trở lại!`);
+}
+
+function logoutAccount() {
+  stopTimer();
+  currentUser = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch (err) {}
+  document.body.classList.remove('spider-theme');
+  stopSpiderAnimation();
+  document.getElementById('login-username').value = '';
+  document.getElementById('login-password').value = '';
+  openLoginModal();
+}
+
+function updateUserUI() {
+  if (!currentUser) return;
+  document.getElementById('sidebar-user-avatar').textContent = currentUser.avatar;
+  document.getElementById('sidebar-user-name').textContent = currentUser.displayName;
+  document.getElementById('sidebar-user-id').textContent = '@' + currentUser.username;
+  document.getElementById('mobile-user-badge').textContent = currentUser.avatar + ' ' + currentUser.displayName;
+
+  const sideBtn = document.getElementById('sidebar-spider-toggle');
+  const mobBtn = document.getElementById('mobile-spider-toggle');
+  if (currentUser.isSpider) {
+    sideBtn.classList.remove('hidden');
+    mobBtn.classList.remove('hidden');
+    document.getElementById('spider-status-label').textContent = userData.spiderEnabled ? 'Bật' : 'Tắt';
+    mobBtn.textContent = userData.spiderEnabled ? '🕷️ Bật' : '🕷️ Tắt';
+  } else {
+    sideBtn.classList.add('hidden');
+    mobBtn.classList.add('hidden');
+  }
 }
 
 function showToast(msg) {
@@ -1158,7 +1352,7 @@ function showToast(msg) {
    ============================================================================ */
 function applyTheme() {
   const html = document.documentElement;
-  if (appState.theme === 'dark') {
+  if (userData.theme === 'dark') {
     html.classList.add('dark');
     document.querySelectorAll('.theme-icon').forEach(i => i.textContent = '☀️');
   } else {
@@ -1168,9 +1362,29 @@ function applyTheme() {
 }
 
 function toggleTheme() {
-  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  userData.theme = userData.theme === 'dark' ? 'light' : 'dark';
   applyTheme();
-  saveState();
+  saveUserData();
+}
+
+function toggleSpiderEffect() {
+  if (!currentUser || !currentUser.isSpider) return;
+  userData.spiderEnabled = !userData.spiderEnabled;
+  saveUserData();
+  updateUserUI();
+  applySpiderThemeAndEffect();
+  showToast(userData.spiderEnabled ? 'Đã bật hiệu ứng Spider-Man đu dây!' : 'Đã tắt hiệu ứng Spider-Man.');
+}
+
+function applySpiderThemeAndEffect() {
+  if (currentUser && currentUser.isSpider) {
+    document.body.classList.add('spider-theme');
+    if (userData.spiderEnabled) startSpiderAnimation();
+    else stopSpiderAnimation();
+  } else {
+    document.body.classList.remove('spider-theme');
+    stopSpiderAnimation();
+  }
 }
 
 document.getElementById('mobile-menu-btn').addEventListener('click', () => {
@@ -1181,6 +1395,200 @@ document.getElementById('mobile-menu-btn').addEventListener('click', () => {
 function closeMobileMenu() {
   document.getElementById('sidebar').classList.add('-translate-x-full');
   document.getElementById('sidebar-backdrop').classList.add('hidden');
+}
+
+/* ============================================================================
+   HIỆU ỨNG SPIDER-MAN ĐU DÂY NHẸ NHÀNG (HTML5 CANVAS - CHỈ CHO THETRUNG)
+   ============================================================================ */
+let spiderAnimId = null;
+let spiderParticles = [];
+let spiderSwing = { active: false, t: 0, dir: 1, cooldown: 90, anchorX: 0, ropeLen: 150 };
+
+function resizeSpiderCanvas() {
+  const canvas = document.getElementById('spiderman-canvas');
+  if (!canvas) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeSpiderCanvas);
+
+function triggerWebCelebration() {
+  if (!currentUser || !currentUser.isSpider || !userData.spiderEnabled) return;
+  const w = window.innerWidth;
+  for (let i = 0; i < 24; i++) {
+    spiderParticles.push({
+      x: w * 0.5 + (Math.random() - 0.5) * 260,
+      y: 120 + Math.random() * 60,
+      vx: (Math.random() - 0.5) * 3.5,
+      vy: -Math.random() * 2.5 - 0.5,
+      alpha: 0.9,
+      size: Math.random() * 3 + 2
+    });
+  }
+}
+
+function drawCornerWeb(ctx, cx, cy, radius, startAngle, endAngle) {
+  ctx.save();
+  ctx.strokeStyle = userData.theme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.09)';
+  ctx.lineWidth = 1;
+  const spokes = 6;
+  for (let i = 0; i <= spokes; i++) {
+    const a = startAngle + (endAngle - startAngle) * (i / spokes);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+    ctx.stroke();
+  }
+  for (let r = radius * 0.28; r <= radius; r += radius * 0.24) {
+    ctx.beginPath();
+    for (let i = 0; i <= spokes; i++) {
+      const a = startAngle + (endAngle - startAngle) * (i / spokes);
+      const px = cx + Math.cos(a) * r;
+      const py = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawMiniSpiderMan(ctx, x, y, angle) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+
+  // Thân chibi xanh-đỏ
+  ctx.fillStyle = '#1d4ed8';
+  ctx.beginPath();
+  ctx.ellipse(0, 8, 6, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Áo đỏ
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath();
+  ctx.ellipse(0, 6, 5.5, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Chân co nhẹ khi đu dây
+  ctx.strokeStyle = '#dc2626';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-3, 14); ctx.lineTo(-7, 20); ctx.lineTo(-2, 23);
+  ctx.moveTo(3, 14); ctx.lineTo(8, 19); ctx.lineTo(5, 24);
+  ctx.stroke();
+
+  // Tay vươn lên nắm tơ
+  ctx.beginPath();
+  ctx.moveTo(0, 3); ctx.lineTo(0, -10);
+  ctx.stroke();
+
+  // Đầu đỏ + mắt trắng Spider-Man
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath();
+  ctx.arc(0, -3, 6.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.ellipse(-2.3, -3.5, 2, 1.3, -0.35, 0, Math.PI * 2);
+  ctx.ellipse(2.3, -3.5, 2, 1.3, 0.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function startSpiderAnimation() {
+  const canvas = document.getElementById('spiderman-canvas');
+  if (!canvas) return;
+  canvas.classList.remove('hidden');
+  resizeSpiderCanvas();
+  if (spiderAnimId) return;
+
+  const ctx = canvas.getContext('2d');
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // 1. Mạng nhện siêu mờ ở 2 góc trên
+    drawCornerWeb(ctx, 0, 0, 115, 0, Math.PI / 2);
+    drawCornerWeb(ctx, canvas.width, 0, 115, Math.PI / 2, Math.PI);
+
+    // 2. Chuyển động con lắc Spider-Man đu dây nhẹ nhàng ở vùng trên
+    if (!spiderSwing.active) {
+      spiderSwing.cooldown--;
+      if (spiderSwing.cooldown <= 0) {
+        spiderSwing.active = true;
+        spiderSwing.t = 0;
+        spiderSwing.dir = Math.random() > 0.5 ? 1 : -1;
+        spiderSwing.anchorX = canvas.width * (0.35 + Math.random() * 0.3);
+        spiderSwing.ropeLen = Math.min(165, canvas.height * 0.22);
+      }
+    } else {
+      spiderSwing.t += 0.011; // Tốc độ chậm rãi, mượt mà
+      const progress = spiderSwing.t;
+      if (progress >= 1) {
+        spiderSwing.active = false;
+        spiderSwing.cooldown = 360 + Math.floor(Math.random() * 240); // Nghỉ 6–10 giây giữa mỗi lượt
+      } else {
+        // Góc con lắc từ -1.15 rad sang +1.15 rad
+        const theta = (-1.15 + progress * 2.3) * spiderSwing.dir;
+        const sx = spiderSwing.anchorX + Math.sin(theta) * spiderSwing.ropeLen;
+        const sy = Math.cos(theta) * spiderSwing.ropeLen;
+        const fade = progress < 0.12 ? progress / 0.12 : (progress > 0.85 ? (1 - progress) / 0.15 : 1);
+
+        ctx.save();
+        ctx.globalAlpha = fade * 0.82;
+        // Sợi tơ trắng mảnh gắn mép trên màn hình
+        if (progress < 0.86) {
+          ctx.strokeStyle = userData.theme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(100,116,139,0.45)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(spiderSwing.anchorX, 0);
+          ctx.lineTo(sx, sy - 8);
+          ctx.stroke();
+        }
+        drawMiniSpiderMan(ctx, sx, sy, -theta * 0.55);
+        ctx.restore();
+      }
+    }
+
+    // 3. Hạt tơ nhỏ khi nộp bài
+    for (let i = spiderParticles.length - 1; i >= 0; i--) {
+      const p = spiderParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.06;
+      p.alpha -= 0.015;
+      if (p.alpha <= 0) {
+        spiderParticles.splice(i, 1);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = i % 2 === 0 ? '#ef4444' : '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    spiderAnimId = requestAnimationFrame(loop);
+  }
+  spiderAnimId = requestAnimationFrame(loop);
+}
+
+function stopSpiderAnimation() {
+  if (spiderAnimId) {
+    cancelAnimationFrame(spiderAnimId);
+    spiderAnimId = null;
+  }
+  const canvas = document.getElementById('spiderman-canvas');
+  if (canvas) {
+    canvas.classList.add('hidden');
+    const ctx = canvas.getContext('2d');
+    ctx?.clearRect(0, 0, canvas.width, canvas.height);
+  }
 }
 
 /* ============================================================================
@@ -1206,7 +1614,7 @@ function triggerMathRender() {
 function getSubjectProgress(subj) {
   const total = subj.knowledge.length;
   if (!total) return 0;
-  const done = subj.knowledge.filter(k => appState.mastered[k.id]).length;
+  const done = subj.knowledge.filter(k => userData.mastered[k.id]).length;
   return Math.round((done / total) * 100);
 }
 
@@ -1214,7 +1622,7 @@ function getTotalProgress() {
   let total = 0, done = 0;
   SUBJECTS.forEach(s => {
     total += s.knowledge.length;
-    done += s.knowledge.filter(k => appState.mastered[k.id]).length;
+    done += s.knowledge.filter(k => userData.mastered[k.id]).length;
   });
   return total ? Math.round((done / total) * 100) : 0;
 }
@@ -1222,20 +1630,22 @@ function getTotalProgress() {
 function renderSidebar() {
   const nav = document.getElementById('sidebar-nav');
   let html = `
-    <button onclick="switchView('dashboard')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${appState.activeView === 'dashboard' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+    <button onclick="switchView('dashboard')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${userData.activeView === 'dashboard' ? 'bg-brand-600 text-white shadow-sm spider-accent-bg' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
       <span class="text-lg">📊</span>
-      <span class="flex-1 text-left">Tổng quan ôn tập</span>
+      <span class="flex-1 text-left">Tổng quan & Lịch sử</span>
     </button>
     <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">7 Môn Thi Cuối Kì 1</div>
   `;
 
   SUBJECTS.forEach(s => {
     const pct = getSubjectProgress(s);
-    const active = appState.activeView === s.id;
+    const hasDraft = !!userData.drafts[s.id];
+    const active = userData.activeView === s.id;
     html += `
-      <button onclick="switchView('${s.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+      <button onclick="switchView('${s.id}')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
         <span class="text-lg">${s.icon}</span>
         <span class="flex-1 text-left truncate">${s.name}</span>
+        ${hasDraft ? '<span class="w-2 h-2 rounded-full bg-amber-500" title="Có bài đang làm dở"></span>' : ''}
         <span class="text-xs px-2 py-0.5 rounded-full ${pct === 100 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${pct}%</span>
       </button>
     `;
@@ -1247,10 +1657,13 @@ function renderSidebar() {
   document.getElementById('sidebar-progress-bar').style.width = totalPct + '%';
 }
 
-function switchView(viewId, tab = 'knowledge') {
+function switchView(viewId, tab = 'matrix') {
   stopTimer();
-  appState.activeView = viewId;
-  appState.activeTab = tab;
+  userData.activeView = viewId;
+  userData.activeTab = tab;
+  examSession.reviewMode = false;
+  examSession.reviewRecord = null;
+  saveUserData();
   closeMobileMenu();
   renderSidebar();
   renderMain();
@@ -1258,20 +1671,20 @@ function switchView(viewId, tab = 'knowledge') {
 }
 
 /* ============================================================================
-   RENDER MAIN VIEW (DASHBOARD HOẶC MÔN HỌC)
+   RENDER MAIN VIEW (TỔNG QUAN & LỊCH SỬ HOẶC MÔN HỌC)
    ============================================================================ */
 function renderMain() {
   const container = document.getElementById('app-content');
-  if (appState.activeView === 'dashboard') {
+  if (userData.activeView === 'dashboard') {
     container.innerHTML = renderDashboardHTML();
   } else {
-    const subj = SUBJECTS.find(s => s.id === appState.activeView);
+    const subj = SUBJECTS.find(s => s.id === userData.activeView);
     if (!subj) return;
-    if (appState.activeTab === 'flashcards') {
-      fcState = { index: 0, flipped: false, cards: [...subj.flashcards] };
+    if (userData.activeTab === 'flashcards') {
+      fcState = { index: 0, flipped: false, cards: subj.flashcards.map((c, i) => ({ ...c, origIdx: i })) };
     }
-    if (appState.activeTab === 'exam') {
-      resetExamSession(subj, 'practice', false);
+    if (userData.activeTab === 'exam' && !examSession.reviewMode) {
+      initExamForSubject(subj, false);
     }
     container.innerHTML = renderSubjectShellHTML(subj);
     renderSubjectTabContent(subj);
@@ -1281,21 +1694,19 @@ function renderMain() {
 
 function renderDashboardHTML() {
   const totalPct = getTotalProgress();
-  const scores = Object.values(appState.bestScores);
+  const scores = Object.values(userData.bestScores);
   const avgScore = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '—';
-
-  // Đếm ngược tới ngày thi dự kiến (28/12/2026)
   const targetDate = new Date('2026-12-28T07:30:00+07:00');
   const diffDays = Math.max(0, Math.ceil((targetDate - new Date()) / (1000 * 60 * 60 * 24)));
 
   return `
     <div class="space-y-6">
-      <div class="rounded-2xl bg-gradient-to-r from-brand-600 to-violet-600 p-6 sm:p-8 text-white shadow-lg">
+      <div class="rounded-2xl bg-gradient-to-r from-brand-600 to-violet-600 spider-accent-bg p-6 sm:p-8 text-white shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">Năm học 2026 – 2027</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cổng Ôn Thi Cuối Học Kì 1 – Lớp 12</h2>
-            <p class="text-indigo-100 text-sm mt-1">Tổng hợp kiến thức trọng tâm, Flashcards 3D và Đề thi thử chuẩn cấu trúc 2026 cho 7 môn học.</p>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">Tài khoản: ${currentUser ? currentUser.displayName : ''} • 2026–2027</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Tổng quan & Lịch sử làm bài</h2>
+            <p class="text-indigo-100 text-sm mt-1">Toàn bộ điểm số, bài làm dở và trạng thái thuộc bài được lưu riêng cho tài khoản của bạn.</p>
           </div>
           <div class="bg-white/15 backdrop-blur rounded-2xl p-4 text-center shrink-0 min-w-[140px]">
             <div class="text-xs uppercase tracking-wider text-indigo-100">Đếm ngược kì thi</div>
@@ -1313,49 +1724,90 @@ function renderDashboardHTML() {
           </div>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Số lượt làm đề</div>
-          <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${appState.examsTaken}</div>
-          <p class="text-xs text-slate-500 mt-2">Lưu tự động trên trình duyệt</p>
+          <div class="text-xs font-semibold text-slate-500 uppercase">Số lượt đã nộp bài</div>
+          <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${userData.history.length}</div>
+          <p class="text-xs text-slate-500 mt-2">Lưu chi tiết từng lần thi</p>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="text-xs font-semibold text-slate-500 uppercase">Điểm TB cao nhất</div>
           <div class="text-3xl font-extrabold text-amber-500 mt-1">${avgScore} <span class="text-sm font-medium text-slate-400">/ 10</span></div>
-          <p class="text-xs text-slate-500 mt-2">Đã có điểm: ${scores.length}/7 môn</p>
+          <p class="text-xs text-slate-500 mt-2">Đã thi: ${scores.length}/7 môn</p>
         </div>
       </div>
 
+      <!-- Bảng Lịch sử làm bài gần nhất -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="font-bold text-base">🕒 Lịch sử các lần nộp bài gần nhất</h3>
+          <span class="text-xs text-slate-500">${userData.history.length} lượt</span>
+        </div>
+        ${userData.history.length === 0
+          ? `<div class="p-8 text-center text-sm text-slate-500">Bạn chưa nộp bài thi thử nào. Hãy chọn một môn và bắt đầu làm đề nhé!</div>`
+          : `<div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Thời gian</th>
+                    <th class="px-4 py-3">Môn học</th>
+                    <th class="px-4 py-3">Tổng điểm</th>
+                    <th class="px-4 py-3">Chi tiết (I / II / III / IV)</th>
+                    <th class="px-4 py-3 text-right">Hành động</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${userData.history.slice(0, 15).map(h => `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${h.dateStr}</td>
+                      <td class="px-4 py-3 font-semibold">${h.subjectName}</td>
+                      <td class="px-4 py-3 font-extrabold text-brand-600 dark:text-brand-400">${h.total.toFixed(2)} đ</td>
+                      <td class="px-4 py-3 text-xs text-slate-500">${h.s1.toFixed(2)} / ${h.s2.toFixed(2)} / ${h.s3.toFixed(2)} / ${h.s4.toFixed(2)}</td>
+                      <td class="px-4 py-3 text-right">
+                        <button onclick="openReviewAttempt('${h.id}')" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-bold hover:bg-brand-600 hover:text-white transition">Xem lại bài</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>`
+        }
+      </div>
+
       <div>
-        <h3 class="text-lg font-bold mb-3">Danh sách 7 môn ôn thi</h3>
+        <h3 class="text-lg font-bold mb-3">Tiến độ 7 môn ôn thi</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${SUBJECTS.map(s => {
             const pct = getSubjectProgress(s);
-            const best = appState.bestScores[s.id] !== undefined ? appState.bestScores[s.id].toFixed(2) + ' đ' : 'Chưa thi';
+            const best = userData.bestScores[s.id] !== undefined ? userData.bestScores[s.id].toFixed(2) + ' đ' : 'Chưa thi';
+            const hasDraft = !!userData.drafts[s.id];
             return `
-              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition shadow-sm flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-3">
                     <span class="text-2xl">${s.icon}</span>
-                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${s.duration} phút</span>
+                    <div class="flex items-center gap-1.5">
+                      ${hasDraft ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Đang làm dở</span>' : ''}
+                      <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${s.duration}p</span>
+                    </div>
                   </div>
                   <h4 class="font-bold text-base">${s.name}</h4>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${s.structure}</p>
                   <div class="mt-4 space-y-1.5">
                     <div class="flex justify-between text-xs">
-                      <span class="text-slate-500">Đã thuộc lý thuyết</span>
+                      <span class="text-slate-500">Đã ôn kiến thức</span>
                       <span class="font-semibold">${pct}%</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                       <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
                     </div>
                     <div class="flex justify-between text-xs pt-1">
-                      <span class="text-slate-500">Điểm thi thử cao nhất:</span>
+                      <span class="text-slate-500">Điểm cao nhất:</span>
                       <span class="font-bold text-brand-600 dark:text-brand-400">${best}</span>
                     </div>
                   </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
-                  <button onclick="switchView('${s.id}', 'knowledge')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Ôn kiến thức</button>
-                  <button onclick="switchView('${s.id}', 'exam')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">Thi thử ngay</button>
+                  <button onclick="switchView('${s.id}', 'knowledge')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Kiến thức</button>
+                  <button onclick="switchView('${s.id}', 'exam')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">${hasDraft ? 'Tiếp tục thi' : 'Thi thử'}</button>
                 </div>
               </div>
             `;
@@ -1366,14 +1818,37 @@ function renderDashboardHTML() {
   `;
 }
 
+function openReviewAttempt(attemptId) {
+  const rec = userData.history.find(h => h.id === attemptId);
+  if (!rec) return;
+  stopTimer();
+  userData.activeView = rec.subjectId;
+  userData.activeTab = 'exam';
+  examSession = {
+    mode: 'real',
+    timerId: null,
+    secondsLeft: 0,
+    startedAt: 0,
+    submitted: true,
+    reviewMode: true,
+    reviewRecord: rec,
+    lastSavedAt: rec.dateStr,
+    answers: JSON.parse(JSON.stringify(rec.answers))
+  };
+  renderSidebar();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 /* ============================================================================
-   GIAO DIỆN TỪNG MÔN HỌC (3 TABS)
+   GIAO DIỆN TỪNG MÔN HỌC (4 TABS)
    ============================================================================ */
 function renderSubjectShellHTML(subj) {
   const tabs = [
-    { id: 'knowledge', label: '📚 Kiến thức & Ma trận' },
+    { id: 'matrix', label: '📊 Ma trận & Chiến thuật' },
+    { id: 'knowledge', label: '📚 Kiến thức trọng tâm' },
     { id: 'flashcards', label: '🗂️ Flashcards 3D' },
-    { id: 'exam', label: '📝 Đề thi thử tương tác' }
+    { id: 'exam', label: '📝 Đề thi thử' }
   ];
 
   return `
@@ -1390,15 +1865,15 @@ function renderSubjectShellHTML(subj) {
         <div class="flex items-center gap-3 text-xs">
           <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <span class="text-slate-500">Điểm cao nhất:</span>
-            <span class="font-bold text-brand-600 dark:text-brand-400 ml-1">${appState.bestScores[subj.id] !== undefined ? appState.bestScores[subj.id].toFixed(2) + 'đ' : 'Chưa thi'}</span>
+            <span class="font-bold text-brand-600 dark:text-brand-400 ml-1">${userData.bestScores[subj.id] !== undefined ? userData.bestScores[subj.id].toFixed(2) + 'đ' : 'Chưa thi'}</span>
           </div>
         </div>
       </div>
 
-      <!-- Tabs -->
-      <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <!-- 4 Tabs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
         ${tabs.map(t => `
-          <button onclick="switchTab('${t.id}')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-semibold transition ${appState.activeTab === t.id ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
+          <button onclick="switchTab('${t.id}')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition ${userData.activeTab === t.id ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
             ${t.label}
           </button>
         `).join('')}
@@ -1412,13 +1887,16 @@ function renderSubjectShellHTML(subj) {
 
 function switchTab(tabId) {
   stopTimer();
-  appState.activeTab = tabId;
-  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  userData.activeTab = tabId;
+  examSession.reviewMode = false;
+  examSession.reviewRecord = null;
+  saveUserData();
+  const subj = SUBJECTS.find(s => s.id === userData.activeView);
   if (tabId === 'flashcards') {
-    fcState = { index: 0, flipped: false, cards: [...subj.flashcards] };
+    fcState = { index: 0, flipped: false, cards: subj.flashcards.map((c, i) => ({ ...c, origIdx: i })) };
   }
   if (tabId === 'exam') {
-    resetExamSession(subj, 'practice', false);
+    initExamForSubject(subj, false);
   }
   document.getElementById('app-content').innerHTML = renderSubjectShellHTML(subj);
   renderSubjectTabContent(subj);
@@ -1427,9 +1905,11 @@ function switchTab(tabId) {
 
 function renderSubjectTabContent(subj) {
   const el = document.getElementById('subject-tab-content');
-  if (appState.activeTab === 'knowledge') {
+  if (userData.activeTab === 'matrix') {
+    el.innerHTML = renderMatrixTab(subj);
+  } else if (userData.activeTab === 'knowledge') {
     el.innerHTML = renderKnowledgeTab(subj);
-  } else if (appState.activeTab === 'flashcards') {
+  } else if (userData.activeTab === 'flashcards') {
     el.innerHTML = renderFlashcardsTab(subj);
   } else {
     el.innerHTML = renderExamTab(subj);
@@ -1438,19 +1918,18 @@ function renderSubjectTabContent(subj) {
 }
 
 /* ============================================================================
-   TAB 1: KIẾN THỨC TRỌNG TÂM & MA TRẬN ĐỀ
+   TAB 1: MA TRẬN & CHIẾN THUẬT LÀM BÀI
    ============================================================================ */
-function renderKnowledgeTab(subj) {
+function renderMatrixTab(subj) {
   return `
     <div class="space-y-6">
-      <!-- Strategy Banner -->
-      <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm text-brand-900 dark:text-brand-200">
-        <span class="font-bold">🎯 Chiến thuật làm bài (${subj.duration} phút):</span> ${subj.strategy}
+      <div class="p-5 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm text-brand-900 dark:text-brand-200 leading-relaxed">
+        <div class="font-bold text-base mb-1">🎯 Chiến thuật làm bài (${subj.duration} phút)</div>
+        <p>${subj.strategy}</p>
       </div>
 
-      <!-- Matrix Table -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">📊 Ma trận phân bổ điểm</div>
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">📊 Ma trận phân bổ điểm đề kiểm tra HK1</div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-slate-500">
@@ -1479,69 +1958,86 @@ function renderKnowledgeTab(subj) {
         </div>
       </div>
 
-      <!-- Accordions -->
-      <div class="space-y-3">
-        ${subj.knowledge.map((k, idx) => {
-          const isMastered = !!appState.mastered[k.id];
-          return `
-            <details ${idx === 0 ? 'open' : ''} class="group rounded-2xl bg-white dark:bg-slate-900 border ${isMastered ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm overflow-hidden">
-              <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isMastered ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${isMastered ? '✓' : idx + 1}</span>
-                  <span>${k.title}</span>
-                </div>
-                <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-              </summary>
-              <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                ${k.content}
-                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
-                  <button onclick="toggleMastered('${k.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition ${isMastered ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white'}">
-                    ${isMastered ? '✓ Đã thuộc phần này (Bấm để bỏ)' : '○ Đánh dấu đã thuộc phần này'}
-                  </button>
-                </div>
-              </div>
-            </details>
-          `;
-        }).join('')}
+      <div class="flex justify-end">
+        <button onclick="switchTab('knowledge')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition">Bắt đầu ôn Kiến thức trọng tâm →</button>
       </div>
     </div>
   `;
 }
 
+/* ============================================================================
+   TAB 2: KIẾN THỨC TRỌNG TÂM (LƯU TIẾN ĐỘ THEO TÀI KHOẢN)
+   ============================================================================ */
+function renderKnowledgeTab(subj) {
+  return `
+    <div class="space-y-3">
+      ${subj.knowledge.map((k, idx) => {
+        const isMastered = !!userData.mastered[k.id];
+        return `
+          <details ${idx === 0 ? 'open' : ''} class="group rounded-2xl bg-white dark:bg-slate-900 border ${isMastered ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm overflow-hidden">
+            <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isMastered ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${isMastered ? '✓' : idx + 1}</span>
+                <span>${k.title}</span>
+              </div>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              ${k.content}
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <button onclick="toggleMastered('${k.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition ${isMastered ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white'}">
+                  ${isMastered ? '✓ Đã ôn xong phần này (Bấm để bỏ)' : '○ Đánh dấu đã ôn xong'}
+                </button>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
 function toggleMastered(topicId) {
-  appState.mastered[topicId] = !appState.mastered[topicId];
-  saveState();
+  userData.mastered[topicId] = !userData.mastered[topicId];
+  saveUserData();
   renderSidebar();
-  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  const subj = SUBJECTS.find(s => s.id === userData.activeView);
   renderSubjectTabContent(subj);
-  showToast(appState.mastered[topicId] ? 'Đã đánh dấu thuộc bài!' : 'Đã bỏ đánh dấu.');
+  showToast(userData.mastered[topicId] ? 'Đã lưu tiến độ: Đã ôn xong!' : 'Đã bỏ đánh dấu.');
 }
 
 /* ============================================================================
-   TAB 2: FLASHCARDS 3D
+   TAB 3: FLASHCARDS 3D (LƯU TRẠNG THÁI ĐÃ THUỘC / CẦN ÔN LẠI)
    ============================================================================ */
 function renderFlashcardsTab(subj) {
   const card = fcState.cards[fcState.index];
+  const fcKey = `${subj.id}_${card.origIdx}`;
+  const status = userData.flashcardStatus[fcKey] || '';
+  const knownCount = subj.flashcards.filter((_, i) => userData.flashcardStatus[`${subj.id}_${i}`] === 'known').length;
+
   return `
     <div class="max-w-2xl mx-auto space-y-5">
-      <div class="flex items-center justify-between text-sm">
-        <span class="font-semibold text-slate-500">Thẻ ${fcState.index + 1} / ${fcState.cards.length}</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span class="font-semibold text-slate-500">Thẻ ${fcState.index + 1} / ${fcState.cards.length} • <span class="text-emerald-600 font-bold">Đã thuộc: ${knownCount}/${subj.flashcards.length}</span></span>
         <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">🔀 Trộn thẻ</button>
       </div>
 
       <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80">
         <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${fcState.flipped ? 'rotate-y-180' : ''}">
-          <!-- Front -->
-          <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-200 dark:border-brand-800 shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+          <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 ${status === 'known' ? 'border-emerald-400' : (status === 'review' ? 'border-amber-400' : 'border-brand-200 dark:border-brand-800')} shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
             <span class="text-xs font-bold uppercase tracking-wider text-brand-500 mb-3">Câu hỏi / Khái niệm (Nhấn để lật)</span>
             <div class="text-lg sm:text-xl font-bold leading-relaxed">${card.front}</div>
           </div>
-          <!-- Back -->
-          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 spider-accent-bg text-white shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-200 mb-3">Đáp án / Công thức</span>
             <div class="text-base sm:text-lg font-semibold leading-relaxed">${card.back}</div>
           </div>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button onclick="setFlashcardStatus('${fcKey}', 'review')" class="px-4 py-2 rounded-xl text-xs font-bold border transition ${status === 'review' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white dark:bg-slate-900 border-amber-300 text-amber-600 hover:bg-amber-50'}">🔁 Cần ôn lại</button>
+        <button onclick="setFlashcardStatus('${fcKey}', 'known')" class="px-4 py-2 rounded-xl text-xs font-bold border transition ${status === 'known' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 border-emerald-300 text-emerald-600 hover:bg-emerald-50'}">✓ Đã thuộc thẻ này</button>
       </div>
 
       <div class="flex items-center justify-center gap-3">
@@ -1553,6 +2049,13 @@ function renderFlashcardsTab(subj) {
   `;
 }
 
+function setFlashcardStatus(fcKey, st) {
+  userData.flashcardStatus[fcKey] = st;
+  saveUserData();
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
+  showToast(st === 'known' ? 'Đã đánh dấu thuộc thẻ!' : 'Đã đánh dấu cần ôn lại.');
+}
+
 function flipCard() {
   fcState.flipped = !fcState.flipped;
   document.getElementById('fc-inner')?.classList.toggle('rotate-y-180', fcState.flipped);
@@ -1560,23 +2063,23 @@ function flipCard() {
 function nextCard() {
   fcState.index = (fcState.index + 1) % fcState.cards.length;
   fcState.flipped = false;
-  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
 }
 function prevCard() {
   fcState.index = (fcState.index - 1 + fcState.cards.length) % fcState.cards.length;
   fcState.flipped = false;
-  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
 }
 function shuffleFlashcards() {
   fcState.cards.sort(() => Math.random() - 0.5);
   fcState.index = 0;
   fcState.flipped = false;
-  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
   showToast('Đã trộn ngẫu nhiên bộ thẻ!');
 }
 
 /* ============================================================================
-   TAB 3: ĐỀ THI THỬ TƯƠNG TÁC (4 PHẦN + ĐỒNG HỒ + TỰ CHẤM)
+   TAB 4: ĐỀ THI THỬ TƯƠNG TÁC + AUTO-SAVE + LỊCH SỬ LÀM BÀI
    ============================================================================ */
 function stopTimer() {
   if (examSession.timerId) {
@@ -1585,30 +2088,83 @@ function stopTimer() {
   }
 }
 
+function getTimeStringNow() {
+  const d = new Date();
+  return d.toTimeString().slice(0, 8);
+}
+
+function autoSaveDraft() {
+  if (!currentUser || examSession.submitted || examSession.reviewMode) return;
+  const subjId = userData.activeView;
+  const nowStr = getTimeStringNow();
+  examSession.lastSavedAt = nowStr;
+  userData.drafts[subjId] = {
+    mode: examSession.mode,
+    secondsLeft: examSession.secondsLeft,
+    answers: examSession.answers,
+    savedAt: nowStr
+  };
+  saveUserData();
+  const badge = document.getElementById('autosave-status');
+  if (badge) badge.textContent = `💾 Đã lưu tiến trình lúc ${nowStr}`;
+  renderSidebar();
+}
+
+function initExamForSubject(subj, rerender = true) {
+  stopTimer();
+  const draft = userData.drafts[subj.id];
+  if (draft) {
+    examSession = {
+      mode: draft.mode || 'practice',
+      timerId: null,
+      secondsLeft: draft.secondsLeft || subj.duration * 60,
+      startedAt: Date.now(),
+      submitted: false,
+      reviewMode: false,
+      reviewRecord: null,
+      lastSavedAt: draft.savedAt || '',
+      answers: JSON.parse(JSON.stringify(draft.answers))
+    };
+    if (examSession.mode === 'real') startRealTimer();
+  } else {
+    resetExamSession(subj, 'practice', false);
+  }
+  if (rerender) renderSubjectTabContent(subj);
+}
+
+function startRealTimer() {
+  stopTimer();
+  examSession.timerId = setInterval(() => {
+    examSession.secondsLeft--;
+    const timerEl = document.getElementById('exam-timer');
+    if (timerEl) timerEl.textContent = formatTime(examSession.secondsLeft);
+    if (examSession.secondsLeft % 15 === 0) autoSaveDraft();
+    if (examSession.secondsLeft <= 0) {
+      stopTimer();
+      submitExam();
+      showToast('Hết giờ làm bài! Hệ thống đã tự động nộp bài.');
+    }
+  }, 1000);
+}
+
 function resetExamSession(subj, mode = 'practice', rerender = true) {
   stopTimer();
+  delete userData.drafts[subj.id];
+  saveUserData();
   examSession = {
     mode,
     timerId: null,
     secondsLeft: subj.duration * 60,
+    startedAt: Date.now(),
     submitted: false,
+    reviewMode: false,
+    reviewRecord: null,
+    lastSavedAt: '',
     answers: { p1: {}, p2: {}, p3: {}, p4Text: {}, p4Score: {} }
   };
-  if (mode === 'real') {
-    examSession.timerId = setInterval(() => {
-      examSession.secondsLeft--;
-      const timerEl = document.getElementById('exam-timer');
-      if (timerEl) timerEl.textContent = formatTime(examSession.secondsLeft);
-      if (examSession.secondsLeft <= 0) {
-        stopTimer();
-        submitExam();
-        showToast('Hết giờ làm bài! Hệ thống đã tự động nộp bài.');
-      }
-    }, 1000);
-  }
-  if (rerender) {
-    renderSubjectTabContent(subj);
-  }
+  if (mode === 'real') startRealTimer();
+  renderSidebar();
+  if (rerender) renderSubjectTabContent(subj);
 }
 
 function formatTime(sec) {
@@ -1621,23 +2177,39 @@ function renderExamTab(subj) {
   const ex = subj.exam;
   const isReal = examSession.mode === 'real';
   const showAll = examSession.submitted;
+  const hasDraft = !!userData.drafts[subj.id] && !showAll;
 
   let html = `
     <div class="space-y-6">
+      ${examSession.reviewMode ? `
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-bold text-amber-800 dark:text-amber-300">🔍 Đang xem lại bài làm nộp lúc ${examSession.reviewRecord.dateStr} (Điểm: ${examSession.reviewRecord.total.toFixed(2)}đ)</div>
+          <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'practice')" class="px-3.5 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">Làm đề mới</button>
+        </div>
+      ` : ''}
+
+      ${hasDraft ? `
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold text-sky-800 dark:text-sky-300">📌 Đã tự động khôi phục bài đang làm dở (lưu lúc ${examSession.lastSavedAt}).</span>
+          <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), '${examSession.mode}')" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-sky-300 dark:border-sky-700 font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100">Làm lại từ đầu</button>
+        </div>
+      ` : ''}
+
       <!-- Control Bar -->
       <div class="sticky top-14 lg:top-4 z-20 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-sm sm:text-base">${ex.title}</h3>
-          <div class="flex items-center gap-2 mt-1">
+          <div class="flex flex-wrap items-center gap-2 mt-1">
             <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'practice')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${!isReal ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Luyện tập (Xem giải ngay)</button>
-            <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'real')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${isReal ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Thi thật (Bấm giờ ${subj.duration}p)</button>
+            <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'real')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${isReal ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Thi thật (${subj.duration}p)</button>
+            <span id="autosave-status" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">${examSession.lastSavedAt && !showAll ? '💾 Đã lưu tiến trình lúc ' + examSession.lastSavedAt : ''}</span>
           </div>
         </div>
         <div class="flex items-center gap-3">
-          ${isReal ? `<div class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 font-mono font-bold text-rose-600 dark:text-rose-400" id="exam-timer">${formatTime(examSession.secondsLeft)}</div>` : ''}
+          ${isReal && !showAll ? `<div class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 font-mono font-bold text-rose-600 dark:text-rose-400" id="exam-timer">${formatTime(examSession.secondsLeft)}</div>` : ''}
           ${!showAll
-            ? `<button onclick="submitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">Nộp bài & Chấm điểm</button>`
-            : `<button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), '${examSession.mode}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">🔄 Làm lại đề</button>`
+            ? `<button onclick="submitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">Nộp bài & Lưu điểm</button>`
+            : `<button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'practice')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">🔄 Làm lại đề</button>`
           }
         </div>
       </div>
@@ -1646,12 +2218,9 @@ function renderExamTab(subj) {
       <div id="exam-result-box">${showAll ? renderExamResultHTML(subj) : ''}</div>
   `;
 
-  // Ngữ liệu đọc hiểu (nếu là môn Ngữ văn)
-  if (ex.readingPassage) {
-    html += ex.readingPassage;
-  }
+  if (ex.readingPassage) html += ex.readingPassage;
 
-  // PHẦN I: TNKQ Nhiều lựa chọn
+  // PHẦN I
   if (ex.p1 && ex.p1.length > 0) {
     html += `<div class="space-y-4">
       <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (${ex.p1.length} câu)</h4>`;
@@ -1686,10 +2255,10 @@ function renderExamTab(subj) {
     html += `</div>`;
   }
 
-  // PHẦN II: Trắc nghiệm Đúng/Sai
+  // PHẦN II
   if (ex.p2 && ex.p2.length > 0) {
     html += `<div class="space-y-4">
-      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN II. Trắc nghiệm Đúng/Sai (Thang điểm Bộ GD&ĐT: 1 ý=0,1đ • 2 ý=0,25đ • 3 ý=0,5đ • 4 ý=1,0đ)</h4>`;
+      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN II. Trắc nghiệm Đúng/Sai (1 ý=0,1đ • 2 ý=0,25đ • 3 ý=0,5đ • 4 ý=1,0đ)</h4>`;
     ex.p2.forEach((qObj, qIdx) => {
       html += `
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
@@ -1721,7 +2290,7 @@ function renderExamTab(subj) {
     html += `</div>`;
   }
 
-  // PHẦN III: Trắc nghiệm Trả lời ngắn
+  // PHẦN III
   if (ex.p3 && ex.p3.length > 0) {
     html += `<div class="space-y-4">
       <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN III. Trắc nghiệm trả lời ngắn (${ex.p3.length} câu)</h4>`;
@@ -1733,7 +2302,7 @@ function renderExamTab(subj) {
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div class="text-sm sm:text-base font-medium"><span class="font-bold text-brand-600 dark:text-brand-400">Câu ${idx + 1}.</span> ${item.q}</div>
           <div class="flex flex-wrap items-center gap-2">
-            <input ${showAll ? 'disabled' : ''} type="text" value="${val}" oninput="inputP3(${idx}, this.value)" placeholder="Nhập kết quả (vd: 2.02 hoặc 2,02)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm w-60 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <input ${showAll ? 'disabled' : ''} type="text" value="${val}" oninput="inputP3(${idx}, this.value)" placeholder="Nhập kết quả..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm w-60 focus:outline-none focus:ring-2 focus:ring-brand-500">
             ${!isReal && !showAll ? `<button onclick="checkP3Now(${idx})" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Kiểm tra</button>` : ''}
             ${checked ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isOk ? '✓ Chính xác' : '✕ Sai (Đáp án: ' + item.ans + ')'}</span>` : ''}
           </div>
@@ -1744,10 +2313,10 @@ function renderExamTab(subj) {
     html += `</div>`;
   }
 
-  // PHẦN IV: Tự luận
+  // PHẦN IV
   if (ex.p4 && ex.p4.length > 0) {
     html += `<div class="space-y-4">
-      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN IV. Tự luận (Nhập bài làm & Tự đối chiếu Barem chấm điểm)</h4>`;
+      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN IV. Tự luận (Tự động lưu nháp & Đối chiếu Barem)</h4>`;
     ex.p4.forEach((item, idx) => {
       const textVal = examSession.answers.p4Text[idx] || '';
       const selfScore = examSession.answers.p4Score[idx] ?? 0;
@@ -1755,7 +2324,7 @@ function renderExamTab(subj) {
       html += `
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div class="text-sm sm:text-base font-semibold whitespace-pre-line">${item.q}</div>
-          <textarea oninput="inputP4Text(${idx}, this.value)" rows="${item.wordTarget ? 6 : 4}" placeholder="Nhập bài làm của bạn tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${textVal}</textarea>
+          <textarea ${examSession.reviewMode ? 'readonly' : ''} oninput="inputP4Text(${idx}, this.value)" rows="${item.wordTarget ? 6 : 4}" placeholder="Nhập bài làm của bạn tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${textVal}</textarea>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             ${item.wordTarget ? `<span id="wc-${idx}" class="font-semibold ${wordCount >= item.wordTarget * 0.7 && wordCount <= item.wordTarget * 1.3 ? 'text-emerald-600' : 'text-amber-600'}">Số từ hiện tại: ${wordCount} / ~${item.wordTarget} chữ</span>` : '<span></span>'}
             <button onclick="toggleGuide(${idx})" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white font-semibold transition">📖 Xem đáp án gợi ý & Barem</button>
@@ -1764,7 +2333,7 @@ function renderExamTab(subj) {
             <div>${item.guide}</div>
             <div class="pt-2 border-t border-indigo-200 dark:border-indigo-800 flex flex-wrap items-center gap-2">
               <label class="font-bold text-indigo-800 dark:text-indigo-300">Tự chấm điểm câu này (tối đa ${item.maxPts}đ):</label>
-              <input type="number" step="0.25" min="0" max="${item.maxPts}" value="${selfScore}" onchange="inputP4Score(${idx}, this.value, ${item.maxPts})" class="w-20 px-2.5 py-1 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-bold text-center">
+              <input ${examSession.reviewMode ? 'disabled' : ''} type="number" step="0.25" min="0" max="${item.maxPts}" value="${selfScore}" onchange="inputP4Score(${idx}, this.value, ${item.maxPts})" class="w-20 px-2.5 py-1 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-bold text-center">
             </div>
           </div>
         </div>
@@ -1778,25 +2347,29 @@ function renderExamTab(subj) {
 }
 
 /* ============================================================================
-   XỬ LÝ TƯƠNG TÁC & CHẤM ĐIỂM ĐỀ THI
+   XỬ LÝ TƯƠNG TÁC, AUTO-SAVE & CHẤM ĐIỂM
    ============================================================================ */
 function selectP1(qIdx, optIdx) {
   examSession.answers.p1[qIdx] = optIdx;
-  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  autoSaveDraft();
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
 }
 
 function selectP2(key, val) {
   examSession.answers.p2[key] = val;
-  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  autoSaveDraft();
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
 }
 
 function inputP3(idx, val) {
   examSession.answers.p3[idx] = val;
+  autoSaveDraft();
 }
 
 function checkP3Now(idx) {
   examSession.answers.p3['checked_' + idx] = true;
-  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  autoSaveDraft();
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === userData.activeView));
 }
 
 function countWords(str) {
@@ -1806,7 +2379,8 @@ function countWords(str) {
 
 function inputP4Text(idx, val) {
   examSession.answers.p4Text[idx] = val;
-  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  autoSaveDraft();
+  const subj = SUBJECTS.find(s => s.id === userData.activeView);
   const target = subj.exam.p4[idx]?.wordTarget;
   if (target) {
     const wc = countWords(val);
@@ -1826,11 +2400,19 @@ function inputP4Score(idx, val, maxPts) {
   if (isNaN(num) || num < 0) num = 0;
   if (num > maxPts) num = maxPts;
   examSession.answers.p4Score[idx] = num;
-  if (examSession.submitted) {
-    const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  if (!examSession.submitted) autoSaveDraft();
+  else {
+    const subj = SUBJECTS.find(s => s.id === userData.activeView);
+    const sc = calculateExamScores(subj);
+    if (userData.history.length > 0 && userData.history[0].subjectId === subj.id) {
+      userData.history[0].s4 = sc.s4;
+      userData.history[0].total = sc.total;
+      userData.history[0].answers = JSON.parse(JSON.stringify(examSession.answers));
+    }
+    updateBestScore(subj);
+    saveUserData();
     const box = document.getElementById('exam-result-box');
     if (box) box.innerHTML = renderExamResultHTML(subj);
-    updateBestScore(subj);
   }
 }
 
@@ -1848,7 +2430,6 @@ function checkShortAnswer(userVal, correctVal) {
 
 function calculateExamScores(subj) {
   const ex = subj.exam;
-  // Phần I: Mỗi câu 0.25đ (riêng Sử 15 câu = 5.0đ -> 1/3 đ/câu)
   const p1Unit = subj.id === 'su' ? (5 / 15) : 0.25;
   let s1 = 0, p1Right = 0;
   ex.p1.forEach((q, i) => {
@@ -1858,7 +2439,6 @@ function calculateExamScores(subj) {
     }
   });
 
-  // Phần II: Thang điểm chuẩn Bộ GD&ĐT (0, 0.1, 0.25, 0.5, 1.0)
   const p2Scale = [0, 0.1, 0.25, 0.5, 1.0];
   let s2 = 0;
   ex.p2.forEach((qObj, qIdx) => {
@@ -1869,7 +2449,6 @@ function calculateExamScores(subj) {
     s2 += p2Scale[rightCount];
   });
 
-  // Phần III
   let s3 = 0, p3Right = 0;
   ex.p3.forEach((q, i) => {
     if (checkShortAnswer(examSession.answers.p3[i] || '', q.ans)) {
@@ -1878,7 +2457,6 @@ function calculateExamScores(subj) {
     }
   });
 
-  // Phần IV (Tự chấm)
   let s4 = 0;
   ex.p4.forEach((q, i) => {
     s4 += parseFloat(examSession.answers.p4Score[i] || 0);
@@ -1890,34 +2468,54 @@ function calculateExamScores(subj) {
 
 function updateBestScore(subj) {
   const { total } = calculateExamScores(subj);
-  if (appState.bestScores[subj.id] === undefined || total > appState.bestScores[subj.id]) {
-    appState.bestScores[subj.id] = total;
-    saveState();
-    renderSidebar();
+  if (userData.bestScores[subj.id] === undefined || total > userData.bestScores[subj.id]) {
+    userData.bestScores[subj.id] = total;
   }
 }
 
 function submitExam() {
   stopTimer();
   examSession.submitted = true;
-  appState.examsTaken++;
-  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  const subj = SUBJECTS.find(s => s.id === userData.activeView);
+  const sc = calculateExamScores(subj);
+
+  // Xóa bản nháp và lưu vào Lịch sử làm bài
+  delete userData.drafts[subj.id];
+  const now = new Date();
+  const dateStr = `${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} – ${now.toLocaleDateString('vi-VN')}`;
+  userData.history.unshift({
+    id: 'att_' + Date.now(),
+    subjectId: subj.id,
+    subjectName: subj.name,
+    dateStr,
+    total: sc.total,
+    s1: sc.s1,
+    s2: sc.s2,
+    s3: sc.s3,
+    s4: sc.s4,
+    p1Right: sc.p1Right,
+    p1Total: subj.exam.p1.length,
+    answers: JSON.parse(JSON.stringify(examSession.answers))
+  });
+
   updateBestScore(subj);
-  saveState();
+  saveUserData();
+  renderSidebar();
   renderSubjectTabContent(subj);
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast('Đã nộp bài và chấm điểm thành công!');
+  triggerWebCelebration();
+  showToast('Đã nộp bài và lưu vào Lịch sử làm bài!');
 }
 
 function renderExamResultHTML(subj) {
   const sc = calculateExamScores(subj);
   return `
-    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md">
+    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 spider-accent-bg text-white shadow-md">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div class="text-xs uppercase font-bold tracking-wider text-emerald-100">Kết quả bài làm</div>
+          <div class="text-xs uppercase font-bold tracking-wider text-emerald-100">Kết quả bài làm (${currentUser ? currentUser.displayName : ''})</div>
           <div class="text-3xl sm:text-4xl font-black mt-1">${sc.total.toFixed(2)} <span class="text-lg font-semibold">/ 10 điểm</span></div>
-          <p class="text-xs text-emerald-100 mt-1">Bạn có thể nhập điểm tự chấm ở Phần IV (Tự luận) bên dưới để cập nhật tổng điểm.</p>
+          <p class="text-xs text-emerald-100 mt-1">Đã lưu vào Lịch sử làm bài. Bạn có thể tự chấm Phần IV bên dưới để cập nhật tổng điểm.</p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div class="bg-white/15 rounded-xl px-3 py-2">
@@ -1946,9 +2544,18 @@ function renderExamResultHTML(subj) {
    KHỞI TẠO ỨNG DỤNG
    ============================================================================ */
 window.addEventListener('DOMContentLoaded', () => {
-  loadState();
-  renderSidebar();
-  renderMain();
+  let savedUser = null;
+  try { savedUser = localStorage.getItem(SESSION_KEY); } catch (e) {}
+  if (savedUser && ACCOUNTS[savedUser]) {
+    currentUser = ACCOUNTS[savedUser];
+    loadUserData(currentUser.username);
+    updateUserUI();
+    renderSidebar();
+    renderMain();
+  } else {
+    renderSidebar();
+    openLoginModal();
+  }
 });
 </script>
 </body>
