@@ -74,6 +74,65 @@
       color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.35);
     }
+
+    /* Syntax-Highlighted Code Block (Dark IDE style) */
+    .code-card {
+      background: #0d1117;
+      border: 1px solid #1e293b;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 0.65rem 0;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.18);
+      text-align: left;
+    }
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.85rem;
+      background: #161b22;
+      border-bottom: 1px solid #21262d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .code-card-copy {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 0.45rem;
+      padding: 0.15rem 0.55rem;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .code-card-copy:hover {
+      background: rgba(99, 102, 241, 0.25);
+      color: #ffffff;
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+    .code-card pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #f1f5f9;
+      tab-size: 2;
+    }
+    .hl-punc { color: #94a3b8; }
+    .hl-tag  { color: #60a5fa; }
+    .hl-attr { color: #e879f9; }
+    .hl-val  { color: #86efac; }
+    .hl-prop { color: #7dd3fc; }
+    .hl-imp  { color: #fb7185; font-weight: 700; }
+    .hl-cmt  { color: #64748b; font-style: italic; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
@@ -213,7 +272,81 @@
 
 <script>
 /* ============================================================================
-   DỮ LIỆU ĐẦY ĐỦ 7 MÔN HỌC (2026 - 2027)
+   HỖ TRỢ HIỂN THỊ KHỐI CODE TÔ MÀU CÚ PHÁP (HTML & CSS) + SAO CHÉP NHANH
+   ============================================================================ */
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function highlightHtml(code) {
+  return String(code || '').replace(/<!--[\s\S]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+|</g, token => {
+    if (token.startsWith('<!--')) {
+      return `<span class="hl-cmt">${escapeHtml(token)}</span>`;
+    }
+    if (token.startsWith('<') && token.length > 1) {
+      const m = token.match(/^<(\/?)([a-zA-Z0-9-]+)([\s\S]*?)(\/?)>$/);
+      if (!m) return escapeHtml(token);
+      const [, slash, tag, attrs, selfClose] = m;
+      const hlAttrs = attrs.replace(/(\s+)([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g, (_, sp, name, val) => {
+        if (val !== undefined) {
+          return `${sp}<span class="hl-attr">${escapeHtml(name)}</span><span class="hl-punc">=</span><span class="hl-val">${escapeHtml(val)}</span>`;
+        }
+        return `${sp}<span class="hl-attr">${escapeHtml(name)}</span>`;
+      });
+      return `<span class="hl-punc">&lt;${slash}</span><span class="hl-tag">${escapeHtml(tag)}</span>${hlAttrs}<span class="hl-punc">${selfClose}&gt;</span>`;
+    }
+    return escapeHtml(token);
+  });
+}
+
+function highlightCss(code) {
+  return String(code || '').replace(/\/\*[\s\S]*?\*\/|\{[\s\S]*?\}|[^{}\/]+|\/(?!\*)/g, token => {
+    if (token.startsWith('/*')) {
+      return `<span class="hl-cmt">${escapeHtml(token)}</span>`;
+    }
+    if (token.startsWith('{')) {
+      const inner = token.slice(1, -1).replace(/(\/\*[\s\S]*?\*\/)|([a-zA-Z-]+)(\s*:\s*)([^;{}]+)(;?)/g, (_, cmt, prop, colon, val, semi) => {
+        if (cmt) return `<span class="hl-cmt">${escapeHtml(cmt)}</span>`;
+        const hlVal = escapeHtml(val).replace(/!important/g, '<span class="hl-imp">!important</span>');
+        return `<span class="hl-prop">${escapeHtml(prop)}</span><span class="hl-punc">${colon}</span><span class="hl-val">${hlVal}</span><span class="hl-punc">${semi}</span>`;
+      });
+      return `<span class="hl-punc">{</span>${inner}<span class="hl-punc">}</span>`;
+    }
+    return escapeHtml(token).replace(/(&[a-z]+;|#[a-zA-Z_-][\w-]*|\.[a-zA-Z_-][\w-]*|::?[a-zA-Z-]+|\[[^\]]+\]|[a-zA-Z][a-zA-Z0-9-]*)/g, m => {
+      if (m.startsWith('&')) return `<span class="hl-punc">${m}</span>`;
+      if (m.startsWith('#') || m.startsWith('.')) return `<span class="hl-attr">${m}</span>`;
+      if (m.startsWith(':') || m.startsWith('[')) return `<span class="hl-imp">${m}</span>`;
+      return `<span class="hl-tag">${m}</span>`;
+    });
+  });
+}
+
+function codeBox(lang, rawCode) {
+  const clean = String(rawCode || '').trim();
+  const isCss = String(lang || '').toUpperCase() === 'CSS';
+  const highlighted = isCss ? highlightCss(clean) : highlightHtml(clean);
+  return `<div class="code-card"><div class="code-card-head"><span>${escapeHtml(lang)}</span><button type="button" class="code-card-copy" data-code="${encodeURIComponent(clean)}" onclick="copyCodeBlock(this)">📋 Sao chép</button></div><pre><code>${highlighted}</code></pre></div>`;
+}
+
+function copyCodeBlock(btn) {
+  const raw = decodeURIComponent(btn.getAttribute('data-code') || '');
+  const ta = document.createElement('textarea');
+  ta.value = raw;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    const oldText = btn.textContent;
+    btn.textContent = '✓ Đã chép';
+    setTimeout(() => { btn.textContent = oldText; }, 1600);
+  } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+/* ============================================================================
+   DỮ LIỆU ĐẦY ĐỦ 8 MÔN HỌC (2026 - 2027)
    ============================================================================ */
 const SUBJECTS = [
   /* --------------------------------------------------------------------------
@@ -1427,7 +1560,7 @@ const SUBJECTS = [
           { q: 'Thuộc tính nào của thẻ &lt;a&gt; dùng để chỉ định nơi mở liên kết (ví dụ mở sang tab mới hoặc mở trong khung iframe)?', opts: ['src', 'alt', 'target', 'action'], ans: 2, exp: 'Thuộc tính target (như target="_blank" hoặc tên iframe) quy định nơi mở trang đích.' },
           { q: 'Để chèn tệp video định dạng .mp4 vào trang web có hiển thị nút phát/tạm dừng, ta sử dụng thẻ và thuộc tính nào?', opts: ['&lt;video src="a.mp4" controls&gt;&lt;/video&gt;', '&lt;img src="a.mp4" controls&gt;', '&lt;audio src="a.mp4" poster="a.jpg"&gt;&lt;/audio&gt;', '&lt;iframe src="a.mp4" alt="video"&gt;&lt;/iframe&gt;'], ans: 0, exp: 'Dùng thẻ &lt;video&gt; kèm thuộc tính controls (Bài 11 SGK).' },
           { q: 'Trong biểu mẫu HTML, để người dùng CHỈ chọn được duy nhất một giới tính (Nam hoặc Nữ), hai thẻ &lt;input type="radio"&gt; bắt buộc phải có chung thuộc tính nào?', opts: ['id', 'name', 'placeholder', 'alt'], ans: 1, exp: 'Các nút radio cùng giá trị thuộc tính name sẽ tạo thành 1 nhóm chỉ chọn 1 (Bài 12 SGK).' },
-          { q: 'Cho khai báo CSS: <code>p.note { color: red; border: 1px solid blue; }</code>. Khai báo này áp dụng cho đối tượng nào?', opts: ['Mọi thẻ &lt;p&gt; trên trang web.', 'Mọi phần tử có id="note".', 'Tất cả các thẻ &lt;p&gt; có gắn class="note".', 'Chỉ thẻ &lt;p&gt; đầu tiên trong trang.'], ans: 2, exp: 'p.note chọn tất cả phần tử p mang lớp note (Bài 16 SGK).' },
+          { q: 'Cho khai báo CSS sau:' + codeBox('CSS', `p.note {\n  color: red;\n  border: 1px solid blue;\n}`) + 'Khai báo này áp dụng cho đối tượng nào?', opts: ['Mọi thẻ &lt;p&gt; trên trang web.', 'Mọi phần tử có id="note".', 'Tất cả các thẻ &lt;p&gt; có gắn class="note".', 'Chỉ thẻ &lt;p&gt; đầu tiên trong trang.'], ans: 2, exp: 'p.note chọn tất cả phần tử p mang lớp note (Bài 16 SGK).' },
           { q: 'Đặc trưng cơ bản của Học máy (Machine Learning) là gì?', opts: ['Máy tính tự học quy luật từ dữ liệu mà không cần lập trình tường minh từng quy tắc.', 'Lập trình viên phải viết mọi tình huống bằng lệnh if-else.', 'Chỉ dùng để vẽ bảng trong HTML.', 'Không liên quan gì đến Trí tuệ nhân tạo.'], ans: 0, exp: 'Học máy cho phép máy học trực tiếp từ dữ liệu huấn luyện (Bài 25 SGK).' },
           { q: 'Công việc chính nào sau đây thuộc nghề Bảo mật hệ thống thông tin?', opts: ['Thay màn hình và nâng cấp thanh RAM cho máy tính cá nhân.', 'Triển khai hệ thống phát hiện xâm nhập (IDS), tường lửa và xử lí sự cố tấn công mạng.', 'Đánh máy và thiết kế bài trình chiếu văn phòng.', 'Bán lẻ linh kiện điện tử tại cửa hàng.'], ans: 1, exp: 'Phát hiện xâm nhập (IDS), tường lửa, chống tấn công mạng là nhiệm vụ chuyên sâu của Bảo mật HTTT (Bài 20 SGK).' }
         ],
@@ -1451,7 +1584,7 @@ const SUBJECTS = [
             ]
           },
           {
-            stem: 'Câu 3 (Chủ đề F – Cấu trúc & Thẻ HTML): Cho đoạn mã HTML: <code>&lt;table&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;Lớp&lt;/th&gt;&lt;th colspan="2"&gt;Sĩ số&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Nam&lt;/th&gt;&lt;th&gt;Nữ&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12A&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code>',
+            stem: 'Câu 3 (Chủ đề F – Cấu trúc & Thẻ HTML): Cho đoạn mã HTML sau:' + codeBox('HTML', `<table>\n  <tr>\n    <th rowspan="2">Lớp</th>\n    <th colspan="2">Sĩ số</th>\n  </tr>\n  <tr>\n    <th>Nam</th>\n    <th>Nữ</th>\n  </tr>\n  <tr>\n    <td>12A</td>\n    <td>18</td>\n    <td>20</td>\n  </tr>\n</table>`),
             items: [
               { text: 'Thẻ &lt;tr&gt; dùng để tạo hàng và thẻ &lt;th&gt; dùng để tạo ô tiêu đề trong bảng.', ans: true, exp: 'Đúng.' },
               { text: 'Thuộc tính <code>colspan="2"</code> ở ô "Sĩ số" dùng để gộp 2 cột liên tiếp trên cùng một hàng.', ans: true, exp: 'Đúng.' },
@@ -1482,11 +1615,7 @@ const SUBJECTS = [
           {
             q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Trang giới thiệu Câu lạc bộ có nhiều khối tin <code>&lt;div class="card"&gt;</code> (trong đó khối tin nóng nhất có thêm <code>id="hot"</code>).\na) Viết mã CSS tối ưu (không lặp mã) để: tiêu đề <code>h1, h2</code> màu <code>#1e3a8a</code>; mọi <code>.card</code> có <code>width: 240px</code>, <code>padding: 12px</code>, <code>border: 2px solid #cbd5e1</code>, màu chữ <code>blue</code>; riêng <code>#hot</code> có màu chữ <code>red</code>.\nb) Giải thích vì sao khối <code>#hot</code> hiển thị chữ màu đỏ dù cũng có lớp <code>.card</code> và tính chiều rộng hiển thị thực tế của một khối <code>.card</code> (mô hình content-box).',
             maxPts: 2.0,
-            guide: `<b>a) Mã CSS (1,0đ):</b><br>
-            <code>h1, h2 { color: #1e3a8a; }<br>
-            .card { width: 240px; padding: 12px; border: 2px solid #cbd5e1; color: blue; }<br>
-            #hot { color: red; }</code><br>
-            <i>(Lưu ý: nên lưu vào tệp CSS ngoài liên kết bằng &lt;link rel="stylesheet" href="style.css"&gt; để dễ bảo trì, tái sử dụng cho nhiều trang).</i><br><br>
+            guide: `<b>a) Mã CSS (1,0đ):</b>` + codeBox('CSS', `h1, h2 {\n  color: #1e3a8a;\n}\n.card {\n  width: 240px;\n  padding: 12px;\n  border: 2px solid #cbd5e1;\n  color: blue;\n}\n#hot {\n  color: red;\n}`) + `<i>(Lưu ý: nên lưu vào tệp CSS ngoài liên kết bằng &lt;link rel="stylesheet" href="style.css"&gt; để dễ bảo trì, tái sử dụng cho nhiều trang).</i><br><br>
             <b>b) Phân tích ưu tiên & Box Model (1,0đ):</b><br>
             • <i>Ưu tiên:</i> Bộ chọn ID (<code>#hot</code>) có trọng số <b>100</b> lớn hơn bộ chọn lớp (<code>.card</code>) có trọng số <b>10</b> $\\Rightarrow$ <code>color: red</code> thắng <code>color: blue</code>.<br>
             • <i>Kích thước hiển thị thực:</i> $W = \\text{width} + 2\\times\\text{padding} + 2\\times\\text{border} = 240 + 2\\times 12 + 2\\times 2 = \\mathbf{268\\text{ px}}$.`
@@ -1507,8 +1636,8 @@ const SUBJECTS = [
           { q: 'Trong HTML, cặp thẻ nào sau đây là THẺ ĐƠN (chỉ có thẻ mở, không cần thẻ đóng)?', opts: ['&lt;p&gt; và &lt;div&gt;', '&lt;br&gt; và &lt;hr&gt;', '&lt;h1&gt; và &lt;strong&gt;', '&lt;table&gt; và &lt;tr&gt;'], ans: 1, exp: '&lt;br&gt; (xuống dòng), &lt;hr&gt; (đường kẻ ngang), &lt;img&gt;, &lt;input&gt; là các thẻ đơn (Bài 7 SGK).' },
           { q: 'Trang <code>web/bai_tap/bai_tap_1.html</code> muốn tạo siêu liên kết quay về trang chủ <code>web/index.html</code> bằng đường dẫn tương đối. Câu lệnh HTML đúng là:', opts: ['&lt;a href="index.html"&gt;Trang chủ&lt;/a&gt;', '&lt;a href="../index.html"&gt;Trang chủ&lt;/a&gt;', '&lt;a href="web/index.html"&gt;Trang chủ&lt;/a&gt;', '&lt;a href="#index.html"&gt;Trang chủ&lt;/a&gt;'], ans: 1, exp: 'Dùng <code>../</code> để quay lên 1 cấp thư mục cha từ <code>bai_tap/</code> về <code>web/</code> (Bài 10 SGK).' },
           { q: 'Thẻ nào sau đây dùng để tạo danh sách mô tả (gồm thuật ngữ và lời giải thích thụt đầu dòng) trong HTML?', opts: ['&lt;ul&gt; và &lt;li&gt;', '&lt;ol&gt; và &lt;li&gt;', '&lt;dl&gt;, &lt;dt&gt; và &lt;dd&gt;', '&lt;select&gt; và &lt;option&gt;'], ans: 2, exp: 'Danh sách mô tả dùng bộ 3 thẻ &lt;dl&gt; (khung), &lt;dt&gt; (thuật ngữ), &lt;dd&gt; (mô tả) (Bài 9 SGK).' },
-          { q: 'Một ảnh gốc có kích thước $720 \\times 450\\text{ pixel}$. Khi chèn ảnh bằng lệnh <code>&lt;img src="images/1.png" alt="chiếc lá" width="600"&gt;</code> (không ghi height), kích thước hiển thị của ảnh trên trang web là:', opts: ['$600 \\times 450\\text{ pixel}$.', '$600 \\times 375\\text{ pixel}$.', '$720 \\times 600\\text{ pixel}$.', '$600 \\times 600\\text{ pixel}$.'], ans: 1, exp: 'Khi chỉ đặt width, trình duyệt tự tính height theo tỉ lệ gốc: $600 \\times (450 / 720) = 375\\text{ px}$ (Luyện tập 1 – Bài 11 SGK).' },
-          { q: 'Cho đoạn CSS: <code>p &gt; em { color: red; }</code> áp dụng cho <code>&lt;p&gt;Tác giả &lt;span&gt;&lt;em&gt;Håkon&lt;/em&gt;&lt;/span&gt; tại &lt;em&gt;CERN&lt;/em&gt;.&lt;/p&gt;</code>. Từ nào sẽ hiển thị màu đỏ?', opts: ['Cả "Håkon" và "CERN".', 'Chỉ từ "CERN" (vì là con trực tiếp của p).', 'Chỉ từ "Håkon".', 'Không có từ nào màu đỏ.'], ans: 1, exp: 'Bộ chọn <code>E &gt; F</code> chỉ áp dụng cho con trực tiếp; chữ Håkon nằm trong span nên là cháu của p (Hình 15.5 – Bài 15 SGK).' },
+          { q: 'Một ảnh gốc có kích thước $720 \\times 450\\text{ pixel}$. Chèn ảnh vào trang web bằng câu lệnh:' + codeBox('HTML', `<img src="images/1.png" alt="chiếc lá" width="600">`) + 'Kích thước hiển thị của ảnh trên trang web là:', opts: ['$600 \\times 450\\text{ pixel}$.', '$600 \\times 375\\text{ pixel}$.', '$720 \\times 600\\text{ pixel}$.', '$600 \\times 600\\text{ pixel}$.'], ans: 1, exp: 'Khi chỉ đặt width, trình duyệt tự tính height theo tỉ lệ gốc: $600 \\times (450 / 720) = 375\\text{ px}$ (Luyện tập 1 – Bài 11 SGK).' },
+          { q: 'Cho đoạn CSS và mã HTML sau:' + codeBox('CSS', `p > em {\n  color: red;\n}`) + codeBox('HTML', `<p>\n  Tác giả <span><em>Håkon</em></span> tại <em>CERN</em>.\n</p>`) + 'Từ nào sẽ hiển thị màu đỏ?', opts: ['Cả "Håkon" và "CERN".', 'Chỉ từ "CERN" (vì là con trực tiếp của p).', 'Chỉ từ "Håkon".', 'Không có từ nào màu đỏ.'], ans: 1, exp: 'Bộ chọn <code>E &gt; F</code> chỉ áp dụng cho con trực tiếp; chữ Håkon nằm trong span nên là cháu của p (Hình 15.5 – Bài 15 SGK).' },
           { q: 'Ứng dụng nào sau đây thể hiện rõ vai trò của Học máy (Machine Learning) trong đời sống hằng ngày?', opts: ['Tự động phân loại và lọc thư rác (spam) trong hộp thư điện tử dựa trên dữ liệu email đã học.', 'Dùng máy tính bỏ túi tính tổng hai số nguyên.', 'Bật công tắc đèn bàn học bằng tay.', 'Sao chép tệp từ USB sang ổ đĩa D.'], ans: 0, exp: 'Lọc thư rác, chẩn đoán bệnh, dịch tự động, phân tích thị trường là ứng dụng điển hình của Học máy (Bài 25 SGK).' },
           { q: 'Nhiệm vụ “kiểm tra, tháo lắp, thay thế RAM/ổ cứng bị hỏng, cài đặt hệ điều hành, cập nhật driver và hướng dẫn người dùng sử dụng phần mềm văn phòng” là công việc chính của nghề nào?', opts: ['Sửa chữa và bảo trì máy tính.', 'Bảo mật hệ thống thông tin.', 'Khoa học dữ liệu.', 'Thiết kế đồ họa 3D.'], ans: 0, exp: 'Đây là các công việc cốt lõi của nghề Sửa chữa và bảo trì máy tính (Bài 19 SGK).' }
         ],
@@ -1532,7 +1661,7 @@ const SUBJECTS = [
             ]
           },
           {
-            stem: 'Câu 3 (Chủ đề F – HTML Biểu mẫu & Danh sách lồng nhau): Cho đoạn mã HTML biểu mẫu đăng kí CLB: <code>&lt;form&gt;&lt;label for="ht"&gt;Họ tên:&lt;/label&gt;&lt;input id="ht" type="text"&gt;&lt;br&gt;&lt;input type="radio" name="clb1" value="TheThao"&gt;Thể thao &lt;input type="radio" name="clb2" value="NgheThuat"&gt;Nghệ thuật &lt;input type="submit" value="Đăng kí"&gt;&lt;/form&gt;</code>',
+            stem: 'Câu 3 (Chủ đề F – HTML Biểu mẫu & Danh sách lồng nhau): Cho đoạn mã HTML biểu mẫu đăng kí CLB:' + codeBox('HTML', `<form>\n  <label for="ht">Họ tên:</label>\n  <input id="ht" type="text"><br>\n  <input type="radio" name="clb1" value="TheThao"> Thể thao\n  <input type="radio" name="clb2" value="NgheThuat"> Nghệ thuật\n  <input type="submit" value="Đăng kí">\n</form>`),
             items: [
               { text: 'Thẻ &lt;label for="ht"&gt; liên kết với ô nhập liệu &lt;input id="ht"&gt; giúp khi nháy vào nhãn chữ "Họ tên:", con trỏ chuột tự nhảy vào ô nhập.', ans: true, exp: 'Đúng (Bài 12 SGK).' },
               { text: 'Thẻ &lt;input type="submit" value="Đăng kí"&gt; tạo nút bấm hiển thị chữ "Đăng kí" để gửi dữ liệu biểu mẫu.', ans: true, exp: 'Đúng.' },
@@ -1563,16 +1692,7 @@ const SUBJECTS = [
           {
             q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Một trang web giới thiệu sách có cấu trúc: tiêu đề chính <code>&lt;h1&gt;</code>, nhiều khối sách <code>&lt;div class="book"&gt;</code>, trong đó cuốn sách bán chạy nhất gắn thêm lớp thứ hai <code>&lt;div class="book bestseller"&gt;</code> và đoạn mô tả đầu tiên nằm ngay sau <code>&lt;h2&gt;</code>.\na) Viết mã CSS tối ưu (tệp ngoài <code>style.css</code>) đáp ứng: <code>.book</code> có <code>width: 280px</code>, <code>padding: 15px</code>, <code>border: 3px solid #94a3b8</code>, màu chữ <code>black</code>; riêng <code>.book.bestseller</code> có viền <code>3px solid red</code> và nền <code>#fef2f2</code>; đoạn <code>p</code> đứng liền kề ngay sau <code>h2</code> có màu chữ <code>blue</code>; khi rê chuột lên liên kết <code>a</code> thì đổi màu chữ sang <code>magenta</code>.\nb) Xác định trọng số CSS của <code>.book</code> và <code>.book.bestseller</code> để giải thích vì sao cuốn bán chạy có viền đỏ; tính tổng chiều rộng hiển thị thực tế của khối <code>.book</code> (theo chuẩn content-box).',
             maxPts: 2.0,
-            guide: `<b>a) Mã CSS tối ưu (1,2đ):</b><br>
-            <code>.book {<br>
-            &nbsp;&nbsp;width: 280px; padding: 15px; border: 3px solid #94a3b8; color: black;<br>
-            }<br>
-            .book.bestseller {<br>
-            &nbsp;&nbsp;border: 3px solid red; background-color: #fef2f2;<br>
-            }<br>
-            h2 + p { color: blue; }<br>
-            a:hover { color: magenta; }</code><br>
-            <i>(Liên kết tệp ngoài trong &lt;head&gt; bằng <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> để dùng chung cho toàn website, không lặp mã).</i><br><br>
+            guide: `<b>a) Mã CSS tối ưu (1,2đ):</b>` + codeBox('CSS', `.book {\n  width: 280px;\n  padding: 15px;\n  border: 3px solid #94a3b8;\n  color: black;\n}\n.book.bestseller {\n  border: 3px solid red;\n  background-color: #fef2f2;\n}\nh2 + p {\n  color: blue;\n}\na:hover {\n  color: magenta;\n}`) + `<i>(Liên kết tệp ngoài trong &lt;head&gt; bằng <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> để dùng chung cho toàn website, không lặp mã).</i><br><br>
             <b>b) Phân tích trọng số & Box Model (0,8đ):</b><br>
             • <i>Trọng số (Bảng 17.4 SGK):</i> <code>.book</code> gồm 1 class $\\Rightarrow$ trọng số <b>10</b>; <code>.book.bestseller</code> gồm 2 class $\\Rightarrow$ trọng số <b>20</b>. Vì $20 > 10$ nên quy tắc viền đỏ thắng.<br>
             • <i>Chiều rộng hiển thị thực (content-box):</i> $W = 280 + 2\\times 15 + 2\\times 3 = \\mathbf{316\\text{ px}}$.`
@@ -1593,8 +1713,8 @@ const SUBJECTS = [
           { q: 'Khi soạn thảo tệp HTML, nếu người dùng gõ 5 dấu cách liên tiếp và nhấn Enter xuống dòng bên trong một thẻ <code>&lt;p&gt;</code>, trình duyệt sẽ hiển thị như thế nào?', opts: ['Hiển thị đúng 5 dấu cách và xuống dòng mới.', 'Gộp nhiều dấu cách thành 1 dấu cách duy nhất và không nhận biết phím Enter.', 'Báo lỗi cú pháp không mở được trang web.', 'Tự động xóa hết toàn bộ chữ trong thẻ &lt;p&gt;.'], ans: 1, exp: 'HTML và trình duyệt gộp nhiều dấu cách thành 1 dấu cách và bỏ qua phím Enter khi soạn thảo; muốn xuống dòng phải dùng &lt;br&gt; (Bài 7 SGK).' },
           { q: 'Để tạo danh sách có thứ tự đánh số bằng chữ số La Mã in hoa bắt đầu từ mục IV (IV, V, VI...), thẻ mở <code>&lt;ol&gt;</code> cần viết như thế nào?', opts: ['&lt;ol type="I" start="IV"&gt;', '&lt;ol type="I" start="4"&gt;', '&lt;ol type="4" start="I"&gt;', '&lt;ol style="I" begin="4"&gt;'], ans: 1, exp: 'Thuộc tính <code>type="I"</code> chọn chữ số La Mã in hoa, còn <code>start</code> luôn nhận giá trị số nguyên (<code>start="4"</code>) (Bài 9 SGK).' },
           { q: 'Trong thẻ <code>&lt;video&gt;</code>, thuộc tính nào dùng để chỉ định đường dẫn tệp ảnh hiển thị đại diện khi video chưa được bấm phát?', opts: ['alt', 'poster', 'controls', 'href'], ans: 1, exp: 'Thuộc tính <code>poster</code> cung cấp đường dẫn ảnh hiển thị khi chưa chạy video (Bài 11 SGK).' },
-          { q: 'Xét đoạn mã HTML: <code>&lt;ul&gt;&lt;li&gt;Thể thao&lt;ol type="a"&gt;&lt;li&gt;Bóng đá&lt;/li&gt;&lt;li&gt;Bơi&lt;/li&gt;&lt;/ol&gt;&lt;/li&gt;&lt;/ul&gt;</code>. Kết quả hiển thị đúng trên trình duyệt là:', opts: ['Danh sách 1 cấp gồm 3 mục đánh dấu chấm tròn.', 'Mục "Thể thao" có dấu đầu dòng chấm tròn, bên dưới lồng danh sách con đánh số a. Bóng đá, b. Bơi.', 'Mục "Thể thao" đánh số 1, hai mục con đánh dấu chấm tròn.', 'Trình duyệt báo lỗi vì không được lồng &lt;ol&gt; trong &lt;ul&gt;.'], ans: 1, exp: 'Danh sách có thứ tự &lt;ol type="a"&gt; đặt trong &lt;li&gt; của &lt;ul&gt; tạo danh sách lồng nhau cấp 2 kiểu a, b (Bài 9 SGK).' },
-          { q: 'Cho CSS: <code>h1 { text-align: center !important; color: blue; }</code> viết trước dòng <code>h1 { text-align: left; color: red; }</code>. Tiêu đề <code>&lt;h1&gt;</code> sẽ hiển thị thế nào?', opts: ['Căn trái và màu đỏ.', 'Căn giữa và màu xanh dương.', 'Căn giữa và màu đỏ.', 'Căn trái và màu xanh dương.'], ans: 2, exp: '<code>text-align: center !important</code> có ưu tiên cao nhất (căn giữa); còn <code>color</code> không có !important nên quy tắc viết sau thắng (màu đỏ) (Bài 14 SGK).' },
+          { q: 'Xét đoạn mã HTML sau:' + codeBox('HTML', `<ul>\n  <li>Thể thao\n    <ol type="a">\n      <li>Bóng đá</li>\n      <li>Bơi</li>\n    </ol>\n  </li>\n</ul>`) + 'Kết quả hiển thị đúng trên trình duyệt là:', opts: ['Danh sách 1 cấp gồm 3 mục đánh dấu chấm tròn.', 'Mục "Thể thao" có dấu đầu dòng chấm tròn, bên dưới lồng danh sách con đánh số a. Bóng đá, b. Bơi.', 'Mục "Thể thao" đánh số 1, hai mục con đánh dấu chấm tròn.', 'Trình duyệt báo lỗi vì không được lồng &lt;ol&gt; trong &lt;ul&gt;.'], ans: 1, exp: 'Danh sách có thứ tự &lt;ol type="a"&gt; đặt trong &lt;li&gt; của &lt;ul&gt; tạo danh sách lồng nhau cấp 2 kiểu a, b (Bài 9 SGK).' },
+          { q: 'Cho đoạn mã CSS sau:' + codeBox('CSS', `h1 {\n  text-align: center !important;\n  color: blue;\n}\nh1 {\n  text-align: left;\n  color: red;\n}`) + 'Tiêu đề <code>&lt;h1&gt;</code> sẽ hiển thị thế nào?', opts: ['Căn trái và màu đỏ.', 'Căn giữa và màu xanh dương.', 'Căn giữa và màu đỏ.', 'Căn trái và màu xanh dương.'], ans: 2, exp: '<code>text-align: center !important</code> có ưu tiên cao nhất (căn giữa); còn <code>color</code> không có !important nên quy tắc viết sau thắng (màu đỏ) (Bài 14 SGK).' },
           { q: 'Phát biểu nào sau đây đúng khi nói về vai trò của Học máy trong thương mại điện tử và tài chính?', opts: ['Học từ dữ liệu giao dịch để phân tích thị trường, dự đoán nhu cầu khách hàng và phát hiện gian lận.', 'Chỉ dùng để thiết kế màu nền CSS cho website bán hàng.', 'Thay thế hoàn toàn kết nối cáp quang Internet.', 'Không cần dữ liệu lịch sử để huấn luyện mô hình.'], ans: 0, exp: 'Học máy giúp phân tích thị trường, gợi ý sản phẩm và phát hiện gian lận tài chính từ dữ liệu (Bài 2 & Bài 25 SGK).' },
           { q: 'Ngành học đại học nào sau đây liên quan trực tiếp nhất tới nhóm nghề Quản trị mạng và Bảo mật hệ thống thông tin?', opts: ['Mạng máy tính và truyền thông dữ liệu, An toàn thông tin.', 'Công nghệ sinh học và Chăn nuôi.', 'Kiến trúc cảnh quan đô thị.', 'Kĩ thuật hóa học hữu cơ.'], ans: 0, exp: 'Các ngành liên quan trực tiếp: Quản trị mạng máy tính, An ninh mạng / An toàn thông tin, Hệ thống thông tin, Mạng máy tính và truyền thông dữ liệu (Bài 20 SGK).' }
         ],
@@ -1618,7 +1738,7 @@ const SUBJECTS = [
             ]
           },
           {
-            stem: 'Câu 3 (Chủ đề F – Cây HTML & Sửa lỗi mã nguồn): Cho đoạn mã HTML: <code>&lt;body&gt;&lt;div id="top"&gt;&lt;h1&gt;Trang chủ&lt;/h1&gt;&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;STT&lt;/th&gt;&lt;th colspan="2"&gt;Họ tên&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Nguyễn&lt;/td&gt;&lt;td&gt;An&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;a href="top"&gt;Lên đầu&lt;/a&gt;&lt;/body&gt;</code>',
+            stem: 'Câu 3 (Chủ đề F – Cây HTML & Sửa lỗi mã nguồn): Cho đoạn mã HTML sau:' + codeBox('HTML', `<body>\n  <div id="top">\n    <h1>Trang chủ</h1>\n  </div>\n  <table>\n    <tr>\n      <th rowspan="2">STT</th>\n      <th colspan="2">Họ tên</th>\n    </tr>\n    <tr>\n      <td>1</td>\n      <td>Nguyễn</td>\n      <td>An</td>\n    </tr>\n  </table>\n  <a href="top">Lên đầu</a>\n</body>`),
             items: [
               { text: 'Trong cây cấu trúc HTML của đoạn mã trên, phần tử <code>&lt;h1&gt;</code> là con trực tiếp của <code>&lt;div&gt;</code> và là cháu của <code>&lt;body&gt;</code>.', ans: true, exp: 'Đúng.' },
               { text: 'Thuộc tính <code>id="top"</code> có tác dụng đánh dấu định danh duy nhất cho phần tử &lt;div&gt; để tạo liên kết neo hoặc định dạng CSS.', ans: true, exp: 'Đúng.' },
@@ -1649,13 +1769,7 @@ const SUBJECTS = [
           {
             q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Một trang web tin tức có thanh điều hướng <code>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="#tin"&gt;Tin mới&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code> và đoạn bài viết <code>&lt;p id="lead" class="desc" style="color: green;"&gt;Nội dung mở đầu bài báo...&lt;/p&gt;</code>.\na) Viết mã CSS đáp ứng: biến các mục <code>nav li</code> thành hàng ngang (<code>display: inline</code>), nền <code>#dbeafe</code>, viền <code>1px solid #2563eb</code>, <code>padding: 6px 12px</code>; định dạng dòng đầu tiên của mọi thẻ <code>p</code> bằng phần tử giả <code>p::first-line</code> có phông <code>monospace</code> và cỡ <code>120%</code>; định dạng khung <code>.box</code> rộng <code>300px</code>, <code>padding: 20px</code>, <code>border: 5px solid navy</code>.\nb) Giả sử trong tệp CSS có thêm 2 dòng: <code>#lead { color: red; }</code> và <code>.desc { color: blue !important; }</code>. Đoạn <code>&lt;p id="lead" class="desc" style="color: green;"&gt;</code> cuối cùng sẽ hiển thị chữ màu gì? Giải thích theo thứ tự ưu tiên CSS (Bảng 17.3 SGK) và tính chiều rộng thực của <code>.box</code>.',
             maxPts: 2.0,
-            guide: `<b>a) Mã CSS (1,0đ):</b><br>
-            <code>nav li {<br>
-            &nbsp;&nbsp;display: inline; background-color: #dbeafe;<br>
-            &nbsp;&nbsp;border: 1px solid #2563eb; padding: 6px 12px;<br>
-            }<br>
-            p::first-line { font-family: monospace; font-size: 120%; }<br>
-            .box { width: 300px; padding: 20px; border: 5px solid navy; }</code><br><br>
+            guide: `<b>a) Mã CSS (1,0đ):</b>` + codeBox('CSS', `nav li {\n  display: inline;\n  background-color: #dbeafe;\n  border: 1px solid #2563eb;\n  padding: 6px 12px;\n}\np::first-line {\n  font-family: monospace;\n  font-size: 120%;\n}\n.box {\n  width: 300px;\n  padding: 20px;\n  border: 5px solid navy;\n}`) + `<br>
             <b>b) Phân tích xung đột ưu tiên & Box Model (1,0đ):</b><br>
             • <i>Màu chữ hiển thị:</i> Màu <b>xanh dương (blue)</b>.<br>
             • <i>Giải thích (Bảng 17.3 SGK):</i> Thứ tự ưu tiên từ cao xuống thấp là: (1) <code>!important</code> &gt; (2) CSS trực tiếp Inline (<code>style="color: green;"</code>) &gt; (3) Trọng số bộ chọn (<code>#lead</code> = 100 &gt; <code>.desc</code> = 10). Vì <code>.desc</code> có gắn <code>!important</code> nên vượt qua cả inline CSS và <code>#lead</code>.<br>
@@ -1678,7 +1792,7 @@ const SUBJECTS = [
           { q: 'Thuộc tính <code>border</code> hay đặc tính <code>list-style-type: square</code> trong CSS cho danh sách <code>&lt;ul&gt;</code> có tác dụng gì?', opts: ['Đánh số thứ tự 1, 2, 3 cho danh sách.', 'Đổi kí hiệu đầu dòng của danh sách không thứ tự thành hình vuông đặc.', 'Ẩn hoàn toàn danh sách khỏi trình duyệt.', 'Tự động sắp xếp các mục theo bảng chữ cái.'], ans: 1, exp: '<code>list-style-type: square</code> đặt dấu đầu dòng hình vuông cho &lt;ul&gt; (Bài 9 SGK).' },
           { q: 'Khi tạo vùng nhập văn bản nhiều dòng (ví dụ ô "Ghi chú" hoặc "Góp ý") trong biểu mẫu HTML, ta sử dụng thẻ nào?', opts: ['&lt;input type="radio"&gt;', '&lt;textarea rows="4" cols="40"&gt;&lt;/textarea&gt;', '&lt;input type="checkbox"&gt;', '&lt;legend&gt;'], ans: 1, exp: 'Thẻ đôi &lt;textarea&gt; tạo vùng nhập văn bản nhiều dòng, nhiều cột (Bài 12 SGK).' },
           { q: 'Trong một biểu mẫu HTML, phần tử <code>&lt;fieldset&gt;</code> kết hợp với <code>&lt;legend&gt;</code> được dùng để làm gì?', opts: ['Vẽ khung chữ nhật gom nhóm các phần tử liên quan và đặt tiêu đề cho nhóm đó.', 'Tạo danh sách thả xuống nhiều lựa chọn.', 'Chèn tệp âm thanh mp3 vào biểu mẫu.', 'Gửi dữ liệu biểu mẫu sang trang web khác.'], ans: 0, exp: '&lt;fieldset&gt; tạo khung gom nhóm, &lt;legend&gt; đặt nhãn tên cho nhóm phần tử (Bài 12 SGK).' },
-          { q: 'Cho mẫu CSS: <code>a[target="_blank"] { color: red; }</code>. Mẫu này có ý nghĩa gì?', opts: ['Đổi màu đỏ cho tất cả mọi thẻ trên trang web.', 'Đổi màu đỏ cho tất cả các thẻ &lt;a&gt; có thuộc tính target nhận giá trị "_blank".', 'Đổi màu đỏ cho thẻ có id="_blank".', 'Chỉ đổi màu đỏ khi con trỏ chuột rê qua thẻ &lt;a&gt;.'], ans: 1, exp: 'Đây là bộ chọn thuộc tính CSS áp dụng cho thẻ &lt;a&gt; có <code>target="_blank"</code> (Bài 16 SGK).' },
+          { q: 'Cho mẫu CSS sau:' + codeBox('CSS', `a[target="_blank"] {\n  color: red;\n}`) + 'Mẫu này có ý nghĩa gì?', opts: ['Đổi màu đỏ cho tất cả mọi thẻ trên trang web.', 'Đổi màu đỏ cho tất cả các thẻ &lt;a&gt; có thuộc tính target nhận giá trị "_blank".', 'Đổi màu đỏ cho thẻ có id="_blank".', 'Chỉ đổi màu đỏ khi con trỏ chuột rê qua thẻ &lt;a&gt;.'], ans: 1, exp: 'Đây là bộ chọn thuộc tính CSS áp dụng cho thẻ &lt;a&gt; có <code>target="_blank"</code> (Bài 16 SGK).' },
           { q: 'Trong các công việc sau, công việc nào KHÔNG phải là bài toán ứng dụng đặc trưng của Học máy (Machine Learning)?', opts: ['Nhận dạng giọng nói và dịch tự động.', 'Dự đoán nguy cơ mắc bệnh từ dữ liệu xét nghiệm.', 'Gán một giá trị cố định $x = 5$ và in ra màn hình.', 'Phân loại thư rác (spam) và thư thường.'], ans: 2, exp: 'Gán hằng số cố định là lập trình tuần tự thông thường, không có quá trình học từ dữ liệu.' },
           { q: 'Theo SGK (Bài 19 & 20), vì sao người làm nghề trong nhóm Dịch vụ và Quản trị CNTT đều rất cần “kĩ năng tự học hỏi, cập nhật kiến thức”?', opts: ['Vì phần cứng, phần mềm, công nghệ mạng và các phương thức tấn công mạng luôn thay đổi rất nhanh.', 'Vì sau khi tốt nghiệp sẽ không bao giờ làm việc với máy tính nữa.', 'Vì chỉ cần học thuộc một quy trình duy nhất dùng trong 50 năm.', 'Vì kĩ năng này thay thế hoàn toàn kiến thức chuyên môn.'], ans: 0, exp: 'Công nghệ thông tin và nguy cơ an ninh mạng biến đổi liên tục nên cần tự học, cập nhật thường xuyên (Bài 19–20 SGK).' }
         ],
@@ -1702,7 +1816,7 @@ const SUBJECTS = [
             ]
           },
           {
-            stem: 'Câu 3 (Chủ đề F – Cấu trúc trang web HTML): Cho đoạn mã HTML: <code>&lt;body&gt;&lt;h2&gt;CLB Tin học&lt;/h2&gt;&lt;a href="dk.html" target="khung"&gt;Đăng kí&lt;/a&gt;&lt;iframe name="khung" width="100%" height="300"&gt;&lt;/iframe&gt;&lt;img src="logo.png" alt="Logo CLB"&gt;&lt;/body&gt;</code>',
+            stem: 'Câu 3 (Chủ đề F – Cấu trúc trang web HTML): Cho đoạn mã HTML sau:' + codeBox('HTML', `<body>\n  <h2>CLB Tin học</h2>\n  <a href="dk.html" target="khung">Đăng kí</a>\n  <iframe name="khung" width="100%" height="300"></iframe>\n  <img src="logo.png" alt="Logo CLB">\n</body>`),
             items: [
               { text: 'Thẻ <code>&lt;iframe&gt;</code> tạo khung nội tuyến để nhúng và hiển thị nội dung một trang web khác ngay bên trong trang hiện tại.', ans: true, exp: 'Đúng (Bài 11 SGK).' },
               { text: 'Thuộc tính <code>alt="Logo CLB"</code> trong thẻ &lt;img&gt; cung cấp văn bản thay thế hiển thị khi tệp ảnh <code>logo.png</code> bị lỗi không tải được.', ans: true, exp: 'Đúng.' },
@@ -1734,11 +1848,7 @@ const SUBJECTS = [
           {
             q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Một trang web giới thiệu dự án xanh có cấu trúc (theo Bài 18 SGK): phần đầu <code>&lt;div class="banner"&gt;</code>, phần khẩu hiệu gồm <code>&lt;div class="row"&gt;</code> chứa 3 cột <code>&lt;div class="block_3"&gt;</code>, và nhiều đoạn văn <code>&lt;p&gt;</code> bên trong <code>&lt;div class="content"&gt;</code>.\na) Viết mã CSS tối ưu để: <code>.banner</code> căn giữa chữ, màu chữ <code>darkred</code>, nền <code>#dcfce7</code>; <code>.row</code> dàn hàng ngang bằng <code>display: flex; flex-wrap: wrap;</code> để 3 khối <code>.block_3</code> (rộng <code>33.33%</code>) nằm trên cùng 1 hàng; mọi thẻ <code>p</code> nằm trong <code>.content</code> có cỡ chữ <code>16px</code> và thụt đầu dòng <code>2em</code>.\nb) Tính trọng số của hai bộ chọn <code>div.content p</code> và <code>#main-box &gt; p.highlight</code>. Một hộp có <code>width: 200px; padding: 10px 15px; border: 2px solid green;</code> (content-box) sẽ có chiều rộng hiển thị thực là bao nhiêu pixel?',
             maxPts: 2.0,
-            guide: `<b>a) Mã CSS (1,1đ):</b><br>
-            <code>.banner { text-align: center; color: darkred; background-color: #dcfce7; padding: 16px; }<br>
-            .row { display: flex; flex-wrap: wrap; }<br>
-            .block_3 { width: 33.33%; box-sizing: border-box; }<br>
-            .content p { font-size: 16px; text-indent: 2em; }</code><br><br>
+            guide: `<b>a) Mã CSS (1,1đ):</b>` + codeBox('CSS', `.banner {\n  text-align: center;\n  color: darkred;\n  background-color: #dcfce7;\n  padding: 16px;\n}\n.row {\n  display: flex;\n  flex-wrap: wrap;\n}\n.block_3 {\n  width: 33.33%;\n  box-sizing: border-box;\n}\n.content p {\n  font-size: 16px;\n  text-indent: 2em;\n}`) + `<br>
             <b>b) Trọng số & Box Model (0,9đ):</b><br>
             • <i>Trọng số <code>div.content p</code>:</i> 2 phần tử (<code>div</code>, <code>p</code>) + 1 class (<code>.content</code>) $= 2\\times 1 + 1\\times 10 = \\mathbf{12}$.<br>
             • <i>Trọng số <code>#main-box &gt; p.highlight</code>:</i> 1 ID (<code>#main-box</code>) + 1 class (<code>.highlight</code>) + 1 phần tử (<code>p</code>) $= 100 + 10 + 1 = \\mathbf{111}$.<br>
@@ -4349,7 +4459,7 @@ const CODE_EXERCISES = {
       learn: '• Mẹo cực dễ nhớ: `rowspan` = gộp DỌC (nhiều hàng), `colspan` = gộp NGANG (nhiều cột).<br>• Khi hàng 1 đã có 2 ô dùng `rowspan="2"`, thì ở hàng 2 ta **bỏ qua 2 ô đó**, chỉ cần viết 2 ô còn lại (`Buổi sáng`, `Buổi chiều`).',
       hint: 'Dùng `<table>`, `<caption>`, `<th rowspan="2">`, `<th colspan="2">`, `<tr>`, `<td>`.',
       starterHtml: '<!-- Viết mã HTML Câu 9 tại đây -->\n',
-      solutionHtml: `<table>\n  <caption>LỊCH TRỰC PHÒNG MÁY</caption>\n  <tr>\n    <th rowspan="2">Ngày</th>\n    <th colspan="2">Tổ trực</th>\n    <th rowspan="2">Phụ trách</th>\n  </tr>\n  <tr><th>Buổi sáng</th><th>Buổi chiều</th></tr>\n  <tr><td>Thứ Hai</td><td>Tổ 1</td><td>Tổ 2</td><td>Mai</td></tr>\n  <tr><td>Thứ Ba</td><td>Tổ 3</td><td>Tổ 4</td><td>An</td></tr>\n</table>`,
+      solutionHtml: `<table>\n  <caption>LỊCH TRỰC PHÒNG MÁY</caption>\n  <tr>\n    <th rowspan="2">Ngày</th>\n    <th colspan="2">Tổ trực</th>\n    <th rowspan="2">Phụ trách</th>\n  </tr>\n  <tr>\n    <th>Buổi sáng</th>\n    <th>Buổi chiều</th>\n  </tr>\n  <tr>\n    <td>Thứ Hai</td>\n    <td>Tổ 1</td>\n    <td>Tổ 2</td>\n    <td>Mai</td>\n  </tr>\n  <tr>\n    <td>Thứ Ba</td>\n    <td>Tổ 3</td>\n    <td>Tổ 4</td>\n    <td>An</td>\n  </tr>\n</table>`,
       checks: [
         { label: 'Có `<table>` và tiêu đề `<caption>`', test: (doc) => !!doc.querySelector('table caption') },
         { label: 'Có 2 ô tiêu đề gộp dọc `rowspan="2"` (Ngày, Phụ trách)', test: (doc) => doc.querySelectorAll('th[rowspan="2"]').length >= 2 },
@@ -4366,7 +4476,7 @@ const CODE_EXERCISES = {
       learn: '• Lưu ý đề yêu cầu: ô `12` là ô dữ liệu nên dùng `<td rowspan="2">`, còn ô `Tổng cộng` là ô tiêu đề nên dùng `<th colspan="2">`.',
       hint: 'Hàng 3 chỉ có 2 thẻ `<td>` (Nhiếp ảnh và 16) vì cột đầu đã bị ô `12` ở hàng 2 chiếm rồi.',
       starterHtml: '<!-- Viết mã HTML Câu 10 tại đây -->\n',
-      solutionHtml: `<table>\n  <caption>ĐĂNG KÍ CÂU LẠC BỘ</caption>\n  <tr><th>Khối</th><th>Câu lạc bộ</th><th>Số học sinh</th></tr>\n  <tr><td rowspan="2">12</td><td>Tin học</td><td>24</td></tr>\n  <tr><td>Nhiếp ảnh</td><td>16</td></tr>\n  <tr><th colspan="2">Tổng cộng</th><td>40</td></tr>\n</table>`,
+      solutionHtml: `<table>\n  <caption>ĐĂNG KÍ CÂU LẠC BỘ</caption>\n  <tr>\n    <th>Khối</th>\n    <th>Câu lạc bộ</th>\n    <th>Số học sinh</th>\n  </tr>\n  <tr>\n    <td rowspan="2">12</td>\n    <td>Tin học</td>\n    <td>24</td>\n  </tr>\n  <tr>\n    <td>Nhiếp ảnh</td>\n    <td>16</td>\n  </tr>\n  <tr>\n    <th colspan="2">Tổng cộng</th>\n    <td>40</td>\n  </tr>\n</table>`,
       checks: [
         { label: 'Có `<table>` và `<caption>`', test: (doc) => !!doc.querySelector('table caption') },
         { label: 'Có ô dữ liệu gộp dọc `<td rowspan="2">`', test: (doc) => !!doc.querySelector('td[rowspan="2"]') },
@@ -4383,7 +4493,7 @@ const CODE_EXERCISES = {
       learn: '• Đếm tổng số cột trước khi viết: bảng này có 4 cột → hàng 1 gộp 1 + 3 = 4 cột; hàng 2 viết 3 ô còn lại; hàng 3 viết đủ 4 ô `<td>`.',
       hint: 'Dùng `<th rowspan="2">Họ và tên</th>`, `<th colspan="3">Điểm thi</th>` và hàng dữ liệu 4 cột.',
       starterHtml: '<!-- Viết mã HTML bảng điểm 4 cột tại đây -->\n',
-      solutionHtml: `<table>\n  <caption>Bảng điểm thi</caption>\n  <tr>\n    <th rowspan="2">Họ và tên</th>\n    <th colspan="3">Điểm thi</th>\n  </tr>\n  <tr><th>Toán</th><th>Vật lí</th><th>Hóa học</th></tr>\n  <tr><td>Nguyễn Minh An</td><td>9.0</td><td>8.5</td><td>9.5</td></tr>\n</table>`,
+      solutionHtml: `<table>\n  <caption>Bảng điểm thi</caption>\n  <tr>\n    <th rowspan="2">Họ và tên</th>\n    <th colspan="3">Điểm thi</th>\n  </tr>\n  <tr>\n    <th>Toán</th>\n    <th>Vật lí</th>\n    <th>Hóa học</th>\n  </tr>\n  <tr>\n    <td>Nguyễn Minh An</td>\n    <td>9.0</td>\n    <td>8.5</td>\n    <td>9.5</td>\n  </tr>\n</table>`,
       checks: [
         { label: 'Có `<caption>` và `<th rowspan="2">`', test: (doc) => !!doc.querySelector('table caption') && !!doc.querySelector('th[rowspan="2"]') },
         { label: 'Có `<th colspan="3">` gộp 3 cột Điểm thi', test: (doc) => !!doc.querySelector('th[colspan="3"]') },
@@ -4435,7 +4545,7 @@ const CODE_EXERCISES = {
       learn: '• Chia bài thành 4 khối nhỏ từ trên xuống: (1) Tiêu đề + đoạn mô tả; (2) 3 danh sách `<ol>`, `<ul>`, `<dl>`; (3) Bảng có `rowspan` + `colspan`; (4) Thẻ `<a>` cuối trang.',
       hint: 'Kết hợp đủ: `h2`, `b/strong`, `i/em`, `ol`, `ul`, `dl`, `table` (có `rowspan` + `colspan`), `a[href="noiquy.html"]`.',
       starterHtml: '<!-- Viết mã HTML Câu 13 tại đây -->\n',
-      solutionHtml: `<h2>NGÀY HỘI ĐỔI SÁCH</h2>\n<p>Địa điểm: <b>Thư viện</b> – Thời gian: <i>Thứ Bảy</i></p>\n<p>Các bước tham gia</p>\n<ol>\n  <li>Đăng kí tại quầy.</li>\n  <li>Đổi sách theo phiếu.</li>\n</ol>\n<p>Cần mang theo</p>\n<ul>\n  <li>Thẻ học sinh</li>\n  <li>Sách cũ</li>\n</ul>\n<dl>\n  <dt>Phiếu đổi sách</dt>\n  <dd>Phiếu dùng để nhận sách tại quầy.</dd>\n</dl>\n<table>\n  <caption>GIỜ ĐỔI SÁCH</caption>\n  <tr><th rowspan="2">Khối</th><th colspan="2">Ca đổi</th></tr>\n  <tr><th>Sáng</th><th>Chiều</th></tr>\n  <tr><td>12</td><td>8 giờ</td><td>14 giờ</td></tr>\n</table>\n<a href="noiquy.html">Xem nội quy</a>`,
+      solutionHtml: `<h2>NGÀY HỘI ĐỔI SÁCH</h2>\n<p>Địa điểm: <b>Thư viện</b> – Thời gian: <i>Thứ Bảy</i></p>\n<p>Các bước tham gia</p>\n<ol>\n  <li>Đăng kí tại quầy.</li>\n  <li>Đổi sách theo phiếu.</li>\n</ol>\n<p>Cần mang theo</p>\n<ul>\n  <li>Thẻ học sinh</li>\n  <li>Sách cũ</li>\n</ul>\n<dl>\n  <dt>Phiếu đổi sách</dt>\n  <dd>Phiếu dùng để nhận sách tại quầy.</dd>\n</dl>\n<table>\n  <caption>GIỜ ĐỔI SÁCH</caption>\n  <tr>\n    <th rowspan="2">Khối</th>\n    <th colspan="2">Ca đổi</th>\n  </tr>\n  <tr>\n    <th>Sáng</th>\n    <th>Chiều</th>\n  </tr>\n  <tr>\n    <td>12</td>\n    <td>8 giờ</td>\n    <td>14 giờ</td>\n  </tr>\n</table>\n<a href="noiquy.html">Xem nội quy</a>`,
       checks: [
         { label: 'Có `<h2>`, chữ in đậm và chữ in nghiêng', test: (doc) => !!doc.querySelector('h2') && !!doc.querySelector('b, strong') && !!doc.querySelector('i, em') },
         { label: 'Có đủ 3 loại danh sách: `<ol>`, `<ul>` và `<dl>`', test: (doc) => !!doc.querySelector('ol li') && !!doc.querySelector('ul li') && !!doc.querySelector('dl dt') && !!doc.querySelector('dl dd') },
@@ -4452,7 +4562,7 @@ const CODE_EXERCISES = {
       learn: '• Đứng ở `web/sukien/thi.html` muốn mở `web/tailieu/thele.pdf`: đi lên 1 cấp bằng `../` để ra thư mục `web/`, rồi đi tiếp vào `tailieu/thele.pdf`.',
       hint: 'Kiểm tra đủ: `h2` màu xanh, `ol[type="I"]`, `#ketqua`, bảng gộp 2 chiều, `../tailieu/thele.pdf`.',
       starterHtml: '<!-- Viết mã HTML Câu 14 tại đây -->\n',
-      solutionHtml: `<h2 style="color: blue">HỘI THI THIẾT KẾ WEB</h2>\n<p>Hạn nộp: <strong>20/12</strong></p>\n<a href="#ketqua">Xem kết quả</a>\n<p>Các vòng thi</p>\n<ol type="I">\n  <li>Thiết kế giao diện</li>\n  <li>Trình bày sản phẩm</li>\n</ol>\n<p>Hồ sơ dự thi</p>\n<ul>\n  <li>Tệp HTML</li>\n  <li>Thư mục hình ảnh</li>\n</ul>\n<dl>\n  <dt>Trang chủ</dt>\n  <dd>Trang chính của website.</dd>\n</dl>\n<h3 id="ketqua">Kết quả</h3>\n<table>\n  <caption>ĐIỂM THI CỦA KHỐI 12</caption>\n  <tr><th>Khối</th><th>Đội</th><th>Điểm</th></tr>\n  <tr><td rowspan="2">12</td><td>Sao Mai</td><td>18</td></tr>\n  <tr><td>Mặt Trời</td><td>16</td></tr>\n  <tr><th colspan="2">Tổng điểm</th><td>34</td></tr>\n</table>\n<a href="../tailieu/thele.pdf">Tải thể lệ</a>`,
+      solutionHtml: `<h2 style="color: blue">HỘI THI THIẾT KẾ WEB</h2>\n<p>Hạn nộp: <strong>20/12</strong></p>\n<a href="#ketqua">Xem kết quả</a>\n<p>Các vòng thi</p>\n<ol type="I">\n  <li>Thiết kế giao diện</li>\n  <li>Trình bày sản phẩm</li>\n</ol>\n<p>Hồ sơ dự thi</p>\n<ul>\n  <li>Tệp HTML</li>\n  <li>Thư mục hình ảnh</li>\n</ul>\n<dl>\n  <dt>Trang chủ</dt>\n  <dd>Trang chính của website.</dd>\n</dl>\n<h3 id="ketqua">Kết quả</h3>\n<table>\n  <caption>ĐIỂM THI CỦA KHỐI 12</caption>\n  <tr>\n    <th>Khối</th>\n    <th>Đội</th>\n    <th>Điểm</th>\n  </tr>\n  <tr>\n    <td rowspan="2">12</td>\n    <td>Sao Mai</td>\n    <td>18</td>\n  </tr>\n  <tr>\n    <td>Mặt Trời</td>\n    <td>16</td>\n  </tr>\n  <tr>\n    <th colspan="2">Tổng điểm</th>\n    <td>34</td>\n  </tr>\n</table>\n<a href="../tailieu/thele.pdf">Tải thể lệ</a>`,
       checks: [
         { label: 'Có `<h2>` màu xanh lam và hạn nộp in đậm', test: (doc, win) => { const h2 = doc.querySelector('h2'); return !!h2 && (win.getComputedStyle(h2).color === 'rgb(0, 0, 255)' || (h2.getAttribute('style')||'').includes('blue')) && !!doc.querySelector('strong, b'); } },
         { label: 'Có đủ 3 danh sách (`<ol type="I">`, `<ul>`, `<dl>`)', test: (doc) => !!doc.querySelector('ol[type="I"]') && !!doc.querySelector('ul li') && !!doc.querySelector('dl dt') },
@@ -5000,6 +5110,7 @@ function renderCodeStudioHTML() {
               <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button onclick="runCodePreview(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">▶️ Chạy & Kiểm tra</button>
+                  <button onclick="formatCurrentCode()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-sky-400" title="Tự động thụt lề code gọn gàng">✨ Căn lề</button>
                   <button onclick="toggleCodeHint()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-amber-400">💡 Gợi ý</button>
                   <button onclick="toggleCodeSolution()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-brand-400">👁️ Đáp án</button>
                   <button onclick="resetCodeExercise()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:text-rose-600">🔄 Làm lại</button>
@@ -5012,10 +5123,11 @@ function renderCodeStudioHTML() {
               ${codeStudioUI.showSolution ? `
                 <div class="px-4 py-3 bg-indigo-50 dark:bg-indigo-950/40 border-b border-indigo-200 dark:border-indigo-800 text-xs space-y-2">
                   <div class="flex items-center justify-between">
-                    <b class="text-indigo-800 dark:text-indigo-300">👁️ Đáp án chuẩn:</b>
+                    <b class="text-indigo-800 dark:text-indigo-300">👁️ Đáp án chuẩn (thụt lề & tô màu cú pháp):</b>
                     <button onclick="copySolutionToEditor()" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700">Chép vào khung code</button>
                   </div>
-                  <pre class="p-2.5 rounded-lg bg-slate-900 text-slate-100 overflow-x-auto font-mono text-[11px]">${escapeHtml(ex.solutionHtml)}${ex.solutionCss ? '\n\n/* CSS */\n' + escapeHtml(ex.solutionCss) : ''}</pre>
+                  ${codeBox('HTML', ex.solutionHtml)}
+                  ${ex.solutionCss ? codeBox('CSS', ex.solutionCss) : ''}
                 </div>
               ` : ''}
 
@@ -5127,8 +5239,46 @@ function calcBoxModel() {
   if (out) out.innerHTML = `Tổng chiều rộng hiển thị = ${w} + 2×${p} + 2×${b} = <b class="text-indigo-600 text-sm">${total} px</b>`;
 }
 
-function escapeHtml(str) {
-  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function formatHtmlPretty(html) {
+  const voidTags = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'source']);
+  const s = String(html || '').trim().replace(/>\s*</g, '>\n<');
+  const lines = s.split('\n').map(l => l.trim()).filter(Boolean);
+  let indent = 0;
+  const out = [];
+  lines.forEach(line => {
+    const closeMatch = line.match(/^<\/([a-zA-Z0-9-]+)/);
+    const openMatch = line.match(/^<([a-zA-Z0-9-]+)/);
+    const isSelfClose = /\/>$/.test(line) || (openMatch && voidTags.has(openMatch[1].toLowerCase()));
+    const hasInlineClose = openMatch && new RegExp(`</${openMatch[1]}\\s*>$`, 'i').test(line);
+    if (closeMatch && !openMatch) indent = Math.max(0, indent - 1);
+    out.push('  '.repeat(indent) + line);
+    if (openMatch && !closeMatch && !isSelfClose && !hasInlineClose) indent++;
+  });
+  return out.join('\n');
+}
+
+function formatCssPretty(css) {
+  return String(css || '')
+    .replace(/\s*\{\s*/g, ' {\n  ')
+    .replace(/;\s*(?!\})/g, ';\n  ')
+    .replace(/\s*\}\s*/g, '\n}\n')
+    .replace(/\n  \n\}/g, '\n}')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function formatCurrentCode() {
+  const ex = getActiveCodeExercise();
+  const hEl = document.getElementById('code-editor-html');
+  const cEl = document.getElementById('code-editor-css');
+  if (hEl && !ex.cssOnly && hEl.value.trim()) {
+    hEl.value = formatHtmlPretty(hEl.value);
+  }
+  if (cEl && cEl.value.trim()) {
+    cEl.value = formatCssPretty(cEl.value);
+  }
+  onCodeEditorInput();
+  showToast('✨ Đã căn lề gọn gàng cho đoạn code!');
 }
 
 function handleCodeTabKey(e) {
