@@ -1315,7 +1315,7 @@ const SUBJECTS = [
     icon: '💻',
     color: 'sky',
     duration: 60,
-    structure: '12 TNKQ (3,0đ) • 4 Đ/S (4,0đ) • 2 Tự luận (3,0đ) + Phòng Luyện Code',
+    structure: '12 TNKQ (3,0đ) • 4 Đ/S (4,0đ) • 2 Tự luận (3,0đ) — 4 Bộ đề chuẩn Ma trận + Phòng Code',
     strategy: 'HTML & CSS chiếm tới 42,5% (4,25đ gồm câu Tự luận CSS 2,0đ) — hãy luyện kỹ cả 16 bài Tin Chuyên trong Phòng Luyện Code! Ngoài ra, 4 câu Đúng/Sai (4,0đ) rơi đúng vào 4 chủ đề: Thiết bị & TCP/IP, Thiết kế mạng LAN (CS), HTML, Khoa học dữ liệu (CS). Câu Tự luận 1,0đ chắc chắn rơi vào Hướng nghiệp nhóm nghề Dịch vụ & Quản trị.',
     matrix: [
       { topic: 'CĐ A: Giới thiệu Trí tuệ nhân tạo (AI)', p1: '3 câu (2B, 1H)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
@@ -1404,86 +1404,349 @@ const SUBJECTS = [
       { front: 'Công thức tính chiều rộng hiển thị thực tế của hộp có `width: 240px; padding: 12px; border: 2px;` (content-box)?', back: '$240 + 2\\times 12 + 2\\times 2 = 268\\text{ px}$.' },
       { front: 'Tại sao phải dùng cáp quang thay cho cáp xoắn đôi UTP khi nối 2 tòa nhà cách nhau 300 m?', back: 'Vì cáp UTP suy hao mạnh sau 100 m và dễ nhiễu điện từ, còn cáp quang truyền xa hàng km, tốc độ cao và chống nhiễu tốt.' },
       { front: 'Phân biệt Học máy (Machine Learning) với lập trình truyền thống?', back: 'Học máy tự rút ra mô hình/quy luật từ dữ liệu huấn luyện thay vì lập trình viên viết tường minh từng câu lệnh quy tắc.' },
-      { front: 'Sự khác nhau cốt lõi giữa nghề Quản trị mạng và Bảo mật hệ thống thông tin?', back: 'Quản trị mạng tập trung duy trì kết nối, hiệu suất và thiết bị mạng; Bảo mật HTTT chuyên sâu phòng chống tấn công, phát hiện xâm nhập (IDS) và tuân thủ an ninh thông tin.' }
+      { front: 'Sự khác nhau cốt lõi giữa nghề Quản trị mạng và Bảo mật hệ thống thông tin?', back: 'Quản trị mạng tập trung duy trì kết nối, hiệu suất và thiết bị mạng; Bảo mật HTTT chuyên sâu phòng chống tấn công, phát hiện xâm nhập (IDS) và tuân thủ an ninh thông tin.' },
+      { front: 'Phân biệt các giao thức quen thuộc trong SGK Bài 4: SMTP, POP3/IMAP, HTTP, DNS, ICMP (lệnh ping)?', back: 'SMTP: gửi thư • POP3/IMAP: nhận thư • HTTP: truyền siêu văn bản (web) • DNS: đổi tên miền sang IP • ICMP (ping): kiểm tra kết nối mạng.' },
+      { front: 'Điểm mốc ra đời thuật ngữ AI và phép thử đánh giá hành vi thông minh của máy tính (Bài 1 SGK)?', back: 'Phép thử Turing (Alan Turing, 1950) và Hội thảo Dartmouth (năm 1956, Mỹ) đánh dấu sự ra đời của thuật ngữ AI.' },
+      { front: 'Tại sao hệ chuyên gia MYCIN (1972) là ứng dụng AI, còn ấm đun tự ngắt điện lại KHÔNG phải AI?', back: 'MYCIN có tri thức (~600 luật suy diễn) và khả năng suy luận chẩn đoán bệnh; còn ấm đun chỉ hoạt động theo cơ chế ngắt cơ–nhiệt đơn giản cố định.' },
+      { front: 'Phân biệt bộ chọn tổ hợp CSS: `E F`, `E > F`, `E + F` và `E ~ F` (Bài 15 SGK)?', back: '`E F`: con/cháu • `E > F`: con trực tiếp • `E + F`: anh em liền kề ngay sau • `E ~ F`: mọi anh em đứng sau (cùng cha).' },
+      { front: 'Phân biệt lớp giả (`:hover`, `:link`, `:visited`) và phần tử giả (`::first-line`, `::first-letter`, `::selection`)?', back: 'Lớp giả (1 dấu `:`) chỉ trạng thái tương tác (trọng số 10); Phần tử giả (2 dấu `::`) chỉ một phần nhỏ của phần tử (trọng số 1).' },
+      { front: 'Trong Windows, muốn máy khác trong mạng LAN tìm thấy máy mình và in nhờ máy in (Print Server) cần bật chế độ nào?', back: 'Chế độ mạng riêng (Private network), bật `Network discovery` và `File and printer sharing`, chia sẻ máy in trong `Printers & scanners → Sharing`.' }
     ],
-    exam: {
-      title: 'Đề thi thử Tin học 12 Chuyên (Chuẩn Ma trận 60 phút)',
-      p1: [
-        { q: 'Phát biểu nào sau đây đúng nhất về Trí tuệ nhân tạo (AI)?', opts: ['Mọi thiết bị tự ngắt điện đều là AI.', 'Khả năng của máy tính thực hiện các công việc mang tính trí tuệ của con người như học, suy luận, nhận thức, hiểu ngôn ngữ.', 'AI tổng quát hiện đã thay thế hoàn toàn con người.', 'AI không cần dữ liệu để huấn luyện.'], ans: 1, exp: 'AI mô phỏng năng lực trí tuệ con người; hiện tại mới phổ biến AI hẹp.' },
-        { q: 'Nguy cơ nào sau đây là một cảnh báo về sự phát triển của AI trong tương lai?', opts: ['Giúp dịch thuật nhanh hơn.', 'Xâm phạm quyền riêng tư, thiếu minh bạch (“hộp đen”) và áp lực thất nghiệp.', 'Hỗ trợ chẩn đoán hình ảnh y tế.', 'Tăng hiệu suất dây chuyền sản xuất.'], ans: 1, exp: '4 cảnh báo lớn của AI: thất nghiệp, quyền riêng tư, thiếu minh bạch, rủi ro an ninh.' },
-        { q: 'Hệ thống xe tự lái sử dụng cảm biến radar và camera để phát hiện người đi bộ, biển báo giao thông thể hiện rõ nhất khả năng nào của AI?', opts: ['Khả năng nhận thức môi trường xung quanh.', 'Khả năng dịch ngôn ngữ tự nhiên.', 'Khả năng soạn thảo văn bản.', 'Khả năng lưu trữ cơ sở dữ liệu.'], ans: 0, exp: 'Cảm nhận môi trường qua cảm biến/camera là khả năng nhận thức.' },
-        { q: 'Khi chia sẻ một thư mục trong mạng LAN trên Windows, nếu chỉ muốn các máy khác xem tệp mà KHÔNG được sửa hoặc xóa thì cấp quyền nào?', opts: ['Read (Chỉ đọc).', 'Read/Write (Đọc/Ghi).', 'Full Control.', 'Owner.'], ans: 0, exp: 'Quyền Read chỉ cho phép xem mà không cho sửa/xóa.' },
-        { q: 'Nhược điểm nào của giao tiếp qua tin nhắn văn bản trên mạng xã hội thường dẫn đến hiểu lầm cảm xúc của đối phương?', opts: ['Tiết kiệm chi phí di chuyển.', 'Thiếu tín hiệu phi ngôn ngữ (nét mặt, giọng điệu, cử chỉ).', 'Không thể gửi kèm hình ảnh.', 'Chỉ trao đổi được vào ban ngày.'], ans: 1, exp: 'Tin nhắn văn bản thiếu tín hiệu phi ngôn ngữ nên dễ gây hiểu lầm.' },
-        { q: 'Trong tài liệu HTML, phần tử nào đóng vai trò là gốc của cây cấu trúc trang web?', opts: ['&lt;body&gt;', '&lt;head&gt;', '&lt;html&gt;', '&lt;title&gt;'], ans: 2, exp: 'Phần tử &lt;html&gt; là nút gốc duy nhất của cây HTML.' },
-        { q: 'Thuộc tính nào của thẻ &lt;a&gt; dùng để chỉ định nơi mở liên kết (ví dụ mở sang tab mới hoặc mở trong khung iframe)?', opts: ['src', 'alt', 'target', 'action'], ans: 2, exp: 'Thuộc tính target (như target="_blank" hoặc tên iframe) quy định nơi mở trang đích.' },
-        { q: 'Để chèn tệp video định dạng .mp4 vào trang web có hiển thị nút phát/tạm dừng, ta sử dụng thẻ và thuộc tính nào?', opts: ['&lt;video src="a.mp4" controls&gt;&lt;/video&gt;', '&lt;img src="a.mp4" controls&gt;', '&lt;audio src="a.mp4" poster="a.jpg"&gt;&lt;/audio&gt;', '&lt;iframe src="a.mp4" alt="video"&gt;&lt;/iframe&gt;'], ans: 0, exp: 'Dùng thẻ &lt;video&gt; kèm thuộc tính controls.' },
-        { q: 'Trong biểu mẫu HTML, để người dùng CHỈ chọn được duy nhất một giới tính (Nam hoặc Nữ), hai thẻ &lt;input type="radio"&gt; bắt buộc phải có chung thuộc tính nào?', opts: ['id', 'name', 'placeholder', 'alt'], ans: 1, exp: 'Các nút radio cùng giá trị thuộc tính name sẽ tạo thành 1 nhóm chỉ chọn 1.' },
-        { q: 'Cho khai báo CSS: `p.note { color: red; border: 1px solid blue; }`. Khai báo này áp dụng cho đối tượng nào?', opts: ['Mọi thẻ &lt;p&gt; trên trang web.', 'Mọi phần tử có id="note".', 'Tất cả các thẻ &lt;p&gt; có gắn class="note".', 'Chỉ thẻ &lt;p&gt; đầu tiên trong trang.'], ans: 2, exp: 'p.note chọn tất cả phần tử p mang lớp note.' },
-        { q: 'Đặc trưng cơ bản của Học máy (Machine Learning) là gì?', opts: ['Máy tính tự học quy luật từ dữ liệu mà không cần lập trình tường minh từng quy tắc.', 'Lập trình viên phải viết mọi tình huống bằng lệnh if-else.', 'Chỉ dùng để vẽ bảng trong HTML.', 'Không liên quan gì đến Trí tuệ nhân tạo.'], ans: 0, exp: 'Học máy cho phép máy học trực tiếp từ dữ liệu huấn luyện.' },
-        { q: 'Công việc chính nào sau đây thuộc nghề Bảo mật hệ thống thông tin?', opts: ['Thay màn hình và nâng cấp thanh RAM cho máy tính cá nhân.', 'Triển khai hệ thống phát hiện xâm nhập (IDS), tường lửa và xử lí sự cố tấn công mạng.', 'Đánh máy và thiết kế bài trình chiếu văn phòng.', 'Bán lẻ linh kiện điện tử tại cửa hàng.'], ans: 1, exp: 'Phát hiện xâm nhập (IDS), tường lửa, chống tấn công mạng là nhiệm vụ chuyên sâu của Bảo mật HTTT.' }
-      ],
-      p2: [
-        {
-          stem: 'Câu 1 (Chủ đề B – Thiết bị & Giao thức TCP/IP): Một phòng máy tính của trường kết nối với nhau qua Switch và ra Internet thông qua Router tích hợp Modem quang.',
-          items: [
-            { text: 'Switch dùng để kết nối các máy tính trong cùng mạng cục bộ (LAN) và giảm xung đột tín hiệu tốt hơn Hub.', ans: true, exp: 'Đúng.' },
-            { text: 'Modem quang có chức năng chuyển đổi tín hiệu số sang tín hiệu quang và ngược lại.', ans: true, exp: 'Đúng.' },
-            { text: 'Khi truyền một tệp lớn qua Internet, giao thức TCP chịu trách nhiệm chia nhỏ dữ liệu thành các gói tin, đánh số thứ tự và yêu cầu gửi lại nếu gói bị thất lạc.', ans: true, exp: 'Đúng. TCP đảm bảo truyền tin cậy, đúng thứ tự; IP lo địa chỉ và định tuyến.' },
-            { text: 'Một máy tính trong phòng vẫn truy cập được trang web bằng địa chỉ IP `142.250.190.78` nhưng không thể truy cập bằng tên miền `google.com`. Nguyên nhân trực tiếp là do hỏng dây cáp mạng UTP.', ans: false, exp: 'Sai. Vào được bằng IP chứng tỏ cáp mạng và kết nối IP bình thường; lỗi là do cấu hình hoặc máy chủ DNS!' }
-          ]
-        },
-        {
-          stem: 'Câu 2 (Chủ đề Bcs – Thiết kế mạng LAN): Một trường THPT gồm 2 tòa nhà A và B cách nhau 250 m. Nhà trường dự định xây dựng mạng LAN hình sao phân tầng kết nối 40 máy tính ở tòa A và 30 máy tính ở tòa B.',
-          items: [
-            { text: 'Server (máy chủ) là máy tính có cấu hình mạnh dùng để lưu trữ dữ liệu chung và cung cấp dịch vụ cho mạng LAN.', ans: true, exp: 'Đúng.' },
-            { text: 'Cáp quang truyền dữ liệu bằng tín hiệu ánh sáng nên chống nhiễu điện từ rất tốt.', ans: true, exp: 'Đúng.' },
-            { text: 'Mô hình hình sao phân tầng (dùng Switch trung tâm nối các Switch tầng) giúp dễ mở rộng và cô lập sự cố khi một máy trạm bị hỏng.', ans: true, exp: 'Đúng.' },
-            { text: 'Phương án dùng một sợi cáp đồng xoắn đôi UTP kéo thẳng dài 250 m nối trực tiếp hai Switch giữa tòa A và tòa B là tối ưu nhất về mặt kĩ thuật.', ans: false, exp: 'Sai. Cáp UTP chỉ hiệu quả tối đa ~100 m; khoảng cách 250 m giữa 2 tòa nhà phải dùng cáp quang!' }
-          ]
-        },
-        {
-          stem: 'Câu 3 (Chủ đề F – Cấu trúc & Thẻ HTML): Cho đoạn mã HTML: `&lt;table&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;Lớp&lt;/th&gt;&lt;th colspan="2"&gt;Sĩ số&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Nam&lt;/th&gt;&lt;th&gt;Nữ&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12A&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;`',
-          items: [
-            { text: 'Thẻ &lt;tr&gt; dùng để tạo hàng và thẻ &lt;th&gt; dùng để tạo ô tiêu đề trong bảng.', ans: true, exp: 'Đúng.' },
-            { text: 'Thuộc tính `colspan="2"` ở ô "Sĩ số" dùng để gộp 2 cột liên tiếp trên cùng một hàng.', ans: true, exp: 'Đúng.' },
-            { text: 'Khi hiển thị trên trình duyệt, bảng trên có tổng cộng 3 hàng và 3 cột.', ans: true, exp: 'Đúng (cột 1: Lớp, cột 2: Nam, cột 3: Nữ; gồm 3 hàng).' },
-            { text: 'Nếu muốn thêm liên kết mở tệp `ds.html` vào trong một khung `&lt;iframe name="f1"&gt;`, ta viết `&lt;a href="ds.html" id="f1"&gt;Xem&lt;/a&gt;`.', ans: false, exp: 'Sai. Phải dùng thuộc tính `target="f1"`, không phải `id="f1"`.' }
-          ]
-        },
-        {
-          stem: 'Câu 4 (Chủ đề Fcs – Khoa học dữ liệu): Một doanh nghiệp thương mại điện tử sử dụng nền tảng điện toán đám mây để phân tích kho dữ liệu gồm $10^9$ (1 tỉ) đơn hàng nhằm dự báo xu hướng tiêu dùng.',
-          items: [
-            { text: 'Mục tiêu cốt lõi của Khoa học dữ liệu là trích rút thông tin và tri thức hữu ích từ dữ liệu để hỗ trợ ra quyết định.', ans: true, exp: 'Đúng.' },
-            { text: 'Các hệ thống tính toán song song, phân tán và điện toán đám mây đóng vai trò quan trọng giúp xử lí khối dữ liệu lớn.', ans: true, exp: 'Đúng.' },
-            { text: 'Bước làm sạch dữ liệu (loại bỏ bản ghi trùng lặp, nhiễu, thiếu giá trị) là cần thiết để đảm bảo mô hình phân tích không bị sai lệch.', ans: true, exp: 'Đúng.' },
-            { text: 'Khi tìm kiếm một mã đơn hàng trong danh sách $10^9$ đơn hàng đã được sắp xếp tăng dần, thuật toán tìm kiếm nhị phân $O(\\log_2 n)$ cần thực hiện khoảng $500\\,000$ phép so sánh trong trường hợp xấu nhất.', ans: false, exp: 'Sai. $\\log_2(10^9) \\approx 29,9 \\Rightarrow$ chỉ cần tối đa 30 phép so sánh!' }
-          ]
-        }
-      ],
-      p3: [],
-      p4: [
-        {
-          q: 'Câu 1 (1,0 điểm – Hướng nghiệp): Một doanh nghiệp đăng tuyển: “Cần tuyển chuyên viên giám sát hệ thống mạng nội bộ 200 máy tính, cấu hình Router/Switch, tối ưu băng thông và khắc phục sự cố mất kết nối mạng kịp thời”.\na) Vị trí trên thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị CNTT? Giải thích.\nb) So sánh ngắn gọn yêu cầu kiến thức của nghề này với nghề Bảo mật hệ thống thông tin và nêu 2 ngành học đại học liên quan.',
-          maxPts: 1.0,
-          guide: `<b>a) (0,4đ):</b> Thuộc nghề <b>Quản trị mạng</b> vì công việc trọng tâm là cài đặt, cấu hình thiết bị mạng (Router, Switch), giám sát hiệu suất/băng thông và xử lí sự cố đảm bảo mạng hoạt động ổn định.<br>
-          <b>b) (0,6đ):</b><br>
-          • <i>So sánh:</i> Cả hai đều cần nền tảng vững về mạng máy tính và giao thức mạng; tuy nhiên Quản trị mạng thiên về vận hành, cấu hình, tối ưu hạ tầng kết nối, còn Bảo mật HTTT chuyên sâu về phòng chống tấn công (DoS, rà lỗ hổng), vận hành IDS/tường lửa và tuân thủ pháp luật an ninh mạng.<br>
-          • <i>Ngành học liên quan:</i> Mạng máy tính và truyền thông dữ liệu, Quản trị mạng máy tính, An toàn thông tin, Công nghệ thông tin.`
-        },
-        {
-          q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Trang giới thiệu Câu lạc bộ có nhiều khối tin `&lt;div class="card"&gt;` (trong đó khối tin nóng nhất có thêm `id="hot"`).\na) Viết mã CSS tối ưu (không lặp mã) để: tiêu đề `h1, h2` màu `#1e3a8a`; mọi `.card` có `width: 240px`, `padding: 12px`, `border: 2px solid #cbd5e1`, màu chữ `blue`; riêng `#hot` có màu chữ `red`.\nb) Giải thích vì sao khối `#hot` hiển thị chữ màu đỏ dù cũng có lớp `.card` và tính chiều rộng hiển thị thực tế của một khối `.card` (mô hình content-box).',
-          maxPts: 2.0,
-          guide: `<b>a) Mã CSS (1,0đ):</b><br>
-          <code>h1, h2 { color: #1e3a8a; }<br>
-          .card { width: 240px; padding: 12px; border: 2px solid #cbd5e1; color: blue; }<br>
-          #hot { color: red; }</code><br>
-          <i>(Lưu ý: nên lưu vào tệp CSS ngoài liên kết bằng &lt;link rel="stylesheet" href="style.css"&gt; để dễ bảo trì, tái sử dụng cho nhiều trang).</i><br><br>
-          <b>b) Phân tích ưu tiên & Box Model (1,0đ):</b><br>
-          • <i>Ưu tiên:</i> Bộ chọn ID (<code>#hot</code>) có trọng số <b>100</b> lớn hơn bộ chọn lớp (<code>.card</code>) có trọng số <b>10</b> $\\Rightarrow$ <code>color: red</code> thắng <code>color: blue</code>.<br>
-          • <i>Kích thước hiển thị thực:</i> $W = \\text{width} + 2\\times\\text{padding} + 2\\times\\text{border} = 240 + 2\\times 12 + 2\\times 2 = \\mathbf{268\\text{ px}}$.`
-        }
-      ]
-    }
+    exams: [
+      /* ======================== ĐỀ 01 TIN CHUYÊN (CHUẨN MA TRẬN 60 PHÚT) ======================== */
+      {
+        title: 'Đề 01: Chuẩn Ma trận 60 phút – Tổng hợp Cốt lõi & CS',
+        shortLabel: 'Đề 01 (Chuẩn Ma trận)',
+        p1: [
+          { q: 'Phát biểu nào sau đây đúng nhất về Trí tuệ nhân tạo (AI)?', opts: ['Mọi thiết bị tự ngắt điện đều là AI.', 'Khả năng của máy tính thực hiện các công việc mang tính trí tuệ của con người như học, suy luận, nhận thức, hiểu ngôn ngữ.', 'AI tổng quát hiện đã thay thế hoàn toàn con người.', 'AI không cần dữ liệu để huấn luyện.'], ans: 1, exp: 'AI mô phỏng năng lực trí tuệ con người; hiện tại mới phổ biến AI hẹp.' },
+          { q: 'Nguy cơ nào sau đây là một cảnh báo về sự phát triển của AI trong tương lai?', opts: ['Giúp dịch thuật nhanh hơn.', 'Xâm phạm quyền riêng tư, thiếu minh bạch (“hộp đen”) và áp lực thất nghiệp.', 'Hỗ trợ chẩn đoán hình ảnh y tế.', 'Tăng hiệu suất dây chuyền sản xuất.'], ans: 1, exp: '4 cảnh báo lớn của AI (Bài 2 SGK): thất nghiệp, quyền riêng tư, thiếu minh bạch, rủi ro an ninh.' },
+          { q: 'Hệ thống xe tự lái sử dụng cảm biến radar và camera để phát hiện người đi bộ, biển báo giao thông thể hiện rõ nhất khả năng nào của AI?', opts: ['Khả năng nhận thức môi trường xung quanh.', 'Khả năng dịch ngôn ngữ tự nhiên.', 'Khả năng soạn thảo văn bản.', 'Khả năng lưu trữ cơ sở dữ liệu.'], ans: 0, exp: 'Cảm nhận môi trường qua cảm biến/camera là khả năng nhận thức (Bài 1 SGK).' },
+          { q: 'Khi chia sẻ một thư mục trong mạng LAN trên Windows, nếu chỉ muốn các máy khác xem tệp mà KHÔNG được sửa hoặc xóa thì cấp quyền nào?', opts: ['Read (Chỉ đọc).', 'Read/Write (Đọc/Ghi).', 'Full Control.', 'Owner.'], ans: 0, exp: 'Quyền Read chỉ cho phép xem mà không cho sửa/xóa (Bài 5 SGK).' },
+          { q: 'Nhược điểm nào của giao tiếp qua tin nhắn văn bản trên mạng xã hội thường dẫn đến hiểu lầm cảm xúc của đối phương?', opts: ['Tiết kiệm chi phí di chuyển.', 'Thiếu tín hiệu phi ngôn ngữ (nét mặt, giọng điệu, cử chỉ).', 'Không thể gửi kèm hình ảnh.', 'Chỉ trao đổi được vào ban ngày.'], ans: 1, exp: 'Tin nhắn văn bản thiếu tín hiệu phi ngôn ngữ nên dễ gây hiểu lầm (Bài 6 SGK).' },
+          { q: 'Trong tài liệu HTML, phần tử nào đóng vai trò là gốc của cây cấu trúc trang web?', opts: ['&lt;body&gt;', '&lt;head&gt;', '&lt;html&gt;', '&lt;title&gt;'], ans: 2, exp: 'Phần tử &lt;html&gt; là nút gốc duy nhất của cây HTML (Bài 7 SGK).' },
+          { q: 'Thuộc tính nào của thẻ &lt;a&gt; dùng để chỉ định nơi mở liên kết (ví dụ mở sang tab mới hoặc mở trong khung iframe)?', opts: ['src', 'alt', 'target', 'action'], ans: 2, exp: 'Thuộc tính target (như target="_blank" hoặc tên iframe) quy định nơi mở trang đích.' },
+          { q: 'Để chèn tệp video định dạng .mp4 vào trang web có hiển thị nút phát/tạm dừng, ta sử dụng thẻ và thuộc tính nào?', opts: ['&lt;video src="a.mp4" controls&gt;&lt;/video&gt;', '&lt;img src="a.mp4" controls&gt;', '&lt;audio src="a.mp4" poster="a.jpg"&gt;&lt;/audio&gt;', '&lt;iframe src="a.mp4" alt="video"&gt;&lt;/iframe&gt;'], ans: 0, exp: 'Dùng thẻ &lt;video&gt; kèm thuộc tính controls (Bài 11 SGK).' },
+          { q: 'Trong biểu mẫu HTML, để người dùng CHỈ chọn được duy nhất một giới tính (Nam hoặc Nữ), hai thẻ &lt;input type="radio"&gt; bắt buộc phải có chung thuộc tính nào?', opts: ['id', 'name', 'placeholder', 'alt'], ans: 1, exp: 'Các nút radio cùng giá trị thuộc tính name sẽ tạo thành 1 nhóm chỉ chọn 1 (Bài 12 SGK).' },
+          { q: 'Cho khai báo CSS: <code>p.note { color: red; border: 1px solid blue; }</code>. Khai báo này áp dụng cho đối tượng nào?', opts: ['Mọi thẻ &lt;p&gt; trên trang web.', 'Mọi phần tử có id="note".', 'Tất cả các thẻ &lt;p&gt; có gắn class="note".', 'Chỉ thẻ &lt;p&gt; đầu tiên trong trang.'], ans: 2, exp: 'p.note chọn tất cả phần tử p mang lớp note (Bài 16 SGK).' },
+          { q: 'Đặc trưng cơ bản của Học máy (Machine Learning) là gì?', opts: ['Máy tính tự học quy luật từ dữ liệu mà không cần lập trình tường minh từng quy tắc.', 'Lập trình viên phải viết mọi tình huống bằng lệnh if-else.', 'Chỉ dùng để vẽ bảng trong HTML.', 'Không liên quan gì đến Trí tuệ nhân tạo.'], ans: 0, exp: 'Học máy cho phép máy học trực tiếp từ dữ liệu huấn luyện (Bài 25 SGK).' },
+          { q: 'Công việc chính nào sau đây thuộc nghề Bảo mật hệ thống thông tin?', opts: ['Thay màn hình và nâng cấp thanh RAM cho máy tính cá nhân.', 'Triển khai hệ thống phát hiện xâm nhập (IDS), tường lửa và xử lí sự cố tấn công mạng.', 'Đánh máy và thiết kế bài trình chiếu văn phòng.', 'Bán lẻ linh kiện điện tử tại cửa hàng.'], ans: 1, exp: 'Phát hiện xâm nhập (IDS), tường lửa, chống tấn công mạng là nhiệm vụ chuyên sâu của Bảo mật HTTT (Bài 20 SGK).' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Chủ đề B – Thiết bị & Giao thức TCP/IP): Một phòng máy tính của trường kết nối với nhau qua Switch và ra Internet thông qua Router tích hợp Modem quang.',
+            items: [
+              { text: 'Switch dùng để kết nối các máy tính trong cùng mạng cục bộ (LAN) và giảm xung đột tín hiệu tốt hơn Hub.', ans: true, exp: 'Đúng.' },
+              { text: 'Modem quang có chức năng chuyển đổi tín hiệu số sang tín hiệu quang và ngược lại.', ans: true, exp: 'Đúng.' },
+              { text: 'Khi truyền một tệp lớn qua Internet, giao thức TCP chịu trách nhiệm chia nhỏ dữ liệu thành các gói tin, đánh số thứ tự và yêu cầu gửi lại nếu gói bị thất lạc.', ans: true, exp: 'Đúng. TCP đảm bảo truyền tin cậy, đúng thứ tự; IP lo địa chỉ và định tuyến.' },
+              { text: 'Một máy tính trong phòng vẫn truy cập được trang web bằng địa chỉ IP <code>142.250.190.78</code> nhưng không thể truy cập bằng tên miền <code>google.com</code>. Nguyên nhân trực tiếp là do hỏng dây cáp mạng UTP.', ans: false, exp: 'Sai. Vào được bằng IP chứng tỏ cáp mạng và kết nối IP bình thường; lỗi là do cấu hình hoặc máy chủ DNS!' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Chủ đề Bcs – Thiết kế mạng LAN): Một trường THPT gồm 2 tòa nhà A và B cách nhau 250 m. Nhà trường dự định xây dựng mạng LAN hình sao phân tầng kết nối 40 máy tính ở tòa A và 30 máy tính ở tòa B.',
+            items: [
+              { text: 'Server (máy chủ) là máy tính có cấu hình mạnh dùng để lưu trữ dữ liệu chung và cung cấp dịch vụ cho mạng LAN.', ans: true, exp: 'Đúng.' },
+              { text: 'Cáp quang truyền dữ liệu bằng tín hiệu ánh sáng nên chống nhiễu điện từ rất tốt.', ans: true, exp: 'Đúng.' },
+              { text: 'Mô hình hình sao phân tầng (dùng Switch trung tâm nối các Switch tầng) giúp dễ mở rộng và cô lập sự cố khi một máy trạm bị hỏng.', ans: true, exp: 'Đúng.' },
+              { text: 'Phương án dùng một sợi cáp đồng xoắn đôi UTP kéo thẳng dài 250 m nối trực tiếp hai Switch giữa tòa A và tòa B là tối ưu nhất về mặt kĩ thuật.', ans: false, exp: 'Sai. Cáp UTP chỉ hiệu quả tối đa ~100 m; khoảng cách 250 m giữa 2 tòa nhà phải dùng cáp quang!' }
+            ]
+          },
+          {
+            stem: 'Câu 3 (Chủ đề F – Cấu trúc & Thẻ HTML): Cho đoạn mã HTML: <code>&lt;table&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;Lớp&lt;/th&gt;&lt;th colspan="2"&gt;Sĩ số&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Nam&lt;/th&gt;&lt;th&gt;Nữ&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12A&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code>',
+            items: [
+              { text: 'Thẻ &lt;tr&gt; dùng để tạo hàng và thẻ &lt;th&gt; dùng để tạo ô tiêu đề trong bảng.', ans: true, exp: 'Đúng.' },
+              { text: 'Thuộc tính <code>colspan="2"</code> ở ô "Sĩ số" dùng để gộp 2 cột liên tiếp trên cùng một hàng.', ans: true, exp: 'Đúng.' },
+              { text: 'Khi hiển thị trên trình duyệt, bảng trên có tổng cộng 3 hàng và 3 cột.', ans: true, exp: 'Đúng (cột 1: Lớp, cột 2: Nam, cột 3: Nữ; gồm 3 hàng).' },
+              { text: 'Nếu muốn thêm liên kết mở tệp <code>ds.html</code> vào trong một khung <code>&lt;iframe name="f1"&gt;</code>, ta viết <code>&lt;a href="ds.html" id="f1"&gt;Xem&lt;/a&gt;</code>.', ans: false, exp: 'Sai. Phải dùng thuộc tính <code>target="f1"</code>, không phải <code>id="f1"</code>.' }
+            ]
+          },
+          {
+            stem: 'Câu 4 (Chủ đề Fcs – Khoa học dữ liệu): Một doanh nghiệp thương mại điện tử sử dụng nền tảng điện toán đám mây để phân tích kho dữ liệu gồm $10^9$ (1 tỉ) đơn hàng nhằm dự báo xu hướng tiêu dùng.',
+            items: [
+              { text: 'Mục tiêu cốt lõi của Khoa học dữ liệu là trích rút thông tin và tri thức hữu ích từ dữ liệu để hỗ trợ ra quyết định.', ans: true, exp: 'Đúng.' },
+              { text: 'Các hệ thống tính toán song song, phân tán và điện toán đám mây đóng vai trò quan trọng giúp xử lí khối dữ liệu lớn.', ans: true, exp: 'Đúng.' },
+              { text: 'Bước làm sạch dữ liệu (loại bỏ bản ghi trùng lặp, nhiễu, thiếu giá trị) là cần thiết để đảm bảo mô hình phân tích không bị sai lệch.', ans: true, exp: 'Đúng.' },
+              { text: 'Khi tìm kiếm một mã đơn hàng trong danh sách $10^9$ đơn hàng đã được sắp xếp tăng dần, thuật toán tìm kiếm nhị phân $O(\\log_2 n)$ cần thực hiện khoảng $500\\,000$ phép so sánh trong trường hợp xấu nhất.', ans: false, exp: 'Sai. $\\log_2(10^9) \\approx 29,9 \\Rightarrow$ chỉ cần tối đa 30 phép so sánh!' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0 điểm – Hướng nghiệp): Một doanh nghiệp đăng tuyển: “Cần tuyển chuyên viên giám sát hệ thống mạng nội bộ 200 máy tính, cấu hình Router/Switch, tối ưu băng thông và khắc phục sự cố mất kết nối mạng kịp thời”.\na) Vị trí trên thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị CNTT? Giải thích.\nb) So sánh ngắn gọn yêu cầu kiến thức của nghề này với nghề Bảo mật hệ thống thông tin và nêu 2 ngành học đại học liên quan.',
+            maxPts: 1.0,
+            guide: `<b>a) (0,4đ):</b> Thuộc nghề <b>Quản trị mạng</b> vì công việc trọng tâm là cài đặt, cấu hình thiết bị mạng (Router, Switch), giám sát hiệu suất/băng thông và xử lí sự cố đảm bảo mạng hoạt động ổn định.<br>
+            <b>b) (0,6đ):</b><br>
+            • <i>So sánh:</i> Cả hai đều cần nền tảng vững về mạng máy tính và giao thức mạng; tuy nhiên Quản trị mạng thiên về vận hành, cấu hình, tối ưu hạ tầng kết nối, còn Bảo mật HTTT chuyên sâu về phòng chống tấn công (DoS, rà lỗ hổng), vận hành IDS/tường lửa và tuân thủ pháp luật an ninh mạng.<br>
+            • <i>Ngành học liên quan:</i> Mạng máy tính và truyền thông dữ liệu, Quản trị mạng máy tính, An toàn thông tin, Công nghệ thông tin.`
+          },
+          {
+            q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Trang giới thiệu Câu lạc bộ có nhiều khối tin <code>&lt;div class="card"&gt;</code> (trong đó khối tin nóng nhất có thêm <code>id="hot"</code>).\na) Viết mã CSS tối ưu (không lặp mã) để: tiêu đề <code>h1, h2</code> màu <code>#1e3a8a</code>; mọi <code>.card</code> có <code>width: 240px</code>, <code>padding: 12px</code>, <code>border: 2px solid #cbd5e1</code>, màu chữ <code>blue</code>; riêng <code>#hot</code> có màu chữ <code>red</code>.\nb) Giải thích vì sao khối <code>#hot</code> hiển thị chữ màu đỏ dù cũng có lớp <code>.card</code> và tính chiều rộng hiển thị thực tế của một khối <code>.card</code> (mô hình content-box).',
+            maxPts: 2.0,
+            guide: `<b>a) Mã CSS (1,0đ):</b><br>
+            <code>h1, h2 { color: #1e3a8a; }<br>
+            .card { width: 240px; padding: 12px; border: 2px solid #cbd5e1; color: blue; }<br>
+            #hot { color: red; }</code><br>
+            <i>(Lưu ý: nên lưu vào tệp CSS ngoài liên kết bằng &lt;link rel="stylesheet" href="style.css"&gt; để dễ bảo trì, tái sử dụng cho nhiều trang).</i><br><br>
+            <b>b) Phân tích ưu tiên & Box Model (1,0đ):</b><br>
+            • <i>Ưu tiên:</i> Bộ chọn ID (<code>#hot</code>) có trọng số <b>100</b> lớn hơn bộ chọn lớp (<code>.card</code>) có trọng số <b>10</b> $\\Rightarrow$ <code>color: red</code> thắng <code>color: blue</code>.<br>
+            • <i>Kích thước hiển thị thực:</i> $W = \\text{width} + 2\\times\\text{padding} + 2\\times\\text{border} = 240 + 2\\times 12 + 2\\times 2 = \\mathbf{268\\text{ px}}$.`
+          }
+        ]
+      },
+
+      /* ======================== ĐỀ 02 TIN CHUYÊN (SÁT VÍ DỤ SGK KNTT) ======================== */
+      {
+        title: 'Đề 02: Chuẩn Ma trận 60 phút – Bám sát ví dụ SGK Kết nối tri thức',
+        shortLabel: 'Đề 02 (Sát SGK KNTT)',
+        p1: [
+          { q: 'Theo SGK Tin học 12 (Bài 1), hệ thống nào sau đây KHÔNG được coi là ứng dụng của Trí tuệ nhân tạo (AI)?', opts: ['Ấm đun nước tự ngắt điện khi nước sôi và cửa siêu thị tự mở khi có người tới gần.', 'Hệ thống khuyến nghị video dựa trên lịch sử xem trên YouTube.', 'Máy tìm kiếm thông tin Google Search hiểu truy vấn bằng văn bản và giọng nói.', 'Phần mềm nhận dạng khuôn mặt mở khóa điện thoại.'], ans: 0, exp: 'Ấm đun tự ngắt, cửa tự động, guồng nước chỉ là tự động hóa cơ–nhiệt–điện đơn giản, không có đặc trưng trí tuệ AI (Hoạt động 1 – Bài 1 SGK).' },
+          { q: 'Hệ chuyên gia MYCIN (ra đời năm 1972 tại Đại học Stanford, Mỹ) là ứng dụng tiêu biểu của AI trong lĩnh vực nào?', opts: ['Điều khiển tàu vũ trụ tự hành.', 'Y học – hỗ trợ chẩn đoán nhiễm trùng máu và đề xuất kháng sinh dựa trên ~600 luật suy diễn.', 'Dịch thuật tự động đa ngôn ngữ.', 'Nhận dạng chữ viết tay trong giao dịch ngân hàng.'], ans: 1, exp: 'MYCIN là hệ chuyên gia y học đầu tiên sử dụng khoảng 600 luật suy diễn dạng "nếu... thì..." (Bài 1 SGK).' },
+          { q: 'Trong ví dụ SGK (Bài 2), ChatGPT có thể phân tích một đoạn code Python bị lỗi cú pháp, giải thích nguyên nhân và gợi ý sửa lỗi theo ngữ cảnh hỏi đáp liên tục. Điều này minh họa nổi bật khả năng nào của AI?', opts: ['Chỉ lặp lại câu trả lời cố định đã lưu sẵn.', 'Hiểu ngôn ngữ tự nhiên, có tri thức, suy luận và thích nghi ngữ cảnh.', 'Cảm nhận môi trường vật lí qua cảm biến radar.', 'Tự động sửa phần cứng máy tính bị hỏng.'], ans: 1, exp: 'ChatGPT thể hiện rõ tri thức sâu rộng, hiểu ngôn ngữ tự nhiên, suy luận và thích nghi ngữ cảnh (Bài 2 SGK).' },
+          { q: 'Trên Windows 11, để các máy tính khác trong mạng LAN có thể nhìn thấy tên máy tính của mình trong File Explorer và truy cập thư mục chia sẻ, cần thiết lập gì trong Advanced Sharing Settings?', opts: ['Chọn Public networks và tắt Network discovery.', 'Chọn Private networks, bật On cho Network discovery và File and printer sharing.', 'Gỡ cài đặt trình điều khiển card mạng.', 'Ngắt kết nối dây cáp mạng UTP.'], ans: 1, exp: 'Cần đặt chế độ mạng riêng (Private), bật Network discovery và File and printer sharing (Bài 5 SGK).' },
+          { q: 'Khi tham gia tranh luận trên diễn đàn học tập trực tuyến, một bạn đưa ra ý kiến trái ngược với em. Cách ứng xử nào sau đây thể hiện rõ tính nhân văn trong không gian mạng?', opts: ['Dùng từ ngữ châm chọc, công kích cá nhân để bảo vệ quan điểm.', 'Đọc kĩ ý kiến của bạn, lắng nghe tôn trọng và phản biện lịch sự kèm lí lẽ rõ ràng.', 'Chụp ảnh tin nhắn riêng tư của bạn tung lên nhóm lớp để chế giễu.', 'Liên tục gửi tin nhắn rác làm gián đoạn cuộc thảo luận.'], ans: 1, exp: '4 yếu tố ứng xử nhân văn: Tôn trọng – Lịch sự – Thấu hiểu – Hỗ trợ (Bài 6 SGK).' },
+          { q: 'Trong HTML, cặp thẻ nào sau đây là THẺ ĐƠN (chỉ có thẻ mở, không cần thẻ đóng)?', opts: ['&lt;p&gt; và &lt;div&gt;', '&lt;br&gt; và &lt;hr&gt;', '&lt;h1&gt; và &lt;strong&gt;', '&lt;table&gt; và &lt;tr&gt;'], ans: 1, exp: '&lt;br&gt; (xuống dòng), &lt;hr&gt; (đường kẻ ngang), &lt;img&gt;, &lt;input&gt; là các thẻ đơn (Bài 7 SGK).' },
+          { q: 'Trang <code>web/bai_tap/bai_tap_1.html</code> muốn tạo siêu liên kết quay về trang chủ <code>web/index.html</code> bằng đường dẫn tương đối. Câu lệnh HTML đúng là:', opts: ['&lt;a href="index.html"&gt;Trang chủ&lt;/a&gt;', '&lt;a href="../index.html"&gt;Trang chủ&lt;/a&gt;', '&lt;a href="web/index.html"&gt;Trang chủ&lt;/a&gt;', '&lt;a href="#index.html"&gt;Trang chủ&lt;/a&gt;'], ans: 1, exp: 'Dùng <code>../</code> để quay lên 1 cấp thư mục cha từ <code>bai_tap/</code> về <code>web/</code> (Bài 10 SGK).' },
+          { q: 'Thẻ nào sau đây dùng để tạo danh sách mô tả (gồm thuật ngữ và lời giải thích thụt đầu dòng) trong HTML?', opts: ['&lt;ul&gt; và &lt;li&gt;', '&lt;ol&gt; và &lt;li&gt;', '&lt;dl&gt;, &lt;dt&gt; và &lt;dd&gt;', '&lt;select&gt; và &lt;option&gt;'], ans: 2, exp: 'Danh sách mô tả dùng bộ 3 thẻ &lt;dl&gt; (khung), &lt;dt&gt; (thuật ngữ), &lt;dd&gt; (mô tả) (Bài 9 SGK).' },
+          { q: 'Một ảnh gốc có kích thước $720 \\times 450\\text{ pixel}$. Khi chèn ảnh bằng lệnh <code>&lt;img src="images/1.png" alt="chiếc lá" width="600"&gt;</code> (không ghi height), kích thước hiển thị của ảnh trên trang web là:', opts: ['$600 \\times 450\\text{ pixel}$.', '$600 \\times 375\\text{ pixel}$.', '$720 \\times 600\\text{ pixel}$.', '$600 \\times 600\\text{ pixel}$.'], ans: 1, exp: 'Khi chỉ đặt width, trình duyệt tự tính height theo tỉ lệ gốc: $600 \\times (450 / 720) = 375\\text{ px}$ (Luyện tập 1 – Bài 11 SGK).' },
+          { q: 'Cho đoạn CSS: <code>p &gt; em { color: red; }</code> áp dụng cho <code>&lt;p&gt;Tác giả &lt;span&gt;&lt;em&gt;Håkon&lt;/em&gt;&lt;/span&gt; tại &lt;em&gt;CERN&lt;/em&gt;.&lt;/p&gt;</code>. Từ nào sẽ hiển thị màu đỏ?', opts: ['Cả "Håkon" và "CERN".', 'Chỉ từ "CERN" (vì là con trực tiếp của p).', 'Chỉ từ "Håkon".', 'Không có từ nào màu đỏ.'], ans: 1, exp: 'Bộ chọn <code>E &gt; F</code> chỉ áp dụng cho con trực tiếp; chữ Håkon nằm trong span nên là cháu của p (Hình 15.5 – Bài 15 SGK).' },
+          { q: 'Ứng dụng nào sau đây thể hiện rõ vai trò của Học máy (Machine Learning) trong đời sống hằng ngày?', opts: ['Tự động phân loại và lọc thư rác (spam) trong hộp thư điện tử dựa trên dữ liệu email đã học.', 'Dùng máy tính bỏ túi tính tổng hai số nguyên.', 'Bật công tắc đèn bàn học bằng tay.', 'Sao chép tệp từ USB sang ổ đĩa D.'], ans: 0, exp: 'Lọc thư rác, chẩn đoán bệnh, dịch tự động, phân tích thị trường là ứng dụng điển hình của Học máy (Bài 25 SGK).' },
+          { q: 'Nhiệm vụ “kiểm tra, tháo lắp, thay thế RAM/ổ cứng bị hỏng, cài đặt hệ điều hành, cập nhật driver và hướng dẫn người dùng sử dụng phần mềm văn phòng” là công việc chính của nghề nào?', opts: ['Sửa chữa và bảo trì máy tính.', 'Bảo mật hệ thống thông tin.', 'Khoa học dữ liệu.', 'Thiết kế đồ họa 3D.'], ans: 0, exp: 'Đây là các công việc cốt lõi của nghề Sửa chữa và bảo trì máy tính (Bài 19 SGK).' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Chủ đề B – Thiết bị mạng & Bộ giao thức TCP/IP): Xét hoạt động trao đổi dữ liệu giữa hai máy tính ở hai mạng LAN khác nhau qua Internet (Bài 3 & Bài 4 SGK).',
+            items: [
+              { text: 'Địa chỉ IPv4 gồm 4 byte, thường viết dưới dạng thập phân phân cách bởi dấu chấm (ví dụ: <code>192.168.1.3</code>).', ans: true, exp: 'Đúng (Bài 4 SGK).' },
+              { text: 'Wireless Access Point (WAP) giúp kết nối không dây các thiết bị di động qua sóng Wi-Fi và mở rộng phạm vi địa lí của mạng LAN.', ans: true, exp: 'Đúng (Bài 3 SGK).' },
+              { text: 'Khi một máy tính gửi dữ liệu đồng thời cho cả trình duyệt web và ứng dụng chat, giao thức TCP dùng số hiệu cổng ứng dụng (port) và đánh số gói tin để lắp ráp đúng thứ tự, không bị lẫn dữ liệu.', ans: true, exp: 'Đúng. Giao thức TCP đảm bảo kết nối tới mức ứng dụng và truyền tin cậy (Bài 4 SGK).' },
+              { text: 'Trong một phòng máy 50 máy tính thường xuyên trao đổi tệp lớn với nhau, thay Switch bằng Hub 50 cổng sẽ giúp loại bỏ hoàn toàn hiện tượng xung đột tín hiệu (collision).', ans: false, exp: 'Sai. Hub phát tán tín hiệu ra tất cả các cổng nên càng nhiều máy càng DỄ gây xung đột tín hiệu; phải dùng Switch!' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Chủ đề Bcs – Thiết kế mạng LAN trường học): Một trường phổ thông có 1 phòng máy chủ (Server), 2 phòng thực hành (mỗi phòng 30 máy bàn) nằm ở tầng 2, và khu thư viện ở tầng 1 cần phủ sóng Wi-Fi cho học sinh dùng máy tính xách tay.',
+            items: [
+              { text: 'Cáp mạng xoắn đôi UTP dùng giắc cắm chuẩn RJ45 là loại đường truyền hữu tuyến phổ biến để nối máy tính bàn với Switch.', ans: true, exp: 'Đúng (Bài 3 & Bài 23 SGK).' },
+              { text: 'Đường truyền vô tuyến (sóng Wi-Fi) thuận tiện cho thiết bị di động nhưng thường có tính ổn định và khả năng chống nhiễu kém hơn cáp quang.', ans: true, exp: 'Đúng.' },
+              { text: 'Để kết nối 30 máy tính trong 1 phòng thực hành và dự phòng thêm 2 đường nối lên Switch trung tâm/Access Point, việc mua 1 Switch 24 cổng duy nhất cho phòng đó là đủ.', ans: false, exp: 'Sai. 30 máy bàn + đường nối uplink cần tối thiểu 32 cổng (phải dùng Switch 48 cổng hoặc 2 Switch 24 cổng nối tầng).' },
+              { text: 'Tại khu thư viện tầng 1, nên nối dây cáp mạng từ Switch trung tâm tới Access Point đặt ở vị trí thoáng, ít vật cản bê tông dày để tối ưu vùng phủ sóng Wi-Fi.', ans: true, exp: 'Đúng. Bố trí AP hợp lí giúp tín hiệu Wi-Fi ổn định, ít suy hao.' }
+            ]
+          },
+          {
+            stem: 'Câu 3 (Chủ đề F – HTML Biểu mẫu & Danh sách lồng nhau): Cho đoạn mã HTML biểu mẫu đăng kí CLB: <code>&lt;form&gt;&lt;label for="ht"&gt;Họ tên:&lt;/label&gt;&lt;input id="ht" type="text"&gt;&lt;br&gt;&lt;input type="radio" name="clb1" value="TheThao"&gt;Thể thao &lt;input type="radio" name="clb2" value="NgheThuat"&gt;Nghệ thuật &lt;input type="submit" value="Đăng kí"&gt;&lt;/form&gt;</code>',
+            items: [
+              { text: 'Thẻ &lt;label for="ht"&gt; liên kết với ô nhập liệu &lt;input id="ht"&gt; giúp khi nháy vào nhãn chữ "Họ tên:", con trỏ chuột tự nhảy vào ô nhập.', ans: true, exp: 'Đúng (Bài 12 SGK).' },
+              { text: 'Thẻ &lt;input type="submit" value="Đăng kí"&gt; tạo nút bấm hiển thị chữ "Đăng kí" để gửi dữ liệu biểu mẫu.', ans: true, exp: 'Đúng.' },
+              { text: 'Trong biểu mẫu trên, người dùng chỉ có thể chọn duy nhất 1 trong 2 câu lạc bộ (Thể thao hoặc Nghệ thuật) tại cùng một thời điểm.', ans: false, exp: 'Sai! Hai nút radio đang đặt KHÁC thuộc tính name (<code>clb1</code> và <code>clb2</code>) nên người dùng có thể tích chọn đồng thời cả hai!' },
+              { text: 'Để sửa lỗi cho phép chọn duy nhất 1 CLB và gửi được dữ liệu họ tên lên máy chủ, cần đổi hai radio về cùng <code>name="clb"</code> và bổ sung thuộc tính <code>name</code> cho ô nhập họ tên.', ans: true, exp: 'Đúng. Thuộc tính <code>name</code> dùng để gom nhóm radio và tham chiếu dữ liệu khi gửi về máy chủ.' }
+            ]
+          },
+          {
+            stem: 'Câu 4 (Chủ đề Fcs – Khoa học dữ liệu & Độ phức tạp thuật toán): Một nhóm nghiên cứu dùng Khoa học dữ liệu phân tích dữ liệu thời tiết từ 500 trạm quan trắc trong 10 năm qua để dự báo nguy cơ lũ lụt.',
+            items: [
+              { text: 'Dự báo thời tiết, chẩn đoán y tế và phân tích hành vi khách hàng là những thành tựu tiêu biểu của Khoa học dữ liệu.', ans: true, exp: 'Đúng (Bài 26 SGK).' },
+              { text: 'Sự phát triển của máy tính hiện đại (tốc độ tính toán cao, lưu trữ lớn, tính toán phân tán) là nền tảng thúc đẩy Khoa học dữ liệu phát triển mạnh mẽ.', ans: true, exp: 'Đúng (Bài 27 SGK).' },
+              { text: 'Trong quy trình xử lí dữ liệu, có thể bỏ qua bước làm sạch dữ liệu mà vẫn đảm bảo độ chính xác tuyệt đối cho mô hình dự báo.', ans: false, exp: 'Sai. Dữ liệu thô từ cảm biến thường có giá trị thiếu, lỗi, ngoại lai; nếu không làm sạch sẽ làm sai lệch hoàn toàn kết quả phân tích.' },
+              { text: 'Trên một danh sách đã sắp xếp gồm $n = 1\\,048\\,576 = 2^{20}$ bản ghi đo nhiệt độ, tìm kiếm nhị phân chỉ cần tối đa $20$ phép so sánh, nhanh hơn hàng chục nghìn lần so với tìm kiếm tuần tự $O(n)$.', ans: true, exp: 'Đúng. $\\log_2(2^{20}) = 20$ phép so sánh so với tối đa $1\\,048\\,576$ phép của tìm kiếm tuần tự!' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0 điểm – Hướng nghiệp): Một bệnh viện lớn đăng tin tuyển dụng: “Cần tuyển nhân sự chịu trách nhiệm bảo vệ hệ thống hồ sơ bệnh án điện tử khỏi mã độc tống tiền (như WannaCry), rà quét lỗ hổng bảo mật định kì, vận hành tường lửa & hệ thống phát hiện xâm nhập (IDS)”.\na) Vị trí này thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị CNTT? Giải thích dựa trên công việc chính.\nb) So sánh ngắn gọn yêu cầu kiến thức của nghề này với nghề Sửa chữa và bảo trì máy tính; nêu 2 ngành học liên quan ở bậc đại học.',
+            maxPts: 1.0,
+            guide: `<b>a) (0,4đ):</b> Thuộc nghề <b>Bảo mật hệ thống thông tin</b> vì công việc trọng tâm là bảo vệ dữ liệu khỏi mã độc/tấn công mạng, rà quét lỗ hổng, triển khai tường lửa và hệ thống phát hiện xâm nhập (IDS) (Bài 20 SGK).<br>
+            <b>b) (0,6đ):</b><br>
+            • <i>So sánh:</i> Nghề Sửa chữa và bảo trì máy tính chủ yếu cần kiến thức phần cứng (tháo lắp, thay linh kiện), cài đặt phần mềm thông dụng và mạng cơ bản; trong khi nghề Bảo mật HTTT đòi hỏi kiến thức chuyên sâu hơn về các phương thức tấn công mạng (DoS, lỗ hổng), cấu hình IDS/tường lửa, mật mã và <b>luật pháp/tiêu chuẩn quốc tế về an ninh mạng</b>.<br>
+            • <i>Ngành học liên quan:</i> An ninh mạng, An toàn thông tin, Hệ thống thông tin, Công nghệ thông tin.`
+          },
+          {
+            q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Một trang web giới thiệu sách có cấu trúc: tiêu đề chính <code>&lt;h1&gt;</code>, nhiều khối sách <code>&lt;div class="book"&gt;</code>, trong đó cuốn sách bán chạy nhất gắn thêm lớp thứ hai <code>&lt;div class="book bestseller"&gt;</code> và đoạn mô tả đầu tiên nằm ngay sau <code>&lt;h2&gt;</code>.\na) Viết mã CSS tối ưu (tệp ngoài <code>style.css</code>) đáp ứng: <code>.book</code> có <code>width: 280px</code>, <code>padding: 15px</code>, <code>border: 3px solid #94a3b8</code>, màu chữ <code>black</code>; riêng <code>.book.bestseller</code> có viền <code>3px solid red</code> và nền <code>#fef2f2</code>; đoạn <code>p</code> đứng liền kề ngay sau <code>h2</code> có màu chữ <code>blue</code>; khi rê chuột lên liên kết <code>a</code> thì đổi màu chữ sang <code>magenta</code>.\nb) Xác định trọng số CSS của <code>.book</code> và <code>.book.bestseller</code> để giải thích vì sao cuốn bán chạy có viền đỏ; tính tổng chiều rộng hiển thị thực tế của khối <code>.book</code> (theo chuẩn content-box).',
+            maxPts: 2.0,
+            guide: `<b>a) Mã CSS tối ưu (1,2đ):</b><br>
+            <code>.book {<br>
+            &nbsp;&nbsp;width: 280px; padding: 15px; border: 3px solid #94a3b8; color: black;<br>
+            }<br>
+            .book.bestseller {<br>
+            &nbsp;&nbsp;border: 3px solid red; background-color: #fef2f2;<br>
+            }<br>
+            h2 + p { color: blue; }<br>
+            a:hover { color: magenta; }</code><br>
+            <i>(Liên kết tệp ngoài trong &lt;head&gt; bằng <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> để dùng chung cho toàn website, không lặp mã).</i><br><br>
+            <b>b) Phân tích trọng số & Box Model (0,8đ):</b><br>
+            • <i>Trọng số (Bảng 17.4 SGK):</i> <code>.book</code> gồm 1 class $\\Rightarrow$ trọng số <b>10</b>; <code>.book.bestseller</code> gồm 2 class $\\Rightarrow$ trọng số <b>20</b>. Vì $20 > 10$ nên quy tắc viền đỏ thắng.<br>
+            • <i>Chiều rộng hiển thị thực (content-box):</i> $W = 280 + 2\\times 15 + 2\\times 3 = \\mathbf{316\\text{ px}}$.`
+          }
+        ]
+      },
+
+      /* ======================== ĐỀ 03 TIN CHUYÊN (ĐỘ PHÂN HÓA CAO – TÌNH HUỐNG MỚI) ======================== */
+      {
+        title: 'Đề 03: Chuẩn Ma trận 60 phút – Chuyên sâu Tình huống Mạng, HTML & Trọng số CSS',
+        shortLabel: 'Đề 03 (Tình huống mới)',
+        p1: [
+          { q: 'Phân loại theo chức năng, các ứng dụng AI phổ biến hiện nay như phần mềm chơi cờ, nhận dạng khuôn mặt, dự báo thời tiết thuộc loại nào?', opts: ['Trí tuệ nhân tạo hẹp (AI yếu).', 'Trí tuệ nhân tạo tổng quát (AI mạnh).', 'Trí tuệ sinh học hợp nhất.', 'Tự động hóa cơ khí thuần túy.'], ans: 0, exp: 'Mọi thành tựu AI hiện nay đều là AI hẹp (thiết kế cho một nhiệm vụ cụ thể); AI tổng quát vẫn là mục tiêu dài hạn (Bài 1 & 2 SGK).' },
+          { q: 'Robot Asimo của hãng Honda (xuất hiện lần đầu năm 1986) là ví dụ điển hình cho ứng dụng AI trong lĩnh vực nào?', opts: ['Tài chính – ngân hàng.', 'Robot hình người và kĩ thuật điều khiển tích hợp thị giác máy, nhận dạng tiếng nói.', 'Thiết kế cơ sở dữ liệu quan hệ.', 'Sản xuất cáp quang viễn thông.'], ans: 1, exp: 'Asimo là robot hình người đầu tiên tích hợp điều khiển di chuyển 2 chân, thị giác máy và nhận dạng tiếng nói (Bài 1 SGK).' },
+          { q: 'Hệ thống phần mềm IBM Watson for Oncology phân tích triệu chứng lâm sàng, dữ liệu bệnh lí và hồ sơ y văn để đề xuất phác đồ điều trị ung thư phù hợp nhất cho bác sĩ. Hệ thống này thể hiện rõ sự kết hợp của các năng lực AI nào?', opts: ['Suy luận dựa trên tri thức và giải quyết vấn đề phức tạp.', 'Chỉ hiển thị hình ảnh tĩnh không xử lí.', 'Chỉ dịch ngôn ngữ tự nhiên.', 'Chỉ phát tín hiệu sóng Wi-Fi.'], ans: 0, exp: 'Chẩn đoán và đề xuất hướng điều trị dựa trên triệu chứng & tri thức y học thể hiện rõ khả năng suy luận và giải quyết vấn đề (Bài 1 & 2 SGK).' },
+          { q: 'Khi một máy tính trong mạng LAN đã cài đặt máy in và bật chia sẻ máy in (Share this printer) để các máy tính khác trong phòng cùng gửi lệnh in, máy tính đó đóng vai trò là gì?', opts: ['Máy chủ cung cấp dịch vụ in (Print Server).', 'Bộ định tuyến mạng diện rộng (Router).', 'Tường lửa ngăn chặn truy cập.', 'Điểm truy cập không dây (WAP).'], ans: 0, exp: 'Máy tính chia sẻ máy in nhận các yêu cầu in xếp vào hàng đợi và điều khiển máy in, đóng vai trò Print Server (Bài 5 SGK).' },
+          { q: 'Khi tham gia một cuộc họp nhóm học tập trực tuyến qua video, hành vi nào sau đây thể hiện sự lịch sự và tôn trọng người khác?', opts: ['Mặc trang phục gọn gàng, lịch sự, giữ thái độ nghiêm túc và tắt micro khi không phát biểu.', 'Vừa ăn uống ồn ào vừa mở micro lớn khi bạn khác đang thuyết trình.', 'Tự ý chụp màn hình khoảnh khắc xấu của bạn rồi đăng lên mạng xã hội.', 'Ngắt lời và chê bai ý kiến của thành viên khác bằng từ ngữ khiếm nhã.'], ans: 0, exp: 'Khi trò chuyện qua video cần mặc trang phục lịch sự, tránh lộ cảnh quan không phù hợp và giữ thái độ đúng mực (Bài 6 SGK).' },
+          { q: 'Khi soạn thảo tệp HTML, nếu người dùng gõ 5 dấu cách liên tiếp và nhấn Enter xuống dòng bên trong một thẻ <code>&lt;p&gt;</code>, trình duyệt sẽ hiển thị như thế nào?', opts: ['Hiển thị đúng 5 dấu cách và xuống dòng mới.', 'Gộp nhiều dấu cách thành 1 dấu cách duy nhất và không nhận biết phím Enter.', 'Báo lỗi cú pháp không mở được trang web.', 'Tự động xóa hết toàn bộ chữ trong thẻ &lt;p&gt;.'], ans: 1, exp: 'HTML và trình duyệt gộp nhiều dấu cách thành 1 dấu cách và bỏ qua phím Enter khi soạn thảo; muốn xuống dòng phải dùng &lt;br&gt; (Bài 7 SGK).' },
+          { q: 'Để tạo danh sách có thứ tự đánh số bằng chữ số La Mã in hoa bắt đầu từ mục IV (IV, V, VI...), thẻ mở <code>&lt;ol&gt;</code> cần viết như thế nào?', opts: ['&lt;ol type="I" start="IV"&gt;', '&lt;ol type="I" start="4"&gt;', '&lt;ol type="4" start="I"&gt;', '&lt;ol style="I" begin="4"&gt;'], ans: 1, exp: 'Thuộc tính <code>type="I"</code> chọn chữ số La Mã in hoa, còn <code>start</code> luôn nhận giá trị số nguyên (<code>start="4"</code>) (Bài 9 SGK).' },
+          { q: 'Trong thẻ <code>&lt;video&gt;</code>, thuộc tính nào dùng để chỉ định đường dẫn tệp ảnh hiển thị đại diện khi video chưa được bấm phát?', opts: ['alt', 'poster', 'controls', 'href'], ans: 1, exp: 'Thuộc tính <code>poster</code> cung cấp đường dẫn ảnh hiển thị khi chưa chạy video (Bài 11 SGK).' },
+          { q: 'Xét đoạn mã HTML: <code>&lt;ul&gt;&lt;li&gt;Thể thao&lt;ol type="a"&gt;&lt;li&gt;Bóng đá&lt;/li&gt;&lt;li&gt;Bơi&lt;/li&gt;&lt;/ol&gt;&lt;/li&gt;&lt;/ul&gt;</code>. Kết quả hiển thị đúng trên trình duyệt là:', opts: ['Danh sách 1 cấp gồm 3 mục đánh dấu chấm tròn.', 'Mục "Thể thao" có dấu đầu dòng chấm tròn, bên dưới lồng danh sách con đánh số a. Bóng đá, b. Bơi.', 'Mục "Thể thao" đánh số 1, hai mục con đánh dấu chấm tròn.', 'Trình duyệt báo lỗi vì không được lồng &lt;ol&gt; trong &lt;ul&gt;.'], ans: 1, exp: 'Danh sách có thứ tự &lt;ol type="a"&gt; đặt trong &lt;li&gt; của &lt;ul&gt; tạo danh sách lồng nhau cấp 2 kiểu a, b (Bài 9 SGK).' },
+          { q: 'Cho CSS: <code>h1 { text-align: center !important; color: blue; }</code> viết trước dòng <code>h1 { text-align: left; color: red; }</code>. Tiêu đề <code>&lt;h1&gt;</code> sẽ hiển thị thế nào?', opts: ['Căn trái và màu đỏ.', 'Căn giữa và màu xanh dương.', 'Căn giữa và màu đỏ.', 'Căn trái và màu xanh dương.'], ans: 2, exp: '<code>text-align: center !important</code> có ưu tiên cao nhất (căn giữa); còn <code>color</code> không có !important nên quy tắc viết sau thắng (màu đỏ) (Bài 14 SGK).' },
+          { q: 'Phát biểu nào sau đây đúng khi nói về vai trò của Học máy trong thương mại điện tử và tài chính?', opts: ['Học từ dữ liệu giao dịch để phân tích thị trường, dự đoán nhu cầu khách hàng và phát hiện gian lận.', 'Chỉ dùng để thiết kế màu nền CSS cho website bán hàng.', 'Thay thế hoàn toàn kết nối cáp quang Internet.', 'Không cần dữ liệu lịch sử để huấn luyện mô hình.'], ans: 0, exp: 'Học máy giúp phân tích thị trường, gợi ý sản phẩm và phát hiện gian lận tài chính từ dữ liệu (Bài 2 & Bài 25 SGK).' },
+          { q: 'Ngành học đại học nào sau đây liên quan trực tiếp nhất tới nhóm nghề Quản trị mạng và Bảo mật hệ thống thông tin?', opts: ['Mạng máy tính và truyền thông dữ liệu, An toàn thông tin.', 'Công nghệ sinh học và Chăn nuôi.', 'Kiến trúc cảnh quan đô thị.', 'Kĩ thuật hóa học hữu cơ.'], ans: 0, exp: 'Các ngành liên quan trực tiếp: Quản trị mạng máy tính, An ninh mạng / An toàn thông tin, Hệ thống thông tin, Mạng máy tính và truyền thông dữ liệu (Bài 20 SGK).' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Chủ đề B – Địa chỉ IP, Bảng định tuyến & Giao thức mạng): Xét địa chỉ IPv4 ở dạng nhị phân <code>11000000 10101000 00000001 00000011</code> và hoạt động chuyển tiếp gói tin qua Router có bảng định tuyến.',
+            items: [
+              { text: 'Địa chỉ IPv4 nhị phân ở trên đổi sang dạng thập phân "dot decimal" là <code>192.168.1.3</code>.', ans: true, exp: 'Đúng: $11000000_2=192$, $10101000_2=168$, $00000001_2=1$, $00000011_2=3$ (Bài 4 SGK).' },
+              { text: 'Giao thức SMTP dùng để gửi thư điện tử, còn giao thức HTTP dùng để truyền tải siêu văn bản (web).', ans: true, exp: 'Đúng (Bài 4 SGK).' },
+              { text: 'Khi gói tin đến Router mà địa chỉ IP đích không có trong danh sách các cổng cụ thể của bảng định tuyến tĩnh, Router sẽ chuyển gói tin đi theo cổng mặc định (default gateway).', ans: true, exp: 'Đúng (Bảng 4.1 – Bài 4 SGK).' },
+              { text: 'Khi truyền tệp qua mạng gặp đường truyền nhiễu khiến một số gói tin bị lỗi hoặc đến không đúng thứ tự, giao thức IP sẽ tự động đánh số lại và yêu cầu máy gửi truyền lại đúng gói bị mất.', ans: false, exp: 'Sai. Nhiệm vụ đánh số gói tin, xác nhận và yêu cầu gửi lại gói mất là của giao thức TCP, không phải IP!' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Chủ đề Bcs – Đánh giá thiết kế mạng LAN): Một công ty nhỏ có 3 phòng ban trên cùng 1 tầng (mỗi phòng 12 máy tính bàn cách phòng máy chủ dưới 40 m) và 1 phòng họp cần Wi-Fi cho 20 khách dùng điện thoại/laptop.',
+            items: [
+              { text: 'Để nối các máy tính bàn trong phòng làm việc (khoảng cách dưới 40 m) tới Switch, cáp xoắn đôi UTP là lựa chọn phù hợp về cả kĩ thuật lẫn chi phí.', ans: true, exp: 'Đúng. Cáp UTP hiệu quả trong phạm vi $\\le 100\\text{ m}$ và chi phí thấp.' },
+              { text: 'Cáp quang có tốc độ truyền và khả năng chống nhiễu vượt trội so với cáp xoắn đôi nhưng chi phí thi công và thiết bị đầu cuối cao hơn.', ans: true, exp: 'Đúng.' },
+              { text: 'Với tổng cộng 36 máy tính bàn, 1 máy chủ Server và 1 Access Point phòng họp, công ty chỉ cần mua duy nhất 1 Switch 24 cổng để cắm trực tiếp toàn bộ thiết bị.', ans: false, exp: 'Sai. Tổng nhu cầu là $36 + 1 + 1 = 38$ cổng mạng, 1 Switch 24 cổng hoàn toàn không đủ (cần Switch 48 cổng hoặc mô hình phân tầng dùng nhiều Switch).' },
+              { text: 'Trong thiết kế trên, tách riêng mạng Wi-Fi khách (Guest) ở Access Point phòng họp với mạng nội bộ chứa Server giúp tăng cường bảo mật dữ liệu cho công ty.', ans: true, exp: 'Đúng.' }
+            ]
+          },
+          {
+            stem: 'Câu 3 (Chủ đề F – Cây HTML & Sửa lỗi mã nguồn): Cho đoạn mã HTML: <code>&lt;body&gt;&lt;div id="top"&gt;&lt;h1&gt;Trang chủ&lt;/h1&gt;&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;th rowspan="2"&gt;STT&lt;/th&gt;&lt;th colspan="2"&gt;Họ tên&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Nguyễn&lt;/td&gt;&lt;td&gt;An&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;a href="top"&gt;Lên đầu&lt;/a&gt;&lt;/body&gt;</code>',
+            items: [
+              { text: 'Trong cây cấu trúc HTML của đoạn mã trên, phần tử <code>&lt;h1&gt;</code> là con trực tiếp của <code>&lt;div&gt;</code> và là cháu của <code>&lt;body&gt;</code>.', ans: true, exp: 'Đúng.' },
+              { text: 'Thuộc tính <code>id="top"</code> có tác dụng đánh dấu định danh duy nhất cho phần tử &lt;div&gt; để tạo liên kết neo hoặc định dạng CSS.', ans: true, exp: 'Đúng.' },
+              { text: 'Liên kết <code>&lt;a href="top"&gt;Lên đầu&lt;/a&gt;</code> sẽ tự động cuộn trang lên đúng vị trí thẻ <code>&lt;div id="top"&gt;</code>.', ans: false, exp: 'Sai! Liên kết neo tới id trong cùng trang bắt buộc phải có dấu <code>#</code>: phải sửa thành <code>href="#top"</code>.' },
+              { text: 'Hàng thứ 2 của bảng đang bị dư 1 ô dữ liệu (bị lệch cột) vì cột STT ở hàng 1 đã dùng <code>rowspan="2"</code> chiếm sẵn vị trí ở hàng 2.', ans: true, exp: 'Đúng. Khi hàng 1 có <code>rowspan="2"</code> ở cột 1 thì hàng 2 chỉ được viết 2 ô (cột 2 và 3), nếu viết 3 ô sẽ bị đẩy lệch sang cột thứ 4!' }
+            ]
+          },
+          {
+            stem: 'Câu 4 (Chủ đề Fcs – Khoa học dữ liệu & Xử lí dữ liệu lớn): Một hệ thống thư viện quốc gia lưu trữ $10^9$ đầu mục tài liệu số hóa và muốn xây dựng hệ thống tra cứu nhanh kết hợp thống kê xu hướng đọc sách.',
+            items: [
+              { text: 'Trực quan hóa dữ liệu (biểu đồ cột, đường, tròn...) giúp con người dễ dàng nhận ra quy luật và xu hướng từ kết quả phân tích.', ans: true, exp: 'Đúng (Bài 26 & 28 SGK).' },
+              { text: 'Khi dữ liệu quá lớn vượt khả năng một máy tính đơn lẻ, điện toán đám mây và tính toán phân tán cho phép chia nhỏ công việc lên nhiều máy chủ chạy đồng thời.', ans: true, exp: 'Đúng (Bài 27 SGK).' },
+              { text: 'Quy trình trích rút tri thức từ dữ liệu thường diễn ra theo trình tự: Thu thập dữ liệu $\\to$ Làm sạch & tiền xử lí $\\to$ Phân tích/khai phá $\\to$ Trực quan hóa & rút ra tri thức.', ans: true, exp: 'Đúng.' },
+              { text: 'Nếu tốc độ xử lí là $10^6$ phép so sánh/giây, tìm kiếm tuần tự $O(n)$ trên $10^9$ bản ghi mất tối đa khoảng $1000$ giây (~16 phút), còn tìm kiếm nhị phân $O(\\log_2 n)$ trên dữ liệu đã sắp xếp mất chưa đến $0,001$ giây.', ans: true, exp: 'Đúng: $10^9 / 10^6 = 1000\\text{ s}$, còn $30 / 10^6 = 0,00003\\text{ s} < 0,001\\text{ s}$ — minh họa rõ sức mạnh của thuật toán hiệu quả!' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0 điểm – Hướng nghiệp): Một tập đoàn bán lẻ đăng tuyển: “Cần tuyển kĩ sư quản lí và duy trì toàn bộ hệ thống công nghệ thông tin của công ti bao gồm hệ thống máy chủ (phần cứng), hệ điều hành, phần mềm quản lí bán hàng, sao lưu dữ liệu và xử lí sự cố để đảm bảo toàn hệ thống vận hành ổn định 24/7”.\na) Vị trí trên thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị CNTT? Giải thích.\nb) So sánh ngắn gọn phạm vi công việc của nghề này với nghề Quản trị mạng; nêu nhận xét về nhu cầu nhân lực hiện nay và 2 ngành học liên quan.',
+            maxPts: 1.0,
+            guide: `<b>a) (0,4đ):</b> Thuộc nghề <b>Quản trị và bảo trì hệ thống</b> vì công việc bao quát quản lí, cài đặt, cập nhật và duy trì toàn bộ hệ thống thông tin của tổ chức (cả phần cứng máy chủ lẫn phần mềm ứng dụng) hoạt động ổn định, hiệu suất cao (Bài 20 SGK).<br>
+            <b>b) (0,6đ):</b><br>
+            • <i>So sánh:</i> Quản trị mạng tập trung chuyên sâu vào hạ tầng kết nối mạng (router, switch, giao thức, lưu lượng mạng); còn Quản trị và bảo trì hệ thống có phạm vi tổng thể hơn, quản lí cả máy chủ, hệ điều hành, cơ sở dữ liệu và phần mềm vận hành của doanh nghiệp.<br>
+            • <i>Nhu cầu nhân lực & Ngành học:</i> Nhu cầu tăng rất mạnh do quá trình chuyển đổi số và bùng nổ thiết bị IoT/đám mây. Ngành học liên quan: Quản trị hệ thống, Hệ thống thông tin, Công nghệ thông tin, Khoa học máy tính.`
+          },
+          {
+            q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Một trang web tin tức có thanh điều hướng <code>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="#tin"&gt;Tin mới&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code> và đoạn bài viết <code>&lt;p id="lead" class="desc" style="color: green;"&gt;Nội dung mở đầu bài báo...&lt;/p&gt;</code>.\na) Viết mã CSS đáp ứng: biến các mục <code>nav li</code> thành hàng ngang (<code>display: inline</code>), nền <code>#dbeafe</code>, viền <code>1px solid #2563eb</code>, <code>padding: 6px 12px</code>; định dạng dòng đầu tiên của mọi thẻ <code>p</code> bằng phần tử giả <code>p::first-line</code> có phông <code>monospace</code> và cỡ <code>120%</code>; định dạng khung <code>.box</code> rộng <code>300px</code>, <code>padding: 20px</code>, <code>border: 5px solid navy</code>.\nb) Giả sử trong tệp CSS có thêm 2 dòng: <code>#lead { color: red; }</code> và <code>.desc { color: blue !important; }</code>. Đoạn <code>&lt;p id="lead" class="desc" style="color: green;"&gt;</code> cuối cùng sẽ hiển thị chữ màu gì? Giải thích theo thứ tự ưu tiên CSS (Bảng 17.3 SGK) và tính chiều rộng thực của <code>.box</code>.',
+            maxPts: 2.0,
+            guide: `<b>a) Mã CSS (1,0đ):</b><br>
+            <code>nav li {<br>
+            &nbsp;&nbsp;display: inline; background-color: #dbeafe;<br>
+            &nbsp;&nbsp;border: 1px solid #2563eb; padding: 6px 12px;<br>
+            }<br>
+            p::first-line { font-family: monospace; font-size: 120%; }<br>
+            .box { width: 300px; padding: 20px; border: 5px solid navy; }</code><br><br>
+            <b>b) Phân tích xung đột ưu tiên & Box Model (1,0đ):</b><br>
+            • <i>Màu chữ hiển thị:</i> Màu <b>xanh dương (blue)</b>.<br>
+            • <i>Giải thích (Bảng 17.3 SGK):</i> Thứ tự ưu tiên từ cao xuống thấp là: (1) <code>!important</code> &gt; (2) CSS trực tiếp Inline (<code>style="color: green;"</code>) &gt; (3) Trọng số bộ chọn (<code>#lead</code> = 100 &gt; <code>.desc</code> = 10). Vì <code>.desc</code> có gắn <code>!important</code> nên vượt qua cả inline CSS và <code>#lead</code>.<br>
+            • <i>Chiều rộng hiển thị thực của <code>.box</code>:</i> $W = 300 + 2\\times 20 + 2\\times 5 = \\mathbf{350\\text{ px}}$.`
+          }
+        ]
+      },
+
+      /* ======================== ĐỀ 04 TIN CHUYÊN (TỔNG ÔN CHỐNG BẪY TRƯỚC KÌ THI) ======================== */
+      {
+        title: 'Đề 04: Chuẩn Ma trận 60 phút – Tổng ôn chống bẫy toàn diện (Bài 1–28)',
+        shortLabel: 'Đề 04 (Tổng ôn chống bẫy)',
+        p1: [
+          { q: 'Sự kiện lịch sử nào năm 1956 tại Mỹ được coi là mốc chính thức ghi nhận sự ra đời của thuật ngữ Trí tuệ nhân tạo (AI)?', opts: ['Hội thảo Dartmouth.', 'Sự ra đời của mạng ARPANET.', 'Sự ra đời của chuẩn HTML5.', 'Hội nghị thành lập tổ chức W3C.'], ans: 0, exp: 'Hội thảo tại Đại học Dartmouth năm 1956 đánh dấu sự ra đời thuật ngữ AI (Bài 1 SGK).' },
+          { q: 'Trong nông nghiệp hiện đại, việc ứng dụng AI kết hợp cảm biến IoT (AIoT) giúp người nông dân thực hiện công việc nào sau đây?', opts: ['Theo dõi thời tiết, đất đai, sâu bệnh, tối ưu tưới tiêu và dự đoán thời điểm thu hoạch.', 'Thay thế hoàn toàn ánh sáng mặt trời và nước tưới.', 'Không cần giống cây trồng vẫn tạo ra nông sản.', 'Chỉ dùng để in hóa đơn giấy.'], ans: 0, exp: 'AI trong nông nghiệp thông minh giúp giám sát đất, thời tiết, tối ưu tưới tiêu và dự đoán mùa vụ (Bài 2 SGK).' },
+          { q: 'Ứng dụng Google Dịch (Google Translator) có thể tự động nhận diện ngôn ngữ trong ảnh chụp biển báo nước ngoài rồi dịch sang tiếng Việt. Ứng dụng này kết hợp những khả năng nào của AI?', opts: ['Nhận thức (thị giác máy/nhận dạng chữ) và hiểu, xử lí ngôn ngữ tự nhiên.', 'Chỉ có khả năng lưu trữ tệp âm thanh.', 'Chỉ có khả năng tính toán số học đơn giản.', 'Khả năng định tuyến gói tin mạng.'], ans: 0, exp: 'Nhận dạng chữ trong ảnh (thị giác máy/nhận thức) kết hợp xử lí ngôn ngữ tự nhiên để dịch tức thời (Bài 1 & 2 SGK).' },
+          { q: 'Khi muốn hủy bỏ việc chia sẻ một thư mục đang chia sẻ trên Windows (để các máy khác không truy cập được nữa), ta mở Properties $\\to$ Sharing $\\to$ Advanced Sharing và thực hiện thao tác nào?', opts: ['Bỏ dấu tích ở ô "Share this folder" rồi chọn OK/Apply.', 'Đổi tên thư mục sang chữ in hoa.', 'Tắt tường lửa Microsoft Defender Firewall.', 'Xóa toàn bộ tệp bên trong thư mục.'], ans: 0, exp: 'Bỏ dấu tích tại <code>Share this folder</code> trong cửa sổ Advanced Sharing để ngừng chia sẻ (Nhiệm vụ 3 – Bài 5 SGK).' },
+          { q: 'Vì sao việc giả mạo danh tính hoặc ẩn danh trên không gian mạng lại gây ra nhược điểm lớn trong giao tiếp trực tuyến?', opts: ['Làm tăng tốc độ đường truyền Internet.', 'Gây khó khăn trong việc đánh giá tính chân thật và xây dựng mối quan hệ cá nhân, lòng tin bền chặt.', 'Giúp tiết kiệm chi phí di chuyển.', 'Khiến người dùng không thể gửi thư điện tử.'], ans: 1, exp: 'Dễ giấu mặt, bịa đặt thông tin là nguyên nhân gây khó khăn khi xây dựng mối quan hệ tin cậy (Bài 6 SGK).' },
+          { q: 'Trong tài liệu HTML5, phần tử nào sau đây thuộc loại phần tử NỘI TUYẾN (inline level) theo mặc định?', opts: ['&lt;div&gt;', '&lt;p&gt;', '&lt;span&gt;', '&lt;h1&gt;'], ans: 2, exp: '&lt;span&gt;, &lt;a&gt;, &lt;b&gt;, &lt;em&gt;, &lt;img&gt; là phần tử nội tuyến; còn &lt;div&gt;, &lt;p&gt;, &lt;h1&gt; là phần tử khối (Bảng 16.1 – Bài 16 SGK).' },
+          { q: 'Thuộc tính <code>border</code> hay đặc tính <code>list-style-type: square</code> trong CSS cho danh sách <code>&lt;ul&gt;</code> có tác dụng gì?', opts: ['Đánh số thứ tự 1, 2, 3 cho danh sách.', 'Đổi kí hiệu đầu dòng của danh sách không thứ tự thành hình vuông đặc.', 'Ẩn hoàn toàn danh sách khỏi trình duyệt.', 'Tự động sắp xếp các mục theo bảng chữ cái.'], ans: 1, exp: '<code>list-style-type: square</code> đặt dấu đầu dòng hình vuông cho &lt;ul&gt; (Bài 9 SGK).' },
+          { q: 'Khi tạo vùng nhập văn bản nhiều dòng (ví dụ ô "Ghi chú" hoặc "Góp ý") trong biểu mẫu HTML, ta sử dụng thẻ nào?', opts: ['&lt;input type="radio"&gt;', '&lt;textarea rows="4" cols="40"&gt;&lt;/textarea&gt;', '&lt;input type="checkbox"&gt;', '&lt;legend&gt;'], ans: 1, exp: 'Thẻ đôi &lt;textarea&gt; tạo vùng nhập văn bản nhiều dòng, nhiều cột (Bài 12 SGK).' },
+          { q: 'Trong một biểu mẫu HTML, phần tử <code>&lt;fieldset&gt;</code> kết hợp với <code>&lt;legend&gt;</code> được dùng để làm gì?', opts: ['Vẽ khung chữ nhật gom nhóm các phần tử liên quan và đặt tiêu đề cho nhóm đó.', 'Tạo danh sách thả xuống nhiều lựa chọn.', 'Chèn tệp âm thanh mp3 vào biểu mẫu.', 'Gửi dữ liệu biểu mẫu sang trang web khác.'], ans: 0, exp: '&lt;fieldset&gt; tạo khung gom nhóm, &lt;legend&gt; đặt nhãn tên cho nhóm phần tử (Bài 12 SGK).' },
+          { q: 'Cho mẫu CSS: <code>a[target="_blank"] { color: red; }</code>. Mẫu này có ý nghĩa gì?', opts: ['Đổi màu đỏ cho tất cả mọi thẻ trên trang web.', 'Đổi màu đỏ cho tất cả các thẻ &lt;a&gt; có thuộc tính target nhận giá trị "_blank".', 'Đổi màu đỏ cho thẻ có id="_blank".', 'Chỉ đổi màu đỏ khi con trỏ chuột rê qua thẻ &lt;a&gt;.'], ans: 1, exp: 'Đây là bộ chọn thuộc tính CSS áp dụng cho thẻ &lt;a&gt; có <code>target="_blank"</code> (Bài 16 SGK).' },
+          { q: 'Trong các công việc sau, công việc nào KHÔNG phải là bài toán ứng dụng đặc trưng của Học máy (Machine Learning)?', opts: ['Nhận dạng giọng nói và dịch tự động.', 'Dự đoán nguy cơ mắc bệnh từ dữ liệu xét nghiệm.', 'Gán một giá trị cố định $x = 5$ và in ra màn hình.', 'Phân loại thư rác (spam) và thư thường.'], ans: 2, exp: 'Gán hằng số cố định là lập trình tuần tự thông thường, không có quá trình học từ dữ liệu.' },
+          { q: 'Theo SGK (Bài 19 & 20), vì sao người làm nghề trong nhóm Dịch vụ và Quản trị CNTT đều rất cần “kĩ năng tự học hỏi, cập nhật kiến thức”?', opts: ['Vì phần cứng, phần mềm, công nghệ mạng và các phương thức tấn công mạng luôn thay đổi rất nhanh.', 'Vì sau khi tốt nghiệp sẽ không bao giờ làm việc với máy tính nữa.', 'Vì chỉ cần học thuộc một quy trình duy nhất dùng trong 50 năm.', 'Vì kĩ năng này thay thế hoàn toàn kiến thức chuyên môn.'], ans: 0, exp: 'Công nghệ thông tin và nguy cơ an ninh mạng biến đổi liên tục nên cần tự học, cập nhật thường xuyên (Bài 19–20 SGK).' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Chủ đề B – Ethernet, MAC, Router & Lệnh ping): Một kĩ thuật viên kiểm tra kết nối mạng trong phòng thực hành bằng lệnh <code>ping</code> (dựa trên giao thức ICMP) và quan sát địa chỉ MAC, IP của máy tính.',
+            items: [
+              { text: 'Địa chỉ MAC là địa chỉ vật lí gắn theo phần cứng mạng, được sử dụng khi truyền khung dữ liệu trong mạng cục bộ (Ethernet).', ans: true, exp: 'Đúng (Bài 4 SGK).' },
+              { text: 'Lệnh <code>ping</code> (giao thức ICMP) giúp kiểm tra xem máy tính có kết nối thông suốt tới một máy tính hoặc thiết bị mạng khác hay không.', ans: true, exp: 'Đúng (Vận dụng 2 – Bài 4 SGK).' },
+              { text: 'Modem ADSL, Modem quang và Modem GSM (4G/5G) đều có điểm chung là chuyển đổi dạng tín hiệu truyền tải mà không làm thay đổi nội dung dữ liệu bên trong.', ans: true, exp: 'Đúng (Bài 3 SGK).' },
+              { text: 'Router gia đình thông thường bắt buộc phải có ít nhất 24 cổng WAN để tự định tuyến qua hàng nghìn máy chủ trên toàn cầu.', ans: false, exp: 'Sai. Router gia đình thường chỉ có 1 cổng WAN nối ra nhà cung cấp dịch vụ (ISP) và vài cổng LAN (thường 4 cổng) kèm Wi-Fi (Bài 3 SGK).' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Chủ đề Bcs – Đường truyền & Thiết kế LAN): Một khu kí túc xá 3 tầng (mỗi tầng 15 phòng) cần cung cấp Internet không dây ổn định cho học sinh học tập, kết nối về tủ mạng trung tâm ở tầng 1.',
+            items: [
+              { text: 'Đường truyền hữu tuyến thông dụng trong mạng máy tính gồm cáp xoắn đôi (UTP/STP) và cáp quang.', ans: true, exp: 'Đúng (Bài 23 SGK).' },
+              { text: 'So với cáp đồng trục và cáp xoắn đôi, cáp quang không bị ảnh hưởng bởi nhiễu điện từ và cho băng thông lớn nhất.', ans: true, exp: 'Đúng.' },
+              { text: 'Chỉ đặt duy nhất 1 bộ phát Wi-Fi (Access Point) công suất nhỏ ở góc cuối tầng 1 là đủ phủ sóng mạnh đều cho tất cả 45 phòng ở cả 3 tầng bê tông.', ans: false, exp: 'Sai. Sóng Wi-Fi suy hao mạnh khi xuyên qua nhiều tường và sàn bê tông; cần kéo cáp từ Switch trung tâm lên đặt ít nhất 1–2 AP cho mỗi tầng.' },
+              { text: 'Mô hình thiết kế kéo cáp từ Switch trung tâm tầng 1 lên các Switch/AP ở từng tầng gọi là mô hình hình sao phân tầng, rất thuận tiện bảo trì khi một tầng gặp sự cố.', ans: true, exp: 'Đúng (Bài 24 SGK).' }
+            ]
+          },
+          {
+            stem: 'Câu 3 (Chủ đề F – Cấu trúc trang web HTML): Cho đoạn mã HTML: <code>&lt;body&gt;&lt;h2&gt;CLB Tin học&lt;/h2&gt;&lt;a href="dk.html" target="khung"&gt;Đăng kí&lt;/a&gt;&lt;iframe name="khung" width="100%" height="300"&gt;&lt;/iframe&gt;&lt;img src="logo.png" alt="Logo CLB"&gt;&lt;/body&gt;</code>',
+            items: [
+              { text: 'Thẻ <code>&lt;iframe&gt;</code> tạo khung nội tuyến để nhúng và hiển thị nội dung một trang web khác ngay bên trong trang hiện tại.', ans: true, exp: 'Đúng (Bài 11 SGK).' },
+              { text: 'Thuộc tính <code>alt="Logo CLB"</code> trong thẻ &lt;img&gt; cung cấp văn bản thay thế hiển thị khi tệp ảnh <code>logo.png</code> bị lỗi không tải được.', ans: true, exp: 'Đúng.' },
+              { text: 'Khi người dùng nháy chuột vào chữ "Đăng kí", nội dung trang <code>dk.html</code> sẽ mở ra bên trong khung iframe có tên <code>khung</code>.', ans: true, exp: 'Đúng vì <code>target="khung"</code> khớp với <code>name="khung"</code> của iframe.' },
+              { text: 'Nếu muốn chèn một bản nhạc MP3 vào trang web trên bằng thẻ <code>&lt;audio&gt;</code>, ta nên thêm thuộc tính <code>width="400" height="300"</code> vào thẻ <code>&lt;audio&gt;</code> để phóng to khung nhạc.', ans: false, exp: 'Sai! Theo Bài 11 SGK, thẻ &lt;audio&gt; KHÔNG có các thuộc tính <code>width</code>, <code>height</code> và <code>poster</code>.' }
+            ]
+          },
+          {
+            stem: 'Câu 4 (Chủ đề Fcs – Khoa học dữ liệu & Tìm kiếm dữ liệu lớn): Một bệnh viện số hóa $10^7$ (10 triệu) hồ sơ bệnh nhân được sắp xếp tăng dần theo mã số định danh để phục vụ tra cứu và phân tích dịch tễ.',
+            items: [
+              { text: 'Khoa học dữ liệu là lĩnh vực liên ngành kết hợp giữa toán học – thống kê, khoa học máy tính và tri thức chuyên ngành (như y học, kinh tế...).', ans: true, exp: 'Đúng (Bài 26 SGK).' },
+              { text: 'Khi thu thập dữ liệu từ nhiều khoa phòng khác nhau, bước làm sạch dữ liệu giúp chuẩn hóa định dạng (ví dụ ngày sinh, đơn vị đo) và loại bỏ bản ghi trùng lặp.', ans: true, exp: 'Đúng.' },
+              { text: 'Thuật toán tìm kiếm nhị phân $O(\\log_2 n)$ có thể áp dụng trực tiếp ngay cả khi danh sách hồ sơ hoàn toàn chưa được sắp xếp theo bất kì thứ tự nào.', ans: false, exp: 'Sai! Điều kiện bắt buộc của tìm kiếm nhị phân là dữ liệu PHẢI được sắp xếp theo thứ tự.' },
+              { text: 'Với $n = 10^7$ hồ sơ đã sắp xếp, tìm kiếm nhị phân chỉ cần tối đa $\\lceil \\log_2(10^7) \\rceil = 24$ phép so sánh để tìm đúng hồ sơ hoặc kết luận không tồn tại.', ans: true, exp: 'Đúng vì $2^{23} = 8\\,388\\,608 < 10^7 < 2^{24} = 16\\,777\\,216$.' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0 điểm – Hướng nghiệp): Một trung tâm bảo hành thiết bị CNTT đăng tuyển: “Cần tuyển kĩ thuật viên tiếp nhận máy tính khách hàng gặp sự cố không lên nguồn, kiểm tra thay thế bo mạch chủ (mainboard), nâng cấp ổ cứng SSD, cài đặt lại hệ điều hành, quét virus và tư vấn khách hàng sử dụng máy an toàn”.\na) Vị trí trên thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị CNTT? Giải thích.\nb) Nêu ít nhất 2 kiến thức chuyên môn và 2 kĩ năng mềm cần có của nghề này; so sánh ngắn gọn định hướng đào tạo giữa bậc Cao đẳng nghề và bậc Đại học đối với nghề này (theo Bài 19 SGK).',
+            maxPts: 1.0,
+            guide: `<b>a) (0,3đ):</b> Thuộc nghề <b>Sửa chữa và bảo trì máy tính</b> vì các công việc chính xoay quanh kiểm tra, tháo lắp, thay thế linh kiện phần cứng, cài đặt hệ điều hành, quét mã độc và hỗ trợ người dùng (Bài 19 SGK).<br>
+            <b>b) (0,7đ):</b><br>
+            • <i>Kiến thức chuyên môn:</i> Kiến thức phần cứng máy tính, phần mềm (hệ điều hành, driver, diệt virus) và kiến thức mạng cơ bản.<br>
+            • <i>Kĩ năng mềm:</i> Kĩ năng giao tiếp (tư vấn khách hàng dễ hiểu), giải quyết vấn đề kĩ thuật, quản lí thời gian, tự học cập nhật công nghệ mới.<br>
+            • <i>So sánh đào tạo (Bài 19 SGK):</i> Bậc <b>Cao đẳng/dạy nghề</b> chú trọng nhiều vào thực hành thành thạo thao tác sửa chữa; bậc <b>Đại học</b> đào tạo sâu về nguyên lí hoạt động giúp giải quyết các sự cố phức tạp và nhanh chóng tiếp cận thiết bị công nghệ mới.`
+          },
+          {
+            q: 'Câu 2 (2,0 điểm – CSS Vận dụng): Một trang web giới thiệu dự án xanh có cấu trúc (theo Bài 18 SGK): phần đầu <code>&lt;div class="banner"&gt;</code>, phần khẩu hiệu gồm <code>&lt;div class="row"&gt;</code> chứa 3 cột <code>&lt;div class="block_3"&gt;</code>, và nhiều đoạn văn <code>&lt;p&gt;</code> bên trong <code>&lt;div class="content"&gt;</code>.\na) Viết mã CSS tối ưu để: <code>.banner</code> căn giữa chữ, màu chữ <code>darkred</code>, nền <code>#dcfce7</code>; <code>.row</code> dàn hàng ngang bằng <code>display: flex; flex-wrap: wrap;</code> để 3 khối <code>.block_3</code> (rộng <code>33.33%</code>) nằm trên cùng 1 hàng; mọi thẻ <code>p</code> nằm trong <code>.content</code> có cỡ chữ <code>16px</code> và thụt đầu dòng <code>2em</code>.\nb) Tính trọng số của hai bộ chọn <code>div.content p</code> và <code>#main-box &gt; p.highlight</code>. Một hộp có <code>width: 200px; padding: 10px 15px; border: 2px solid green;</code> (content-box) sẽ có chiều rộng hiển thị thực là bao nhiêu pixel?',
+            maxPts: 2.0,
+            guide: `<b>a) Mã CSS (1,1đ):</b><br>
+            <code>.banner { text-align: center; color: darkred; background-color: #dcfce7; padding: 16px; }<br>
+            .row { display: flex; flex-wrap: wrap; }<br>
+            .block_3 { width: 33.33%; box-sizing: border-box; }<br>
+            .content p { font-size: 16px; text-indent: 2em; }</code><br><br>
+            <b>b) Trọng số & Box Model (0,9đ):</b><br>
+            • <i>Trọng số <code>div.content p</code>:</i> 2 phần tử (<code>div</code>, <code>p</code>) + 1 class (<code>.content</code>) $= 2\\times 1 + 1\\times 10 = \\mathbf{12}$.<br>
+            • <i>Trọng số <code>#main-box &gt; p.highlight</code>:</i> 1 ID (<code>#main-box</code>) + 1 class (<code>.highlight</code>) + 1 phần tử (<code>p</code>) $= 100 + 10 + 1 = \\mathbf{111}$.<br>
+            • <i>Chiều rộng thực của hộp:</i> <code>padding: 10px 15px</code> nghĩa là trên/dưới 10px, <b>trái/phải 15px</b> $\\Rightarrow W = 200 + 2\\times 15 + 2\\times 2 = \\mathbf{234\\text{ px}}$.`
+          }
+        ]
+      }
+    ]
   },
 
   /* --------------------------------------------------------------------------
@@ -5269,7 +5532,7 @@ function renderExamTab(subj) {
       ${examList.length > 1 ? `
         <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">📚 Chọn bộ đề thi thử (${examList.length} đề có sẵn)</div>
-          <div class="grid ${examList.length > 3 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-1 sm:grid-cols-3'} gap-2">
+          <div class="grid ${examList.length === 4 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' : (examList.length > 4 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-1 sm:grid-cols-3')} gap-2">
             ${examList.map((eItem, eIdx) => {
               const dKey = eIdx === 0 ? subj.id : `${subj.id}_ex${eIdx}`;
               const eHasDraft = !!userData.drafts[dKey];
