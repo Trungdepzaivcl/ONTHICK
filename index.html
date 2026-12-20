@@ -1754,8 +1754,723 @@ const SUBJECTS = [
         }
       ]
     }
+  },
+
+  /* --------------------------------------------------------------------------
+     8. TIẾNG ANH 12 (SÁT ĐỀ CƯƠNG K12 2026–2027 – 5 BỘ ĐỀ TEST 1 ĐẾN TEST 5)
+     -------------------------------------------------------------------------- */
+  {
+    id: 'anh',
+    name: 'Tiếng Anh 12',
+    shortName: 'Tiếng Anh',
+    icon: '🇬🇧',
+    color: 'teal',
+    duration: 45,
+    structure: 'Listening (2,0đ) • Language (2,0đ) • Reading (2,0đ) • Writing (2,0đ) — 5 Đề ôn tập',
+    strategy: 'Bài thi viết gồm 8,0 điểm (+ 2,0đ Thi Nói = 10đ). Mẹo làm bài 45 phút: Đọc nhanh câu hỏi Listening trước khi bật Audio (tránh bẫy từ phủ định True/False); phần Language chú ý dấu hiệu thì (Over the past... → HTHT, While → QKTD), dấu phẩy trước which, và lượng từ (many/number of + đếm được vs much/amount of + không đếm được); phần Writing kiểm tra kĩ đảo ngữ So sánh kép và chia động từ sau since/while.',
+    matrix: [
+      { topic: 'A. Listening (Part 1: MCQ + Part 2: True/False)', p1: '8 câu (2,0đ)', p2: '—', p3: '—', p4: '—', total: '2,00đ (25%)' },
+      { topic: 'B. Language (Part 1: Cloze Ad/Leaflet + Part 2: Giao tiếp)', p1: '8 câu (2,0đ)', p2: '—', p3: '—', p4: '—', total: '2,00đ (25%)' },
+      { topic: 'C. Reading (Đọc hiểu 8 câu: Chèn câu, Paraphrase, Suy luận...)', p1: '8 câu (2,0đ)', p2: '—', p3: '—', p4: '—', total: '2,00đ (25%)' },
+      { topic: 'D. Writing (4 câu Biến đổi câu + 1 Đoạn văn 100–120 từ)', p1: '—', p2: '—', p3: '4 câu (1,0đ)', p4: '1 đoạn (1,0đ)', total: '2,00đ (25%)' }
+    ],
+    knowledge: [
+      {
+        id: 'anh_1',
+        title: '1. Từ vựng trọng tâm 5 Chủ đề (Unit 1 – Unit 5)',
+        content: `
+          <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><b>Unit 1 – Life Stories We Admire:</b> <i>admirable</i> (đáng ngưỡng mộ), <i>admire sb for sth</i>, <i>overcome adversity / hardship</i> (vượt qua nghịch cảnh), <i>persistence / perseverance</i> (sự kiên trì), <i>resilience</i> (khả năng phục hồi), <i>dedication</i> (sự cống hiến), <i>motivation</i> (động lực), <i>breakthrough</i> (đột phá).</li>
+            <li><b>Unit 2 – A Multicultural World:</b> <i>cultural diversity</i> (đa dạng văn hóa), <i>mutual respect</i> (tôn trọng lẫn nhau), <i>cultural exchange</i> (giao lưu văn hóa), <i>prejudice / bias</i> (định kiến), <i>social inclusion</i> (hòa nhập xã hội), <i>national cultural identity</i> (bản sắc văn hóa dân tộc), <i>broaden one's worldview</i> (mở rộng thế giới quan).</li>
+            <li><b>Unit 3 – Green Living:</b> <i>eco-friendly</i> (thân thiện môi trường), <i>single-use plastics</i> (nhựa dùng một lần), <i>decompose</i> (phân hủy), <i>carpooling</i> (đi chung xe), <i>rely on public transport</i> (phụ thuộc/dùng phương tiện công cộng), <i>raise public awareness of</i> (nâng cao nhận thức cộng đồng về), <i>short distances</i> (quãng đường ngắn).</li>
+            <li><b>Unit 4 – Urbanisation:</b> <i>metropolitan area</i> (khu đô thị), <i>infrastructure</i> (cơ sở hạ tầng), <i>traffic congestion</i> (ùn tắc giao thông), <i>overcrowding</i> (quá tải dân số), <i>affordable housing</i> (nhà ở giá phải chăng), <i>sustainable planning</i> (quy hoạch bền vững), <i>visible / noticeable</i> (dễ nhận thấy).</li>
+            <li><b>Unit 5 – The World of Work:</b> <i>countless career paths</i> (vô số con đường nghề nghiệp), <i>on-the-job training</i> (đào tạo tại chỗ), <i>job displacement / replacement</i> (mất việc do thay thế), <i>employability</i> (khả năng được tuyển dụng), <i>hone skills</i> (trau dồi kĩ năng), <i>vocational qualifications</i> (bằng cấp nghề), <i>human interaction</i> (tương tác con người), <i>wage inequality</i> (bất bình đẳng lương).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'anh_2',
+        title: '2. Ngữ pháp 1: Simple Past, Past Continuous & Present Perfect',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Quá khứ đơn (Simple Past) vs Quá khứ tiếp diễn (Past Continuous):</b>
+              <br>• Hành động đang diễn ra (<b>was/were + V-ing</b>) thì hành động khác xen vào (<b>V2/ed</b>): <i>While they <b>were growing</b> up, many faced hardships.</i> / <i><b>While I was having lunch</b>, someone knocked on the door.</i>
+            </li>
+            <li><b>Hiện tại hoàn thành (Present Perfect – have/has + V3/ed):</b>
+              <br>• Dấu hiệu hay gặp trong đề: <i>Over the past ten years, since, for, never... before, This is the first time...</i>
+            </li>
+            <li><b>3 Công thức viết lại câu TỦ (xuất hiện ở tất cả 5 đề!):</b>
+              <br>1. <code>S + last + V2 + time ago / when S + V2</code> $\\Leftrightarrow$ <code>S + haven't/hasn't + V3 + for (time) / since (S + V2)</code>
+              <br>2. <code>The last time + S + V2 + was + (time)</code> $\\Leftrightarrow$ <code>S + haven't/hasn't + V3 + since / for...</code>
+              <br>3. <code>S + have/has never + V3 + before</code> $\\Leftrightarrow$ <code>This/It is the first time + S + have/has (ever) + V3</code>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'anh_3',
+        title: '3. Ngữ pháp 2: Mệnh đề quan hệ bổ nghĩa cả câu (, which) & Đại từ quan hệ',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Mệnh đề quan hệ nối tiếp (bổ nghĩa cho cả mệnh đề đứng trước):</b>
+              <br>• Cấu trúc: <code>Mệnh đề 1, <b>which</b> + V (số ít) ...</code> (BẮT BUỘC có <b>dấu phẩy</b> trước <i>which</i>; không dùng <i>that</i>).
+              <br>• <i>Ví dụ chuẩn đề cương:</i> <i>I always turn off the fans when I leave the room<b>, which helps</b> save energy.</i> / <i>Plastic takes hundreds of years to decompose<b>, which is</b> certainly harmful to the environment.</i>
+            </li>
+            <li><b>Phân biệt đại từ quan hệ thường gặp:</b> <b>who</b> (chỉ người làm chủ ngữ: <i>Thomas Edison, who invented...</i>), <b>whom</b> (chỉ người làm tân ngữ), <b>which</b> (chỉ vật/sự việc), <b>whose</b> (sở hữu + N), <b>where</b> (nơi chốn).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'anh_4',
+        title: '4. Ngữ pháp 3: Mạo từ (Articles) & Lượng từ (Quantifiers)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Danh từ đếm được số nhiều (Countable plural – vd: vehicles, cars, cultures):</b> dùng <b>many</b>, <b>few / a few</b>, <b>the number of</b>, <b>other + N(số nhiều)</b> (<i>other cultures</i>).</li>
+            <li><b>Danh từ không đếm được (Uncountable – vd: pollution, water, experience):</b> dùng <b>much</b>, <b>little / a little</b>, <b>the amount of</b>.</li>
+            <li><b>Phân biệt nhanh:</b>
+              <br>• <i>another</i> + N số ít (một cái khác) vs <i>other</i> + N số nhiều (những cái khác) vs <i>the others</i> (những cái còn lại, đứng một mình) vs <i>each</i> + N số ít.
+              <br>• <i>too many private vehicles</i> (đếm được) vs <i>the number of private cars</i> (không dùng <i>amount</i> cho <i>cars</i>!).
+            </li>
+            <li><b>Mạo từ:</b> <b>a/an</b> (nhắc lần đầu, nghề nghiệp: <i>a tour guide, a well-paid job</i>); <b>the</b> (xác định, so sánh nhất, so sánh kép, duy nhất: <i>the environment, the first time</i>).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'anh_5',
+        title: '5. Ngữ pháp 4: So sánh kép (Double Comparatives)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Cấu trúc “Càng... càng...”:</b>
+              <br><code>The + so sánh hơn (+ N) + S1 + V1, the + so sánh hơn (+ N) + S2 + V2.</code>
+            </li>
+            <li><b>3 Dạng biến đổi phổ biến trong 5 đề ôn tập:</b>
+              <br>• <i>Với tính từ/trạng từ ngắn:</i> <i>The <b>harder</b> she studies, the <b>better</b> her exam results will be.</i>
+              <br>• <i>Với tính từ dài / trạng từ dài:</i> <i>The <b>higher</b> the amount of car exhaust gets, the <b>more congested</b> the road becomes.</i>
+              <br>• <i>Với danh từ (more/less + N):</i> <i>The <b>more land</b> we clear for buildings, the <b>less land</b> we have for farming.</i> / <i>The <b>more single-use plastics</b> people consume, the <b>more dramatically</b> ocean pollution increases.</i>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'anh_6',
+        title: '6. Ngữ pháp 5: Liên từ – Giới từ & Khung viết đoạn 100–120 từ',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Tương phản (Mặc dù):</b>
+              <br>• <code>Although / Though / Even though + S + V</code> $\\Leftrightarrow$ <code>Despite / In spite of + Noun phrase / V-ing</code>.
+              <br>• <i>Mẹo chuyển:</i> Nếu 2 vế cùng chủ ngữ có thể rút gọn thành <b>Despite + V-ing</b> (<i>Despite having..., Despite facing..., Despite lacking...</i>) hoặc đổi sang cụm danh từ (<i>Despite his great amount of experience...</i>).
+            </li>
+            <li><b>Nguyên nhân (Bởi vì):</b> <code>Because + S + V</code> $\\Leftrightarrow$ <code>Because of + Noun phrase / V-ing</code> (<i>because he performed efficiently</i> $\\to$ <i>because of his efficient performance</i>).</li>
+            <li><b>Mục đích (Để mà):</b> <code>so that + S + can/could/will/would + V(nguyên mẫu)</code> (chú ý lùi thì: <i>tried ... so that he <b>could</b> enhance</i>).</li>
+            <li><b>Liên từ tương quan:</b> <code>either A or B</code> (hoặc A hoặc B) • <code>not only A but also B</code> (không những A mà còn B).</li>
+            <li><b>Bí quyết giao tiếp nhanh:</b> Đáp lại câu hỏi <i>"Do/Would you mind...?"</i> đồng ý cho phép luôn chọn nghĩa phủ định (<b>Not at all / No, not at all</b>); đáp lại lời khen chọn <b>Thanks. I'm glad you...</b>; đáp lại lời xin lỗi chọn <b>Don't worry about it</b>; đồng tình mạnh chọn <b>I couldn't agree more / There's no doubt about it</b>.</li>
+            <li><b>Khung viết đoạn 100–120 từ (1,0đ):</b> 1 Topic sentence (nêu chủ đề) $\\to$ <i>Firstly, ... (Ý 1 + ví dụ)</i> $\\to$ <i>Secondly / Furthermore, ... (Ý 2 + giải thích)</i> $\\to$ <i>In conclusion, ... (chốt lại)</i>.</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Công thức chuyển từ `S + last + V2 + time ago` sang Hiện tại hoàn thành?', back: '`S + have/has not + V3/ed + for + time` (VD: She last saw him 2 months ago → She has not seen him for 2 months).' },
+      { front: 'Công thức chuyển `During + N, S + V2` sang mệnh đề với `While`?', back: '`While + S + was/were + V-ing, S + V2` (VD: During my lunch time → While I was having lunch).' },
+      { front: 'Công thức chuyển `S + have/has never + V3 + before` sang `It/This is the first time...`?', back: '`It/This is the first time + S + have/has (ever) + V3` (bỏ `never` và `before`).' },
+      { front: 'Quy tắc dùng đại từ quan hệ thay cho cả mệnh đề phía trước?', back: 'Dùng `, which` (bắt buộc có dấu phẩy) và động từ theo sau chia SỐ ÍT (VD: `..., which helps save energy`).' },
+      { front: 'Phân biệt `Although` và `Despite / In spite of`?', back: '`Although` + S + V (mệnh đề) • `Despite / In spite of` + Cụm danh từ / V-ing (KHÔNG có `of` sau `Despite`!).' },
+      { front: 'Phân biệt `Because` và `Because of`?', back: '`Because` + S + V • `Because of` + Cụm danh từ / V-ing (VD: because of his efficient performance).' },
+      { front: 'Công thức So sánh kép (Càng... càng...)?', back: '`The + comparative (+ N) + S + V, the + comparative (+ N) + S + V`.' },
+      { front: 'Phân biệt `the number of` và `the amount of`?', back: '`the number of` + danh từ đếm được số nhiều (cars, students) • `the amount of` + danh từ không đếm được (pollution, exhaust).' },
+      { front: 'Phân biệt `other`, `another` và `each`?', back: '`other` + N số nhiều (`other cultures`) • `another` + N số ít • `each` + N số ít.' },
+      { front: 'Thì của động từ theo sau `so that` khi vế trước ở quá khứ (`tried`)?', back: 'Dùng `could / would + V0` (VD: Henry tried to hone his skills so that he could enhance his employability).' },
+      { front: 'Đáp lại lịch sự (đồng ý cho phép) với câu hỏi `Do/Would you mind + V-ing / if I...?`?', back: '`Not at all` hoặc `No, not at all` (Không phiền chút nào!).' },
+      { front: 'Đáp lại câu hỏi đuôi phủ định `"You haven\'t been to the bank today, have you?"` khi chưa đi?', back: '`No, I haven\'t. I\'m about to.` (Trong tiếng Anh, chưa làm luôn trả lời No + haven\'t).' },
+      { front: 'Nghĩa của các từ vựng hay ra bài Reading: `adversity`, `prejudice`, `visible`, `persistent`, `displacement`?', back: '`adversity` = hardship • `prejudice` = bias • `visible` = noticeable • `persistent` = continuing • `displacement` = replacement.' },
+      { front: 'Cụm từ cố định (Collocations) chuẩn trong 5 đề: `admired ___`, `rely ___`, `prepare ___`, `raise public ___`?', back: '`admired FOR`, `rely ON`, `prepare FOR`, `raise public AWARENESS of`.' },
+      { front: 'Trật tự cụm danh từ đúng: "vô số con đường nghề nghiệp"?', back: '`countless career paths` (Tính từ + Danh từ phụ + Danh từ chính).' },
+      { front: 'Cấu trúc nối 2 ý song song với `either... or` và `not only... but also`?', back: '`You can either send... or hand...` • `The job requires not only vocational qualifications but also work experience.`' }
+    ],
+    exams: [
+      /* ============================= TEST 1 ============================= */
+      {
+        title: 'Test 1 – Revision for the 1st End-of-Term Test (8,0đ Viết + Audio)',
+        shortLabel: 'Test 1 (Urban & Work)',
+        maxTotal: 8.0,
+        p1Unit: 0.25,
+        p1: [
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 1 (Q1–Q4: Dong Son Bronze Drum)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t1_p1')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 1</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t1_p1')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t1_p1" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 1):</b> The Dong Son bronze drum is one of Vietnam's most famous ancient treasures. Historians believe the Dong Son culture existed more than 2,000 years ago in the Red River Delta. If you look closely at the center of the drum's flat surface, you will usually find a large star with many rays, representing the sun. In ancient society, owning a Dong Son drum was a sign of power and wealth — a clear symbol of high status. Because they took great skill to cast, each drum was an extremely valuable object, worth a lot of money and deeply important in community ceremonies.
+                </div>
+              </div>
+            `,
+            q: 'How long ago did the Dong Son culture exist?', opts: ['Less than 500 years ago', 'Exactly 1,000 years ago', 'More than 2,000 years ago', 'About 100 years ago'], ans: 2, exp: 'Đáp án C: More than 2,000 years ago.'
+          },
+          { q: "What is usually found in the center of the drum's surface?", opts: ['A large star with many rays', 'A picture of a house', 'An image of a famous king', 'A map of the Red River Delta'], ans: 0, exp: 'Đáp án A: A large star with many rays (ngôi sao nhiều cánh biểu tượng mặt trời).' },
+          { q: 'In the sentence, "the Dong Son drum was a sign of power and wealth," the word "sign" most likely means:', opts: ['A poster on the street', 'A symbol of status', 'A mathematical mark', 'A physical direction'], ans: 1, exp: 'Đáp án B: A symbol of status (biểu tượng của địa vị).' },
+          { q: 'The passage describes the drum as a "valuable" object. In this context, what does "valuable" mean?', opts: ['Very common and easy to find anywhere in northern regions.', 'Broken and old, but sophisticated', 'Worth a lot of money or very important', 'Light and easy to carry'], ans: 2, exp: 'Đáp án C: Worth a lot of money or very important.' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 my-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 2 (Q5–Q8: Green Living in Sweden — True / False)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t1_p2')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 2</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t1_p2')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t1_p2" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 2):</b> A: Why is Sweden considered one of the greenest countries in the world? B: Well, Swedish people recycle almost everything, and they even use recycled waste to generate energy and provide heat for their cold houses in winter! A: What about shopping habits? B: Actually, buying second-hand furniture and vintage items is much more popular than buying brand-new things. They follow the "Lagom" philosophy, which encourages people to consume just enough — only what they really need. Swedish people strongly believe that small daily choices make a huge positive difference to nature.
+                </div>
+              </div>
+            `,
+            q: 'Swedish people use recycled waste to provide heat for their cold houses.', opts: ['True', 'False'], ans: 0, exp: 'True (A): Thụy Điển dùng rác tái chế tạo năng lượng sưởi ấm nhà cửa.'
+          },
+          { q: 'Buying brand new furniture is more popular than buying used second-hand items.', opts: ['True', 'False'], ans: 1, exp: 'False (B): Mua đồ cũ second-hand phổ biến hơn mua đồ mới tinh.' },
+          { q: 'The "Lagom" philosophy encourages people to consume only what they really need.', opts: ['True', 'False'], ans: 0, exp: 'True (A): Triết lí Lagom khuyến khích sống vừa đủ.' },
+          { q: 'Swedish people believe that small daily choices have no effect on nature.', opts: ['True', 'False'], ans: 1, exp: 'False (B): Họ tin những lựa chọn nhỏ hằng ngày có tác động lớn tới thiên nhiên.' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-sm leading-relaxed space-y-2 my-2">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300">📘 B. LANGUAGE — Part 1 (Q9–Q13): Read the advertisement</div>
+                <p class="font-bold">Join the "Future Cities" Urban Summit</p>
+                <p>Is our city growing too fast? Urbanisation is changing the way we live, work, and interact. Over the past ten years, the population in the metropolitan area <b>(9)________</b> dramatically. This rapid growth offers economic opportunities, <b>(10)________</b> it also places pressure on our resources. Currently, there are too <b>(11)________</b> private vehicles on our roads, leading to severe traffic jams and pollution. At the summit, experts will present the "Smart Mobility" project, <b>(12)________</b> includes better public transport and wider walking paths. We must also upgrade our essential <b>(13)________</b> such as clean water systems, electricity grids, and affordable housing. Together, we can build a sustainable environment for everyone. Register now to secure your seat!</p>
+              </div>
+            `,
+            q: 'Blank (9): Over the past ten years, the population in the metropolitan area ________ dramatically.', opts: ['expands', 'has expanded', 'is expanding', 'expand'], ans: 1, exp: 'Dấu hiệu "Over the past ten years" → chia Hiện tại hoàn thành: has expanded.'
+          },
+          { q: 'Blank (10): This rapid growth offers economic opportunities, ________ it also places pressure on our resources.', opts: ['or', 'so', 'for', 'but'], ans: 3, exp: 'Hai vế đối lập (cơ hội kinh tế ↔ áp lực tài nguyên) → dùng "but".' },
+          { q: 'Blank (11): Currently, there are too ________ private vehicles on our roads...', opts: ['many', 'much', 'a little', 'little'], ans: 0, exp: '"private vehicles" là danh từ đếm được số nhiều → dùng "many".' },
+          { q: 'Blank (12): ...the "Smart Mobility" project, ________ includes better public transport...', opts: ['who', 'where', 'which', 'whom'], ans: 2, exp: 'Mệnh đề quan hệ không xác định chỉ vật/dự án → dùng "which".' },
+          { q: 'Blank (13): We must also upgrade our essential ________ such as clean water systems, electricity grids, and affordable housing.', opts: ['agriculture', 'infrastructure', 'ingredient', 'entertainment'], ans: 1, exp: 'infrastructure = cơ sở hạ tầng (nước sạch, lưới điện, nhà ở).' },
+          {
+            sectionHtml: `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 pt-2">💬 B. LANGUAGE — Part 2 (Q14–Q16): Communication Exchanges</div>`,
+            q: '“Can I carry these suitcases into the room for you?” – “____________”', opts: ["You can't, I think!", "No, you can't.", 'Yes, you can.', 'Can you? That is very kind.'], ans: 3, exp: 'Đáp lại lời đề nghị giúp đỡ một cách lịch sự: "Can you? That is very kind."'
+          },
+          { q: 'A: “I think it is a good idea to have three or four generations living under one roof.” — B: “_______________. Family members can help each other a lot.”', opts: ['It is not true', 'That is wrong', "I couldn't agree more", "I don't agree"], ans: 2, exp: 'B đồng tình hoàn toàn với A → "I couldn\'t agree more" (Tôi hoàn toàn đồng ý).' },
+          { q: '“You haven’t been to the bank today, have you?” – “_____________”', opts: ["Yes, I haven't. I am busy.", "No, I haven't any money.", 'No, I have. I got some money.', "No, I haven't. I'm about to."], ans: 3, exp: 'Chưa làm việc gì → "No, I haven\'t. I\'m about to." (Chưa, mình sắp đi đây).' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed space-y-2.5 my-2">
+                <div class="font-extrabold text-brand-600 dark:text-brand-400">📖 C. READING (Q17–Q24): The Modern Workplace</div>
+                <p><b>[I]</b> The modern workplace has undergone radical transformation as technological advancement and changing social expectations reshape employment landscapes. <b>[II]</b> Traditional career paths no longer guarantee stability, while new opportunities emerge in previously non-existent fields. <b>[III]</b> Workers must adapt continuously to remain relevant in an increasingly competitive job market. <b>[IV]</b></p>
+                <p>Remote work arrangements have revolutionized professional relationships and productivity expectations across numerous industries. Digital collaboration tools enable teams to function effectively regardless of geographic location, eliminating traditional office constraints. These flexible arrangements offer employees better work-life balance while providing employers access to global talent pools. However, remote work also presents challenges including communication difficulties, reduced team cohesion, and blurred boundaries between personal and professional time.</p>
+                <p>Automation and artificial intelligence pose significant threats to conventional employment models, particularly affecting routine and predictable job functions. Manufacturing workers, administrative assistants, and data entry specialists face <b>displacement</b> risks as machines become more sophisticated and cost-effective. This technological disruption forces workers to develop new skills and pursue <b>their</b> different career directions, often requiring extensive retraining and educational investment. Many professionals experience anxiety about job security and struggle to adapt to rapidly evolving workplace demands.</p>
+                <p>Entrepreneurship and freelance work represent growing alternatives to traditional employment structures. <u>Digital platforms connect independent contractors with clients worldwide, creating unprecedented opportunities for skilled individuals to build sustainable careers outside conventional organizations.</u> This gig economy offers flexibility and autonomy but lacks the benefits and security associated with full-time employment. Success in freelance work requires exceptional self-discipline, marketing abilities, and continuous skill development to maintain competitive advantages in saturated markets.</p>
+              </div>
+            `,
+            q: 'Where in paragraph 1 does the following sentence best fit? “Organizations must also evolve their management practices to accommodate these fundamental changes.”', opts: ['[I]', '[II]', '[III]', '[IV]'], ans: 3, exp: 'Đặt ở [IV]: câu [III] nói về Workers (người lao động phải thích nghi), nối tiếp là "Organizations must ALSO evolve..." (tổ chức cũng phải thay đổi).'
+          },
+          { q: 'According to paragraph 2, which of the following is NOT mentioned as a benefit of remote work arrangements?', opts: ['Better work-life balance for employees', 'Access to global talent pools for employers', 'Increased office space cost savings', 'Elimination of traditional office constraints'], ans: 2, exp: 'Đoạn 2 không hề nhắc tới việc tiết kiệm chi phí thuê mặt bằng văn phòng (C).' },
+          { q: 'Which of the following best summarises paragraph 3?', opts: ['Automation and AI threaten routine jobs, forcing workers to retrain and causing anxiety about employment security.', 'Technology disruption affects manufacturing and administrative workers who must develop new skills and change career paths.', 'Artificial intelligence poses risks to predictable job functions, requiring extensive retraining for displaced workers.', 'Technological advancement threatens conventional employment by automating routine tasks, necessitating worker adaptation and skill development.'], ans: 0, exp: 'Đáp án A tóm gọn đầy đủ cả 3 ý của đoạn 3: đe dọa công việc lặp lại, buộc đào tạo lại và gây lo âu về an toàn việc làm.' },
+          { q: 'The word "their" in paragraph 3 refers to _________.', opts: ['machines', 'assistants', 'skills', 'workers'], ans: 3, exp: '"forces workers to develop new skills and pursue their different career directions" → their = workers.' },
+          { q: 'Which of the following best paraphrases the underlined sentence in paragraph 4?', opts: ['Online systems link freelance workers with customers globally, generating unique chances for talented people to establish lasting professions beyond traditional companies.', 'Technology networks unite self-employed professionals with international clients, producing exceptional prospects for capable individuals to develop enduring careers outside standard businesses.', 'Electronic platforms join independent workers with worldwide customers, forming novel possibilities for qualified people to create viable careers beyond conventional enterprises.', 'Internet systems connect freelancing professionals with global clientele, offering extraordinary opportunities for skilled persons to construct permanent careers outside typical organizations.'], ans: 2, exp: 'Đáp án chuẩn theo đề cương là C (viable careers = sustainable careers, conventional enterprises = conventional organizations).' },
+          { q: 'The word "displacement" in paragraph 3 mostly means _________.', opts: ['promotion', 'replacement', 'training', 'improvement'], ans: 1, exp: 'displacement risk = nguy cơ bị thay thế (replacement) bởi máy móc.' },
+          { q: 'Which of the following is TRUE according to the passage?', opts: ['Remote work eliminates all communication challenges between team members in different locations.', 'Traditional career paths continue to provide the same level of job security as in previous decades.', 'Freelance work offers complete flexibility but typically lacks the benefits of traditional employment.', 'Automation primarily affects highly skilled professionals rather than workers performing routine tasks.'], ans: 2, exp: 'Đoạn 4 nêu rõ: gig economy/freelance offers flexibility and autonomy but lacks benefits and security of full-time employment.' },
+          { q: 'Which of the following can be inferred from the passage?', opts: ['The future workforce will likely require greater adaptability and continuous learning than previous generations.', 'Traditional employment structures will completely disappear within the next decade due to technological changes.', 'Remote work arrangements benefit employers significantly more than they benefit individual employees.', 'Entrepreneurship represents a less viable career option than traditional employment for most professionals.'], ans: 0, exp: 'Cả bài nhấn mạnh người lao động tương lai phải liên tục học hỏi và thích nghi cao hơn.' }
+        ],
+        p2: [],
+        p3: [
+          { q: 'Q25 (Rewrite): The road becomes congested when the amount of car exhaust gets high. → Write full sentence starting with "The..."', ans: ['The higher the amount of car exhaust gets, the more congested the road becomes', 'The higher the amount of car exhaust is, the more congested the road becomes', 'The higher the amount of car exhaust is, the more congested the road gets', 'The higher the amount of car exhaust gets, the more congested the road gets'], pts: 0.25, exp: 'Đáp án chuẩn: The higher the amount of car exhaust gets, the more congested the road becomes.' },
+          { q: 'Q26 (Rewrite): The last time she visited her hometown was during the year she was graduating from university. → Start with "She has not..."', ans: ['She has not visited her hometown since the year she was graduating from university', 'She has not visited her hometown since she graduated from university', 'She has not visited her hometown since she was graduating from university'], pts: 0.25, exp: 'Đáp án chuẩn: She has not visited her hometown since the year she was graduating from university. (hoặc since she graduated from university).' },
+          { q: 'Q27 (Use DESPITE): He has a great amount of experience in the field, yet he was not chosen for the leadership position. → Write full sentence:', ans: ['Despite his great amount of experience in the field, he was not chosen for the leadership position', 'Despite having a great amount of experience in the field, he was not chosen for the leadership position'], pts: 0.25, exp: 'Đáp án chuẩn: Despite his great amount of experience in the field / Despite having a great amount of experience in the field, he was not chosen for the leadership position.' },
+          { q: 'Q28 (Use either... or): You can send your CV via email, or you can hand it in person. → Write full sentence:', ans: ['You can either send your CV via email or hand it in person', 'You can send your CV either via email or in person'], pts: 0.25, exp: 'Đáp án chuẩn: You can either send your CV via email or hand it in person.' }
+        ],
+        p4: [
+          {
+            q: 'Part 3 – Paragraph Writing (1,0 pt | 100–120 words): Write a paragraph on the topic: “What are essential skills and competencies that high school graduates need to thrive in the modern workplace?”',
+            maxPts: 1.0,
+            wordTarget: 110,
+            guide: `<b>Model Paragraph (~112 words):</b><br>
+            To thrive in today's rapidly changing workplace, high school graduates need to develop several essential skills beyond academic knowledge. Firstly, strong digital literacy and adaptability are crucial because automation and AI are reshaping almost every industry. Young workers must be willing to learn new technologies continuously. Secondly, soft skills such as effective communication, teamwork, and critical thinking help graduates collaborate smoothly with colleagues and solve complex problems that machines cannot handle. Finally, self-discipline and time management are vital, especially with the rise of remote and freelance work. In conclusion, combining technological competence with adaptability and interpersonal skills will empower high school graduates to build successful, sustainable careers.`
+          }
+        ]
+      },
+
+      /* ============================= TEST 2 ============================= */
+      {
+        title: 'Test 2 – Revision for the 1st End-of-Term Test (8,0đ Viết + Audio)',
+        shortLabel: 'Test 2 (Life Stories)',
+        maxTotal: 8.0,
+        p1Unit: 0.25,
+        p1: [
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 1 (Q1–Q4: Interview with Maria Anderson)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t2_p1')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 1</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t2_p1')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t2_p1" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 1):</b> Interviewer: Maria, how did you decide to take up gymnastics? Maria: My mum took me to watch a gymnastics competition when I was seven, and I fell in love with it right there! Interviewer: When did you realise you could become a champion? Maria: Not right away, only when a well-known coach saw me train and offered to teach me personally. Interviewer: Has fame changed you? Maria: Not really — I think I'm simply a very sensible person who keeps my feet on the ground. Interviewer: What is your favourite thing in your bedroom? Maria: I have cups in a glass case, but my favourite is definitely a picture of myself standing next to another famous gymnast I've always admired!
+                </div>
+              </div>
+            `,
+            q: 'Maria decided to take up gymnastics _________.', opts: ['At a gymnastics competition', 'In a sports lesson at the school', 'When she read a book about a gymnast'], ans: 0, exp: 'Đáp án A: At a gymnastics competition.'
+          },
+          { q: 'When did Maria realise she could be a champion gymnast?', opts: ['When she won some local competitions', 'As soon as she started to practise gymnastics', 'When a well-known coach offered to teach her'], ans: 2, exp: 'Đáp án C: When a well-known coach offered to teach her.' },
+          { q: 'Why does Maria think success has not changed her?', opts: ["She believes she's a sensible person", 'Her parents help her live a normal life', "People tell her she's the same as before"], ans: 0, exp: "Đáp án A: She believes she's a sensible person." },
+          { q: "What is Maria's favorite thing in her room at home?", opts: ['A poster of a band with a singer', 'A glass case with her cups and prizes', 'A picture of herself with another gymnast'], ans: 2, exp: 'Đáp án C: A picture of herself with another gymnast.' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 my-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 2 (Q5–Q8: Steve's Trip to Japan — True / False)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t2_p2')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 2</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t2_p2')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t2_p2" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 2):</b> Sally: Welcome back, Steve! How was your trip to Japan? Steve: It was truly a wonderful experience! I noticed so many interesting cultural differences. For example, slurping noodles shows you enjoy the meal in Japan, whereas making noise while eating soup is considered rude back home in the United States. Sally: What about personal space? Steve: In huge cities like Tokyo, trains and streets are so packed that people don't expect lots of personal space. Also, I found it really difficult not to carry a bottle of water and drink while walking around, because people usually stop to drink near vending machines!
+                </div>
+              </div>
+            `,
+            q: 'Steve had a wonderful experience during his trip to Japan.', opts: ['True', 'False'], ans: 0, exp: 'True (A).'
+          },
+          { q: 'Making noise while eating soup is considered rude in the United States.', opts: ['True', 'False'], ans: 0, exp: 'True (A).' },
+          { q: 'People in Japan, especially in Tokyo, prefer to keep a lot of personal space.', opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          { q: 'Steve found it difficult not to carry a bottle of water while walking around in Japan.', opts: ['True', 'False'], ans: 0, exp: 'True (A).' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-sm leading-relaxed space-y-2 my-2">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300">📘 B. LANGUAGE — Part 1 (Q9–Q13): The Life Stories We Admire</div>
+                <p>Discover the inspiring stories of people who overcame challenges and made history! These <b>(9)________</b> individuals are remembered for their impressive scientific achievements and creative breakthroughs. While they <b>(10)________</b> up, many faced severe hardships but never gave up on their ambitions. Some had a difficult childhood, yet their strong determination led to greatness. For example, Thomas Edison, <b>(11)________</b> invented the electric light bulb, showed that persistence always pays off. These remarkable figures are admired <b>(12)________</b> their courage and dedication to changing the world. Be inspired by their journeys and find the <b>(13)________</b> to follow your own dreams today!</p>
+              </div>
+            `,
+            q: 'Blank (9): These ________ individuals are remembered for their impressive scientific achievements...', opts: ['admire', 'admiration', 'admirable', 'admiringly'], ans: 2, exp: 'Trước danh từ "individuals" cần tính từ → admirable (đáng ngưỡng mộ).'
+          },
+          { q: 'Blank (10): While they ________ up, many faced severe hardships...', opts: ['grow', 'were growing', 'have grown', 'will grow'], ans: 1, exp: 'While + QKTD (were growing) diễn tả quá trình đang diễn ra trong quá khứ.' },
+          { q: 'Blank (11): For example, Thomas Edison, ________ invented the electric light bulb...', opts: ['who', 'which', 'whom', 'whose'], ans: 0, exp: 'Chỉ người (Thomas Edison) làm chủ ngữ mệnh đề quan hệ → who.' },
+          { q: 'Blank (12): These remarkable figures are admired ________ their courage and dedication...', opts: ['with', 'to', 'in', 'for'], ans: 3, exp: 'Cấu trúc: be admired FOR sth (được ngưỡng mộ vì điều gì).' },
+          { q: 'Blank (13): ...and find the ________ to follow your own dreams today!', opts: ['hesitation', 'motivation', 'obstacle', 'limitation'], ans: 1, exp: 'motivation = động lực.' },
+          {
+            sectionHtml: `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 pt-2">💬 B. LANGUAGE — Part 2 (Q14–Q16): Communication Exchanges</div>`,
+            q: 'Mai: “I think we should take shorter showers instead of baths to save water and energy.” — Nam: “_______________. That\'s a simple habit everyone in our dorm can adopt.”', opts: ["It's nice of you to say so", "That's a good idea", "Never mind, it doesn't matter", "You're always welcome"], ans: 1, exp: 'Đồng ý với lời đề xuất → "That\'s a good idea".'
+          },
+          { q: 'David: “I\'m terribly sorry for forgetting to sort the plastic bottles before putting them in the bin.” — Lan: “_______________. I haven\'t taken the recycling bag out yet, so we can separate them now.”', opts: ["Don't worry about it", "That's very kind of you", 'Congratulations on your effort', "I couldn't agree less"], ans: 0, exp: 'Đáp lại lời xin lỗi → "Don\'t worry about it".' },
+          { q: 'Minh: “Your presentation on General Vo Nguyen Giap\'s life and military genius was truly captivating!” — Hoa: “_______________”', opts: ["It's my pleasure to help you with the slides.", "Thanks. I'm glad you found it informative.", "No problem, I didn't need it today anyway.", "Good luck! I'm sure you'll do your best."], ans: 1, exp: 'Đáp lại lời khen bài thuyết trình → "Thanks. I\'m glad you found it informative."' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed space-y-2.5 my-2">
+                <div class="font-extrabold text-brand-600 dark:text-brand-400">📖 C. READING (Q17–Q24): Dreamers, Doers, and Survivors</div>
+                <p>Life stories can touch people deeply and encourage them to take action. They can reshape how people view challenges and motivate them to pursue meaningful change. Some of the most inspiring accounts belong to dreamers, doers, and survivors. <b>[I]</b> Dreamers challenge the status quo by imagining possibilities that others may consider unrealistic. They recognise potential in situations that appear unpromising, and their ideas can provide the starting point for innovation. <b>[II]</b></p>
+                <p>Dreams, however, do not become achievements by themselves. Doers turn abstract ideas into practical results through hard work, commitment, and careful execution. <u>Their experiences show that the path from an idea to a lasting achievement is rarely straightforward.</u> <b>[III]</b> Persistence enables them to deal with setbacks and encourages others to pursue their own goals.</p>
+                <p>Survivors face serious <b>adversity</b> and manage to move forward in everyday life. <b>[IV]</b> Rather than simply enduring difficult circumstances, they often discover a renewed sense of purpose. Their resilience reminds us that hope and new possibilities can remain even after very challenging experiences.</p>
+                <p>Taken together, the stories of dreamers, doers, and survivors offer valuable lessons in vision, action, perseverance, and hope. Dreamers spark fresh possibilities with bold ideas, while doers turn those visions into reality through steady effort. Survivors show that inner strength can remain even after serious hardship. <b>These inspiring figures</b> encourage young people to aim higher and keep moving forward despite obstacles. Together, their journeys remind us that meaningful progress comes from both imagination and resilience across different stages of life.</p>
+              </div>
+            `,
+            q: 'What can be inferred from the passage about achieving meaningful goals?', opts: ['Having an original idea is usually enough to guarantee success.', 'Progress often requires both a clear vision and sustained effort.', 'People can avoid setbacks if they plan their goals carefully.', 'Only people who have experienced hardship can inspire others.'], ans: 1, exp: 'Đoạn cuối khẳng định tiến bộ ý nghĩa cần cả tầm nhìn/ý tưởng và nỗ lực bền bỉ (B).'
+          },
+          { q: 'The phrase “These inspiring figures” in the passage refers to _________.', opts: ['obstacles', 'dreamers, doers, and survivors', 'meaningful progress', 'serious hardships'], ans: 1, exp: 'Chỉ 3 nhóm nhân vật vừa nêu ở các câu trước: dreamers, doers, and survivors.' },
+          { q: 'The word “adversity” in paragraph 3 is closest in meaning to _________.', opts: ['hardship', 'opportunity', 'achievement', 'encouragement'], ans: 0, exp: 'adversity = hardship (nghịch cảnh, gian khổ).' },
+          { q: 'Where in the passage would the sentence “Their experiences may involve personal loss, illness, or other hardships.” best fit?', opts: ['[I]', '[II]', '[III]', '[IV]'], ans: 3, exp: 'Đặt ở [IV] ngay sau câu nói về Survivors đối mặt với serious adversity.' },
+          { q: 'Which of the following best paraphrases the underlined sentence in paragraph 2?', opts: ['Turning an idea into a lasting success is often a difficult process.', 'Most ideas become successful as soon as people begin to discuss them.', 'A lasting achievement is possible only when people avoid making mistakes.', 'People with practical ideas rarely need to work hard to achieve them.'], ans: 0, exp: '"rarely straightforward" (hiếm khi suôn sẻ) = "often a difficult process" (A).' },
+          { q: 'Which of the following is TRUE according to the passage?', opts: ['Dreamers are mainly concerned with preserving existing ways of doing things.', 'Doers depend on vision rather than practical effort.', 'Survivors may find a renewed sense of purpose after difficult experiences.', 'The stories discussed focus exclusively on professional success.'], ans: 2, exp: 'Đoạn 3 nêu rõ: "they often discover a renewed sense of purpose" (C).' },
+          { q: 'Which of the following is NOT mentioned as a source of hardship for survivors?', opts: ['Personal loss', 'Illness', 'Other difficult experiences', 'Financial investment'], ans: 3, exp: 'Financial investment (đầu tư tài chính) không được nhắc đến (D).' },
+          { q: 'Which of the following best summarises the passage?', opts: ['The passage suggests that taking practical action is generally more effective than relying on imagination.', 'The passage shows how different life stories teach lessons about vision, action, resilience, and hope.', 'The passage argues that overcoming serious hardship is the most reliable path to lasting success.', 'The passage focuses on how creative ideas and innovation drive progress in everyday life.'], ans: 1, exp: 'Đáp án B bao quát trọn vẹn 4 bài học ở đoạn kết: vision, action, resilience, and hope.' }
+        ],
+        p2: [],
+        p3: [
+          { q: 'Q25 (Rewrite): We last saw Tom when we moved to Bristol. → Start with "We haven\'t..."', ans: ["We haven't seen Tom since we moved to Bristol", 'We have not seen Tom since we moved to Bristol'], pts: 0.25, exp: "Đáp án chuẩn: We haven't seen Tom since we moved to Bristol." },
+          { q: 'Q26 (Rewrite): During my lunch time, someone knocked on the door. → Start with "While I..."', ans: ['While I was having lunch, someone knocked on the door', 'While I was eating lunch, someone knocked on the door'], pts: 0.25, exp: 'Đáp án chuẩn: While I was having lunch, someone knocked on the door.' },
+          { q: 'Q27 (Use ALTHOUGH): In spite of having no academic qualifications, he found a well-paid job. → Write full sentence:', ans: ['Although he had no academic qualifications, he found a well-paid job', 'Although he did not have any academic qualifications, he found a well-paid job'], pts: 0.25, exp: 'Đáp án chuẩn: Although he had no academic qualifications, he found a well-paid job.' },
+          { q: 'Q28 (Combine with which): I always turn off the fans when I leave the room. This helps save energy. → Write full sentence:', ans: ['I always turn off the fans when I leave the room, which helps save energy'], pts: 0.25, exp: 'Đáp án chuẩn: I always turn off the fans when I leave the room, which helps save energy.' }
+        ],
+        p4: [
+          {
+            q: 'Part 3 – Paragraph Writing (1,0 pt | 100–120 words): Write a paragraph on the topic: “What are the most valuable lessons young people can learn from the life stories of admirable figures?”\nCues: (1) Perseverance and courage in overcoming adversity; (2) Selfless dedication to the community and the country.',
+            maxPts: 1.0,
+            wordTarget: 110,
+            guide: `<b>Model Paragraph (~110 words):</b><br>
+            The life stories of admirable figures offer young people priceless lessons that guide both personal growth and citizenship. Firstly, they teach us perseverance and courage in overcoming adversity. Many historical heroes and great inventors faced poverty, illness, or repeated failure, yet they refused to give up and eventually turned setbacks into achievements. Secondly, these inspiring lives demonstrate the value of selfless dedication to the community and the country. By putting common interests above personal gain, admirable leaders and volunteers leave a lasting positive impact on society. In short, learning from their resilience and devotion motivates today's youth to live purposefully and contribute meaningfully to the world.`
+          }
+        ]
+      },
+
+      /* ============================= TEST 3 ============================= */
+      {
+        title: 'Test 3 – Revision for the 1st End-of-Term Test (8,0đ Viết + Audio)',
+        shortLabel: 'Test 3 (Multicultural)',
+        maxTotal: 8.0,
+        p1Unit: 0.25,
+        p1: [
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 1 (Q1–Q4: Indoor Wildlife Centre — True / False)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t3_p1')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 1</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t3_p1')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t3_p1" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 1):</b> Greg: I loved the design of the wildlife centre building! Julie: Really? I found the corridors quite confusing and dark, so I can't agree with you there. Greg: At least the sharks were scary, right? Julie: Not at all, they looked peaceful swimming slowly behind the glass. What about the insect section? Greg: Honestly, I was disappointed because there were so few insects on display. Julie: Still, I didn't get to see the rainforest birds, so I'm really keen to go back soon!
+                </div>
+              </div>
+            `,
+            q: 'They agree that the wildlife centre building is well designed.', opts: ['True', 'False'], ans: 1, exp: 'False (B).'
+          },
+          { q: 'Julie thought the sharks at the wildlife centre were frightening.', opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          { q: 'Greg was disappointed with the number of insects.', opts: ['True', 'False'], ans: 0, exp: 'True (A).' },
+          { q: 'Julie is very keen to return to the wildlife centre.', opts: ['True', 'False'], ans: 0, exp: 'True (A).' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 my-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 2 (Q5–Q8: Britta's Life in Berlin)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t3_p2')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 2</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t3_p2')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t3_p2" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 2):</b> Hi, I'm Britta. I moved from England and have lived in Berlin for four years now. People ask if it's noisy, but I actually love living in a big, busy city full of energy. To get around Berlin, I usually ride my bicycle because the bike lanes are flat and safe. Whenever my nephew Philippe visits, he doesn't want to go shopping — what he really loves is going to an art gallery with me!
+                </div>
+              </div>
+            `,
+            q: 'How long has Britta lived in Berlin?', opts: ['4 years', 'Six years', 'Twenty years'], ans: 0, exp: 'Đáp án A: 4 years.'
+          },
+          { q: 'What does Britta say about living in Berlin?', opts: ["She can't sleep at night because of the traffic noise", 'She misses the museums and theatres in Bonn', 'She likes living in a big, busy city'], ans: 2, exp: 'Đáp án C: She likes living in a big, busy city.' },
+          { q: 'How does Britta usually travel around in Berlin?', opts: ['She walks', 'She uses her bicycle', 'She uses the tram or bus'], ans: 1, exp: 'Đáp án B: She uses her bicycle.' },
+          { q: 'Britta says that her nephew, Philippe, likes going _________.', opts: ['To the park with her', 'To the shops with his parents', 'To a gallery with her'], ans: 2, exp: 'Đáp án C: To a gallery with her.' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-sm leading-relaxed space-y-2 my-2">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300">📘 B. LANGUAGE — Part 1 (Q9–Q13): Building Cultural Understanding</div>
+                <p>Young people play an important role in connecting with <b>(9)________</b> cultures. They help others understand their traditions, values, and ways of life. For example, students who study abroad share their own culture with local friends and learn about new customs in return. This exchange fosters <b>(10)________</b> respect and acceptance among people. To make cultural exchanges successful, young people can join programs like exchange trips or language clubs. <b>(11)________</b> learning another language, they can communicate better with people from different countries. They also attend festivals to celebrate diversity, <b>(12)________</b> broadens their worldview. Together, we can build a <b>(13)________</b> world for everyone!</p>
+              </div>
+            `,
+            q: 'Blank (9): ...connecting with ________ cultures.', opts: ['each', 'other', 'another', 'the others'], ans: 1, exp: '"cultures" là danh từ số nhiều → dùng "other".'
+          },
+          { q: 'Blank (10): This exchange fosters ________ respect and acceptance among people.', opts: ['mutual', 'mutually', 'mutuality', 'mutualize'], ans: 0, exp: 'Trước danh từ "respect" cần tính từ: mutual respect (tôn trọng lẫn nhau).' },
+          { q: 'Blank (11): ________ learning another language, they can communicate better...', opts: ['Because', 'Although', 'By', 'Despite'], ans: 2, exp: 'By + V-ing = bằng cách làm gì đó.' },
+          { q: 'Blank (12): They also attend festivals to celebrate diversity, ________ broadens their worldview.', opts: ['who', 'where', 'which', 'whose'], ans: 2, exp: 'Mệnh đề quan hệ nối tiếp bổ nghĩa cho cả câu trước → dùng ", which".' },
+          { q: 'Blank (13): Together, we can build a ________ world for everyone!', opts: ['peaceful', 'divided', 'isolated', 'tense'], ans: 0, exp: 'peaceful = hòa bình.' },
+          {
+            sectionHtml: `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 pt-2">💬 B. LANGUAGE — Part 2 (Q14–Q16): Communication Exchanges</div>`,
+            q: 'Exchange Student: “Do you mind if I take a photo of the traditional costumes at this booth?” — Festival Organizer: “_______________. Feel free to take as many pictures as you like.”', opts: ["I'd rather you didn't", 'Not at all', "Yes, I'd love to", "You're welcome"], ans: 1, exp: 'Đồng ý cho phép với "Do you mind if..." → "Not at all".'
+          },
+          { q: 'Linh: “I need to get to the international cultural fair across town, but the buses are delayed due to rush-hour traffic.” — Mark: “_______________. I\'m heading in that direction anyway.”', opts: ['Do you mind sitting in my car?', "I'll give you a lift if you like.", 'Why don\'t we go by public bus?', 'Thanks a lot for your kind offer.'], ans: 1, exp: 'Mark đề nghị cho Linh đi nhờ xe → "I\'ll give you a lift if you like."' },
+          { q: 'Khoa: “Would you like to join our school\'s Cultural Diversity Club this afternoon?” — Trang: “_______________. I have to prepare for my English presentation tomorrow.”', opts: ["Yes, let's go right now", "I'd love to, but I can't today", "That's a great idea, thanks", "Don't mention it at all"], ans: 1, exp: 'Từ chối lời mời lịch sự vì bận → "I\'d love to, but I can\'t today".' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed space-y-2.5 my-2">
+                <div class="font-extrabold text-brand-600 dark:text-brand-400">📖 C. READING (Q17–Q24): Multiculturalism in Modern Societies</div>
+                <p>Multiculturalism has become a defining feature of many modern societies across the globe, shaping how people live, study, and work together every day. Individuals from diverse cultural, ethnic, and religious backgrounds interact regularly and contribute meaningfully to a shared national identity. Furthermore, shared civic values help bridge everyday differences while allowing distinct traditions to flourish. <u>This combination of traditions, languages, and beliefs can enrich communities, although it may also create challenges that require thoughtful responses.</u></p>
+                <p>One major benefit of multicultural environments is ongoing cultural exchange across neighborhoods, schools, and workplaces. Immigrants and expatriates introduce new ideas, customs, and perspectives, adding richness to the everyday experience of the wider community. Food, art, music, and festivals from different parts of the world may become part of daily urban life. <b>[I]</b> <b>Such interaction</b> can encourage creativity and attract international talent and visitors. <b>[II]</b></p>
+                <p>Nevertheless, cultural diversity does not automatically remove <b>prejudice</b> or social inequality in modern communities. Some immigrant communities still face practical barriers caused by language differences and cultural bias when looking for housing or employment. Over time, these obstacles can limit full participation in civic life if left unaddressed. <b>[III]</b> Education can help address these problems by teaching students to understand different perspectives and respect cultural differences. <b>[IV]</b></p>
+                <p>Schools, community organisations, and governments can all contribute effectively to social inclusion across society. Well-planned educational programmes, local community initiatives, and fair policies can improve mutual understanding and help ensure that people from different backgrounds have equal access to opportunities. Ultimately, diversity is more likely to strengthen society when it is accompanied by inclusion, mutual respect, and a commitment to shared goals.</p>
+              </div>
+            `,
+            q: 'What can be inferred about multicultural societies from the passage?', opts: ['Cultural diversity alone is sufficient to eliminate prejudice.', 'Their success depends partly on how effectively communities respond to differences.', 'They are likely to become culturally identical over time.', 'They benefit only from the economic contributions of immigrants.'], ans: 1, exp: 'Đáp án B: Thành công phụ thuộc vào cách cộng đồng ứng xử, hòa nhập và có chính sách công bằng.'
+          },
+          { q: 'The phrase “Such interaction” in paragraph 2 refers to _________.', opts: ['the arrival of international visitors', 'the introduction and sharing of ideas and cultural practices', 'the development of government policies', 'the teaching of different perspectives in schools'], ans: 1, exp: 'Chỉ sự giới thiệu, chia sẻ ý tưởng, phong tục và thực hành văn hóa ở các câu trước (B).' },
+          { q: 'The word “prejudice” in paragraph 3 is closest in meaning to _________.', opts: ['bias', 'cooperation', 'curiosity', 'appreciation'], ans: 0, exp: 'prejudice = bias (định kiến, thiên vị).' },
+          { q: 'Where in paragraph 2 would the sentence “In many cities, the meeting of different cultural influences also creates lively spaces for artistic and intellectual activity.” best fit?', opts: ['[I]', '[II]', '[III]', '[IV]'], ans: 0, exp: 'Đặt ở [I]: nối tiếp câu về ẩm thực, nghệ thuật, âm nhạc và dẫn sang câu "Such interaction...".' },
+          { q: 'Which of the following best paraphrases the underlined sentence in paragraph 1?', opts: ['Different cultural traditions can benefit communities, but managing diversity may also involve difficulties.', 'Communities become stronger only when they replace local traditions with new ones.', 'Cultural differences usually prevent people from developing a shared identity.', 'The presence of different languages and beliefs creates problems that cannot be solved.'], ans: 0, exp: 'Đáp án A diễn đạt chuẩn hai vế: vừa làm giàu cộng đồng, vừa tạo thách thức.' },
+          { q: 'Which of the following is TRUE according to the passage?', opts: ['Immigrants and expatriates may contribute new perspectives to a community.', 'Cultural exchange has little influence on creativity or tourism.', 'Education is presented as the only way to promote inclusion.', 'Public initiatives are unnecessary when a society is multicultural.'], ans: 0, exp: 'Đoạn 2 nêu trực tiếp: "Immigrants and expatriates introduce new ideas, customs, and perspectives" (A).' },
+          { q: 'Which of the following is NOT mentioned as a way to promote inclusion?', opts: ['Educational programmes', 'Community initiatives', 'Fair government policies', 'Requiring all residents to abandon their cultural traditions'], ans: 3, exp: 'Yêu cầu từ bỏ truyền thống văn hóa không được nêu (trái ngược với nội dung bài) (D).' },
+          { q: 'Which of the following best summarises the passage?', opts: ['Multiculturalism creates challenges that make a shared national identity impossible.', 'Cultural diversity can enrich society, but inclusion, education, and fair policies are needed to address its challenges.', 'The main value of multiculturalism lies in attracting international visitors.', 'Schools are solely responsible for resolving cultural misunderstandings.'], ans: 1, exp: 'Đáp án B tóm tắt trọn vẹn cả mặt tích cực lẫn giải pháp xử lí thách thức của đa văn hóa.' }
+        ],
+        p2: [],
+        p3: [
+          { q: 'Q25 (Rewrite): People consume more single-use plastics, so the amount of ocean pollution increases more dramatically. → Start with "The more..."', ans: ['The more single-use plastics people consume, the more dramatically the amount of ocean pollution increases'], pts: 0.25, exp: 'Đáp án chuẩn: The more single-use plastics people consume, the more dramatically the amount of ocean pollution increases.' },
+          { q: 'Q26 (Rewrite): She has never tried traditional Japanese cuisine before. → Start with "It is the first time..."', ans: ['It is the first time she has tried traditional Japanese cuisine', 'It is the first time she has ever tried traditional Japanese cuisine'], pts: 0.25, exp: 'Đáp án chuẩn: It is the first time she has (ever) tried traditional Japanese cuisine.' },
+          { q: 'Q27 (Combine with which): Plastic takes hundreds of years to decompose. This is certainly harmful to the environment. → Write full sentence:', ans: ['Plastic takes hundreds of years to decompose, which is certainly harmful to the environment'], pts: 0.25, exp: 'Đáp án chuẩn: Plastic takes hundreds of years to decompose, which is certainly harmful to the environment.' },
+          { q: 'Q28 (Use DESPITE): Although they faced language barriers, the international students quickly adapted to local customs. → Write full sentence:', ans: ['Despite facing language barriers, the international students quickly adapted to local customs', 'Despite language barriers, the international students quickly adapted to local customs'], pts: 0.25, exp: 'Đáp án chuẩn: Despite (facing) language barriers, the international students quickly adapted to local customs.' }
+        ],
+        p4: [
+          {
+            q: 'Part 3 – Paragraph Writing (1,0 pt | 100–120 words): Write a paragraph on the topic: “What can young people do to preserve their national cultural identity in a globalised world?”\nCues: (1) Learn about history, join traditional festivals, costumes, and folk arts; (2) Promote local culture via social media and international exchanges.',
+            maxPts: 1.0,
+            wordTarget: 110,
+            guide: `<b>Model Paragraph (~112 words):</b><br>
+            In a rapidly globalised world, young people play a vital role in preserving their national cultural identity. Firstly, students should actively learn about national history and take part in traditional festivals, wear traditional costumes on special occasions, and appreciate folk arts such as water puppetry or folk music. Understanding our roots helps us stay proud of who we are. Secondly, young generations can leverage their digital skills to promote local cuisine, landmarks, and customs through creative videos on social media and international cultural exchanges. In conclusion, by honouring traditions in daily life and sharing them creatively with global friends, youth can ensure their cultural heritage thrives forever.`
+          }
+        ]
+      },
+
+      /* ============================= TEST 4 ============================= */
+      {
+        title: 'Test 4 – Revision for the 1st End-of-Term Test (8,0đ Viết + Audio)',
+        shortLabel: 'Test 4 (Green & Urban)',
+        maxTotal: 8.0,
+        p1Unit: 0.25,
+        p1: [
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 1 (Q1–Q4: Jobs Abroad — True / False)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t4_p1')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 1</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t4_p1')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t4_p1" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 1):</b> When I first went abroad, I only planned to stay for six months, but I enjoyed it so much that I stayed for two years. In my first job, I worked as an au pair looking after three children — including a twelve-year-old — so it kept me busy! Later, I got a job at a lovely hotel where I had my own room and all my meals were provided. After returning home, I used my foreign language experience to apply for the international department of Bank International, not the domestic department.
+                </div>
+              </div>
+            `,
+            q: 'The woman planned to stay abroad for six months, but in the end she stayed for two years.', opts: ['True', 'False'], ans: 0, exp: 'True (A).'
+          },
+          { q: 'In her first job, she looked after two children under the age of ten.', opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          { q: 'While working at the hotel, she had her own room and all her meals were provided.', opts: ['True', 'False'], ans: 0, exp: 'True (A).' },
+          { q: 'In the end, she applied for a position in the domestic department of Bank International.', opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 my-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 2 (Q5–Q8: Professor's Talk on Overpopulation)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t4_p2')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 2</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t4_p2')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t4_p2" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 2):</b> Good morning, everyone. Between 1960 and 2020, the world's population grew dramatically — by 2020 it was over two and a half times larger than in 1960! According to the United Nations, 68 percent of the global population will live in urban areas by 2050. Because the urban population is increasing so fast, cities must develop and upgrade their infrastructure quickly. One possible policy solution to reduce severe traffic congestion is limiting the number of private cars each family can own.
+                </div>
+              </div>
+            `,
+            q: "How many times larger was the world's population in 2020 compared to 1960?", opts: ['About one and a half times', 'About twice', 'Over two and a half times'], ans: 2, exp: 'Đáp án C: Over two and a half times.'
+          },
+          { q: 'According to the United Nations, what percentage of people will live in urban areas by 2050?', opts: ['34%', '56%', '68%'], ans: 2, exp: 'Đáp án C: 68%.' },
+          { q: 'Why do urban areas need to develop and upgrade quickly?', opts: ['Because the urban population is increasing.', 'Because more people are moving to rural areas.', 'Because transportation is becoming cheaper.'], ans: 0, exp: 'Đáp án A: Because the urban population is increasing.' },
+          { q: 'What is one possible solution to reduce traffic in urban areas?', opts: ['Allowing every family to own two cars', 'Encouraging people to use public transport', 'Limiting the number of cars each family can own'], ans: 2, exp: 'Đáp án C theo đáp án chính thức: Limiting the number of cars each family can own.' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-sm leading-relaxed space-y-2 my-2">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300">📘 B. LANGUAGE — Part 1 (Q9–Q13): TRAVEL GREEN, SAVE THE EARTH</div>
+                <p>Using eco-friendly transportation helps protect our planet. When traveling short <b>(9)________</b>, it is much better to walk or ride a bicycle instead of driving a car. Walking and cycling are great for both the environment and your personal health. For longer trips, commuters can <b>(10)________</b> public transport such as electric buses or metro trains, which produce far less pollution. Another effective way to help is carpooling, <b>(11)________</b> means sharing a ride with friends or colleagues. This reduces the <b>(12)________</b> of private cars on the road. Let's raise public <b>(13)________</b> of green transport and inspire everyone to protect our environment!</p>
+              </div>
+            `,
+            q: 'Blank (9): When traveling short ________, it is much better to walk or ride a bicycle...', opts: ['distances', 'journeys', 'routes', 'passages'], ans: 0, exp: 'Collocation: travel short distances (đi quãng đường ngắn).'
+          },
+          { q: 'Blank (10): For longer trips, commuters can ________ public transport...', opts: ['give up', 'rely on', 'run out of', 'put off'], ans: 1, exp: 'rely on = dựa vào / sử dụng phương tiện công cộng.' },
+          { q: 'Blank (11): ...carpooling, ________ means sharing a ride with friends or colleagues.', opts: ['who', 'where', 'which', 'whom'], ans: 2, exp: 'Chỉ khái niệm "carpooling" sau dấu phẩy → which.' },
+          { q: 'Blank (12): This reduces the ________ of private cars on the road.', opts: ['amount', 'level', 'number', 'proportion'], ans: 2, exp: '"private cars" đếm được số nhiều → the number of.' },
+          { q: 'Blank (13): Let\'s raise public ________ of green transport...', opts: ['aware', 'awareness', 'unaware', 'awarenesses'], ans: 1, exp: 'Collocation: raise public awareness of sth (nâng cao nhận thức cộng đồng).' },
+          {
+            sectionHtml: `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 pt-2">💬 B. LANGUAGE — Part 2 (Q14–Q16): Communication Exchanges</div>`,
+            q: 'Resident: “Would you mind turning down the music a bit? I\'m trying to study for my final exam.” — Neighbor: “_______________. I didn\'t realize it was that loud.”', opts: ['No, not at all', "Yes, I'd love to", "Never mind, it's fine", "That's very kind of you"], ans: 0, exp: 'Đồng ý làm theo yêu cầu với "Would you mind..." → "No, not at all".'
+          },
+          { q: 'Tourist: “Excuse me, could you tell me the way to the nearest metro station?” — Local: “_______________. Just go straight ahead and turn left at the traffic lights.”', opts: ["I'm afraid not, I'm busy", "Certainly. It's two blocks away", 'Thank you all the same', 'Bad luck! You missed it'], ans: 1, exp: 'Chỉ đường nhiệt tình → "Certainly. It\'s two blocks away".' },
+          { q: 'Lan: “In my opinion, expanding green spaces is just as urgent as building new roads in rapidly growing cities.” — Huy: “_______________. Parks not only improve air quality but also reduce urban heat.”', opts: ["There's no doubt about it", "You shouldn't have said that", 'What a pity to hear that', "I hope not, it's too costly"], ans: 0, exp: 'Huy hoàn toàn đồng ý với Lan → "There\'s no doubt about it".' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed space-y-2.5 my-2">
+                <div class="font-extrabold text-brand-600 dark:text-brand-400">📖 C. READING (Q17–Q24): Urbanization and Sustainable Planning</div>
+                <p>Urbanization, the movement of people from rural areas to cities, is one of the major global changes of the twenty-first century. People are often drawn to urban centres by the prospect of better jobs, improved living standards, and access to modern services. As a result, many cities have expanded rapidly and become home to large and diverse populations.</p>
+                <p>As urban populations increase, pressure on infrastructure becomes more <b>visible</b>. Overcrowding, traffic congestion, and pollution affect daily life in many places, especially during busy commuting hours across expanding metropolitan areas. The expansion of urban areas can also destroy natural habitats, threatening biodiversity and reducing green spaces. <b>[I]</b> In some communities, essential services such as healthcare, education, and sanitation have not developed quickly enough to meet residents’ needs. <b>[II]</b></p>
+                <p>Despite these difficulties, cities can provide opportunities for innovation and growth across many economic and social sectors. They bring together economic activity, technology, resources, and skilled people who drive creative solutions forward. Smart-city projects use technology to improve urban services, while green architecture and energy-efficient transport can make city life more sustainable. <b>[III]</b> <b>These developments</b> show how innovation may help address some of the pressures created by urban growth. <b>[IV]</b></p>
+                <p>Urbanization therefore involves both opportunities and serious responsibilities for local authorities and urban residents alike, shaping long-term city planning. <u>Creating successful cities requires planners to balance economic development with environmental protection and social inclusion.</u> Careful planning and effective resource management are essential if urban centres are to remain healthy and liveable in the long term.</p>
+              </div>
+            `,
+            q: 'What can be inferred about the future of urban development?', opts: ['Technology alone will solve every problem associated with urbanization.', 'Cities need coordinated planning to benefit from growth while limiting its negative effects.', 'Rural-to-urban migration is likely to stop once smart cities are introduced.', 'Economic development should always take priority over environmental protection.'], ans: 1, exp: 'Đáp án B: Thành phố cần quy hoạch đồng bộ để tận dụng tăng trưởng và giảm hệ lụy.'
+          },
+          { q: 'The phrase “These developments” in paragraph 3 refers to _________.', opts: ['the movement of people to urban centres', 'overcrowding, traffic congestion, and pollution', 'smart-city projects and sustainable urban practices', 'the expansion of natural habitats'], ans: 2, exp: 'Chỉ các dự án đô thị thông minh, kiến trúc xanh và giao thông tiết kiệm năng lượng ngay câu trước (C).' },
+          { q: 'The word “visible” in paragraph 2 is closest in meaning to _________.', opts: ['noticeable', 'preventable', 'temporary', 'avoidable'], ans: 0, exp: 'visible = noticeable (dễ nhận thấy, rõ rệt).' },
+          { q: 'Where in paragraph 2 would the sentence “The rapid growth of urban populations can place additional demands on public facilities and services.” best fit?', opts: ['[I]', '[II]', '[III]', '[IV]'], ans: 0, exp: 'Đặt ở [I] để mở ý cho câu kế tiếp nói về essential services (y tế, giáo dục, vệ sinh).' },
+          { q: 'Which of the following best paraphrases the underlined sentence in paragraph 4?', opts: ['Cities can succeed only by focusing on economic expansion, even if the environment is affected.', 'Urban planners must consider economic, environmental, and social needs together when developing cities.', 'Environmental protection should replace economic development as the main goal of urban planning.', 'Social inclusion is less important than the provision of modern infrastructure.'], ans: 1, exp: 'Đáp án B: cân bằng đồng thời 3 trụ cột kinh tế – môi trường – hòa nhập xã hội.' },
+          { q: 'Which of the following is TRUE according to the passage?', opts: ['Urbanization is driven exclusively by access to healthcare.', 'The growth of cities always improves the condition of natural habitats.', 'Smart-city projects and sustainable transport can contribute to better urban living.', 'All cities have developed essential services at the same pace as their populations.'], ans: 2, exp: 'Đoạn 3 nêu trực tiếp: smart-city projects và green/energy-efficient transport giúp đời sống đô thị bền vững hơn (C).' },
+          { q: 'Which of the following is NOT mentioned as a challenge associated with urbanization?', opts: ['Traffic congestion', 'Pollution', 'Pressure on essential services', 'A decline in international trade'], ans: 3, exp: 'Suy giảm thương mại quốc tế không được đề cập trong bài (D).' },
+          { q: 'Which of the following best summarises the passage?', opts: ['Urbanization offers opportunities but also places pressure on infrastructure and the environment, making sustainable planning essential.', 'Urbanization is mainly a process of replacing rural jobs with technology-based employment.', 'Smart cities have already removed the major problems caused by rapid population growth.', 'The passage argues that cities should stop expanding to protect natural habitats.'], ans: 0, exp: 'Đáp án A bao quát trọn vẹn cơ hội, áp lực và sự cần thiết của quy hoạch bền vững.' }
+        ],
+        p2: [],
+        p3: [
+          { q: 'Q25 (Rewrite): We clear more land for buildings, so we have less land for farming. → Start with "The more..."', ans: ['The more land we clear for buildings, the less land we have for farming'], pts: 0.25, exp: 'Đáp án chuẩn: The more land we clear for buildings, the less land we have for farming.' },
+          { q: 'Q26 (Rewrite): This is the first time my father has visited Ho Chi Minh’s Mausoleum. → Start with "My father has never..."', ans: ["My father has never visited Ho Chi Minh's Mausoleum before"], pts: 0.25, exp: "Đáp án chuẩn: My father has never visited Ho Chi Minh's Mausoleum before." },
+          { q: 'Q27 (Use DESPITE): People in small towns live a happy life although they lack modern facilities. → Write full sentence:', ans: ['People in small towns live a happy life despite lacking modern facilities', 'People in small towns live a happy life despite the lack of modern facilities'], pts: 0.25, exp: 'Đáp án chuẩn: People in small towns live a happy life despite lacking / the lack of modern facilities.' },
+          { q: 'Q28 (Use so that): Henry tried to hone his business English skills because he wanted to enhance his employability. → Write full sentence:', ans: ['Henry tried to hone his business English skills so that he could enhance his employability'], pts: 0.25, exp: 'Đáp án chuẩn: Henry tried to hone his business English skills so that he could enhance his employability.' }
+        ],
+        p4: [
+          {
+            q: 'Part 3 – Paragraph Writing (1,0 pt | 100–120 words): Write a paragraph on the topic: “What are the harmful effects of plastic waste and what can individuals do to reduce them?”\nCues: (1) Harmful effects: slow decomposition, soil/water pollution, harm to marine life; (2) Solutions: cloth bags, reusable bottles, sorting waste.',
+            maxPts: 1.0,
+            wordTarget: 110,
+            guide: `<b>Model Paragraph (~112 words):</b><br>
+            Plastic waste poses a severe threat to our planet, so every individual needs to take action. Firstly, plastic takes hundreds of years to decompose, which causes long-term soil and water pollution. Worse still, millions of tonnes of plastic end up in the oceans, harming marine animals that mistake it for food. Fortunately, simple daily habits can help solve this problem. We should bring cloth bags when shopping and carry reusable water bottles instead of buying single-use plastic products. Additionally, sorting plastic waste at home makes recycling far more effective. In conclusion, reducing plastic consumption through small, consistent choices is essential for protecting both wildlife and our future.`
+          }
+        ]
+      },
+
+      /* ============================= TEST 5 ============================= */
+      {
+        title: 'Test 5 – Revision for the 1st End-of-Term Test (8,0đ Viết + Audio)',
+        shortLabel: 'Test 5 (Career & Energy)',
+        maxTotal: 8.0,
+        p1Unit: 0.25,
+        p1: [
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 1 (Q1–Q4: Future Jobs — True / False)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t5_p1')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 1</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t5_p1')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t5_p1" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 1):</b> Rolf: What kind of job do you want in the future, Maria? Maria: I'd love a job where I get to travel a lot to different countries, and I'd prefer staying with one good employer rather than changing companies all the time. How about you, Rolf? Rolf: Even though I'm studying history, I don't intend to do a job connected with my degree. And no, I have no ambition to run my own company — too much stress! I'd much rather work as part of a creative team.
+                </div>
+              </div>
+            `,
+            q: 'Maria would like to travel a lot as part of her job.', opts: ['True', 'False'], ans: 0, exp: 'True (A).'
+          },
+          { q: 'Rolf intends to do a job connected with his degree.', opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          { q: 'Maria hopes to work for several different employers.', opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          { q: "Rolf's ambition is to manage his own company one day.", opts: ['True', 'False'], ans: 1, exp: 'False (B).' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2.5 my-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-teal-800 dark:text-teal-300">🎧 A. LISTENING — Part 2 (Q5–Q8: Podcast about Tidal Energy)</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="playListeningAudio('t5_p2')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">▶️ Nghe Part 2</button>
+                    <button type="button" onclick="stopListeningAudio()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">⏹️ Dừng</button>
+                    <button type="button" onclick="toggleListeningTranscript('t5_p2')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-xs font-semibold">📄 Transcript</button>
+                  </div>
+                </div>
+                <div id="tr-t5_p2" class="hidden p-3 rounded-xl bg-white/90 dark:bg-slate-900 text-xs leading-relaxed text-slate-600 dark:text-slate-300 border border-teal-200 dark:border-teal-800">
+                  <b>Script (Part 2):</b> Host: David, how does tidal energy generate electricity? David: It uses the natural rise and fall — the movement of ocean tides — to turn underwater turbines. One major advantage is that tides are predictable, so it provides a consistent supply of power throughout the year. Host: What about Vietnam? David: Vietnam has tremendous potential because it has a very long coastline! With appropriate investment and modern infrastructure, Vietnam could become a regional leader in tidal energy production.
+                </div>
+              </div>
+            `,
+            q: 'How is electricity generated from tidal energy?', opts: ['By using the movement of ocean tides to turn underwater turbines', 'By collecting sunlight reflected from the ocean', 'By using waves to operate machines on the coastline'], ans: 0, exp: 'Đáp án A: Using the movement of ocean tides to turn underwater turbines.'
+          },
+          { q: 'What is one major advantage of tidal energy mentioned by David?', opts: ['It is cheaper than all other energy sources', 'It can be produced without any special equipment', 'It provides a consistent supply of power throughout the year'], ans: 2, exp: 'Đáp án C: Provides a consistent supply of power throughout the year.' },
+          { q: 'Why does Vietnam have great potential for tidal energy?', opts: ['It has a long coastline', 'It has many large rivers', 'It has a large number of factories'], ans: 0, exp: 'Đáp án A: It has a long coastline.' },
+          { q: 'What does Vietnam need to become a leader in tidal energy production?', opts: ['More international tourists and coastal resorts', 'A shorter coastline and fewer traditional power plants', 'Appropriate investment and infrastructure'], ans: 2, exp: 'Đáp án C: Appropriate investment and infrastructure.' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-sm leading-relaxed space-y-2 my-2">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300">📘 B. LANGUAGE — Part 1 (Q9–Q13): YOUR FUTURE CAREER STARTS NOW!</div>
+                <p>Many people worry that a university degree is essential for success, but that is not always true. The job market is evolving fast, and there are <b>(9)________</b> that do not require a degree, such as becoming a flight attendant, a car mechanic, or a technician. Employers value hard work and a willingness to learn, and many companies provide on-the-job training for school-leavers, <b>(10)________</b> gives them practical skills. Senior secondary school is the perfect time <b>(11)________</b> your career options. With automation taking over routine factory jobs, it is crucial to choose a career requiring human <b>(12)________</b> and critical thinking. Start preparing <b>(13)________</b> your future today!</p>
+              </div>
+            `,
+            q: 'Blank (9): ...and there are ________ that do not require a degree...', opts: ['countless paths career', 'countless career paths', 'paths countless career', 'career paths countless'], ans: 1, exp: 'Trật tự cụm danh từ chuẩn: countless (adj) + career (N phụ) + paths (N chính).'
+          },
+          { q: 'Blank (10): ...many companies provide on-the-job training for school-leavers, ________ gives them practical skills.', opts: ['who', 'where', 'which', 'whom'], ans: 2, exp: 'Mệnh đề quan hệ bổ nghĩa cả vế trước sau dấu phẩy → which.' },
+          { q: 'Blank (11): Senior secondary school is the perfect time ________ your career options.', opts: ['explore', 'to explore', 'exploring', 'explored'], ans: 1, exp: 'Cấu trúc: the perfect time + to V (to explore).' },
+          { q: 'Blank (12): ...choose a career requiring human ________ and critical thinking.', opts: ['interaction', 'interactive', 'interact', 'interactively'], ans: 0, exp: 'Sau tính từ "human" cần danh từ: human interaction (tương tác con người).' },
+          { q: 'Blank (13): Start preparing ________ your future today!', opts: ['for', 'in', 'on', 'with'], ans: 0, exp: 'Cấu trúc: prepare FOR sth (chuẩn bị cho).' },
+          {
+            sectionHtml: `<div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 pt-2">💬 B. LANGUAGE — Part 2 (Q14–Q16): Communication Exchanges</div>`,
+            q: 'Phil: “I\'d like to become a tour guide after high school. What do you think I should do now?” — Leonie: “_______________.”', opts: ['Yes, being a tour guide is a well-paid job', 'I think you should practise spoken English', 'Shall we book a package tour this summer?', "I couldn't agree more with your decision"], ans: 1, exp: 'Đưa ra lời khuyên nghề nghiệp → "I think you should practise spoken English".'
+          },
+          { q: 'Hung: “I have my first job interview for a part-time barista position tomorrow, and I\'m really nervous.” — Mai: “_______________. Just stay confident and show your enthusiasm.”', opts: ["Don't worry. Just do your best", 'What a pity to hear that news', "You shouldn't have applied for it", "It's my pleasure to help you"], ans: 0, exp: 'Động viên bạn trước phỏng vấn → "Don\'t worry. Just do your best".' },
+          { q: 'Thu: “Guess what? I\'ve just been offered a paid internship at a reputable media agency!” — Long: “_______________. Your hard work really paid off!”', opts: ['Congratulations on your success!', "I'm afraid I can't make it today.", 'Never mind, better luck next time.', "That's very kind of you to say so."], ans: 0, exp: 'Chúc mừng tin vui → "Congratulations on your success!"' },
+          {
+            sectionHtml: `
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed space-y-2.5 my-2">
+                <div class="font-extrabold text-brand-600 dark:text-brand-400">📖 C. READING (Q17–Q24): Fairness in the Workplace</div>
+                <p>Fairness in the workplace has become an important issue in the global economy. As businesses operate across borders and labour markets become more interconnected, employees pay increasing attention to wage inequality, job security, and equal access to opportunities. <b>[I]</b></p>
+                <p>Wage inequality is one of the most <b>persistent</b> concerns. Women, ethnic minorities, and workers in lower-income countries may earn less than their counterparts in wealthier economies, even when they perform similar work. Supporters of fair pay argue that employees should be rewarded according to <b>their</b> skills and contributions rather than their gender, ethnicity, or location. <u>Achieving this requires changes in both company policies and wider social attitudes.</u> <b>[II]</b></p>
+                <p>Diversity and inclusion are also essential to a fair workplace. Many organisations have introduced policies intended to widen access to opportunities. However, discrimination can still prevent people from underrepresented groups from gaining leadership positions or advancing in their careers. Addressing this problem requires more than written rules; organisations also need to develop a culture of respect and inclusion. <b>[III]</b></p>
+                <p>Automation and artificial intelligence create further challenges. Workers in some roles may face job displacement or reduced wages, while new technology may also create jobs that require different skills. The pace of change can be difficult for some employees to manage. Employers and governments therefore have a role in helping them develop the skills needed in an increasingly automated economy.</p>
+                <p>Workplace fairness depends on addressing unequal pay, reducing discrimination, and preparing employees for ongoing economic and technological change across modern industries. Employers, workers, and governments need to cooperate closely to create fair access to opportunities, supportive working conditions, and the practical resources people need to succeed. <b>[IV]</b></p>
+              </div>
+            `,
+            q: 'What can be inferred about achieving fairness in the workplace?', opts: ['Introducing written policies is sufficient to remove discrimination.', 'Fairness requires action from organisations and a broader change in attitudes.', 'Technological progress will automatically reduce wage inequality.', 'Only employees, rather than employers or governments, can improve workplace fairness.'], ans: 1, exp: 'Đáp án B: Cần cả hành động của tổ chức lẫn thay đổi nhận thức/thái độ xã hội.'
+          },
+          { q: 'The word “their” in paragraph 2 refers to _________.', opts: ['wealthier economies', 'supporters of fair pay', 'employees', 'company policies'], ans: 2, exp: '"employees should be rewarded according to their skills" → their = employees.' },
+          { q: 'The word “persistent” in paragraph 2 is closest in meaning to _________.', opts: ['continuing', 'insignificant', 'occasional', 'recently discovered'], ans: 0, exp: 'persistent = continuing (dai dẳng, kéo dài).' },
+          { q: 'Where in the passage would the sentence “Although progress has been made, workplace fairness remains a difficult goal to achieve.” best fit?', opts: ['[I]', '[II]', '[III]', '[IV]'], ans: 0, exp: 'Đặt ở [I] cuối đoạn mở bài để chuyển sang các thách thức dai dẳng ở đoạn 2, 3, 4.' },
+          { q: 'Which of the following best paraphrases the underlined sentence in paragraph 2?', opts: ['Fair pay can be achieved only by changing employees’ personal expectations.', 'Reaching this goal involves reforming business practices and changing social beliefs.', 'Companies should focus on social attitudes instead of their employment policies.', 'Changes in company policies are unnecessary if workers receive similar salaries.'], ans: 1, exp: 'Đáp án B: reforming business practices = changes in company policies; changing social beliefs = wider social attitudes.' },
+          { q: 'Which of the following is TRUE according to the passage?', opts: ['Discrimination has disappeared from organisations with diversity policies.', 'Automation affects only workers in senior management.', 'New technology may create jobs that demand different skills.', 'Workplace fairness concerns only the amount of money employees earn.'], ans: 2, exp: 'Đoạn 4 nêu rõ: "new technology may also create jobs that require different skills" (C).' },
+          { q: 'Which of the following is NOT mentioned as a group that may experience wage inequality?', opts: ['Women', 'Ethnic minorities', 'Workers in lower-income countries', 'Employees in senior management positions'], ans: 3, exp: 'Nhân viên quản lí cấp cao không được nhắc đến là nhóm chịu bất bình đẳng lương (D).' },
+          { q: 'Which of the following best summarises the passage?', opts: ['The passage explains how globalisation has made workplace fairness impossible to achieve.', 'The passage discusses workplace fairness in relation to pay, inclusion, discrimination, and technological change.', 'The passage focuses mainly on the advantages of replacing workers with artificial intelligence.', 'The passage argues that wage inequality is the only serious challenge in modern workplaces.'], ans: 1, exp: 'Đáp án B bao quát đầy đủ các khía cạnh: tiền lương, hòa nhập, phân biệt đối xử và công nghệ.' }
+        ],
+        p2: [],
+        p3: [
+          { q: 'Q25 (Rewrite): She studies harder, so her exam results will be better. → Start with "The harder..."', ans: ['The harder she studies, the better her exam results will be'], pts: 0.25, exp: 'Đáp án chuẩn: The harder she studies, the better her exam results will be.' },
+          { q: 'Q26 (Rewrite): She last saw her best friend two months ago. → Start with "She has not..."', ans: ['She has not seen her best friend for two months', "She hasn't seen her best friend for two months"], pts: 0.25, exp: 'Đáp án chuẩn: She has not seen her best friend for two months.' },
+          { q: 'Q27 (Use not only... but also): The job requires vocational qualifications. It also requires work experience. → Write full sentence:', ans: ['The job requires not only vocational qualifications but also work experience'], pts: 0.25, exp: 'Đáp án chuẩn: The job requires not only vocational qualifications but also work experience.' },
+          { q: 'Q28 (Use BECAUSE OF): He performed his duty at work very efficiently, so he was promoted after only one month. → Start with "He was promoted after only one month..."', ans: ['He was promoted after only one month because of his efficient performance at work', 'He was promoted after only one month because of his efficient performance', 'He was promoted after only one month because of his very efficient performance at work', 'He was promoted after only one month because of performing his duty at work very efficiently'], pts: 0.25, exp: 'Đáp án chuẩn: He was promoted after only one month because of his efficient performance (at work).' }
+        ],
+        p4: [
+          {
+            q: 'Part 3 – Paragraph Writing (1,0 pt | 100–120 words): Write a paragraph on the topic: “What are the main advantages and disadvantages of doing a part-time job while still a student?”\nCues: (1) Advantages: extra income, practical experience, soft skills; (2) Disadvantages: time-consuming, tiredness, impact on study.',
+            maxPts: 1.0,
+            wordTarget: 110,
+            guide: `<b>Model Paragraph (~112 words):</b><br>
+            Doing a part-time job while still a student brings both notable benefits and certain drawbacks. On the positive side, working part-time provides extra income to cover personal expenses and reduces financial pressure on parents. More importantly, students gain valuable practical experience and develop soft skills such as communication, teamwork, and time management, which enhance their future employability. However, part-time work can be time-consuming and tiring. If students fail to balance their schedules wisely, long working hours may negatively affect their academic performance and health. In conclusion, a part-time job is highly rewarding for students as long as they prioritise their studies and manage their time carefully.`
+          }
+        ]
+      }
+    ]
   }
 ];
+
+/* ============================================================================
+   HỖ TRỢ ĐỌC AUDIO LISTENING TIẾNG ANH (WEB SPEECH API - KHÔNG CẦN FILE NGOÀI)
+   ============================================================================ */
+const LISTENING_SCRIPTS = {
+  t1_p1: "The Dong Son bronze drum is one of Vietnam's most famous ancient treasures. Historians believe the Dong Son culture existed more than 2,000 years ago in the Red River Delta. If you look closely at the center of the drum's flat surface, you will usually find a large star with many rays, representing the sun. In ancient society, owning a Dong Son drum was a sign of power and wealth, a clear symbol of high status. Because they took great skill to cast, each drum was an extremely valuable object, worth a lot of money and deeply important in community ceremonies.",
+  t1_p2: "Why is Sweden considered one of the greenest countries in the world? Well, Swedish people recycle almost everything, and they even use recycled waste to generate energy and provide heat for their cold houses in winter. What about shopping habits? Actually, buying second-hand furniture and vintage items is much more popular than buying brand-new things. They follow the Lagom philosophy, which encourages people to consume just enough, only what they really need. Swedish people strongly believe that small daily choices make a huge positive difference to nature.",
+  t2_p1: "Maria, how did you decide to take up gymnastics? My mum took me to watch a gymnastics competition when I was seven, and I fell in love with it right there. When did you realise you could become a champion? Not right away, only when a well-known coach saw me train and offered to teach me personally. Has fame changed you? Not really, I think I am simply a very sensible person who keeps my feet on the ground. What is your favourite thing in your bedroom? I have cups in a glass case, but my favourite is definitely a picture of myself standing next to another famous gymnast I have always admired.",
+  t2_p2: "Welcome back, Steve! How was your trip to Japan? It was truly a wonderful experience! I noticed so many interesting cultural differences. For example, slurping noodles shows you enjoy the meal in Japan, whereas making noise while eating soup is considered rude back home in the United States. What about personal space? In huge cities like Tokyo, trains and streets are so packed that people do not expect lots of personal space. Also, I found it really difficult not to carry a bottle of water and drink while walking around, because people usually stop to drink near vending machines.",
+  t3_p1: "I loved the design of the wildlife centre building! Really? I found the corridors quite confusing and dark, so I cannot agree with you there. At least the sharks were scary, right? Not at all, they looked peaceful swimming slowly behind the glass. What about the insect section? Honestly, I was disappointed because there were so few insects on display. Still, I did not get to see the rainforest birds, so I am really keen to go back soon.",
+  t3_p2: "Hi, I am Britta. I moved from England and have lived in Berlin for four years now. People ask if it is noisy, but I actually love living in a big, busy city full of energy. To get around Berlin, I usually ride my bicycle because the bike lanes are flat and safe. Whenever my nephew Philippe visits, he does not want to go shopping. What he really loves is going to an art gallery with me.",
+  t4_p1: "When I first went abroad, I only planned to stay for six months, but I enjoyed it so much that I stayed for two years. In my first job, I worked as an au pair looking after three children, including a twelve-year-old, so it kept me busy. Later, I got a job at a lovely hotel where I had my own room and all my meals were provided. After returning home, I used my foreign language experience to apply for the international department of Bank International, not the domestic department.",
+  t4_p2: "Good morning, everyone. Between 1960 and 2020, the world's population grew dramatically. By 2020 it was over two and a half times larger than in 1960. According to the United Nations, 68 percent of the global population will live in urban areas by 2050. Because the urban population is increasing so fast, cities must develop and upgrade their infrastructure quickly. One possible policy solution to reduce severe traffic congestion is limiting the number of private cars each family can own.",
+  t5_p1: "What kind of job do you want in the future, Maria? I would love a job where I get to travel a lot to different countries, and I would prefer staying with one good employer rather than changing companies all the time. How about you, Rolf? Even though I am studying history, I do not intend to do a job connected with my degree. And no, I have no ambition to run my own company, too much stress. I would much rather work as part of a creative team.",
+  t5_p2: "David, how does tidal energy generate electricity? It uses the natural rise and fall, the movement of ocean tides, to turn underwater turbines. One major advantage is that tides are predictable, so it provides a consistent supply of power throughout the year. What about Vietnam? Vietnam has tremendous potential because it has a very long coastline. With appropriate investment and modern infrastructure, Vietnam could become a regional leader in tidal energy production."
+};
+
+function playListeningAudio(key) {
+  const text = LISTENING_SCRIPTS[key];
+  if (!text) return;
+  if (!('speechSynthesis' in window)) {
+    showToast('Trình duyệt không hỗ trợ đọc âm thanh, hãy bấm nút "Transcript" để đọc bài nghe!');
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-GB';
+    utter.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find(v => /en-(GB|US)/i.test(v.lang));
+    if (enVoice) utter.voice = enVoice;
+    window.speechSynthesis.speak(utter);
+    showToast('🔊 Đang phát bài nghe tiếng Anh (bấm "Dừng" để tắt)...');
+  } catch (e) {
+    showToast('Không thể phát âm thanh, bạn hãy bấm "Transcript" để xem lời thoại.');
+  }
+}
+
+function stopListeningAudio() {
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function toggleListeningTranscript(key) {
+  const el = document.getElementById('tr-' + key);
+  if (el) el.classList.toggle('hidden');
+}
 
 /* ============================================================================
    CẤU HÌNH TÀI KHOẢN & LƯU TRỮ RIÊNG BIỆT THEO TÀI KHOẢN
@@ -2213,7 +2928,7 @@ function renderSidebar() {
       </div>
       <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${userData.activeView === 'code' ? 'bg-white/20 text-white' : 'bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200'}">${codeStats.totalPassed}/${codeStats.totalAll}</span>
     </button>
-    <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">7 Môn Thi Cuối Kì 1</div>
+    <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">${SUBJECTS.length} Môn Thi Cuối Kì 1</div>
   `;
 
   SUBJECTS.forEach(s => {
@@ -2238,6 +2953,7 @@ function renderSidebar() {
 
 function switchView(viewId, tab = 'matrix') {
   stopTimer();
+  stopListeningAudio();
   userData.activeView = viewId;
   userData.activeTab = tab;
   examSession.reviewMode = false;
@@ -2317,7 +3033,7 @@ function renderDashboardHTML() {
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="text-xs font-semibold text-slate-500 uppercase">Điểm TB cao nhất</div>
           <div class="text-3xl font-extrabold text-amber-500 mt-1">${avgScore} <span class="text-sm font-medium text-slate-400">/ 10</span></div>
-          <p class="text-xs text-slate-500 mt-2">Đã thi: ${scores.length}/7 môn</p>
+          <p class="text-xs text-slate-500 mt-2">Đã thi: ${scores.length}/${SUBJECTS.length} môn</p>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800/70 shadow-sm flex flex-col justify-between">
           <div>
@@ -2373,7 +3089,7 @@ function renderDashboardHTML() {
       </div>
 
       <div>
-        <h3 class="text-lg font-bold mb-3">Tiến độ 7 môn ôn thi</h3>
+        <h3 class="text-lg font-bold mb-3">Tiến độ ${SUBJECTS.length} môn ôn thi</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${SUBJECTS.map(s => {
             const pct = getSubjectProgress(s);
@@ -2480,6 +3196,7 @@ function switchExamSet(subjId, idx) {
   const subj = SUBJECTS.find(s => s.id === subjId);
   if (!subj) return;
   stopTimer();
+  stopListeningAudio();
   if (!userData.activeExamIdx) userData.activeExamIdx = {};
   userData.activeExamIdx[subjId] = idx;
   examSession.reviewMode = false;
@@ -2536,6 +3253,7 @@ function renderSubjectShellHTML(subj) {
 
 function switchTab(tabId) {
   stopTimer();
+  stopListeningAudio();
   userData.activeTab = tabId;
   examSession.reviewMode = false;
   examSession.reviewRecord = null;
@@ -3915,7 +4633,7 @@ function renderExamTab(subj) {
       ${examList.length > 1 ? `
         <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">📚 Chọn bộ đề thi thử (${examList.length} đề có sẵn)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="grid ${examList.length > 3 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-1 sm:grid-cols-3'} gap-2">
             ${examList.map((eItem, eIdx) => {
               const dKey = eIdx === 0 ? subj.id : `${subj.id}_ex${eIdx}`;
               const eHasDraft = !!userData.drafts[dKey];
@@ -3926,7 +4644,7 @@ function renderExamTab(subj) {
                     <span class="text-xs font-extrabold ${isAct ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-slate-200'}">${eItem.shortLabel || ('Đề ' + (eIdx + 1))}</span>
                     ${eHasDraft ? '<span class="w-2 h-2 rounded-full bg-amber-500" title="Đang làm dở"></span>' : ''}
                   </div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${eItem.p1.length} TNKQ • ${eItem.p2.length} Đ/S${eItem.p4.length ? ' • ' + eItem.p4.length + ' Tự luận' : ''}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${eItem.p1.length} TN${eItem.p2.length ? ' • ' + eItem.p2.length + ' Đ/S' : ''}${eItem.p3 && eItem.p3.length ? ' • ' + eItem.p3.length + ' TLN' : ''}${eItem.p4.length ? ' • ' + eItem.p4.length + ' TL' : ''}</div>
                 </button>
               `;
             }).join('')}
@@ -3978,6 +4696,7 @@ function renderExamTab(subj) {
     html += `<div class="space-y-4">
       <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (${ex.p1.length} câu)</h4>`;
     ex.p1.forEach((item, idx) => {
+      if (item.sectionHtml) html += item.sectionHtml;
       const chosen = examSession.answers.p1[idx];
       const reveal = showAll || (!isReal && chosen !== undefined);
       html += `
@@ -4046,18 +4765,19 @@ function renderExamTab(subj) {
   // PHẦN III
   if (ex.p3 && ex.p3.length > 0) {
     html += `<div class="space-y-4">
-      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN III. Trắc nghiệm trả lời ngắn (${ex.p3.length} câu)</h4>`;
+      <h4 class="font-extrabold text-base text-brand-600 dark:border-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN III. Trắc nghiệm trả lời ngắn / Viết lại câu (${ex.p3.length} câu)</h4>`;
     ex.p3.forEach((item, idx) => {
       const val = examSession.answers.p3[idx] || '';
       const checked = showAll || (!isReal && examSession.answers.p3['checked_' + idx]);
       const isOk = checkShortAnswer(val, item.ans);
+      const displayAns = Array.isArray(item.ans) ? item.ans[0] : item.ans;
       html += `
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div class="text-sm sm:text-base font-medium"><span class="font-bold text-brand-600 dark:text-brand-400">Câu ${idx + 1}.</span> ${item.q}</div>
           <div class="flex flex-wrap items-center gap-2">
-            <input ${showAll ? 'disabled' : ''} type="text" value="${val}" oninput="inputP3(${idx}, this.value)" placeholder="Nhập kết quả..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm w-60 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <input ${showAll ? 'disabled' : ''} type="text" value="${escapeHtml(val)}" oninput="inputP3(${idx}, this.value)" placeholder="Nhập kết quả..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm ${subj.id === 'anh' ? 'w-full sm:flex-1 min-w-[260px]' : 'w-60'} focus:outline-none focus:ring-2 focus:ring-brand-500">
             ${!isReal && !showAll ? `<button onclick="checkP3Now(${idx})" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Kiểm tra</button>` : ''}
-            ${checked ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isOk ? '✓ Chính xác' : '✕ Sai (Đáp án: ' + item.ans + ')'}</span>` : ''}
+            ${checked ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isOk ? '✓ Chính xác' : '✕ Xem đáp án mẫu: ' + displayAns}</span>` : ''}
           </div>
           ${checked ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300"><b>Lời giải:</b> ${item.exp}</div>` : ''}
         </div>
@@ -4170,15 +4890,36 @@ function inputP4Score(idx, val, maxPts) {
 }
 
 function checkShortAnswer(userVal, correctVal) {
-  const norm = s => String(s).trim().replace(/,/g, '.').toLowerCase();
-  const u = norm(userVal);
-  const c = norm(correctVal);
-  if (!u) return false;
-  if (u === c) return true;
-  if (!isNaN(parseFloat(u)) && !isNaN(parseFloat(c))) {
-    return Math.abs(parseFloat(u) - parseFloat(c)) < 1e-6;
-  }
-  return false;
+  const normNum = s => String(s).trim().replace(/,/g, '.').toLowerCase();
+  const normText = s => String(s)
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/\bhaven't\b/g, 'have not')
+    .replace(/\bhasn't\b/g, 'has not')
+    .replace(/\bdidn't\b/g, 'did not')
+    .replace(/\bcouldn't\b/g, 'could not')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bisn't\b/g, 'is not')
+    .replace(/\baren't\b/g, 'are not')
+    .replace(/[.!?]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const candidates = Array.isArray(correctVal) ? correctVal : [correctVal];
+  const uRaw = String(userVal || '').trim();
+  if (!uRaw) return false;
+
+  const uNum = normNum(uRaw);
+  const uTxt = normText(uRaw);
+
+  return candidates.some(cand => {
+    const cNum = normNum(cand);
+    if (uNum === cNum) return true;
+    if (!isNaN(parseFloat(uNum)) && !isNaN(parseFloat(cNum)) && /^-?\d+(\.\d+)?$/.test(uNum) && /^-?\d+(\.\d+)?$/.test(cNum)) {
+      return Math.abs(parseFloat(uNum) - parseFloat(cNum)) < 1e-6;
+    }
+    return uTxt === normText(cand);
+  });
 }
 
 function calculateExamScores(subj) {
@@ -4215,8 +4956,9 @@ function calculateExamScores(subj) {
     s4 += parseFloat(examSession.answers.p4Score[i] || 0);
   });
 
-  const total = Math.min(10, s1 + s2 + s3 + s4);
-  return { s1, s2, s3, s4, total, p1Right, p3Right };
+  const maxTotal = ex.maxTotal || 10;
+  const total = Math.min(maxTotal, s1 + s2 + s3 + s4);
+  return { s1, s2, s3, s4, total, maxTotal, p1Right, p3Right };
 }
 
 function updateBestScore(subj) {
@@ -4266,12 +5008,13 @@ function submitExam() {
 
 function renderExamResultHTML(subj) {
   const sc = calculateExamScores(subj);
+  const extraNote = sc.maxTotal < 10 ? ` (+ ${(10 - sc.maxTotal).toFixed(1)}đ Thi Nói tại lớp)` : '';
   return `
     <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 spider-accent-bg text-white shadow-md">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="text-xs uppercase font-bold tracking-wider text-emerald-100">Kết quả bài làm (${currentUser ? currentUser.displayName : ''})</div>
-          <div class="text-3xl sm:text-4xl font-black mt-1">${sc.total.toFixed(2)} <span class="text-lg font-semibold">/ 10 điểm</span></div>
+          <div class="text-3xl sm:text-4xl font-black mt-1">${sc.total.toFixed(2)} <span class="text-lg font-semibold">/ ${sc.maxTotal} điểm${extraNote}</span></div>
           <p class="text-xs text-emerald-100 mt-1">Đã lưu vào Lịch sử làm bài. Bạn có thể tự chấm Phần IV bên dưới để cập nhật tổng điểm.</p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
