@@ -92,9 +92,9 @@
 
       <!-- Quick Select Accounts -->
       <div class="space-y-2">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chọn nhanh tài khoản</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chọn nhanh tên tài khoản (tự nhập mật khẩu)</div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="quickFillLogin('THETRUNG', 'depzai')" class="p-3 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 hover:border-red-500 text-left transition group">
+          <button type="button" onclick="selectLoginUsername('THETRUNG')" class="p-3 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/60 dark:bg-red-950/30 hover:border-red-500 text-left transition group">
             <div class="flex items-center gap-2">
               <span class="text-lg">🕷️</span>
               <div>
@@ -103,7 +103,7 @@
               </div>
             </div>
           </button>
-          <button type="button" onclick="quickFillLogin('beater01', '123')" class="p-3 rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/30 hover:border-blue-500 text-left transition group">
+          <button type="button" onclick="selectLoginUsername('beater01')" class="p-3 rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/30 hover:border-blue-500 text-left transition group">
             <div class="flex items-center gap-2">
               <span class="text-lg">📘</span>
               <div>
@@ -115,14 +115,14 @@
         </div>
       </div>
 
-      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" autocomplete="off" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tên đăng nhập</label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="Nhập THETRUNG hoặc beater01" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <input id="login-username" type="text" required autocomplete="off" placeholder="Nhập tên đăng nhập..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Mật khẩu</label>
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <input id="login-password" type="password" required autocomplete="new-password" placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
         </div>
         <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-600 dark:text-rose-300"></div>
         <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition">Đăng nhập ngay</button>
@@ -1266,16 +1266,20 @@ function saveUserData() {
   } catch (e) { console.error('Lỗi lưu dữ liệu:', e); }
 }
 
-function quickFillLogin(u, p) {
-  document.getElementById('login-username').value = u;
-  document.getElementById('login-password').value = p;
+function selectLoginUsername(u) {
+  const uEl = document.getElementById('login-username');
+  const pEl = document.getElementById('login-password');
+  uEl.value = u;
+  pEl.value = '';
   document.getElementById('login-error').classList.add('hidden');
+  pEl.focus();
 }
 
 function openLoginModal() {
   const el = document.getElementById('login-screen');
   el.classList.remove('hidden');
   el.classList.add('flex');
+  document.getElementById('login-password').value = '';
   document.getElementById('login-error').classList.add('hidden');
 }
 
@@ -1293,7 +1297,7 @@ function handleLoginSubmit(e) {
 
   const acc = ACCOUNTS[u];
   if (!acc || acc.password !== p) {
-    errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu! (Thử THETRUNG / depzai hoặc beater01 / 123)';
+    errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu! Vui lòng kiểm tra lại.';
     errEl.classList.remove('hidden');
     return;
   }
@@ -1953,363 +1957,614 @@ function renderSubjectTabContent(subj) {
 }
 
 /* ============================================================================
-   PHÒNG LUYỆN VIẾT CODE (HTML & CSS) — TIN THƯỜNG (14 BÀI) & TIN CHUYÊN (8 BÀI)
+   PHÒNG LUYỆN VIẾT CODE (HTML & CSS) — TIN THƯỜNG (16 BÀI) & TIN CHUYÊN (16 BÀI)
    ============================================================================ */
 const CODE_EXERCISES = {
   thuong: [
+    // --- DẠNG 1: VĂN BẢN & PHÔNG CHỮ (3 BÀI) ---
     {
       id: 't1',
       title: 'Câu 1: Định dạng văn bản cơ bản',
-      tag: 'Văn bản',
+      group: 'Văn bản',
+      level: 'Cơ bản',
       desc: 'Tạo tiêu đề cấp 2 màu xanh lam (`NGÀY HỘI ĐỌC SÁCH`). Trong đoạn văn `<p>`, in đậm ngày tổ chức (`thứ Sáu`), in nghiêng địa điểm (`thư viện`), ngắt dòng `<br>` sau câu thứ nhất và gạch chân vật dụng (`một cuốn sách`).',
+      learn: '• Tiêu đề lớn → nhỏ dùng `<h1>` đến `<h6>`. Đổi màu ngay trên thẻ: `style="color: blue"`.<br>• In đậm dùng `<strong>` (hoặc `<b>`), in nghiêng dùng `<em>` (hoặc `<i>`), gạch chân dùng `<u>`, xuống dòng trong cùng 1 đoạn dùng thẻ đơn `<br>`.',
       hint: 'Dùng `<h2 style="color: blue">`, `<p>`, `<strong>` (hoặc `<b>`), `<em>` (hoặc `<i>`), `<br>`, `<u>`.',
       starterHtml: '<!-- Viết mã HTML Câu 1 tại đây -->\n',
       solutionHtml: `<h2 style="color: blue">NGÀY HỘI ĐỌC SÁCH</h2>\n<p>Lớp 12A sinh hoạt vào <strong>thứ Sáu</strong> tại <em>thư viện</em>.<br>Mỗi bạn mang theo <u>một cuốn sách</u>.</p>`,
       checks: [
-        { label: 'Có thẻ <h2> với màu xanh lam (color: blue)', test: (doc, win) => { const h2 = doc.querySelector('h2'); return !!h2 && (win.getComputedStyle(h2).color === 'rgb(0, 0, 255)' || (h2.getAttribute('style')||'').toLowerCase().includes('blue')); } },
-        { label: 'Có đoạn <p> chứa thẻ in đậm (<strong> hoặc <b>)', test: (doc) => !!doc.querySelector('p strong, p b') },
-        { label: 'Có thẻ in nghiêng (<em> hoặc <i>) và gạch chân (<u>)', test: (doc) => !!doc.querySelector('p em, p i') && !!doc.querySelector('p u') },
-        { label: 'Có thẻ ngắt dòng <br> trong đoạn văn', test: (doc) => !!doc.querySelector('p br') }
+        { label: 'Có thẻ `<h2>` màu xanh lam (`color: blue`)', test: (doc, win) => { const h2 = doc.querySelector('h2'); return !!h2 && (win.getComputedStyle(h2).color === 'rgb(0, 0, 255)' || (h2.getAttribute('style')||'').toLowerCase().includes('blue')); } },
+        { label: 'Có đoạn `<p>` chứa thẻ in đậm (`<strong>` hoặc `<b>`)', test: (doc) => !!doc.querySelector('p strong, p b') },
+        { label: 'Có thẻ in nghiêng (`<em>`/`<i>`) và gạch chân (`<u>`)', test: (doc) => !!doc.querySelector('p em, p i') && !!doc.querySelector('p u') },
+        { label: 'Có thẻ ngắt dòng `<br>` trong đoạn văn', test: (doc) => !!doc.querySelector('p br') }
       ]
     },
     {
       id: 't2',
       title: 'Câu 2: Phông chữ & Chỉ số trên/dưới',
-      tag: 'Phông & Sub/Sup',
+      group: 'Văn bản',
+      level: 'Cơ bản',
       desc: 'Tạo tiêu đề cấp 3 (`GÓC KHOA HỌC`). Dùng phông `Arial`, cỡ `18px` cho hai dòng nội dung trong cùng một đoạn `<p>`. In đậm tên hai chất (`Nước`, `khí carbon dioxide`), viết đúng chỉ số dưới (`H2O`, `CO2`) và chỉ số trên (`25 m2`).',
+      learn: '• Gộp nhiều thuộc tính trong `style` bằng dấu chấm phẩy `;`: `style="font-family: Arial; font-size: 18px"`.<br>• Mẹo nhớ dễ: `<sub>` (sub = dưới, như H₂O), `<sup>` (super = trên, như m²).',
       hint: 'Dùng `<p style="font-family: Arial; font-size: 18px">`, `<b>`, `<sub>2</sub>`, `<sup>2</sup>` và `<br>`.',
       starterHtml: '<!-- Viết mã HTML Câu 2 tại đây -->\n',
       solutionHtml: `<h3>GÓC KHOA HỌC</h3>\n<p style="font-family: Arial; font-size: 18px"><b>Nước</b> (H<sub>2</sub>O) và <b>khí carbon dioxide</b> (CO<sub>2</sub>).<br>Diện tích vườn thực nghiệm là 25 m<sup>2</sup>.</p>`,
       checks: [
-        { label: 'Có tiêu đề <h3>', test: (doc) => !!doc.querySelector('h3') },
-        { label: 'Đoạn <p> dùng font Arial và cỡ chữ 18px', test: (doc, win) => { const p = doc.querySelector('p'); if (!p) return false; const st = win.getComputedStyle(p); return st.fontFamily.toLowerCase().includes('arial') && st.fontSize === '18px'; } },
-        { label: 'In đậm ít nhất 2 tên chất (<b> hoặc <strong>)', test: (doc) => doc.querySelectorAll('p b, p strong').length >= 2 },
-        { label: 'Có thẻ chỉ số dưới <sub> (>=2) và chỉ số trên <sup> (>=1)', test: (doc) => doc.querySelectorAll('sub').length >= 2 && doc.querySelectorAll('sup').length >= 1 }
+        { label: 'Có tiêu đề `<h3>`', test: (doc) => !!doc.querySelector('h3') },
+        { label: 'Đoạn `<p>` dùng phông `Arial` và cỡ chữ `18px`', test: (doc, win) => { const p = doc.querySelector('p'); if (!p) return false; const st = win.getComputedStyle(p); return st.fontFamily.toLowerCase().includes('arial') && st.fontSize === '18px'; } },
+        { label: 'In đậm ít nhất 2 tên chất (`<b>` hoặc `<strong>`)', test: (doc) => doc.querySelectorAll('p b, p strong').length >= 2 },
+        { label: 'Có ít nhất 2 chỉ số dưới `<sub>` và 1 chỉ số trên `<sup>`', test: (doc) => doc.querySelectorAll('sub').length >= 2 && doc.querySelectorAll('sup').length >= 1 }
       ]
     },
     {
+      id: 't2b',
+      title: 'Bài thêm 1: Đường kẻ ngang, đánh dấu & gạch bỏ',
+      group: 'Văn bản',
+      level: 'Cơ bản',
+      desc: 'Tạo thông báo khuyến mãi gồm `<h2>` (màu `red`), một đường kẻ ngang `<hr>`, một đoạn `<p>` có giá cũ gạch bỏ bằng `<del>` (ví dụ `200.000đ`) và giá mới tô sáng bằng `<mark>` (ví dụ `150.000đ`).',
+      learn: '• `<hr>` là thẻ đơn tạo đường kẻ ngang phân tách nội dung.<br>• `<del>` gạch ngang giữa chữ (giá cũ/xóa), `<mark>` tô nền vàng nổi bật như bút dạ quang.',
+      hint: 'Dùng `<h2 style="color: red">`, `<hr>`, `<p>...<del>200.000đ</del>...<mark>150.000đ</mark>...</p>`.',
+      starterHtml: '<!-- Viết mã HTML thông báo khuyến mãi tại đây -->\n',
+      solutionHtml: `<h2 style="color: red">CHƯƠNG TRÌNH ƯU ĐÃI SÁCH</h2>\n<hr>\n<p>Bộ sách ôn thi lớp 12 giảm từ <del>200.000đ</del> chỉ còn <mark>150.000đ</mark>!</p>`,
+      checks: [
+        { label: 'Có `<h2>` màu đỏ (`color: red`)', test: (doc, win) => { const h2 = doc.querySelector('h2'); return !!h2 && (win.getComputedStyle(h2).color === 'rgb(255, 0, 0)' || (h2.getAttribute('style')||'').includes('red')); } },
+        { label: 'Có đường kẻ ngang `<hr>`', test: (doc) => !!doc.querySelector('hr') },
+        { label: 'Có thẻ gạch bỏ `<del>` và thẻ đánh dấu `<mark>`', test: (doc) => !!doc.querySelector('del') && !!doc.querySelector('mark') }
+      ]
+    },
+
+    // --- DẠNG 2: DANH SÁCH (6 BÀI) ---
+    {
       id: 't3',
-      title: 'Câu 3: Danh sách có thứ tự (<ol>)',
-      tag: 'Danh sách',
-      desc: 'Trình bày 3 bước nộp bài gồm tiêu đề cấp 3 (`Các bước nộp bài`) và danh sách đánh số tự động từ 1 (`<ol>`) với 3 mục `<li>`.',
+      title: 'Câu 3: Danh sách có thứ tự (ol)',
+      group: 'Danh sách',
+      level: 'Cơ bản',
+      desc: 'Trình bày 3 bước nộp bài gồm tiêu đề cấp 3 (`Các bước nộp bài`) và danh sách đánh số tự động từ 1 (`<ol>`) với đúng 3 mục `<li>`.',
+      learn: '• `<ol>` (Ordered List) = danh sách có đánh số 1, 2, 3...<br>• Mỗi dòng bên trong bắt buộc bọc bằng cặp thẻ `<li>...</li>` (List Item).',
       hint: 'Dùng `<h3>` và cặp thẻ `<ol>` chứa 3 cặp thẻ `<li>...</li>`.',
       starterHtml: '<!-- Viết mã HTML Câu 3 tại đây -->\n',
       solutionHtml: `<h3>Các bước nộp bài</h3>\n<ol>\n  <li>Đặt tên tệp theo mã học sinh.</li>\n  <li>Tải tệp lên thư mục của lớp.</li>\n  <li>Mở lại tệp để kiểm tra.</li>\n</ol>`,
       checks: [
-        { label: 'Có tiêu đề <h3>', test: (doc) => !!doc.querySelector('h3') },
-        { label: 'Có danh sách có thứ tự <ol>', test: (doc) => !!doc.querySelector('ol') },
-        { label: 'Có đúng 3 mục <li> bên trong <ol>', test: (doc) => doc.querySelectorAll('ol > li').length === 3 }
+        { label: 'Có tiêu đề `<h3>`', test: (doc) => !!doc.querySelector('h3') },
+        { label: 'Có danh sách có thứ tự `<ol>`', test: (doc) => !!doc.querySelector('ol') },
+        { label: 'Có đúng 3 mục `<li>` bên trong `<ol>`', test: (doc) => doc.querySelectorAll('ol > li').length === 3 }
       ]
     },
     {
       id: 't4',
-      title: 'Câu 4: Thuộc tính type & start của <ol>',
-      tag: 'Danh sách',
+      title: 'Câu 4: Thuộc tính type & start của ol',
+      group: 'Danh sách',
+      level: 'Cơ bản',
       desc: 'Tạo tiêu đề cấp 3 (`Hoạt động buổi chiều`) và danh sách có thứ tự dùng chữ số La Mã in hoa (`type="I"`), bắt đầu từ IV (`start="4"`) gồm 3 hoạt động (Thi dựng lều, Thi nấu ăn, Trao giải).',
+      learn: '• Thuộc tính `type` của `<ol>` nhận 5 kiểu: `"1"`, `"A"`, `"a"`, `"I"`, `"i"`.<br>• Thuộc tính `start` luôn điền bằng **số nguyên** (ví dụ muốn bắt đầu từ IV thì ghi `start="4"`, không ghi `start="IV"`).',
       hint: 'Dùng `<ol type="I" start="4">` và 3 thẻ `<li>`.',
       starterHtml: '<!-- Viết mã HTML Câu 4 tại đây -->\n',
       solutionHtml: `<h3>Hoạt động buổi chiều</h3>\n<ol type="I" start="4">\n  <li>Thi dựng lều</li>\n  <li>Thi nấu ăn</li>\n  <li>Trao giải</li>\n</ol>`,
       checks: [
-        { label: 'Có tiêu đề <h3>', test: (doc) => !!doc.querySelector('h3') },
-        { label: 'Thẻ <ol> có thuộc tính type="I" và start="4"', test: (doc) => { const ol = doc.querySelector('ol'); return !!ol && ol.getAttribute('type') === 'I' && ol.getAttribute('start') === '4'; } },
-        { label: 'Có ít nhất 3 mục <li>', test: (doc) => doc.querySelectorAll('ol > li').length >= 3 }
+        { label: 'Có tiêu đề `<h3>`', test: (doc) => !!doc.querySelector('h3') },
+        { label: 'Thẻ `<ol>` có `type="I"` và `start="4"`', test: (doc) => { const ol = doc.querySelector('ol'); return !!ol && ol.getAttribute('type') === 'I' && ol.getAttribute('start') === '4'; } },
+        { label: 'Có ít nhất 3 mục `<li>`', test: (doc) => doc.querySelectorAll('ol > li').length >= 3 }
       ]
     },
     {
       id: 't5',
-      title: 'Câu 5: Danh sách không thứ tự (<ul>)',
-      tag: 'Danh sách',
+      title: 'Câu 5: Danh sách không thứ tự (ul)',
+      group: 'Danh sách',
+      level: 'Cơ bản',
       desc: 'Tạo tiêu đề cấp 3 (`Vật dụng cá nhân`) và một danh sách không có thứ tự (`<ul>`) gồm 4 vật dụng (Bình nước, Mũ rộng vành, Áo mưa, Sổ tay) dùng dấu đầu dòng mặc định.',
+      learn: '• `<ul>` (Unordered List) = danh sách dấu chấm tròn đầu dòng.<br>• Muốn đổi sang ô vuông dùng `style="list-style-type: square"`, bài này giữ mặc định.',
       hint: 'Dùng `<h3>` và `<ul>` chứa 4 thẻ `<li>`.',
       starterHtml: '<!-- Viết mã HTML Câu 5 tại đây -->\n',
       solutionHtml: `<h3>Vật dụng cá nhân</h3>\n<ul>\n  <li>Bình nước</li>\n  <li>Mũ rộng vành</li>\n  <li>Áo mưa</li>\n  <li>Sổ tay</li>\n</ul>`,
       checks: [
-        { label: 'Có tiêu đề <h3>', test: (doc) => !!doc.querySelector('h3') },
-        { label: 'Có danh sách không thứ tự <ul>', test: (doc) => !!doc.querySelector('ul') },
-        { label: 'Có đúng 4 mục <li> trong <ul>', test: (doc) => doc.querySelectorAll('ul > li').length === 4 }
+        { label: 'Có tiêu đề `<h3>`', test: (doc) => !!doc.querySelector('h3') },
+        { label: 'Có danh sách không thứ tự `<ul>`', test: (doc) => !!doc.querySelector('ul') },
+        { label: 'Có đúng 4 mục `<li>` trong `<ul>`', test: (doc) => doc.querySelectorAll('ul > li').length === 4 }
       ]
     },
     {
       id: 't6',
       title: 'Câu 6: Danh sách lồng nhau',
-      tag: 'Danh sách',
+      group: 'Danh sách',
+      level: 'Trung bình',
       desc: 'Tạo tiêu đề cấp 3 (`Câu lạc bộ của trường`) và danh sách `<ul>` gồm 2 nhóm in đậm (`Thể thao` và `Nghệ thuật`). Mỗi nhóm chứa một danh sách con `<ul>` gồm 2 câu lạc bộ.',
-      hint: 'Đặt cặp thẻ `<ul>...</ul>` con nằm BÊN TRONG thẻ `<li>` của mỗi nhóm.',
+      learn: '• Quy tắc vàng khi lồng danh sách: Danh sách con `<ul>...</ul>` PHẢI đặt **nằm bên trong** cặp thẻ `<li>...</li>` của mục cha (trước thẻ đóng `</li>`).',
+      hint: 'Cấu trúc: `<ul><li><strong>Thể thao</strong><ul><li>...</li><li>...</li></ul></li>...</ul>`.',
       starterHtml: '<!-- Viết mã HTML Câu 6 tại đây -->\n',
       solutionHtml: `<h3>Câu lạc bộ của trường</h3>\n<ul>\n  <li><strong>Thể thao</strong>\n    <ul>\n      <li>Cầu lông</li>\n      <li>Bóng bàn</li>\n    </ul>\n  </li>\n  <li><strong>Nghệ thuật</strong>\n    <ul>\n      <li>Hội họa</li>\n      <li>Âm nhạc</li>\n    </ul>\n  </li>\n</ul>`,
       checks: [
-        { label: 'Có tiêu đề <h3>', test: (doc) => !!doc.querySelector('h3') },
-        { label: 'Có 2 nhóm <li> ngoài cùng được in đậm (<strong> hoặc <b>)', test: (doc) => doc.querySelectorAll('body > ul > li > strong, body > ul > li > b').length >= 2 },
-        { label: 'Có 2 danh sách con <ul> lồng bên trong <li>', test: (doc) => doc.querySelectorAll('ul ul').length >= 2 },
-        { label: 'Tổng cộng có ít nhất 4 mục con trong các <ul> lồng nhau', test: (doc) => doc.querySelectorAll('ul ul > li').length >= 4 }
+        { label: 'Có tiêu đề `<h3>`', test: (doc) => !!doc.querySelector('h3') },
+        { label: 'Có 2 nhóm `<li>` ngoài cùng được in đậm', test: (doc) => doc.querySelectorAll('body > ul > li > strong, body > ul > li > b').length >= 2 },
+        { label: 'Có 2 danh sách con `<ul>` lồng bên trong `<li>`', test: (doc) => doc.querySelectorAll('ul li ul').length >= 2 },
+        { label: 'Tổng cộng có ít nhất 4 mục con trong các `<ul>` lồng nhau', test: (doc) => doc.querySelectorAll('ul ul > li').length >= 4 }
       ]
     },
     {
       id: 't7',
-      title: 'Câu 7: Danh sách mô tả cơ bản (<dl>)',
-      tag: 'Danh sách',
+      title: 'Câu 7: Danh sách mô tả cơ bản (dl)',
+      group: 'Danh sách',
+      level: 'Cơ bản',
       desc: 'Tạo tiêu đề cấp 3 (`Thuật ngữ thiết kế web`) và danh sách chú thích (`<dl>`) cho 2 thuật ngữ (`HTML`, `CSS`). In đậm từng thuật ngữ trong `<dt>` và viết giải thích trong `<dd>`.',
+      learn: '• Bộ ba thẻ mô tả: `<dl>` (Description List - khung ngoài), `<dt>` (Term - tên thuật ngữ), `<dd>` (Description - dòng giải thích tự thụt vào).',
       hint: 'Dùng `<dl>`, mỗi mục gồm `<dt><strong>...</strong></dt>` và `<dd>...</dd>`.',
       starterHtml: '<!-- Viết mã HTML Câu 7 tại đây -->\n',
       solutionHtml: `<h3>Thuật ngữ thiết kế web</h3>\n<dl>\n  <dt><strong>HTML</strong></dt>\n  <dd>Ngôn ngữ đánh dấu siêu văn bản.</dd>\n  <dt><strong>CSS</strong></dt>\n  <dd>Ngôn ngữ định kiểu cho trang web.</dd>\n</dl>`,
       checks: [
-        { label: 'Có tiêu đề <h3> và thẻ <dl>', test: (doc) => !!doc.querySelector('h3') && !!doc.querySelector('dl') },
-        { label: 'Có ít nhất 2 thẻ <dt> được in đậm', test: (doc) => doc.querySelectorAll('dl dt strong, dl dt b').length >= 2 },
-        { label: 'Có ít nhất 2 thẻ giải thích <dd>', test: (doc) => doc.querySelectorAll('dl dd').length >= 2 }
+        { label: 'Có tiêu đề `<h3>` và thẻ `<dl>`', test: (doc) => !!doc.querySelector('h3') && !!doc.querySelector('dl') },
+        { label: 'Có ít nhất 2 thẻ `<dt>` được in đậm', test: (doc) => doc.querySelectorAll('dl dt strong, dl dt b').length >= 2 },
+        { label: 'Có ít nhất 2 thẻ giải thích `<dd>`', test: (doc) => doc.querySelectorAll('dl dd').length >= 2 }
       ]
     },
     {
       id: 't8',
-      title: 'Câu 8: Danh sách mô tả nhiều <dd>',
-      tag: 'Danh sách',
+      title: 'Câu 8: Danh sách mô tả nhiều dòng dd',
+      group: 'Danh sách',
+      level: 'Trung bình',
       desc: 'Tạo tiêu đề cấp 3 (`Thiết bị mạng`) và danh sách `<dl>` gồm 2 thiết bị (`Switch`, `Access Point`). Mỗi thiết bị có 2 dòng chú thích riêng (chức năng và ví dụ sử dụng), dùng 1 thẻ `<dd>` cho mỗi dòng.',
+      learn: '• Một thẻ `<dt>` hoàn toàn có thể đi kèm **nhiều thẻ `<dd>`** liên tiếp phía dưới để tách rõ từng ý giải thích.',
       hint: 'Mỗi `<dt>` đi kèm 2 thẻ `<dd>` liên tiếp (tổng cộng 2 `<dt>` và 4 `<dd>`).',
       starterHtml: '<!-- Viết mã HTML Câu 8 tại đây -->\n',
       solutionHtml: `<h3>Thiết bị mạng</h3>\n<dl>\n  <dt>Switch</dt>\n  <dd>Kết nối các thiết bị trong mạng cục bộ.</dd>\n  <dd>Ví dụ: nối các máy tính trong phòng thực hành.</dd>\n  <dt>Access Point</dt>\n  <dd>Cung cấp điểm truy cập không dây.</dd>\n  <dd>Ví dụ: cung cấp Wi-Fi tại thư viện.</dd>\n</dl>`,
       checks: [
-        { label: 'Có tiêu đề <h3> và thẻ <dl>', test: (doc) => !!doc.querySelector('h3') && !!doc.querySelector('dl') },
-        { label: 'Có đúng 2 thẻ thuật ngữ <dt>', test: (doc) => doc.querySelectorAll('dl dt').length === 2 },
-        { label: 'Có đúng 4 thẻ chú thích <dd> (2 dòng mỗi thiết bị)', test: (doc) => doc.querySelectorAll('dl dd').length === 4 }
+        { label: 'Có tiêu đề `<h3>` và thẻ `<dl>`', test: (doc) => !!doc.querySelector('h3') && !!doc.querySelector('dl') },
+        { label: 'Có đúng 2 thẻ thuật ngữ `<dt>`', test: (doc) => doc.querySelectorAll('dl dt').length === 2 },
+        { label: 'Có đúng 4 thẻ chú thích `<dd>` (2 dòng mỗi thiết bị)', test: (doc) => doc.querySelectorAll('dl dd').length === 4 }
       ]
     },
+
+    // --- DẠNG 3: BẢNG & GỘP Ô (3 BÀI) ---
     {
       id: 't9',
-      title: 'Câu 9: Bảng gộp hàng & cột',
-      tag: 'Bảng',
+      title: 'Câu 9: Bảng gộp hàng & cột (2 hàng tiêu đề)',
+      group: 'Bảng',
+      level: 'Trung bình',
       desc: 'Tạo bảng `LỊCH TRỰC PHÒNG MÁY` (`<caption>`) gồm 2 hàng tiêu đề: gộp dọc `rowspan="2"` cho `Ngày` và `Phụ trách`, gộp ngang `colspan="2"` cho `Tổ trực` (hàng 2 là `Buổi sáng`, `Buổi chiều`). Thêm 2 hàng dữ liệu Thứ Hai (Tổ 1, Tổ 2, Mai) và Thứ Ba (Tổ 3, Tổ 4, An).',
+      learn: '• Mẹo cực dễ nhớ: `rowspan` = gộp DỌC (nhiều hàng), `colspan` = gộp NGANG (nhiều cột).<br>• Khi hàng 1 đã có 2 ô dùng `rowspan="2"`, thì ở hàng 2 ta **bỏ qua 2 ô đó**, chỉ cần viết 2 ô còn lại (`Buổi sáng`, `Buổi chiều`).',
       hint: 'Dùng `<table>`, `<caption>`, `<th rowspan="2">`, `<th colspan="2">`, `<tr>`, `<td>`.',
       starterHtml: '<!-- Viết mã HTML Câu 9 tại đây -->\n',
       solutionHtml: `<table>\n  <caption>LỊCH TRỰC PHÒNG MÁY</caption>\n  <tr>\n    <th rowspan="2">Ngày</th>\n    <th colspan="2">Tổ trực</th>\n    <th rowspan="2">Phụ trách</th>\n  </tr>\n  <tr><th>Buổi sáng</th><th>Buổi chiều</th></tr>\n  <tr><td>Thứ Hai</td><td>Tổ 1</td><td>Tổ 2</td><td>Mai</td></tr>\n  <tr><td>Thứ Ba</td><td>Tổ 3</td><td>Tổ 4</td><td>An</td></tr>\n</table>`,
       checks: [
-        { label: 'Có <table> và tiêu đề <caption>', test: (doc) => !!doc.querySelector('table caption') },
-        { label: 'Có 2 ô tiêu đề gộp dọc rowspan="2" (Ngày, Phụ trách)', test: (doc) => doc.querySelectorAll('th[rowspan="2"]').length >= 2 },
-        { label: 'Có ô tiêu đề gộp ngang colspan="2" (Tổ trực)', test: (doc) => !!doc.querySelector('th[colspan="2"]') },
-        { label: 'Có đủ 4 hàng <tr> (2 hàng tiêu đề + 2 hàng dữ liệu)', test: (doc) => doc.querySelectorAll('table tr').length >= 4 }
+        { label: 'Có `<table>` và tiêu đề `<caption>`', test: (doc) => !!doc.querySelector('table caption') },
+        { label: 'Có 2 ô tiêu đề gộp dọc `rowspan="2"` (Ngày, Phụ trách)', test: (doc) => doc.querySelectorAll('th[rowspan="2"]').length >= 2 },
+        { label: 'Có ô tiêu đề gộp ngang `colspan="2"` (Tổ trực)', test: (doc) => !!doc.querySelector('th[colspan="2"]') },
+        { label: 'Có đủ 4 hàng `<tr>` (2 hàng tiêu đề + 2 hàng dữ liệu)', test: (doc) => doc.querySelectorAll('table tr').length >= 4 }
       ]
     },
     {
       id: 't10',
-      title: 'Câu 10: Bảng thống kê CLB',
-      tag: 'Bảng',
+      title: 'Câu 10: Bảng thống kê CLB (Gộp dữ liệu & Tổng)',
+      group: 'Bảng',
+      level: 'Trung bình',
       desc: 'Tạo bảng `ĐĂNG KÍ CÂU LẠC BỘ` (`<caption>`), tiêu đề: Khối, Câu lạc bộ, Số học sinh. Gộp 2 hàng (`<td rowspan="2">12</td>`) cho Tin học (24) và Nhiếp ảnh (16). Hàng cuối dùng `<th colspan="2">Tổng cộng</th>` và `<td>40</td>`.',
-      hint: 'Chú ý dùng `<td rowspan="2">12</td>` ở hàng 2 và `<th colspan="2">Tổng cộng</th>` ở hàng cuối.',
+      learn: '• Lưu ý đề yêu cầu: ô `12` là ô dữ liệu nên dùng `<td rowspan="2">`, còn ô `Tổng cộng` là ô tiêu đề nên dùng `<th colspan="2">`.',
+      hint: 'Hàng 3 chỉ có 2 thẻ `<td>` (Nhiếp ảnh và 16) vì cột đầu đã bị ô `12` ở hàng 2 chiếm rồi.',
       starterHtml: '<!-- Viết mã HTML Câu 10 tại đây -->\n',
       solutionHtml: `<table>\n  <caption>ĐĂNG KÍ CÂU LẠC BỘ</caption>\n  <tr><th>Khối</th><th>Câu lạc bộ</th><th>Số học sinh</th></tr>\n  <tr><td rowspan="2">12</td><td>Tin học</td><td>24</td></tr>\n  <tr><td>Nhiếp ảnh</td><td>16</td></tr>\n  <tr><th colspan="2">Tổng cộng</th><td>40</td></tr>\n</table>`,
       checks: [
-        { label: 'Có <table> và <caption>', test: (doc) => !!doc.querySelector('table caption') },
-        { label: 'Có ô dữ liệu gộp dọc <td rowspan="2">', test: (doc) => !!doc.querySelector('td[rowspan="2"]') },
-        { label: 'Hàng cuối có ô tiêu đề <th colspan="2">Tổng cộng</th>', test: (doc) => !!doc.querySelector('th[colspan="2"]') },
-        { label: 'Có đủ 4 hàng <tr> trong bảng', test: (doc) => doc.querySelectorAll('table tr').length >= 4 }
+        { label: 'Có `<table>` và `<caption>`', test: (doc) => !!doc.querySelector('table caption') },
+        { label: 'Có ô dữ liệu gộp dọc `<td rowspan="2">`', test: (doc) => !!doc.querySelector('td[rowspan="2"]') },
+        { label: 'Hàng cuối có ô tiêu đề `<th colspan="2">Tổng cộng</th>`', test: (doc) => !!doc.querySelector('th[colspan="2"]') },
+        { label: 'Có đủ 4 hàng `<tr>` trong bảng', test: (doc) => doc.querySelectorAll('table tr').length >= 4 }
       ]
     },
     {
+      id: 't10b',
+      title: 'Bài thêm 2: Bảng điểm thi 3 môn (Gộp 3 cột)',
+      group: 'Bảng',
+      level: 'Trung bình',
+      desc: 'Tạo bảng điểm thi theo Hình 9.6 SGK: `<caption>Bảng điểm thi</caption>`, hàng 1 gồm `<th rowspan="2">Họ và tên</th>` và `<th colspan="3">Điểm thi</th>`; hàng 2 gồm 3 ô `Toán`, `Vật lí`, `Hóa học`; hàng 3 điền 1 học sinh bất kì (4 ô `<td>`).',
+      learn: '• Đếm tổng số cột trước khi viết: bảng này có 4 cột → hàng 1 gộp 1 + 3 = 4 cột; hàng 2 viết 3 ô còn lại; hàng 3 viết đủ 4 ô `<td>`.',
+      hint: 'Dùng `<th rowspan="2">Họ và tên</th>`, `<th colspan="3">Điểm thi</th>` và hàng dữ liệu 4 cột.',
+      starterHtml: '<!-- Viết mã HTML bảng điểm 4 cột tại đây -->\n',
+      solutionHtml: `<table>\n  <caption>Bảng điểm thi</caption>\n  <tr>\n    <th rowspan="2">Họ và tên</th>\n    <th colspan="3">Điểm thi</th>\n  </tr>\n  <tr><th>Toán</th><th>Vật lí</th><th>Hóa học</th></tr>\n  <tr><td>Nguyễn Minh An</td><td>9.0</td><td>8.5</td><td>9.5</td></tr>\n</table>`,
+      checks: [
+        { label: 'Có `<caption>` và `<th rowspan="2">`', test: (doc) => !!doc.querySelector('table caption') && !!doc.querySelector('th[rowspan="2"]') },
+        { label: 'Có `<th colspan="3">` gộp 3 cột Điểm thi', test: (doc) => !!doc.querySelector('th[colspan="3"]') },
+        { label: 'Có hàng dữ liệu học sinh gồm 4 ô `<td>`', test: (doc) => doc.querySelectorAll('table tr:last-child td').length === 4 }
+      ]
+    },
+
+    // --- DẠNG 4: LIÊN KẾT (2 BÀI) ---
+    {
       id: 't11',
-      title: 'Câu 11: Liên kết tương đối & Ngoài',
-      tag: 'Liên kết',
+      title: 'Câu 11: Liên kết tương đối & Liên kết ngoài',
+      group: 'Liên kết',
+      level: 'Cơ bản',
       desc: 'Trong `index.html` (cùng thư mục `web` với thư mục `tailieu/ontap.pdf`), tạo tiêu đề `<h3>Góc tự học</h3>` và 2 liên kết trên 2 dòng: link đầu dùng đường dẫn tương đối tới `tailieu/ontap.pdf`, link sau mở `https://www.w3.org/` trong tab mới (`target="_blank"`).',
+      learn: '• Đường dẫn tương đối vào thư mục con: `ten_thu_muc/ten_tep` (không có `http://`).<br>• Đường dẫn tuyệt đối ra Internet bắt buộc có `https://...`, thêm `target="_blank"` để mở tab mới.',
       hint: 'Dùng `<a href="tailieu/ontap.pdf">`, `<br>`, và `<a href="https://www.w3.org/" target="_blank">`.',
       starterHtml: '<!-- Viết mã HTML Câu 11 tại đây -->\n',
       solutionHtml: `<h3>Góc tự học</h3>\n<a href="tailieu/ontap.pdf">Đề cương ôn tập</a><br>\n<a href="https://www.w3.org/" target="_blank">Trang W3C</a>`,
       checks: [
-        { label: 'Có tiêu đề <h3>', test: (doc) => !!doc.querySelector('h3') },
-        { label: 'Có liên kết tương đối href="tailieu/ontap.pdf"', test: (doc) => !!doc.querySelector('a[href="tailieu/ontap.pdf"]') },
-        { label: 'Có liên kết ngoài tới https://www.w3.org/ với target="_blank"', test: (doc) => { const a = doc.querySelector('a[href*="w3.org"]'); return !!a && a.getAttribute('target') === '_blank'; } }
+        { label: 'Có tiêu đề `<h3>`', test: (doc) => !!doc.querySelector('h3') },
+        { label: 'Có liên kết tương đối `href="tailieu/ontap.pdf"`', test: (doc) => !!doc.querySelector('a[href="tailieu/ontap.pdf"]') },
+        { label: 'Có liên kết ngoài tới `https://www.w3.org/` với `target="_blank"`', test: (doc) => { const a = doc.querySelector('a[href*="w3.org"]'); return !!a && a.getAttribute('target') === '_blank'; } }
       ]
     },
     {
       id: 't12',
       title: 'Câu 12: Liên kết neo (#id) & Lên cấp (../)',
-      tag: 'Liên kết',
+      group: 'Liên kết',
+      level: 'Trung bình',
       desc: 'Đang viết tệp `lop/12a.html`. Tạo `<h2 id="dau">Lớp 12A</h2>`, liên kết `Xem lịch thi` trỏ tới `<h3 id="lich">Lịch thi</h3>`. Cuối trang có 2 liên kết: về đầu trang (`#dau`) và về trang chủ `../index.html`.',
+      learn: '• Liên kết trong cùng 1 trang (neo): gắn `id="ten"` ở đích, rồi đặt `href="#ten"` ở thẻ `<a>`.<br>• Muốn đi ngược lên 1 cấp thư mục cha: dùng `../` (ví dụ `../index.html`).',
       hint: 'Dấu `#` trỏ đến `id` cùng trang; `../index.html` đi lên 1 cấp thư mục.',
       starterHtml: '<!-- Viết mã HTML Câu 12 tại đây -->\n',
       solutionHtml: `<h2 id="dau">Lớp 12A</h2>\n<a href="#lich">Xem lịch thi</a>\n<h3 id="lich">Lịch thi</h3>\n<p>Thứ Hai: Tin học</p>\n<a href="#dau">Về đầu trang</a><br>\n<a href="../index.html">Về trang chủ</a>`,
       checks: [
-        { label: 'Có <h2 id="dau"> và <h3 id="lich">', test: (doc) => !!doc.querySelector('h2#dau') && !!doc.querySelector('h3#lich') },
-        { label: 'Có liên kết neo href="#lich" và href="#dau"', test: (doc) => !!doc.querySelector('a[href="#lich"]') && !!doc.querySelector('a[href="#dau"]') },
-        { label: 'Có liên kết lên cấp href="../index.html"', test: (doc) => !!doc.querySelector('a[href="../index.html"]') }
+        { label: 'Có `<h2 id="dau">` và `<h3 id="lich">`', test: (doc) => !!doc.querySelector('h2#dau') && !!doc.querySelector('h3#lich') },
+        { label: 'Có liên kết neo `href="#lich"` và `href="#dau"`', test: (doc) => !!doc.querySelector('a[href="#lich"]') && !!doc.querySelector('a[href="#dau"]') },
+        { label: 'Có liên kết lên cấp `href="../index.html"`', test: (doc) => !!doc.querySelector('a[href="../index.html"]') }
       ]
     },
+
+    // --- DẠNG 5: TỔNG HỢP (2 BÀI) ---
     {
       id: 't13',
       title: 'Câu 13: Tổng hợp 1 – Ngày hội đổi sách',
-      tag: 'Tổng hợp',
+      group: 'Tổng hợp',
+      level: 'Nâng cao',
       desc: 'Tạo trang `NGÀY HỘI ĐỔI SÁCH`: `<h2>`, in đậm địa điểm, in nghiêng thời gian; đủ 3 loại danh sách (`<ol>`, `<ul>`, `<dl>`); bảng `GIỜ ĐỔI SÁCH` có gộp `rowspan="2"` và `colspan="2"`; liên kết cuối mở `noiquy.html`.',
+      learn: '• Chia bài thành 4 khối nhỏ từ trên xuống: (1) Tiêu đề + đoạn mô tả; (2) 3 danh sách `<ol>`, `<ul>`, `<dl>`; (3) Bảng có `rowspan` + `colspan`; (4) Thẻ `<a>` cuối trang.',
       hint: 'Kết hợp đủ: `h2`, `b/strong`, `i/em`, `ol`, `ul`, `dl`, `table` (có `rowspan` + `colspan`), `a[href="noiquy.html"]`.',
       starterHtml: '<!-- Viết mã HTML Câu 13 tại đây -->\n',
       solutionHtml: `<h2>NGÀY HỘI ĐỔI SÁCH</h2>\n<p>Địa điểm: <b>Thư viện</b> – Thời gian: <i>Thứ Bảy</i></p>\n<p>Các bước tham gia</p>\n<ol>\n  <li>Đăng kí tại quầy.</li>\n  <li>Đổi sách theo phiếu.</li>\n</ol>\n<p>Cần mang theo</p>\n<ul>\n  <li>Thẻ học sinh</li>\n  <li>Sách cũ</li>\n</ul>\n<dl>\n  <dt>Phiếu đổi sách</dt>\n  <dd>Phiếu dùng để nhận sách tại quầy.</dd>\n</dl>\n<table>\n  <caption>GIỜ ĐỔI SÁCH</caption>\n  <tr><th rowspan="2">Khối</th><th colspan="2">Ca đổi</th></tr>\n  <tr><th>Sáng</th><th>Chiều</th></tr>\n  <tr><td>12</td><td>8 giờ</td><td>14 giờ</td></tr>\n</table>\n<a href="noiquy.html">Xem nội quy</a>`,
       checks: [
-        { label: 'Có <h2>, chữ in đậm và chữ in nghiêng', test: (doc) => !!doc.querySelector('h2') && !!doc.querySelector('b, strong') && !!doc.querySelector('i, em') },
-        { label: 'Có đủ 3 loại danh sách: <ol>, <ul> và <dl>', test: (doc) => !!doc.querySelector('ol li') && !!doc.querySelector('ul li') && !!doc.querySelector('dl dt') && !!doc.querySelector('dl dd') },
-        { label: 'Có bảng với cả rowspan và colspan', test: (doc) => !!doc.querySelector('table [rowspan]') && !!doc.querySelector('table [colspan]') },
-        { label: 'Có liên kết href="noiquy.html"', test: (doc) => !!doc.querySelector('a[href="noiquy.html"]') }
+        { label: 'Có `<h2>`, chữ in đậm và chữ in nghiêng', test: (doc) => !!doc.querySelector('h2') && !!doc.querySelector('b, strong') && !!doc.querySelector('i, em') },
+        { label: 'Có đủ 3 loại danh sách: `<ol>`, `<ul>` và `<dl>`', test: (doc) => !!doc.querySelector('ol li') && !!doc.querySelector('ul li') && !!doc.querySelector('dl dt') && !!doc.querySelector('dl dd') },
+        { label: 'Có bảng với cả `rowspan` và `colspan`', test: (doc) => !!doc.querySelector('table [rowspan]') && !!doc.querySelector('table [colspan]') },
+        { label: 'Có liên kết `href="noiquy.html"`', test: (doc) => !!doc.querySelector('a[href="noiquy.html"]') }
       ]
     },
     {
       id: 't14',
       title: 'Câu 14: Tổng hợp 2 – Hội thi thiết kế web',
-      tag: 'Tổng hợp',
+      group: 'Tổng hợp',
+      level: 'Nâng cao',
       desc: 'Trang `web/sukien/thi.html`: `<h2>` màu xanh lam (`HỘI THI THIẾT KẾ WEB`), in đậm hạn nộp `20/12`, link `#ketqua`, đủ 3 danh sách (`<ol type="I">`, `<ul>`, `<dl>`), `<h3 id="ketqua">`, bảng `ĐIỂM THI CỦA KHỐI 12` có gộp cả 2 chiều, link tương đối `../tailieu/thele.pdf`.',
-      hint: 'Từ `sukien/thi.html` đi lên 1 cấp `../` rồi vào `tailieu/thele.pdf`.',
+      learn: '• Đứng ở `web/sukien/thi.html` muốn mở `web/tailieu/thele.pdf`: đi lên 1 cấp bằng `../` để ra thư mục `web/`, rồi đi tiếp vào `tailieu/thele.pdf`.',
+      hint: 'Kiểm tra đủ: `h2` màu xanh, `ol[type="I"]`, `#ketqua`, bảng gộp 2 chiều, `../tailieu/thele.pdf`.',
       starterHtml: '<!-- Viết mã HTML Câu 14 tại đây -->\n',
       solutionHtml: `<h2 style="color: blue">HỘI THI THIẾT KẾ WEB</h2>\n<p>Hạn nộp: <strong>20/12</strong></p>\n<a href="#ketqua">Xem kết quả</a>\n<p>Các vòng thi</p>\n<ol type="I">\n  <li>Thiết kế giao diện</li>\n  <li>Trình bày sản phẩm</li>\n</ol>\n<p>Hồ sơ dự thi</p>\n<ul>\n  <li>Tệp HTML</li>\n  <li>Thư mục hình ảnh</li>\n</ul>\n<dl>\n  <dt>Trang chủ</dt>\n  <dd>Trang chính của website.</dd>\n</dl>\n<h3 id="ketqua">Kết quả</h3>\n<table>\n  <caption>ĐIỂM THI CỦA KHỐI 12</caption>\n  <tr><th>Khối</th><th>Đội</th><th>Điểm</th></tr>\n  <tr><td rowspan="2">12</td><td>Sao Mai</td><td>18</td></tr>\n  <tr><td>Mặt Trời</td><td>16</td></tr>\n  <tr><th colspan="2">Tổng điểm</th><td>34</td></tr>\n</table>\n<a href="../tailieu/thele.pdf">Tải thể lệ</a>`,
       checks: [
-        { label: 'Có <h2> màu xanh lam và hạn nộp in đậm', test: (doc, win) => { const h2 = doc.querySelector('h2'); return !!h2 && (win.getComputedStyle(h2).color === 'rgb(0, 0, 255)' || (h2.getAttribute('style')||'').includes('blue')) && !!doc.querySelector('strong, b'); } },
-        { label: 'Có đủ 3 danh sách (<ol type="I">, <ul>, <dl>)', test: (doc) => !!doc.querySelector('ol[type="I"]') && !!doc.querySelector('ul li') && !!doc.querySelector('dl dt') },
-        { label: 'Có liên kết #ketqua trỏ tới <h3 id="ketqua">', test: (doc) => !!doc.querySelector('a[href="#ketqua"]') && !!doc.querySelector('h3#ketqua') },
-        { label: 'Có bảng gộp cả 2 chiều và link ../tailieu/thele.pdf', test: (doc) => !!doc.querySelector('table [rowspan]') && !!doc.querySelector('table [colspan]') && !!doc.querySelector('a[href="../tailieu/thele.pdf"]') }
+        { label: 'Có `<h2>` màu xanh lam và hạn nộp in đậm', test: (doc, win) => { const h2 = doc.querySelector('h2'); return !!h2 && (win.getComputedStyle(h2).color === 'rgb(0, 0, 255)' || (h2.getAttribute('style')||'').includes('blue')) && !!doc.querySelector('strong, b'); } },
+        { label: 'Có đủ 3 danh sách (`<ol type="I">`, `<ul>`, `<dl>`)', test: (doc) => !!doc.querySelector('ol[type="I"]') && !!doc.querySelector('ul li') && !!doc.querySelector('dl dt') },
+        { label: 'Có liên kết `#ketqua` trỏ tới `<h3 id="ketqua">`', test: (doc) => !!doc.querySelector('a[href="#ketqua"]') && !!doc.querySelector('h3#ketqua') },
+        { label: 'Có bảng gộp 2 chiều và link `../tailieu/thele.pdf`', test: (doc) => !!doc.querySelector('table [rowspan]') && !!doc.querySelector('table [colspan]') && !!doc.querySelector('a[href="../tailieu/thele.pdf"]') }
       ]
     }
   ],
+
   chuyen: [
+    // --- NHÓM 1: MEDIA & IFRAME (2 BÀI) ---
     {
       id: 'c1',
-      title: 'Bài C1 (Bài 11): Khung <iframe> & Đa phương tiện',
-      tag: 'HTML Nâng cao',
+      title: 'C1: Chèn ảnh giữ tỉ lệ, âm thanh & video',
+      group: 'Media & Iframe',
+      level: 'Cơ bản',
       cssOnly: false,
-      desc: 'Tạo 2 liên kết `<a>` mở vào khung nội tuyến `<iframe name="khung_clb" width="100%" height="180">` (dùng `target="khung_clb"`), chèn 1 ảnh `<img>` có thuộc tính `alt` và 1 thẻ `<audio controls>` (hoặc `<video controls>`).',
-      hint: 'Dùng `<a href="..." target="khung_clb">`, `<iframe name="khung_clb" width="100%" height="180"></iframe>`, `<img src="..." alt="...">`, `<audio controls>`.',
-      starterHtml: `<h3>Câu lạc bộ ngoại khóa</h3>\n<!-- Viết 2 thẻ <a> có target="khung_clb", thẻ <iframe>, <img> và <audio controls> -->\n`,
-      starterCss: `iframe { border: 2px solid #6366f1; border-radius: 8px; margin-top: 8px; }\na { margin-right: 12px; color: #2563eb; font-weight: bold; }`,
-      solutionHtml: `<h3>Câu lạc bộ ngoại khóa</h3>\n<p>\n  <a href="https://example.com" target="khung_clb">CLB Thể thao</a>\n  <a href="https://www.w3.org/" target="khung_clb">CLB Nghệ thuật</a>\n</p>\n<iframe name="khung_clb" width="100%" height="180"></iframe>\n<p><img src="https://placehold.co/120x60/4f46e5/ffffff?text=CLB" alt="Logo CLB"></p>\n<audio controls><source src="quocca.mp3" type="audio/mpeg"></audio>`,
-      solutionCss: `iframe { border: 2px solid #6366f1; border-radius: 8px; margin-top: 8px; }\na { margin-right: 12px; color: #2563eb; font-weight: bold; }`,
+      desc: 'Tạo trang giới thiệu bài hát gồm: tiêu đề `<h3>`, một ảnh `<img>` có `src`, `alt` và chỉ đặt `width="180"` (để ảnh tự giữ đúng tỉ lệ gốc), một thẻ `<audio controls>` chứa `<source>` và một thẻ `<video controls width="260">`.',
+      learn: '• Thẻ `<img>` là thẻ đơn, cần `src` (đường dẫn ảnh) và `alt` (chữ thay thế khi ảnh lỗi). Chỉ đặt 1 chiều (`width`) để ảnh không bị méo.<br>• Thẻ `<audio>` và `<video>` thêm thuộc tính `controls` để hiện nút Play/Pause/Âm lượng.',
+      hint: 'Dùng `<img src="https://placehold.co/180x100/4f46e5/ffffff?text=CLB" alt="Logo" width="180">`, `<audio controls>`, `<video controls width="260">`.',
+      starterHtml: `<h3>Góc Đa Phương Tiện</h3>\n<!-- Chèn <img>, <audio controls> và <video controls> tại đây -->\n`,
+      starterCss: `img { border-radius: 8px; }\naudio, video { display: block; margin-top: 8px; }`,
+      solutionHtml: `<h3>Góc Đa Phương Tiện</h3>\n<img src="https://placehold.co/180x100/4f46e5/ffffff?text=CLB" alt="Logo CLB" width="180">\n<audio controls>\n  <source src="quocca.mp3" type="audio/mpeg">\n</audio>\n<video controls width="260">\n  <source src="gioithieu.mp4" type="video/mp4">\n</video>`,
+      solutionCss: `img { border-radius: 8px; }\naudio, video { display: block; margin-top: 8px; }`,
       checks: [
-        { label: 'Có thẻ <iframe> với name="khung_clb"', test: (doc) => !!doc.querySelector('iframe[name="khung_clb"]') },
-        { label: 'Có ít nhất 2 thẻ <a> dùng target="khung_clb"', test: (doc) => doc.querySelectorAll('a[target="khung_clb"]').length >= 2 },
-        { label: 'Có thẻ <img> có thuộc tính alt không rỗng', test: (doc) => { const img = doc.querySelector('img'); return !!img && (img.getAttribute('alt')||'').trim().length > 0; } },
-        { label: 'Có thẻ <audio controls> hoặc <video controls>', test: (doc) => !!doc.querySelector('audio[controls], video[controls]') }
+        { label: 'Có thẻ `<img>` có cả `alt` (không rỗng) và `width`', test: (doc) => { const img = doc.querySelector('img'); return !!img && (img.getAttribute('alt')||'').trim().length > 0 && !!img.getAttribute('width'); } },
+        { label: 'Có thẻ `<audio controls>` chứa `<source>`', test: (doc) => !!doc.querySelector('audio[controls] source') || !!doc.querySelector('audio[controls][src]') },
+        { label: 'Có thẻ `<video controls>`', test: (doc) => !!doc.querySelector('video[controls]') }
       ]
     },
     {
       id: 'c2',
-      title: 'Bài C2 (Bài 12): Biểu mẫu đăng kí môn thi',
-      tag: 'Form HTML',
+      title: 'C2: Liên kết mở trang vào khung iframe',
+      group: 'Media & Iframe',
+      level: 'Trung bình',
       cssOnly: false,
-      desc: 'Tạo biểu mẫu `<form>` có `<fieldset>` và `<legend>` gồm: `<label for="...">`, `input` loại `text` (Họ tên), `date` (Ngày sinh), 2 nút `radio` cùng `name="gioitinh"`, ít nhất 2 `checkbox` chọn môn thi, `<select>` chứa `<option>` chọn tổ hợp và nút `input type="submit"`.',
-      hint: 'Các nút radio cùng nhóm BẮT BUỘC có cùng thuộc tính `name="gioitinh"`.',
-      starterHtml: `<form>\n  <fieldset>\n    <legend>Đăng kí môn thi tốt nghiệp</legend>\n    <!-- Bổ sung các trường nhập liệu tại đây -->\n  </fieldset>\n</form>`,
+      desc: 'Tạo trang CLB có 2 liên kết `<a>` (`CLB Thể thao`, `CLB Nghệ thuật`) khi bấm sẽ mở vào khung nội tuyến `<iframe name="khung_clb" width="100%" height="160">` ở bên dưới.',
+      learn: '• Để bấm vào link `<a>` mà trang web hiện bên trong `<iframe>` (không nhảy ra tab khác): đặt `name="ten_khung"` cho `<iframe>`, sau đó đặt `target="ten_khung"` trùng khớp cho thẻ `<a>`.',
+      hint: 'Dùng `<a href="..." target="khung_clb">` và `<iframe name="khung_clb" width="100%" height="160"></iframe>`.',
+      starterHtml: `<h3>Câu lạc bộ ngoại khóa</h3>\n<!-- Viết 2 thẻ <a> có target="khung_clb" và 1 thẻ <iframe> -->\n`,
+      starterCss: `iframe { border: 2px solid #6366f1; border-radius: 8px; margin-top: 8px; }\na { margin-right: 12px; color: #2563eb; font-weight: bold; }`,
+      solutionHtml: `<h3>Câu lạc bộ ngoại khóa</h3>\n<p>\n  <a href="https://example.com" target="khung_clb">CLB Thể thao</a>\n  <a href="https://www.w3.org/" target="khung_clb">CLB Nghệ thuật</a>\n</p>\n<iframe name="khung_clb" width="100%" height="160"></iframe>`,
+      solutionCss: `iframe { border: 2px solid #6366f1; border-radius: 8px; margin-top: 8px; }\na { margin-right: 12px; color: #2563eb; font-weight: bold; }`,
+      checks: [
+        { label: 'Có thẻ `<iframe>` đặt `name="khung_clb"`', test: (doc) => !!doc.querySelector('iframe[name="khung_clb"]') },
+        { label: 'Có ít nhất 2 thẻ `<a>` dùng `target="khung_clb"`', test: (doc) => doc.querySelectorAll('a[target="khung_clb"]').length >= 2 },
+        { label: 'Thẻ `<iframe>` có khai báo `width` và `height`', test: (doc) => { const f = doc.querySelector('iframe'); return !!f && !!f.getAttribute('width') && !!f.getAttribute('height'); } }
+      ]
+    },
+
+    // --- NHÓM 2: BIỂU MẪU FORM (2 BÀI) ---
+    {
+      id: 'c3',
+      title: 'C3: Biểu mẫu Đăng nhập & Góp ý (textarea)',
+      group: 'Biểu mẫu Form',
+      level: 'Cơ bản',
+      cssOnly: false,
+      desc: 'Tạo `<form>` gồm: `<label for="user">` liên kết với `<input id="user" type="text">`, ô mật khẩu `<input type="password">`, vùng nhập góp ý nhiều dòng `<textarea rows="3" cols="30">` và nút gửi `<input type="submit" value="Gửi">`.',
+      learn: '• Thuộc tính `for` của `<label>` phải trùng với `id` của `<input>` để bấm vào chữ là con trỏ nhảy ngay vào ô nhập.<br>• Nhập 1 dòng chữ dùng `input type="text"`, che mật khẩu dùng `type="password"`, nhập nhiều dòng dùng `<textarea>`.',
+      hint: 'Nhớ cặp thẻ đôi `<textarea rows="3" cols="30"></textarea>` (khác với thẻ đơn `<input>`).',
+      starterHtml: `<form>\n  <!-- Tạo ô Tài khoản, Mật khẩu, Góp ý và nút Gửi -->\n</form>`,
+      starterCss: `form { display: flex; flex-direction: column; gap: 8px; max-width: 320px; }\ninput[type="submit"] { background: #4f46e5; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }`,
+      solutionHtml: `<form>\n  <label for="user">Tài khoản:</label>\n  <input id="user" type="text" name="user">\n  <label for="pass">Mật khẩu:</label>\n  <input id="pass" type="password" name="pass">\n  <label for="note">Góp ý:</label>\n  <textarea id="note" name="note" rows="3" cols="30"></textarea>\n  <input type="submit" value="Gửi">\n</form>`,
+      solutionCss: `form { display: flex; flex-direction: column; gap: 8px; max-width: 320px; }\ninput[type="submit"] { background: #4f46e5; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }`,
+      checks: [
+        { label: 'Có `<label for="user">` liên kết với `<input id="user" type="text">`', test: (doc) => !!doc.querySelector('label[for="user"]') && !!doc.querySelector('input#user[type="text"]') },
+        { label: 'Có ô nhập mật khẩu `<input type="password">`', test: (doc) => !!doc.querySelector('input[type="password"]') },
+        { label: 'Có vùng văn bản nhiều dòng `<textarea>`', test: (doc) => !!doc.querySelector('form textarea') },
+        { label: 'Có nút gửi `<input type="submit">`', test: (doc) => !!doc.querySelector('input[type="submit"], button[type="submit"]') }
+      ]
+    },
+    {
+      id: 'c4',
+      title: 'C4: Form Đăng kí môn thi (radio, checkbox, select)',
+      group: 'Biểu mẫu Form',
+      level: 'Trung bình',
+      cssOnly: false,
+      desc: 'Tạo biểu mẫu trong `<fieldset>` có `<legend>` gồm: `input` loại `text` (Họ tên), `date` (Ngày sinh), 2 nút `radio` cùng `name="gioitinh"`, ít nhất 2 `checkbox` chọn môn thi, danh sách thả xuống `<select>` có >= 2 `<option>` và nút `submit`.',
+      learn: '• **Phân biệt dễ nhầm:** `radio` (chỉ chọn 1 trong nhóm — BẮT BUỘC chung `name`), `checkbox` (chọn nhiều ô độc lập), `<select><option>` (danh sách thả xuống).<br>• `<fieldset>` vẽ khung gom nhóm, `<legend>` đặt tiêu đề nằm trên viền khung.',
+      hint: 'Đặt cùng `name="gioitinh"` cho cả 2 thẻ `<input type="radio">`.',
+      starterHtml: `<form>\n  <fieldset>\n    <legend>Đăng kí môn thi tốt nghiệp</legend>\n    <!-- Bổ sung các phần tử biểu mẫu tại đây -->\n  </fieldset>\n</form>`,
       starterCss: `fieldset { border: 1px solid #94a3b8; border-radius: 8px; padding: 12px; }\nlegend { font-weight: bold; color: #1d4ed8; }`,
       solutionHtml: `<form>\n  <fieldset>\n    <legend>Đăng kí môn thi tốt nghiệp</legend>\n    <p><label for="hoten">Họ và tên:</label> <input id="hoten" type="text" name="hoten"></p>\n    <p><label for="ns">Ngày sinh:</label> <input id="ns" type="date" name="ns"></p>\n    <p>Giới tính: <input type="radio" name="gioitinh" value="Nam"> Nam <input type="radio" name="gioitinh" value="Nu"> Nữ</p>\n    <p>Môn thi: <input type="checkbox" name="mon" value="Toan"> Toán <input type="checkbox" name="mon" value="Van"> Ngữ văn</p>\n    <p><label for="tohop">Tổ hợp:</label>\n      <select id="tohop" name="tohop">\n        <option value="KHTN">Khoa học tự nhiên</option>\n        <option value="KHXH">Khoa học xã hội</option>\n      </select>\n    </p>\n    <input type="submit" value="Gửi thông tin">\n  </fieldset>\n</form>`,
       solutionCss: `fieldset { border: 1px solid #94a3b8; border-radius: 8px; padding: 12px; }\nlegend { font-weight: bold; color: #1d4ed8; }`,
       checks: [
-        { label: 'Có <form>, <fieldset>, <legend> và <label for="...">', test: (doc) => !!doc.querySelector('form fieldset legend') && !!doc.querySelector('label[for]') },
-        { label: 'Có input type="text" và type="date"', test: (doc) => !!doc.querySelector('input[type="text"]') && !!doc.querySelector('input[type="date"]') },
-        { label: 'Có ít nhất 2 input type="radio" cùng name="gioitinh"', test: (doc) => doc.querySelectorAll('input[type="radio"][name="gioitinh"]').length >= 2 },
-        { label: 'Có >=2 checkbox, <select><option> và nút submit', test: (doc) => doc.querySelectorAll('input[type="checkbox"]').length >= 2 && doc.querySelectorAll('select option').length >= 2 && !!doc.querySelector('input[type="submit"], button[type="submit"]') }
+        { label: 'Có `<form>`, `<fieldset>`, `<legend>` và `<input type="date">`', test: (doc) => !!doc.querySelector('form fieldset legend') && !!doc.querySelector('input[type="date"]') },
+        { label: 'Có ít nhất 2 `input[type="radio"]` cùng `name="gioitinh"`', test: (doc) => doc.querySelectorAll('input[type="radio"][name="gioitinh"]').length >= 2 },
+        { label: 'Có >= 2 `checkbox` và `<select>` chứa >= 2 `<option>`', test: (doc) => doc.querySelectorAll('input[type="checkbox"]').length >= 2 && doc.querySelectorAll('select option').length >= 2 },
+        { label: 'Có nút gửi `submit`', test: (doc) => !!doc.querySelector('input[type="submit"], button[type="submit"]') }
       ]
     },
+
+    // --- NHÓM 3: CSS VĂN BẢN, MÀU SẮC & KẾ THỪA (3 BÀI) ---
     {
-      id: 'c3',
-      title: 'Bài C3 (Bài 14): Định dạng văn bản bằng CSS',
-      tag: 'CSS Văn bản',
+      id: 'c5',
+      title: 'C5: Định dạng văn bản bằng CSS (Bài 14)',
+      group: 'CSS Văn bản & Màu',
+      level: 'Cơ bản',
       cssOnly: true,
-      desc: 'Viết mã CSS cho trang HTML có sẵn: các tiêu đề `h1, h2` dùng phông `sans-serif`, cỡ `18px`, màu `red`; đoạn văn `p` dùng phông `serif`, thụt lề đầu dòng `text-indent: 2em`, căn đều hai bên `text-align: justify` và chiều cao dòng `line-height: 1.6`.',
-      hint: 'Dùng bộ chọn nhóm `h1, h2 { ... }` và bộ chọn `p { ... }`.',
+      desc: 'Viết mã CSS cho trang HTML có sẵn: bộ chọn nhóm `h1, h2` dùng phông `sans-serif`, cỡ `18px`, màu `red`; đoạn văn `p` dùng phông `serif`, thụt lề đầu dòng `text-indent: 2em`, căn đều hai bên `text-align: justify` và `line-height: 1.6`.',
+      learn: '• Bộ chọn nhóm dùng dấu phẩy: `h1, h2 { ... }` áp dụng chung cho cả hai thẻ.<br>• `text-indent: 2em` thụt dòng đầu vào 2 chữ; `text-align: justify` căn đều 2 lề trái phải.',
+      hint: 'Viết 2 khối CSS: `h1, h2 { ... }` và `p { ... }`.',
       starterHtml: `<h1>Kĩ thuật chia để trị</h1>\n<p>Chia để trị (Divide and Conquer) là kĩ thuật thiết kế thuật toán rất quan trọng, gồm hai thao tác chính là chia và trị.</p>\n<h2>Ý tưởng của kĩ thuật</h2>\n<p>Từ bài toán gốc ban đầu, ta chia thành các bài toán con nhỏ hơn, giải trực tiếp hoặc đệ quy rồi kết hợp kết quả lại.</p>`,
       starterCss: `/* Viết mã CSS định dạng cho h1, h2 và p tại đây */\n`,
       solutionHtml: `<h1>Kĩ thuật chia để trị</h1>\n<p>Chia để trị (Divide and Conquer) là kĩ thuật thiết kế thuật toán rất quan trọng, gồm hai thao tác chính là chia và trị.</p>\n<h2>Ý tưởng của kĩ thuật</h2>\n<p>Từ bài toán gốc ban đầu, ta chia thành các bài toán con nhỏ hơn, giải trực tiếp hoặc đệ quy rồi kết hợp kết quả lại.</p>`,
       solutionCss: `h1, h2 {\n  font-family: sans-serif;\n  font-size: 18px;\n  color: red;\n}\np {\n  font-family: serif;\n  text-indent: 2em;\n  text-align: justify;\n  line-height: 1.6;\n}`,
       checks: [
-        { label: 'h1 và h2 có màu đỏ (red) và cỡ chữ 18px', test: (doc, win) => { const h1 = doc.querySelector('h1'), h2 = doc.querySelector('h2'); return win.getComputedStyle(h1).color === 'rgb(255, 0, 0)' && win.getComputedStyle(h2).fontSize === '18px'; } },
-        { label: 'h1, h2 dùng font sans-serif', test: (doc, win) => win.getComputedStyle(doc.querySelector('h1')).fontFamily.toLowerCase().includes('sans-serif') },
-        { label: 'Thẻ p căn đều (justify) và thụt đầu dòng (text-indent)', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('p')); return st.textAlign === 'justify' && parseFloat(st.textIndent) > 0; } },
-        { label: 'Thẻ p dùng font serif và có line-height', test: (doc, win, h, css) => win.getComputedStyle(doc.querySelector('p')).fontFamily.toLowerCase().includes('serif') && css.includes('line-height') }
-      ]
-    },
-    {
-      id: 'c4',
-      title: 'Bài C4 (Bài 15): Bộ chọn tổ hợp (E F, >, +, ~)',
-      tag: 'CSS Tổ hợp',
-      cssOnly: true,
-      desc: 'Trên cây HTML có sẵn, viết đúng 4 quy tắc CSS dùng bộ chọn tổ hợp: `div p` có chữ màu `blue`; `p > em` có chữ màu `red`; `h2 + p` có nền `lightyellow`; `em ~ strong` có chữ màu `green`.',
-      hint: 'Kiểm tra đúng 4 kí hiệu: dấu cách (con cháu), `>` (con trực tiếp), `+` (anh em liền kề), `~` (anh em đứng sau).',
-      starterHtml: `<div>\n  <h2>Lịch sử CSS</h2>\n  <p>Ý tưởng của <em>Håkon Wium Lie</em> tại <span><em>châu Âu</em></span> cùng <strong>Tim Berners-Lee</strong> ở <strong>CERN</strong>.</p>\n</div>\n<p>Đoạn văn ngoài thẻ div.</p>`,
-      starterCss: `/* Viết 4 bộ chọn: div p, p > em, h2 + p, em ~ strong */\n`,
-      solutionHtml: `<div>\n  <h2>Lịch sử CSS</h2>\n  <p>Ý tưởng của <em>Håkon Wium Lie</em> tại <span><em>châu Âu</em></span> cùng <strong>Tim Berners-Lee</strong> ở <strong>CERN</strong>.</p>\n</div>\n<p>Đoạn văn ngoài thẻ div.</p>`,
-      solutionCss: `div p { color: blue; }\np > em { color: red; }\nh2 + p { background-color: lightyellow; }\nem ~ strong { color: green; }`,
-      checks: [
-        { label: 'Bộ chọn div p: đoạn p trong div có màu xanh (blue)', test: (doc, win) => win.getComputedStyle(doc.querySelector('div p')).color === 'rgb(0, 0, 255)' && win.getComputedStyle(doc.querySelector('body > p')).color !== 'rgb(0, 0, 255)' },
-        { label: 'Bộ chọn p > em: chỉ em là con trực tiếp của p màu đỏ (red)', test: (doc, win) => win.getComputedStyle(doc.querySelector('p > em')).color === 'rgb(255, 0, 0)' && win.getComputedStyle(doc.querySelector('span em')).color !== 'rgb(255, 0, 0)' },
-        { label: 'Bộ chọn h2 + p: đoạn p liền sau h2 có nền lightyellow', test: (doc, win, h, css) => css.includes('h2 + p') && win.getComputedStyle(doc.querySelector('h2 + p')).backgroundColor !== 'rgba(0, 0, 0, 0)' },
-        { label: 'Bộ chọn em ~ strong: các thẻ strong sau em màu xanh lá (green)', test: (doc, win, h, css) => css.includes('em ~ strong') && win.getComputedStyle(doc.querySelector('strong')).color === 'rgb(0, 128, 0)' }
-      ]
-    },
-    {
-      id: 'c5',
-      title: 'Bài C5 (Bài 16): Box Model, .class, #id & [attr]',
-      tag: 'Box Model',
-      cssOnly: true,
-      desc: 'Viết CSS cho: `.card` có `width: 300px`, `padding: 16px`, `border: 2px solid blue`, `margin: 12px`; `span.tag` đổi sang `display: inline-block` (hoặc `block`); `#noi-bat` có nền vàng nhạt (`#fef08a` hoặc `yellow`); `a[target="_blank"]` màu `red` và `font-weight: bold`.',
-      hint: 'Chú ý cú pháp bộ chọn thuộc tính: `a[target="_blank"] { color: red; font-weight: bold; }`.',
-      starterHtml: `<div class="card" id="noi-bat">\n  <span class="tag">Tin mới</span>\n  <p>Học Box Model & Bộ chọn CSS.</p>\n  <a href="https://www.w3.org/" target="_blank">Xem tài liệu W3C</a>\n</div>`,
-      starterCss: `/* Định dạng .card, span.tag, #noi-bat và a[target="_blank"] */\n`,
-      solutionHtml: `<div class="card" id="noi-bat">\n  <span class="tag">Tin mới</span>\n  <p>Học Box Model & Bộ chọn CSS.</p>\n  <a href="https://www.w3.org/" target="_blank">Xem tài liệu W3C</a>\n</div>`,
-      solutionCss: `.card {\n  width: 300px;\n  padding: 16px;\n  border: 2px solid blue;\n  margin: 12px;\n}\nspan.tag {\n  display: inline-block;\n  background-color: #dbeafe;\n  padding: 4px 8px;\n}\n#noi-bat {\n  background-color: #fef08a;\n}\na[target="_blank"] {\n  color: red;\n  font-weight: bold;\n}`,
-      checks: [
-        { label: '.card có width: 300px, padding: 16px và border: 2px', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('.card')); return st.width === '300px' && st.paddingTop === '16px' && st.borderTopWidth === '2px'; } },
-        { label: 'span.tag được đổi display sang inline-block hoặc block', test: (doc, win) => { const d = win.getComputedStyle(doc.querySelector('span.tag')).display; return d === 'inline-block' || d === 'block'; } },
-        { label: '#noi-bat có màu nền (background-color)', test: (doc, win) => win.getComputedStyle(doc.querySelector('#noi-bat')).backgroundColor !== 'rgba(0, 0, 0, 0)' },
-        { label: 'a[target="_blank"] có màu đỏ (red) và in đậm', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('a[target="_blank"]')); return st.color === 'rgb(255, 0, 0)' && (st.fontWeight === '700' || st.fontWeight === 'bold'); } }
+        { label: '`h1` và `h2` có màu đỏ (`red`) và cỡ `18px`', test: (doc, win) => win.getComputedStyle(doc.querySelector('h1')).color === 'rgb(255, 0, 0)' && win.getComputedStyle(doc.querySelector('h2')).fontSize === '18px' },
+        { label: '`h1, h2` dùng phông `sans-serif`', test: (doc, win) => win.getComputedStyle(doc.querySelector('h1')).fontFamily.toLowerCase().includes('sans-serif') },
+        { label: 'Thẻ `p` căn đều (`justify`) và có `text-indent` > 0', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('p')); return st.textAlign === 'justify' && parseFloat(st.textIndent) > 0; } },
+        { label: 'Thẻ `p` dùng phông `serif` và có `line-height`', test: (doc, win, h, css) => win.getComputedStyle(doc.querySelector('p')).fontFamily.toLowerCase().includes('serif') && css.includes('line-height') }
       ]
     },
     {
       id: 'c6',
-      title: 'Bài C6 (Bài 17): Pseudo-class & Pseudo-element',
-      tag: 'Lớp giả',
+      title: 'C6: Hệ màu RGB/Hex & Trang trí dòng chữ',
+      group: 'CSS Văn bản & Màu',
+      level: 'Cơ bản',
       cssOnly: true,
-      desc: 'Tạo thanh menu ngang bằng `nav li { display: inline; padding: 6px 12px; background-color: lime; }`, đổi màu khi di chuột `a:hover { color: red; }`, định dạng dòng đầu tiên `p::first-line { color: red; }` và chữ cái đầu `p::first-letter { font-size: 200%; }`.',
-      hint: 'Lớp giả dùng 1 dấu hai chấm (`:hover`), phần tử giả dùng 2 dấu hai chấm (`::first-line`, `::first-letter`).',
-      starterHtml: `<nav>\n  <ul>\n    <li><a href="#html">Giới thiệu HTML</a></li>\n    <li><a href="#css">Giới thiệu CSS</a></li>\n  </ul>\n</nav>\n<p>CSS (Cascading Style Sheets) là ngôn ngữ định dạng đặc biệt dùng để mô tả cách thể hiện của văn bản HTML trên trình duyệt web hiện đại.</p>`,
-      starterCss: `/* Viết CSS cho nav li, a:hover, p::first-line và p::first-letter */\n`,
-      solutionHtml: `<nav>\n  <ul>\n    <li><a href="#html">Giới thiệu HTML</a></li>\n    <li><a href="#css">Giới thiệu CSS</a></li>\n  </ul>\n</nav>\n<p>CSS (Cascading Style Sheets) là ngôn ngữ định dạng đặc biệt dùng để mô tả cách thể hiện của văn bản HTML trên trình duyệt web hiện đại.</p>`,
-      solutionCss: `nav li {\n  display: inline;\n  padding: 6px 12px;\n  background-color: lime;\n}\na:hover {\n  color: red;\n}\np::first-line {\n  color: red;\n}\np::first-letter {\n  font-size: 200%;\n}`,
+      desc: 'Định dạng CSS: `h1` có chữ màu tím bằng mã `rgb(128, 0, 128)` (hoặc `#800080`), nền xanh nhạt (`lightgreen`), gạch dưới `text-decoration: underline`; thẻ `em` có `font-style: italic` và `font-weight: bold`; thẻ `span` có gạch ngang giữa chữ `text-decoration: line-through`.',
+      learn: '• CSS hỗ trợ màu theo tên (`red`), hệ RGB (`rgb(128,0,128)`), mã Hex (`#800080`) và HSL.<br>• `text-decoration` có 4 giá trị: `none`, `underline` (gạch dưới), `overline` (gạch trên), `line-through` (gạch giữa).',
+      hint: 'Kiểm tra đúng tên thuộc tính: `background-color`, `text-decoration`, `font-weight`.',
+      starterHtml: `<h1>Hệ màu trong CSS</h1>\n<p>Màu tím chuẩn là <em>rgb(128, 0, 128)</em>, thay cho thẻ u cũ <span>đã lỗi thời</span>.</p>`,
+      starterCss: `/* Viết CSS cho h1, em và span tại đây */\n`,
+      solutionHtml: `<h1>Hệ màu trong CSS</h1>\n<p>Màu tím chuẩn là <em>rgb(128, 0, 128)</em>, thay cho thẻ u cũ <span>đã lỗi thời</span>.</p>`,
+      solutionCss: `h1 {\n  color: rgb(128, 0, 128);\n  background-color: lightgreen;\n  text-decoration: underline;\n}\nem {\n  font-style: italic;\n  font-weight: bold;\n}\nspan {\n  text-decoration: line-through;\n}`,
       checks: [
-        { label: 'nav li hiển thị ngang (display: inline) và có nền lime', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('nav li')); return st.display === 'inline' && st.backgroundColor === 'rgb(0, 255, 0)'; } },
-        { label: 'Có quy tắc lớp giả a:hover trong CSS', test: (doc, win, h, css) => /a:hover\s*\{[^}]*color\s*:/i.test(css) },
-        { label: 'Có quy tắc phần tử giả p::first-line trong CSS', test: (doc, win, h, css) => /p::first-line\s*\{[^}]*color\s*:/i.test(css) },
-        { label: 'Có quy tắc phần tử giả p::first-letter tăng font-size', test: (doc, win, h, css) => /p::first-letter\s*\{[^}]*font-size\s*:/i.test(css) }
+        { label: '`h1` có màu tím `rgb(128, 0, 128)` và nền `lightgreen`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('h1')); return st.color === 'rgb(128, 0, 128)' && st.backgroundColor === 'rgb(144, 238, 144)'; } },
+        { label: '`h1` có gạch dưới (`text-decoration: underline`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('h1')).textDecorationLine.includes('underline') },
+        { label: '`em` in nghiêng và in đậm (`font-weight: bold`)', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('em')); return st.fontStyle === 'italic' && (st.fontWeight === '700' || st.fontWeight === 'bold'); } },
+        { label: '`span` có gạch ngang giữa chữ (`line-through`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('span')).textDecorationLine.includes('line-through') }
       ]
     },
     {
       id: 'c7',
-      title: 'Bài C7 (Bài 18): Bố cục Website CLB (Flexbox)',
-      tag: 'Layout Flexbox',
-      cssOnly: false,
-      desc: 'Xây dựng bố cục chuẩn Bài 18 SGK: khối `.banner` căn giữa chữ, padding trên dưới; khối `.slogan` chứa `.row` (`display: flex; flex-wrap: wrap;`) gồm 3 cột `.block_3` (`width: 33.33%`) cho 3 khẩu hiệu: Năng động – Đam mê – Tỏa sáng.',
-      hint: 'Dùng `<div class="banner">`, `<div class="slogan"><div class="row">` chứa 3 `<div class="block_3">`.',
-      starterHtml: `<div class="banner">\n  <h2>CLB Ngoại khóa THPT</h2>\n</div>\n<!-- Tạo khối .slogan > .row chứa 3 cột .block_3 -->\n`,
-      starterCss: `.banner { text-align: center; padding: 24px 0; background-color: #e0e7ff; color: darkred; }\n/* Viết CSS cho .row và .block_3 */\n`,
-      solutionHtml: `<div class="banner">\n  <h2>CLB Ngoại khóa THPT</h2>\n</div>\n<div class="slogan">\n  <div class="row">\n    <div class="block_3"><h3>Năng động</h3><p>Hoạt động hiệu quả</p></div>\n    <div class="block_3"><h3>Đam mê</h3><p>Cháy hết mình</p></div>\n    <div class="block_3"><h3>Tỏa sáng</h3><p>Giành giải cao nhất</p></div>\n  </div>\n</div>`,
-      solutionCss: `.banner { text-align: center; padding: 24px 0; background-color: #e0e7ff; color: darkred; }\n.slogan { background-color: #f8fafc; padding: 16px; text-align: center; }\n.row { display: flex; flex-wrap: wrap; }\n.block_3 { width: 33.33%; box-sizing: border-box; padding: 8px; }`,
+      title: 'C7: Tính kế thừa, Thứ tự viết & !important',
+      group: 'CSS Văn bản & Màu',
+      level: 'Trung bình',
+      cssOnly: true,
+      desc: 'Viết CSS sao cho: `body` đặt màu chữ chung là `blue` (để `h2` và `p` tự kế thừa); viết 2 dòng `h1` liên tiếp — dòng 1 đặt `text-align: center !important;` và `color: green;`, dòng 2 đặt `text-align: left; color: red;`. Quan sát vì sao `h1` vẫn căn giữa nhưng chữ màu đỏ!',
+      learn: '• **Tính kế thừa:** Đặt `color` ở `body` thì con cháu (`h2`, `p`) tự hưởng màu đó.<br>• **Cascading:** Cùng độ ưu tiên thì lệnh viết **sau cùng** thắng (`color: red` thắng `green`).<br>• **`!important`:** Có quyền lực tối cao, bỏ qua thứ tự viết sau (`text-align: center !important` thắng `left`).',
+      hint: 'Dùng đúng từ khóa `!important` ngay sau giá trị `center` trước dấu `;`.',
+      starterHtml: `<h1>Tính kế thừa và Cascading</h1>\n<h2>Mục 1: Kế thừa từ body</h2>\n<p>Đoạn văn này tự động có màu xanh dương kế thừa từ thẻ body.</p>`,
+      starterCss: `/* Viết CSS cho body và 2 quy tắc h1 để kiểm chứng !important */\n`,
+      solutionHtml: `<h1>Tính kế thừa và Cascading</h1>\n<h2>Mục 1: Kế thừa từ body</h2>\n<p>Đoạn văn này tự động có màu xanh dương kế thừa từ thẻ body.</p>`,
+      solutionCss: `body { color: blue; }\nh1 { text-align: center !important; color: green; }\nh1 { text-align: left; color: red; }`,
       checks: [
-        { label: 'Có khối .banner căn giữa chữ (text-align: center)', test: (doc, win) => !!doc.querySelector('.banner') && win.getComputedStyle(doc.querySelector('.banner')).textAlign === 'center' },
-        { label: 'Có khối .row dùng display: flex', test: (doc, win) => !!doc.querySelector('.row') && win.getComputedStyle(doc.querySelector('.row')).display === 'flex' },
-        { label: 'Có đúng 3 cột .block_3 bên trong .row', test: (doc) => doc.querySelectorAll('.row .block_3').length === 3 },
-        { label: '.block_3 có width khoảng 33.33%', test: (doc, win, h, css) => /width\s*:\s*33/i.test(css) }
+        { label: '`h2` và `p` kế thừa màu xanh dương (`blue`) từ `body`', test: (doc, win) => win.getComputedStyle(doc.querySelector('h2')).color === 'rgb(0, 0, 255)' && win.getComputedStyle(doc.querySelector('p')).color === 'rgb(0, 0, 255)' },
+        { label: '`h1` được căn giữa nhờ `!important` dù có lệnh `left` viết sau', test: (doc, win, h, css) => css.includes('!important') && win.getComputedStyle(doc.querySelector('h1')).textAlign === 'center' },
+        { label: '`h1` có chữ màu đỏ (`red`) do quy tắc viết sau thắng', test: (doc, win) => win.getComputedStyle(doc.querySelector('h1')).color === 'rgb(255, 0, 0)' }
+      ]
+    },
+
+    // --- NHÓM 4: BỘ CHỌN TỔ HỢP (2 BÀI) ---
+    {
+      id: 'c8',
+      title: 'C8: Con cháu (E F) vs Con trực tiếp (E > F)',
+      group: 'Bộ chọn tổ hợp',
+      level: 'Trung bình',
+      cssOnly: true,
+      desc: 'Trên cây HTML có sẵn, hãy phân biệt chính xác 2 bộ chọn: dùng `div p` để tô màu `blue` cho đoạn `p` nằm trong `div` (không tô đoạn `p` bên ngoài); dùng `p > em` để tô màu `red` CHỈ cho thẻ `em` là con trực tiếp của `p` (không tô thẻ `em` lồng trong `span`).',
+      learn: '• `E F` (cách nhau dấu cách): chọn mọi `F` nằm bên trong `E` (kể cả con, cháu, chắt).<br>• `E > F` (dấu lớn hơn): CHỈ chọn `F` là **con trực tiếp** (cách 1 cấp) của `E`.',
+      hint: 'Chỉ cần 2 dòng CSS: `div p { color: blue; }` và `p > em { color: red; }`.',
+      starterHtml: `<div>\n  <p>Tác giả <span><em>Håkon Wium Lie</em></span> làm việc tại <em>CERN</em>.</p>\n</div>\n<p>Đoạn văn này nằm ngoài thẻ div nên vẫn giữ màu đen.</p>`,
+      starterCss: `/* Dùng bộ chọn div p và p > em */\n`,
+      solutionHtml: `<div>\n  <p>Tác giả <span><em>Håkon Wium Lie</em></span> làm việc tại <em>CERN</em>.</p>\n</div>\n<p>Đoạn văn này nằm ngoài thẻ div nên vẫn giữ màu đen.</p>`,
+      solutionCss: `div p { color: blue; }\np > em { color: red; }`,
+      checks: [
+        { label: '`div p` có chữ màu xanh dương (`blue`), còn `body > p` thì không', test: (doc, win) => win.getComputedStyle(doc.querySelector('div p')).color === 'rgb(0, 0, 255)' && win.getComputedStyle(doc.querySelector('body > p')).color !== 'rgb(0, 0, 255)' },
+        { label: '`p > em` (chữ CERN) có màu đỏ (`red`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('p > em')).color === 'rgb(255, 0, 0)' },
+        { label: '`span em` (cháu của p) KHÔNG bị đổi sang màu đỏ', test: (doc, win) => win.getComputedStyle(doc.querySelector('span em')).color !== 'rgb(255, 0, 0)' }
       ]
     },
     {
-      id: 'c8',
-      title: 'Bài C8 (Tự luận 2,0đ): Tối ưu CSS & Xung đột ưu tiên',
-      tag: 'Chuẩn Đề Thi',
+      id: 'c9',
+      title: 'C9: Anh em liền kề (E + F) vs Đứng sau (E ~ F)',
+      group: 'Bộ chọn tổ hợp',
+      level: 'Trung bình',
+      cssOnly: true,
+      desc: 'Phân biệt 2 bộ chọn cùng cha: dùng `h2 + p` để tô nền vàng (`lightyellow`) CHỈ cho đoạn `p` đứng ngay sát sau `h2`; dùng `em ~ strong` để tô chữ màu `green` cho TẤT CẢ các thẻ `strong` đứng sau `em` (dù liền kề hay cách nhau).',
+      learn: '• `E + F`: Chọn duy nhất 1 phần tử `F` đứng **liền kề ngay sau** `E` (cùng cha).<br>• `E ~ F`: Chọn **tất cả** các phần tử `F` đứng phía sau `E` (cùng cha, không cần sát nhau).',
+      hint: 'Dùng `h2 + p { background-color: lightyellow; }` và `em ~ strong { color: green; }`.',
+      starterHtml: `<h2>Mốc lịch sử Web</h2>\n<p>Đoạn 1 (ngay sau h2): có <em>Håkon</em>, sau đó là <strong>Tim Berners-Lee</strong> và <strong>W3C</strong>.</p>\n<p>Đoạn 2 (không liền kề h2): không bị tô nền vàng.</p>`,
+      starterCss: `/* Dùng bộ chọn h2 + p và em ~ strong */\n`,
+      solutionHtml: `<h2>Mốc lịch sử Web</h2>\n<p>Đoạn 1 (ngay sau h2): có <em>Håkon</em>, sau đó là <strong>Tim Berners-Lee</strong> và <strong>W3C</strong>.</p>\n<p>Đoạn 2 (không liền kề h2): không bị tô nền vàng.</p>`,
+      solutionCss: `h2 + p { background-color: lightyellow; }\nem ~ strong { color: green; }`,
+      checks: [
+        { label: 'Chỉ đoạn 1 (`h2 + p`) có màu nền vàng nhạt', test: (doc, win, h, css) => { const ps = doc.querySelectorAll('p'); return css.includes('h2 + p') && win.getComputedStyle(ps[0]).backgroundColor !== 'rgba(0, 0, 0, 0)' && win.getComputedStyle(ps[1]).backgroundColor === 'rgba(0, 0, 0, 0)'; } },
+        { label: 'Cả 2 thẻ `strong` sau `em` đều có màu xanh lá (`green`)', test: (doc, win, h, css) => { const st = doc.querySelectorAll('strong'); return css.includes('em ~ strong') && st.length >= 2 && win.getComputedStyle(st[0]).color === 'rgb(0, 128, 0)' && win.getComputedStyle(st[1]).color === 'rgb(0, 128, 0)'; } }
+      ]
+    },
+
+    // --- NHÓM 5: BOX MODEL & CHỌN LỌC CLASS/ID/ATTR (2 BÀI) ---
+    {
+      id: 'c10',
+      title: 'C10: Box Model (khung) & Chuyển display',
+      group: 'Box Model & Class/ID',
+      level: 'Trung bình',
+      cssOnly: true,
+      desc: 'Định dạng hộp `.box` có `width: 260px`, `padding: 15px`, `border: 3px solid blue`, `margin: 12px`; đổi các thẻ `span.line` từ nội tuyến sang khối (`display: block`) để mỗi chữ tự xuống 1 dòng và có màu đỏ (`red`).',
+      learn: '• 4 lớp Box Model từ trong ra ngoài: **Content (`width`) → Padding (đệm trong) → Border (viền) → Margin (lề ngoài)**.<br>• Phần tử nội tuyến (`span`) không tự xuống dòng và không chỉnh được `width`, dùng `display: block` để biến thành khối.',
+      hint: 'Mẹo: Bấm nút "Công cụ Trọng số & Box Model" ở trên để kiểm tra tổng chiều rộng = `260 + 2*15 + 2*3 = 296px`.',
+      starterHtml: `<div class="box">\n  <span class="line">Dòng thứ nhất</span>\n  <span class="line">Dòng thứ hai</span>\n</div>`,
+      starterCss: `/* Viết CSS cho .box và span.line */\n`,
+      solutionHtml: `<div class="box">\n  <span class="line">Dòng thứ nhất</span>\n  <span class="line">Dòng thứ hai</span>\n</div>`,
+      solutionCss: `.box {\n  width: 260px;\n  padding: 15px;\n  border: 3px solid blue;\n  margin: 12px;\n}\nspan.line {\n  display: block;\n  color: red;\n}`,
+      checks: [
+        { label: '`.box` có `width: 260px`, `padding: 15px`, `border: 3px`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('.box')); return st.width === '260px' && st.paddingTop === '15px' && st.borderTopWidth === '3px'; } },
+        { label: '`.box` có `margin: 12px`', test: (doc, win) => win.getComputedStyle(doc.querySelector('.box')).marginTop === '12px' },
+        { label: '`span.line` đổi sang `display: block` và màu `red`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('span.line')); return st.display === 'block' && st.color === 'rgb(255, 0, 0)'; } }
+      ]
+    },
+    {
+      id: 'c11',
+      title: 'C11: Bộ chọn .class, đa lớp .a.b, #id & [attr]',
+      group: 'Box Model & Class/ID',
+      level: 'Trung bình',
+      cssOnly: true,
+      desc: 'Định dạng: `.note` có viền `1px solid gray` và `padding: 8px`; phần tử có ĐỒNG THỜI 2 lớp `.note.urgent` đổi màu nền `#fee2e2`; `#banner-id` chữ màu `blue`; liên kết có thuộc tính `a[target="_blank"]` màu `red` và in đậm.',
+      learn: '• `.a.b` (viết liền không cách) chọn phần tử mang **cả hai lớp** `class="a b"`.<br>• `#id` chỉ dùng cho 1 phần tử duy nhất.<br>• `[thuoc_tinh="gia_tri"]` lọc đúng thẻ có thuộc tính tương ứng.',
+      hint: 'Viết `.note.urgent { background-color: #fee2e2; }` (không có dấu cách giữa hai dấu chấm).',
+      starterHtml: `<h3 id="banner-id">Thông báo lớp 12</h3>\n<p class="note">Thông báo thường.</p>\n<p class="note urgent">Thông báo KHẨN CẤP!</p>\n<a href="https://www.w3.org/" target="_blank">Mở tài liệu mới</a>`,
+      starterCss: `/* Viết CSS cho .note, .note.urgent, #banner-id và a[target="_blank"] */\n`,
+      solutionHtml: `<h3 id="banner-id">Thông báo lớp 12</h3>\n<p class="note">Thông báo thường.</p>\n<p class="note urgent">Thông báo KHẨN CẤP!</p>\n<a href="https://www.w3.org/" target="_blank">Mở tài liệu mới</a>`,
+      solutionCss: `.note {\n  border: 1px solid gray;\n  padding: 8px;\n}\n.note.urgent {\n  background-color: #fee2e2;\n}\n#banner-id {\n  color: blue;\n}\na[target="_blank"] {\n  color: red;\n  font-weight: bold;\n}`,
+      checks: [
+        { label: '`.note` có `padding: 8px` và viền `1px`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('.note')); return st.paddingTop === '8px' && st.borderTopWidth === '1px'; } },
+        { label: 'Chỉ `.note.urgent` có nền đỏ nhạt (`#fee2e2`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('.note.urgent')).backgroundColor === 'rgb(254, 226, 226)' && win.getComputedStyle(doc.querySelector('.note:not(.urgent)')).backgroundColor === 'rgba(0, 0, 0, 0)' },
+        { label: '`#banner-id` màu xanh dương (`blue`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('#banner-id')).color === 'rgb(0, 0, 255)' },
+        { label: '`a[target="_blank"]` màu đỏ và in đậm', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('a[target="_blank"]')); return st.color === 'rgb(255, 0, 0)' && (st.fontWeight === '700' || st.fontWeight === 'bold'); } }
+      ]
+    },
+
+    // --- NHÓM 6: LỚP GIẢ, PHẦN TỬ GIẢ & ƯU TIÊN (2 BÀI) ---
+    {
+      id: 'c12',
+      title: 'C12: Thanh menu ngang & Lớp giả (:hover)',
+      group: 'Lớp giả & Ưu tiên',
+      level: 'Trung bình',
+      cssOnly: true,
+      desc: 'Biến danh sách menu dọc thành menu ngang bằng `nav li { display: inline; padding: 6px 12px; background-color: lime; border: 1px solid blue; }`, đặt `a:link { color: blue; }` và khi rê chuột vào đổi màu bằng `a:hover { color: red; background-color: cyan; }`.',
+      learn: '• **Pseudo-class (Lớp giả)** dùng **1 dấu hai chấm `:`**, mô tả trạng thái tương tác: `:link` (chưa bấm), `:visited` (đã bấm), `:hover` (rê chuột lên).<br>• Thẻ `<li>` mặc định là khối (xếp dọc) → đặt `display: inline` sẽ xếp thành 1 hàng ngang.',
+      hint: 'Thử rê chuột vào chữ menu ở khung Live Preview bên phải sau khi chạy để thấy hiệu ứng `:hover`!',
+      starterHtml: `<nav>\n  <ul>\n    <li><a href="#html">Giới thiệu HTML</a></li>\n    <li><a href="#css">Giới thiệu CSS</a></li>\n    <li><a href="#js">Tài liệu</a></li>\n  </ul>\n</nav>`,
+      starterCss: `/* Viết CSS cho nav li, a:link và a:hover */\n`,
+      solutionHtml: `<nav>\n  <ul>\n    <li><a href="#html">Giới thiệu HTML</a></li>\n    <li><a href="#css">Giới thiệu CSS</a></li>\n    <li><a href="#js">Tài liệu</a></li>\n  </ul>\n</nav>`,
+      solutionCss: `nav li {\n  display: inline;\n  padding: 6px 12px;\n  background-color: lime;\n  border: 1px solid blue;\n}\na:link {\n  color: blue;\n}\na:hover {\n  color: red;\n  background-color: cyan;\n}`,
+      checks: [
+        { label: '`nav li` hiển thị ngang (`display: inline`) và nền `lime`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('nav li')); return st.display === 'inline' && st.backgroundColor === 'rgb(0, 255, 0)'; } },
+        { label: '`nav li` có viền `border` và đệm `padding`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('nav li')); return parseFloat(st.borderTopWidth) >= 1 && parseFloat(st.paddingTop) >= 4; } },
+        { label: 'Có khai báo `a:link` và `a:hover` trong CSS', test: (doc, win, h, css) => /a:link\s*\{/i.test(css) && /a:hover\s*\{[^}]*color\s*:/i.test(css) }
+      ]
+    },
+    {
+      id: 'c13',
+      title: 'C13: Phần tử giả (::first-line, ::first-letter) & Trọng số',
+      group: 'Lớp giả & Ưu tiên',
+      level: 'Nâng cao',
+      cssOnly: true,
+      desc: 'Định dạng dòng đầu tiên `p::first-line` có chữ màu `red` và phông `monospace`; chữ cái đầu tiên `p::first-letter` phóng to `font-size: 200%`; vùng bôi đen `::selection` có nền `lime`. Ngoài ra, viết quy tắc `.intro` (trọng số 10) màu `green` để thắng thẻ `p` (trọng số 1) màu `gray`.',
+      learn: '• **Pseudo-element (Phần tử giả)** dùng **2 dấu hai chấm `::`** để chọn 1 phần nhỏ bên trong thẻ (`::first-line`, `::first-letter`, `::selection`).<br>• **Trọng số CSS:** ID = 100, Class/Pseudo-class = 10, Tag/Pseudo-element = 1.',
+      hint: 'Dù viết `p { color: gray; }` ở dưới `.intro { color: green; }`, lớp `.intro` (10) vẫn thắng `p` (1)!',
+      starterHtml: `<p class="intro">HTML là ngôn ngữ đánh dấu siêu văn bản, được thiết kế để xây dựng cấu trúc trang web và hiển thị trên trình duyệt.</p>\n<p>Đoạn văn thường không có class sẽ có màu xám (trừ dòng đầu tiên).</p>`,
+      starterCss: `/* Viết CSS cho p::first-line, p::first-letter, ::selection, .intro và p */\n`,
+      solutionHtml: `<p class="intro">HTML là ngôn ngữ đánh dấu siêu văn bản, được thiết kế để xây dựng cấu trúc trang web và hiển thị trên trình duyệt.</p>\n<p>Đoạn văn thường không có class sẽ có màu xám (trừ dòng đầu tiên).</p>`,
+      solutionCss: `.intro { color: green; }\np { color: gray; }\np::first-line {\n  color: red;\n  font-family: monospace;\n}\np::first-letter {\n  font-size: 200%;\n}\n::selection {\n  background-color: lime;\n}`,
+      checks: [
+        { label: 'Có quy tắc `p::first-line` (màu `red`, phông `monospace`)', test: (doc, win, h, css) => /p::first-line\s*\{[^}]*color\s*:\s*red/i.test(css) && /p::first-line\s*\{[^}]*monospace/i.test(css) },
+        { label: 'Có quy tắc `p::first-letter` với `font-size: 200%`', test: (doc, win, h, css) => /p::first-letter\s*\{[^}]*font-size\s*:\s*200%/i.test(css) },
+        { label: 'Có quy tắc `::selection` đổi `background-color`', test: (doc, win, h, css) => /::selection\s*\{[^}]*background-color/i.test(css) },
+        { label: '`.intro` (trọng số 10) thắng `p` (trọng số 1) → chữ màu `green`', test: (doc, win) => win.getComputedStyle(doc.querySelector('.intro')).color === 'rgb(0, 128, 0)' && win.getComputedStyle(doc.querySelector('p:not(.intro)')).color === 'rgb(128, 128, 128)' }
+      ]
+    },
+
+    // --- NHÓM 7: LAYOUT FLEXBOX & ĐỀ THI TỰ LUẬN 2,0Đ (3 BÀI) ---
+    {
+      id: 'c14',
+      title: 'C14 (Bài 18): Bố cục Banner & 3 cột Slogan Flexbox',
+      group: 'Layout & Đề thi',
+      level: 'Nâng cao',
+      cssOnly: false,
+      desc: 'Xây dựng bố cục chuẩn Bài 18 SGK: khối `.banner` căn giữa chữ, padding trên dưới; khối `.slogan` chứa `.row` (`display: flex; flex-wrap: wrap;`) gồm đúng 3 cột `.block_3` (`width: 33.33%`) cho 3 khẩu hiệu: Năng động – Đam mê – Tỏa sáng.',
+      learn: '• Mặc định 3 thẻ `<div>` sẽ xếp dọc từ trên xuống.<br>• Đặt `display: flex` cho thẻ cha `.row` sẽ tự động dàn 3 thẻ con `.block_3` thành **3 cột nằm ngang bằng nhau**.',
+      hint: 'Dùng `box-sizing: border-box` cho `.block_3` để thêm `padding` không bị tràn xuống hàng.',
+      starterHtml: `<div class="banner">\n  <h2>CLB Ngoại khóa THPT</h2>\n</div>\n<!-- Tạo khối .slogan > .row chứa 3 cột .block_3 -->\n`,
+      starterCss: `.banner { text-align: center; padding: 20px 0; background-color: #e0e7ff; color: darkred; }\n/* Viết CSS cho .slogan, .row và .block_3 */\n`,
+      solutionHtml: `<div class="banner">\n  <h2>CLB Ngoại khóa THPT</h2>\n</div>\n<div class="slogan">\n  <div class="row">\n    <div class="block_3"><h3>Năng động</h3><p>Hoạt động hiệu quả</p></div>\n    <div class="block_3"><h3>Đam mê</h3><p>Cháy hết mình</p></div>\n    <div class="block_3"><h3>Tỏa sáng</h3><p>Giành giải cao nhất</p></div>\n  </div>\n</div>`,
+      solutionCss: `.banner { text-align: center; padding: 20px 0; background-color: #e0e7ff; color: darkred; }\n.slogan { background-color: #f8fafc; padding: 14px; text-align: center; }\n.row { display: flex; flex-wrap: wrap; }\n.block_3 { width: 33.33%; box-sizing: border-box; padding: 8px; }`,
+      checks: [
+        { label: 'Có khối `.banner` căn giữa chữ (`text-align: center`)', test: (doc, win) => !!doc.querySelector('.banner') && win.getComputedStyle(doc.querySelector('.banner')).textAlign === 'center' },
+        { label: 'Có khối `.row` dùng `display: flex`', test: (doc, win) => !!doc.querySelector('.row') && win.getComputedStyle(doc.querySelector('.row')).display === 'flex' },
+        { label: 'Có đúng 3 cột `.block_3` bên trong `.row`', test: (doc) => doc.querySelectorAll('.row .block_3').length === 3 },
+        { label: '`.block_3` có `width` khoảng `33.33%`', test: (doc, win, h, css) => /width\s*:\s*33/i.test(css) }
+      ]
+    },
+    {
+      id: 'c15',
+      title: 'C15 (Bài 18): Bố cục 2 cột Nội dung & Footer',
+      group: 'Layout & Đề thi',
+      level: 'Nâng cao',
+      cssOnly: false,
+      desc: 'Tạo phần nội dung chính gồm `.content` dùng `display: flex; gap: 12px;` chứa đúng 2 cột `.col-2` (mỗi cột `width: 50%`, có nền `#fef9c3`, `padding: 12px`) và phần chân trang `<footer>` ở cuối có nền `#e2e8f0`, căn giữa chữ.',
+      learn: '• Mô hình 2 cột (Ảnh minh họa / Nội dung) theo Hình 18.2 SGK dùng chính `display: flex` và mỗi cột `width: 50%`.<br>• Phần cuối trang dùng thẻ ngữ nghĩa `<footer>...</footer>`.',
+      hint: 'Đặt 2 `<div class="col-2">` trong `<div class="content">`, bên dưới là `<footer>...</footer>`.',
+      starterHtml: `<!-- Tạo .content chứa 2 cột .col-2 và thẻ <footer> bên dưới -->\n`,
+      starterCss: `/* Viết CSS cho .content, .col-2 và footer */\n`,
+      solutionHtml: `<div class="content">\n  <div class="col-2">\n    <h3>CLB Thể thao</h3>\n    <p>Bóng đá, Bóng rổ, Cầu lông, Võ thuật.</p>\n  </div>\n  <div class="col-2">\n    <h3>CLB Nghệ thuật</h3>\n    <p>Âm nhạc, Nhiếp ảnh, Hội họa.</p>\n  </div>\n</div>\n<footer>© 2026 Trường THPT – Liên hệ: clb@school.edu.vn</footer>`,
+      solutionCss: `.content { display: flex; gap: 12px; margin-bottom: 12px; }\n.col-2 { width: 50%; background-color: #fef9c3; padding: 12px; box-sizing: border-box; }\nfooter { background-color: #e2e8f0; text-align: center; padding: 10px; font-size: 13px; }`,
+      checks: [
+        { label: '`.content` dùng `display: flex`', test: (doc, win) => !!doc.querySelector('.content') && win.getComputedStyle(doc.querySelector('.content')).display === 'flex' },
+        { label: 'Có đúng 2 cột `.col-2` có `width: 50%` và `padding`', test: (doc, win, h, css) => doc.querySelectorAll('.content .col-2').length === 2 && /width\s*:\s*50%/i.test(css) },
+        { label: 'Có thẻ `<footer>` căn giữa chữ (`text-align: center`) và có màu nền', test: (doc, win) => { const f = doc.querySelector('footer'); if (!f) return false; const st = win.getComputedStyle(f); return st.textAlign === 'center' && st.backgroundColor !== 'rgba(0, 0, 0, 0)'; } }
+      ]
+    },
+    {
+      id: 'c16',
+      title: 'C16 (Chuẩn Tự luận 2,0đ): Tối ưu CSS & Xung đột ưu tiên',
+      group: 'Layout & Đề thi',
+      level: 'Nâng cao',
       cssOnly: true,
       desc: 'Đề chuẩn Ma trận Tự luận 2,0đ: Cho trang tin CLB có nhiều thẻ `.news-card` và 1 thẻ nổi bật `#featured`. Hãy viết CSS: bộ chọn nhóm `h1, h2` màu `#1e3a8a`; `.news-card` có `width: 240px`, `padding: 12px`, `border: 2px solid #cbd5e1`, `color: blue`; và `#featured` ghi đè màu chữ thành `red` (trọng số 100 > 10).',
-      hint: 'Tổng chiều rộng thực tế của `.news-card` (content-box) sẽ là `240 + 2*12 + 2*2 = 268px`.',
+      learn: '• **Tư duy đề thi 2,0đ:** (1) Dùng `.class` chung cho nhiều thẻ để không lặp code; (2) Dùng `#id` cho 1 thẻ đặc biệt cần ghi đè; (3) Biết tính chiều rộng thực tế (content-box) = `240 + 2×12 + 2×2 = 268px`.',
+      hint: 'Dùng đúng bộ chọn nhóm `h1, h2`, bộ chọn lớp `.news-card` và bộ chọn định danh `#featured`.',
       starterHtml: `<h1>Tin tức Câu lạc bộ</h1>\n<div class="news-card" id="featured">\n  <h2>Tin nổi bật</h2>\n  <p>Khai mạc Hội thi Thiết kế Web 2026.</p>\n</div>\n<div class="news-card">\n  <h2>Tin thường</h2>\n  <p>Lịch sinh hoạt CLB Tin học tuần này.</p>\n</div>`,
       starterCss: `/* Tổ chức CSS tối ưu bằng bộ chọn nhóm, .news-card và #featured */\n`,
       solutionHtml: `<h1>Tin tức Câu lạc bộ</h1>\n<div class="news-card" id="featured">\n  <h2>Tin nổi bật</h2>\n  <p>Khai mạc Hội thi Thiết kế Web 2026.</p>\n</div>\n<div class="news-card">\n  <h2>Tin thường</h2>\n  <p>Lịch sinh hoạt CLB Tin học tuần này.</p>\n</div>`,
       solutionCss: `h1, h2 { color: #1e3a8a; }\n.news-card {\n  width: 240px;\n  padding: 12px;\n  border: 2px solid #cbd5e1;\n  margin-bottom: 10px;\n  color: blue;\n}\n#featured {\n  color: red;\n  background-color: #fef2f2;\n}`,
       checks: [
-        { label: 'Bộ chọn nhóm h1, h2 có màu #1e3a8a', test: (doc, win, h, css) => css.includes('h1, h2') && win.getComputedStyle(doc.querySelector('h1')).color === 'rgb(30, 58, 138)' },
-        { label: '.news-card có width 240px, padding 12px, border 2px', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('.news-card:not(#featured)')); return st.width === '240px' && st.paddingTop === '12px' && st.borderTopWidth === '2px'; } },
-        { label: 'Thẻ .news-card thường có chữ màu xanh (blue)', test: (doc, win) => win.getComputedStyle(doc.querySelector('.news-card:not(#featured)')).color === 'rgb(0, 0, 255)' },
-        { label: 'Thẻ #featured ghi đè thành công màu chữ đỏ (red)', test: (doc, win) => win.getComputedStyle(doc.querySelector('#featured')).color === 'rgb(255, 0, 0)' }
+        { label: 'Bộ chọn nhóm `h1, h2` có màu `#1e3a8a`', test: (doc, win, h, css) => css.includes('h1, h2') && win.getComputedStyle(doc.querySelector('h1')).color === 'rgb(30, 58, 138)' },
+        { label: '`.news-card` có `width: 240px`, `padding: 12px`, `border: 2px`', test: (doc, win) => { const st = win.getComputedStyle(doc.querySelector('.news-card:not(#featured)')); return st.width === '240px' && st.paddingTop === '12px' && st.borderTopWidth === '2px'; } },
+        { label: 'Thẻ `.news-card` thường có chữ màu xanh (`blue`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('.news-card:not(#featured)')).color === 'rgb(0, 0, 255)' },
+        { label: 'Thẻ `#featured` ghi đè thành công màu chữ đỏ (`red`)', test: (doc, win) => win.getComputedStyle(doc.querySelector('#featured')).color === 'rgb(255, 0, 0)' }
       ]
     }
   ]
 };
 
 let codeStudioUI = {
+  groupFilter: 'all',
   showHint: false,
   showSolution: false,
   showTarget: false,
@@ -2317,6 +2572,10 @@ let codeStudioUI = {
   autoRun: false,
   lastCheckResults: null
 };
+
+function formatCodeText(str) {
+  return escapeHtml(str).replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-rose-600 dark:text-rose-300 font-mono text-[12px]">$1</code>');
+}
 
 function getCodeProgressStats() {
   const tList = CODE_EXERCISES.thuong;
@@ -2337,11 +2596,25 @@ function openCodeTrack(track) {
   userData.activeView = 'code';
   userData.codeTrack = track;
   userData.codeActiveId = CODE_EXERCISES[track][0].id;
+  codeStudioUI.groupFilter = 'all';
   codeStudioUI.showHint = false;
   codeStudioUI.showSolution = false;
   codeStudioUI.lastCheckResults = null;
   saveUserData();
   renderSidebar();
+  renderMain();
+}
+
+function setCodeGroupFilter(grp) {
+  codeStudioUI.groupFilter = grp;
+  const list = CODE_EXERCISES[userData.codeTrack || 'thuong'];
+  const filtered = grp === 'all' ? list : list.filter(e => e.group === grp);
+  if (filtered.length > 0 && !filtered.some(e => e.id === userData.codeActiveId)) {
+    userData.codeActiveId = filtered[0].id;
+    codeStudioUI.showHint = false;
+    codeStudioUI.showSolution = false;
+    saveUserData();
+  }
   renderMain();
 }
 
@@ -2359,15 +2632,31 @@ function selectCodeExercise(id) {
   renderMain();
 }
 
+function navigateCodeExercise(delta) {
+  const list = CODE_EXERCISES[userData.codeTrack || 'thuong'];
+  const filtered = codeStudioUI.groupFilter === 'all' ? list : list.filter(e => e.group === codeStudioUI.groupFilter);
+  const idx = filtered.findIndex(e => e.id === userData.codeActiveId);
+  if (idx === -1) return;
+  const next = filtered[(idx + delta + filtered.length) % filtered.length];
+  if (next) selectCodeExercise(next.id);
+}
+
 function renderCodeStudioHTML() {
   const track = userData.codeTrack || 'thuong';
-  const list = CODE_EXERCISES[track];
+  const allList = CODE_EXERCISES[track];
+  const groups = ['all', ...Array.from(new Set(allList.map(e => e.group)))];
+  const list = codeStudioUI.groupFilter === 'all' ? allList : allList.filter(e => e.group === codeStudioUI.groupFilter);
   const ex = getActiveCodeExercise();
   const stats = getCodeProgressStats();
   const draft = (userData.codeDrafts && userData.codeDrafts[ex.id]) || {};
   const curHtml = draft.html !== undefined ? draft.html : ex.starterHtml;
   const curCss = draft.css !== undefined ? draft.css : (ex.starterCss || '');
   const isPassed = !!(userData.codePassed && userData.codePassed[ex.id]);
+  const levelColor = ex.level === 'Cơ bản'
+    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+    : (ex.level === 'Trung bình'
+      ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
+      : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300');
 
   return `
     <div class="space-y-5">
@@ -2376,7 +2665,7 @@ function renderCodeStudioHTML() {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">💻 Phòng Luyện Viết Code (HTML & CSS)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Soạn thảo trực tiếp, xem trước tức thì & chấm tiêu chí tự động theo tài khoản <b>${currentUser ? currentUser.displayName : ''}</b>.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Mỗi dạng có 2–6 bài tập từ cơ bản đến vận dụng kèm giải thích nhanh cho <b>${currentUser ? escapeHtml(currentUser.displayName) : ''}</b>.</p>
           </div>
           ${track === 'chuyen' ? `
             <button onclick="toggleSpecTool()" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-600 hover:text-white transition shrink-0">
@@ -2389,27 +2678,41 @@ function renderCodeStudioHTML() {
           <button onclick="openCodeTrack('thuong')" class="p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between ${track === 'thuong' ? 'border-sky-500 bg-sky-50/70 dark:bg-sky-950/40' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'}">
             <div>
               <div class="font-extrabold text-sm text-sky-700 dark:text-sky-300">📘 Tin Thường — HTML Cốt lõi</div>
-              <div class="text-xs text-slate-500 mt-0.5">14 câu tự luận chuẩn đề cương Word</div>
+              <div class="text-xs text-slate-500 mt-0.5">${stats.thuongTotal} bài (14 câu đề cương + 2 bài mở rộng)</div>
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300">${stats.thuongPassed}/${stats.thuongTotal} PASS</span>
           </button>
           <button onclick="openCodeTrack('chuyen')" class="p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between ${track === 'chuyen' ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'}">
             <div>
               <div class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">🚀 Tin Chuyên — HTML & CSS Nâng cao</div>
-              <div class="text-xs text-slate-500 mt-0.5">8 bài SGK KHMT (Bài 11–18) & Tự luận 2,0đ</div>
+              <div class="text-xs text-slate-500 mt-0.5">${stats.chuyenTotal} bài chia 7 dạng (SGK Bài 11–18 & Tự luận 2,0đ)</div>
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300">${stats.chuyenPassed}/${stats.chuyenTotal} PASS</span>
           </button>
         </div>
+
+        <!-- Lọc theo từng Dạng bài -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+          <span class="text-[11px] font-bold uppercase text-slate-400 mr-1">Lọc theo dạng:</span>
+          ${groups.map(g => {
+            const count = g === 'all' ? allList.length : allList.filter(i => i.group === g).length;
+            const active = codeStudioUI.groupFilter === g;
+            return `
+              <button onclick="setCodeGroupFilter('${g}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                ${g === 'all' ? 'Tất cả' : escapeHtml(g)} (${count})
+              </button>
+            `;
+          }).join('')}
+        </div>
       </div>
 
-      <!-- Mini Tool: Trọng số CSS & Box Model (chỉ hiện ở Tin Chuyên khi bật) -->
+      <!-- Mini Tool: Trọng số CSS & Box Model -->
       ${track === 'chuyen' && codeStudioUI.showSpecTool ? renderSpecAndBoxToolHTML() : ''}
 
       <!-- Main Studio Layout -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         <!-- Cột danh sách bài tập -->
-        <div class="xl:col-span-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-3 space-y-1.5 max-h-[680px] overflow-y-auto">
+        <div class="xl:col-span-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-3 space-y-1.5 max-h-[760px] overflow-y-auto">
           <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Danh sách bài tập (${list.length})</div>
           ${list.map(item => {
             const passed = !!(userData.codePassed && userData.codePassed[item.id]);
@@ -2420,8 +2723,8 @@ function renderCodeStudioHTML() {
               <button onclick="selectCodeExercise('${item.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs transition flex items-start gap-2 ${active ? 'bg-brand-600 text-white font-bold shadow-sm spider-accent-bg' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}">
                 <span class="shrink-0 mt-0.5">${icon}</span>
                 <div class="min-w-0 flex-1">
-                  <div class="truncate">${item.title}</div>
-                  <div class="text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}">${item.tag}</div>
+                  <div class="leading-snug">${escapeHtml(item.title)}</div>
+                  <div class="text-[10px] mt-0.5 ${active ? 'text-indigo-100' : 'text-slate-400'}">${escapeHtml(item.group)} • ${escapeHtml(item.level)}</div>
                 </div>
               </button>
             `;
@@ -2429,19 +2732,31 @@ function renderCodeStudioHTML() {
         </div>
 
         <!-- Khu vực làm bài -->
-        <div class="xl:col-span-9 space-y-4">
-          <!-- Đề bài & Nút Mẫu hiển thị -->
+        <div class="xl:col-span-9 space-y-4 min-w-0">
+          <!-- Đề bài + Hộp Kiến thức nhanh dễ hiểu -->
           <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isPassed ? 'border-emerald-400 dark:border-emerald-700' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <h3 class="font-extrabold text-base">${ex.title}</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-extrabold text-base">${escapeHtml(ex.title)}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${levelColor}">${escapeHtml(ex.level)}</span>
                 ${isPassed ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">✅ ĐÃ ĐẠT</span>' : ''}
               </div>
-              <button onclick="toggleTargetPreview()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-semibold transition">
-                🎯 ${codeStudioUI.showTarget ? 'Ẩn' : 'Xem'} Mẫu hiển thị chuẩn
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="navigateCodeExercise(-1)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">← Trước</button>
+                <button onclick="navigateCodeExercise(1)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">Tiếp →</button>
+                <button onclick="toggleTargetPreview()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 hover:bg-brand-600 hover:text-white text-xs font-bold transition">
+                  🎯 ${codeStudioUI.showTarget ? 'Ẩn' : 'Xem'} Mẫu chuẩn
+                </button>
+              </div>
             </div>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ex.desc}</p>
+
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${formatCodeText(ex.desc)}</p>
+
+            <!-- Hộp Kiến thức nhanh cực dễ hiểu -->
+            <div class="p-3.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/80 text-xs text-sky-950 dark:text-sky-200 leading-relaxed space-y-1">
+              <div class="font-extrabold text-sky-700 dark:text-sky-300">📖 Hiểu nhanh trước khi code:</div>
+              <div>${formatCodeText(ex.learn).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</div>
+            </div>
 
             ${codeStudioUI.showTarget ? `
               <div class="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
@@ -2456,7 +2771,7 @@ function renderCodeStudioHTML() {
             <!-- Editor Panel -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
               <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <button onclick="runCodePreview(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">▶️ Chạy & Kiểm tra</button>
                   <button onclick="toggleCodeHint()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-amber-400">💡 Gợi ý</button>
                   <button onclick="toggleCodeSolution()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-brand-400">👁️ Đáp án</button>
@@ -2465,7 +2780,7 @@ function renderCodeStudioHTML() {
                 <span id="code-save-badge" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">${draft.savedAt ? '💾 ' + draft.savedAt : ''}</span>
               </div>
 
-              ${codeStudioUI.showHint ? `<div class="px-4 py-2.5 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300"><b>💡 Gợi ý:</b> ${ex.hint}</div>` : ''}
+              ${codeStudioUI.showHint ? `<div class="px-4 py-2.5 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300"><b>💡 Gợi ý:</b> ${formatCodeText(ex.hint)}</div>` : ''}
 
               ${codeStudioUI.showSolution ? `
                 <div class="px-4 py-3 bg-indigo-50 dark:bg-indigo-950/40 border-b border-indigo-200 dark:border-indigo-800 text-xs space-y-2">
@@ -2513,8 +2828,8 @@ function renderCodeStudioHTML() {
                 </div>
                 <div id="code-grader-list" class="space-y-1.5 text-xs">
                   ${ex.checks.map(c => `
-                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-slate-500">
-                      <span>⬜</span><span>${c.label}</span>
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                      <span>⬜</span><span>${formatCodeText(c.label)}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -2534,7 +2849,7 @@ function renderSpecAndBoxToolHTML() {
         <div class="font-extrabold text-sm text-indigo-800 dark:text-indigo-300">🧮 Tính Trọng số bộ chọn CSS (Bảng 17.4–17.5 SGK)</div>
         <input id="spec-input" type="text" value="p > em#p123" oninput="calcSpecificity()" placeholder="Nhập bộ chọn (vd: .test #p11, h2#p123 + p)" class="w-full px-3.5 py-2 rounded-xl border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-mono text-xs">
         <div id="spec-output" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-xs">
-          ID (×100): <b>1</b> • Class/Attr/Pseudo-class (×10): <b>0</b> • Element (×1): <b>2</b> $\\Rightarrow$ Tổng trọng số: <b class="text-indigo-600 text-sm">102</b>
+          ID (×100): <b>1</b> • Class/Attr/Pseudo-class (×10): <b>0</b> • Element (×1): <b>2</b> → Tổng trọng số: <b class="text-indigo-600 text-sm">102</b>
         </div>
       </div>
       <div class="space-y-2.5">
@@ -2664,7 +2979,7 @@ function runCodePreview(runGrader = true) {
     if (listEl) {
       listEl.innerHTML = results.map(r => `
         <div class="p-2.5 rounded-xl border flex items-center gap-2 ${r.ok ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-semibold' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300'}">
-          <span>${r.ok ? '✅' : '❌'}</span><span>${r.label}</span>
+          <span>${r.ok ? '✅' : '❌'}</span><span>${formatCodeText(r.label)}</span>
         </div>
       `).join('');
     }
