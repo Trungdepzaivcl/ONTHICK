@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Ôn Thi Cuối Học Kì 1 – Lớp 12 (2026–2027)</title>
+
+  <!-- Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    /* KaTeX overflow fix on mobile */
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl shadow-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-medium transition-all">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-center gap-2.5">
+      <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <span class="font-bold text-base tracking-tight text-brand-600 dark:text-brand-400">Ôn Thi HK1 – Lớp 12</span>
+    </div>
+    <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Đổi giao diện">
+      <span class="theme-icon">🌙</span>
+    </button>
+  </header>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h1 class="font-extrabold text-lg text-brand-600 dark:text-brand-400 leading-tight">Cổng Ôn Thi HK1</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lớp 12 • Năm học 2026–2027</p>
+        </div>
+        <button onclick="toggleTheme()" class="hidden lg:flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Chuyển chế độ Sáng/Tối">
+          <span class="theme-icon text-base">🌙</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Populated by JS -->
+      </nav>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-400">Tiến độ toàn khóa</span>
+          <span id="sidebar-total-progress" class="text-brand-600 dark:text-brand-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+      <div id="app-content">
+        <!-- Dynamic Content Rendered Here -->
+      </div>
+    </main>
+  </div>
+
+<script>
+/* ============================================================================
+   DỮ LIỆU ĐẦY ĐỦ 7 MÔN HỌC (2026 - 2027)
+   ============================================================================ */
+const SUBJECTS = [
+  /* --------------------------------------------------------------------------
+     1. HÓA HỌC 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'hoa',
+    name: 'Hóa học 12',
+    shortName: 'Hóa học',
+    icon: '🧪',
+    color: 'emerald',
+    duration: 45,
+    structure: '18 TNKQ (4,5đ) • 2 Đ/S (2,0đ) • 6 TLN (1,5đ) • 2 Tự luận (2,0đ)',
+    strategy: 'Dành 10 phút đầu khoanh chắc 18 câu Phần I (chú ý bẫy từ "không đúng"). Dành 20 phút cho Chương 4 & 5 ở Phần II, III (chiếm 75% tổng điểm!). Dành 15 phút cuối trình bày trọn vẹn 2 câu Tự luận.',
+    matrix: [
+      { topic: 'Ch1: Ester – Lipid (Bài 1–3)', p1: '3 câu (0,75đ)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'Ch2: Carbohydrate (Bài 4–7)', p1: '3 câu (0,75đ)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'Ch3: Hợp chất chứa Nitrogen (Bài 8–11)', p1: '4 câu (1,0đ)', p2: '—', p3: '—', p4: '—', total: '1,00đ (10%)' },
+      { topic: 'Ch4: Polymer (Bài 12–14)', p1: '4 câu (1,0đ)', p2: '1 câu (1,0đ)', p3: '3 câu (0,75đ)', p4: '1 câu (1,0đ)', total: '3,75đ (37,5%)' },
+      { topic: 'Ch5: Pin điện & Điện phân (Bài 15)', p1: '4 câu (1,0đ)', p2: '1 câu (1,0đ)', p3: '3 câu (0,75đ)', p4: '1 câu (1,0đ)', total: '3,75đ (37,5%)' },
+    ],
+    knowledge: [
+      {
+        id: 'hoa_c1',
+        title: 'Chương 1: Ester – Lipid & Chất giặt rửa (0,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Ester ($-COO-$):</b> Tạo thành khi thay nhóm $-OH$ ở nhóm carboxyl ($-COOH$) của carboxylic acid bằng nhóm $-OR'$.</li>
+            <li><b>Chất béo (Triglyceride):</b> Triester của acid béo với <b>glycerol</b>.</li>
+            <li><b>Tính chất vật lí:</b> Ester và chất béo <b>nhẹ hơn nước, không tan trong nước</b>; ester có nhiệt độ sôi <b>thấp hơn</b> alcohol và acid cùng phân tử khối (không có liên kết hydrogen giữa các phân tử).</li>
+            <li><b>Thí nghiệm xà phòng hóa:</b> Đun mỡ/dầu với $NaOH$ 40% $\\to$ thêm dung dịch <b>$NaCl$ bão hòa</b> nhằm <b>làm giảm độ tan của xà phòng</b>, giúp xà phòng tách lớp rắn nổi lên trên.</li>
+          </ul>
+          <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300">
+            <b>⚠️ Bẫy thường gặp:</b> Chất giặt rửa tổng hợp dùng được với nước cứng và môi trường acid, nhưng <b>khó phân hủy sinh học</b> hơn xà phòng (nếu đề nói "dễ phân hủy, thân thiện môi trường" là SAI).
+          </div>
+        `
+      },
+      {
+        id: 'hoa_c2',
+        title: 'Chương 2: Carbohydrate (0,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Khái niệm:</b> Hợp chất hữu cơ <b>tạp chức</b>, thường có công thức chung $C_n(H_2O)_m$.</li>
+            <li><b>Phân loại & Nguồn gốc:</b>
+              <ul class="list-circle pl-5 mt-1 space-y-1">
+                <li><i>Monosaccharide:</i> Glucose (nhiều trong quả nho chín), Fructose.</li>
+                <li><i>Disaccharide:</i> Saccharose (cây mía, củ cải đường, hoa thốt nốt), Maltose.</li>
+                <li><i>Polysaccharide:</i> Tinh bột (~80% trong hạt gạo, nguồn lương thực chính, hầu như không tan trong nước lạnh), Cellulose (dạng sợi, màu trắng, <b>không tan trong nước kể cả khi đun nóng</b> và dung môi hữu cơ thông thường).</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'hoa_c3',
+        title: 'Chương 3: Hợp chất chứa Nitrogen (1,0đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Amine:</b> Bậc amine = số gốc hydrocarbon gắn trực tiếp vào N. $CH_3NH_2, C_2H_5NH_2, (CH_3)_2NH$ là <b>chất khí</b> ở $25^\\circ C$; Aniline là chất lỏng ít tan trong nước, tạo <b>kết tủa trắng</b> với nước $Br_2$.</li>
+            <li><b>Tính base của $CH_3NH_2$:</b> Làm xanh quỳ tím; $+ FeCl_3 \\to Fe(OH)_3\\downarrow$ nâu đỏ không tan; $+ CuSO_4 \\to Cu(OH)_2\\downarrow$ xanh, sau đó <b>tan tạo phức xanh lam</b> khi dư amine.</li>
+            <li><b>Amino acid:</b> Hợp chất tạp chức ($-NH_2$ và $-COOH$), tồn tại chủ yếu ở dạng <b>ion lưỡng cực</b> $\\Rightarrow$ chất rắn kết tinh, $t^\\circ_{nc}$ cao, dễ tan trong nước.</li>
+            <li><b>Peptide & Protein:</b> Số liên kết peptide ($-CO-NH-$) $= \\text{số mắt xích} - 1$. Protein phản ứng với $HNO_3$ đặc tạo sản phẩm rắn màu vàng (nitro hóa vòng benzene + đông tụ).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'hoa_c4',
+        title: 'Chương 4: Polymer – TRỌNG TÂM 37,5% (3,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Khái niệm & TCVL:</b> Phân tử khối <b>lớn</b> do nhiều <b>mắt xích</b> liên kết tạo nên. Hầu hết là chất rắn, không bay hơi, không tan trong nước.</li>
+            <li><b>Phân loại tơ:</b>
+              <br>• <i>Thiên nhiên:</i> Tơ tằm, sợi bông, len lông cừu (không giặt xà phòng kiềm cao).
+              <br>• <i>Bán tổng hợp (nhân tạo):</i> <b>Tơ visco, tơ cellulose acetate</b>.
+              <br>• <i>Tổng hợp:</i> <b>Nylon-6,6, tơ capron</b> (polyamide có $-CO-NH-$, kém bền trong acid/kiềm đun nóng), <b>tơ nitron/olon</b>.
+            </li>
+            <li><b>Composite:</b> Gồm <b>vật liệu nền</b> (liên kết, định hình) + <b>vật liệu cốt</b> (tăng độ bền cơ học, chịu nhiệt, chịu lực).</li>
+            <li><b>Phản ứng polymer:</b> Giữ nguyên mạch (cộng $HCl/Br_2$, thủy phân nhóm thế ngoài); Cắt mạch (thủy phân tinh bột, cellulose, tơ tằm, nylon, PET; nhiệt phân PS); Tăng mạch (lưu hóa cao su tạo cầu nối disulfide).</li>
+          </ul>
+          <div class="mt-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm">
+            <b>📌 Công thức bắt buộc nhớ:</b><br>
+            • Hệ số polymer hóa: $n = \\dfrac{M_{\\text{polymer}}}{M_{\\text{mắt xích}}}$ (PE = 28; PVC = 62,5; Nitron = 53; Capron = 113; Nylon-6,6 = 226; PET = 192).<br>
+            • Hiệu suất: <b>Tính xuôi (nguyên liệu $\\to$ SP) nhân $H\\%$</b>; <b>Tính ngược (SP $\\to$ nguyên liệu) chia $H\\%$</b>.<br>
+            • Nguyên tắc <b>3R</b>: Reduce (tiết giảm) – Reuse (tái sử dụng) – Recycle (tái chế).
+          </div>
+        `
+      },
+      {
+        id: 'hoa_c5',
+        title: 'Chương 5: Pin điện & Thế điện cực – TRỌNG TÂM 37,5% (3,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Quy tắc thế điện cực chuẩn ($E^\\circ$):</b> $E^\\circ$ <b>càng nhỏ</b> $\\Rightarrow$ dạng khử ($M$) có tính khử <b>càng mạnh</b>, dạng oxi hóa ($M^{n+}$) có tính oxi hóa <b>càng yếu</b>.</li>
+            <li><b>Điều kiện phản ứng tự xảy ra:</b> Kim loại có $E^\\circ$ nhỏ hơn khử được ion kim loại có $E^\\circ$ lớn hơn.</li>
+            <li><b>Pin Galvani:</b>
+              <br>• <b>Anode (cực âm):</b> $E^\\circ$ nhỏ hơn $\\to$ xảy ra <b>quá trình oxi hóa</b> ($M \\to M^{n+} + ne$).
+              <br>• <b>Cathode (cực dương):</b> $E^\\circ$ lớn hơn $\\to$ xảy ra <b>quá trình khử</b> ($X^{m+} + me \\to X$).
+              <br>• <b>Chiều dòng $e^-$:</b> Qua dây dẫn từ <b>Anode $\\to$ Cathode</b>.
+              <br>• <b>Cầu muối:</b> Trung hòa điện tích, đóng kín mạch (không cho $e^-$ đi qua). <b>Anion ($NO_3^-, Cl^-$) về Anode</b>; <b>Cation ($K^+, NH_4^+$) về Cathode</b>.
+            </li>
+          </ul>
+          <div class="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm">
+            <b>📌 Sức điện động chuẩn:</b> $E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = E^\\circ_{\\text{lớn}} - E^\\circ_{\\text{nhỏ}}$.<br>
+            • Pin Mặt Trời: quang năng $\\to$ điện năng, sạch, vô tận, giá thành cao.<br>
+            • Acquy chì: dễ sản xuất, giá thấp, hoạt động ổn định (nhưng nặng, độc hại).
+          </div>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Mục đích thêm dung dịch $NaCl$ bão hòa trong thí nghiệm xà phòng hóa?', back: 'Làm giảm độ tan của xà phòng trong dung dịch, giúp xà phòng tách thành lớp rắn nổi lên trên.' },
+      { front: 'Kể tên 2 loại tơ bán tổng hợp (tơ nhân tạo) hay gặp nhất?', back: 'Tơ visco và tơ cellulose acetate (đều sản xuất từ cellulose).' },
+      { front: 'Phân tử khối mắt xích ($M_{\\text{mắt xích}}$) của PE, PVC, Nylon-6,6 và PET?', back: 'PE = 28 • PVC = 62,5 • Nylon-6,6 = 226 • PET = 192.' },
+      { front: 'Công thức tính sức điện động chuẩn của pin Galvani?', back: '$E^\\circ_{\\text{pin}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = E^\\circ_{\\text{lớn}} - E^\\circ_{\\text{nhỏ}}$.' },
+      { front: 'Trong pin Galvani, cực nào là Anode, xảy ra quá trình gì?', back: 'Anode là cực âm (có $E^\\circ$ nhỏ hơn), xảy ra quá trình OXI HÓA (nhường electron).' },
+      { front: 'Chiều di chuyển của các ion trong cầu muối $KNO_3$ của pin $Zn-Cu$?', back: 'Anion $NO_3^-$ về cốc Anode ($ZnSO_4$); Cation $K^+$ về cốc Cathode ($CuSO_4$).' },
+      { front: 'Thế điện cực chuẩn $E^\\circ$ càng nhỏ thì tính khử và tính oxi hóa như thế nào?', back: 'Dạng khử ($M$) có tính khử càng MẠNH; dạng oxi hóa ($M^{n+}$) có tính oxi hóa càng YẾU.' },
+      { front: 'Nguyên tắc 3R trong giảm thiểu rác thải nhựa là gì?', back: 'Reduce (Tiết giảm) – Reuse (Tái sử dụng) – Recycle (Tái chế).' }
+    ],
+    exam: {
+      title: 'Đề thi thử Hóa học 12 (Chuẩn Đề tham khảo 06)',
+      p1: [
+        { q: 'Khi thay thế nhóm $-OH$ ở nhóm carboxyl ($-COOH$) của carboxylic acid bằng nhóm $-OR\'$ (với $R\'$ là gốc hydrocarbon) thì thu được chất nào sau đây?', opts: ['Alcohol.', 'Ether.', 'Ester.', 'Ketone.'], ans: 2, exp: 'Định nghĩa ester: thay $-OH$ trong $-COOH$ bằng $-OR\'$ thu được ester ($R-COO-R\'$).' },
+        { q: 'Về tính chất vật lí, các chất béo có đặc điểm chung là:', opts: ['Dễ tan trong nước và nhẹ hơn nước.', 'Dễ tan trong nước và nặng hơn nước.', 'Không tan trong nước và nhẹ hơn nước.', 'Ít tan trong nước và nặng hơn nước.'], ans: 2, exp: 'Chất béo không tan trong nước và nhẹ hơn nước (nổi trên mặt nước).' },
+        { q: 'Từ phổ khối lượng, xác định được phân tử khối của ester X là 88. Khi thuỷ phân X trong dung dịch $NaOH$, thu được $C_2H_5OH$. Công thức phù hợp với X là', opts: ['$C_2H_5COOCH_3$.', '$CH_3COOC_2H_5$.', '$C_3H_7COOH$.', '$HCOOC_2H_5$.'], ans: 1, exp: 'Ester có $M = 88 \\Rightarrow C_4H_8O_2$. Thủy phân ra $C_2H_5OH$ nên X là $CH_3COOC_2H_5$.' },
+        { q: 'Chất nào sau đây thuộc loại disaccharide?', opts: ['Saccharose.', 'Cellulose.', 'Glucose.', 'Fructose.'], ans: 0, exp: 'Saccharose và maltose thuộc loại disaccharide.' },
+        { q: 'Carbohydrate là hợp chất hữu cơ:', opts: ['đa chức, thường có công thức chung là $C_n(H_2O)_m$.', 'chứa đồng thời nhóm hydroxy và nhóm carboxyl.', 'tạp chức, thường có công thức chung là $C_n(H_2O)_m$.', 'đa chức, chứa nhiều nhóm hydroxy liền kề.'], ans: 2, exp: 'Carbohydrate là hợp chất hữu cơ tạp chức, thường có công thức chung $C_n(H_2O)_m$.' },
+        { q: 'Carbohydrate nào sau đây là chất rắn, màu trắng, hầu như không tan trong nước lạnh, đóng vai trò là nguồn lương thực chính của con người và có nhiều trong hạt ngũ cốc?', opts: ['Cellulose.', 'Tinh bột.', 'Maltose.', 'Saccharose.'], ans: 1, exp: 'Tinh bột có nhiều trong gạo, ngô, khoai, sắn và là nguồn lương thực chính.' },
+        { q: 'Ở nhiệt độ phòng ($25^\\circ C$), chất nào sau đây tồn tại ở trạng thái khí?', opts: ['Ethylamine.', 'Methyl acetate.', 'Ethyl acetate.', 'Aniline.'], ans: 0, exp: 'Các amine đầu dãy như methylamine, ethylamine, dimethylamine là chất khí ở điều kiện thường.' },
+        { q: 'Amino acid là hợp chất hữu cơ tạp chức trong phân tử chứa đồng thời hai loại nhóm chức nào sau đây?', opts: ['$-OH$ và $-CHO$.', '$-COOH$ và $-CHO$.', '$-NH_2$ và $-COOH$.', '$-NH_2$ và $-OH$.'], ans: 2, exp: 'Amino acid chứa đồng thời nhóm amino ($-NH_2$) và nhóm carboxyl ($-COOH$).' },
+        { q: 'Ở điều kiện thường, chất nào sau đây là chất rắn?', opts: ['$H_2NCH_2COOH$.', '$CH_3NH_2$.', '$CH_3NHCH_3$.', '$CH_3COOH$.'], ans: 0, exp: 'Glycine ($H_2NCH_2COOH$) tồn tại ở dạng ion lưỡng cực nên là chất rắn kết tinh.' },
+        { q: 'Trong một phân tử tetrapeptide mạch hở (gồm 4 đơn vị $\\alpha$-amino acid) có bao nhiêu liên kết peptide?', opts: ['2.', '4.', '3.', '1.'], ans: 2, exp: 'Số liên kết peptide = số mắt xích $- 1 = 4 - 1 = 3$.' },
+        { q: '“Polymer là những hợp chất có phân tử khối ...(1)... do nhiều đơn vị nhỏ (còn gọi là ...(2)...) liên kết với nhau tạo nên”. Nội dung phù hợp lần lượt là', opts: ['lớn và mắt xích.', 'trung bình và monomer.', 'trung bình và mắt xích.', 'lớn và monomer.'], ans: 0, exp: 'Polymer có phân tử khối lớn, gồm nhiều mắt xích liên kết với nhau.' },
+        { q: 'Tính chất vật lí chung của polymer là', opts: ['hầu hết là chất rắn, không bay hơi, dễ tan trong nước.', 'hầu hết là chất lỏng, không màu, không tan trong nước.', 'hầu hết là chất lỏng, không màu, tan tốt trong nước.', 'hầu hết là chất rắn, không bay hơi, không tan trong nước.'], ans: 3, exp: 'Hầu hết polymer là chất rắn, không bay hơi, không tan trong nước.' },
+        { q: 'Dưới tác dụng của ngoại lực hoặc nhiệt độ, các vật liệu bị biến dạng và giữ nguyên biến dạng đó khi ngừng tác dụng. Tính chất này là', opts: ['tính dẻo.', 'tính cứng.', 'tính dẫn nhiệt.', 'tính đàn hồi.'], ans: 0, exp: 'Tính dẻo là tính bị biến dạng khi chịu tác dụng nhiệt/lực và giữ nguyên biến dạng khi ngừng tác dụng.' },
+        { q: 'Trong các loại polymer dưới đây, chất nào thuộc loại tơ bán tổng hợp (tơ nhân tạo)?', opts: ['Tơ tằm.', 'Tơ nitron.', 'Tơ capron.', 'Tơ cellulose acetate.'], ans: 3, exp: 'Tơ visco và tơ cellulose acetate là tơ bán tổng hợp.' },
+        { q: 'Theo bảng giá trị thế điện cực chuẩn, giá trị thế điện cực chuẩn của một cặp oxi hoá – khử càng nhỏ thì:', opts: ['dạng khử có tính khử càng mạnh, dạng oxi hoá có tính oxi hoá càng yếu.', 'dạng khử có tính khử càng yếu, dạng oxi hoá có tính oxi hoá càng mạnh.', 'dạng khử có tính acid mạnh, dạng oxi hoá có tính base yếu.', 'dạng khử có tính khử càng mạnh, dạng oxi hoá có tính oxi hoá càng mạnh.'], ans: 0, exp: '$E^\\circ$ càng nhỏ $\\Rightarrow$ tính khử càng mạnh, tính oxi hóa càng yếu.' },
+        { q: 'Pin Galvani có cấu tạo cơ bản gồm:', opts: ['hai điện cực (anode và cathode) tiếp xúc với các dung dịch chất điện li tương ứng và cầu muối (hoặc màng ngăn) nối kín mạch.', 'một thanh kim loại duy nhất ngâm trong nước cất tinh khiết.', 'dây dẫn điện nối trực tiếp hai thanh kim loại giống hệt nhau.', 'một nguồn điện một chiều bên ngoài nối với các điện cực trơ.'], ans: 0, exp: 'Cấu tạo chuẩn của pin Galvani gồm 2 điện cực nhúng trong 2 dung dịch điện li nối bằng cầu muối.' },
+        { q: 'Phát biểu nào sau đây nêu đúng ưu điểm chính của acquy chì được sử dụng phổ biến trong thực tế?', opts: ['Dễ sản xuất, giá thành thấp và hoạt động ổn định.', 'Là nguồn năng lượng hoàn toàn sạch, tuyệt đối không phát thải chất độc hại.', 'Hiệu suất chuyển đổi năng lượng tuyệt đối 100% và không bao giờ hỏng.', 'Trọng lượng cực nhẹ, không chứa chì hay acid.'], ans: 0, exp: 'Acquy chì có ưu điểm dễ sản xuất, giá thành thấp, hoạt động ổn định.' },
+        { q: 'Cho các phát biểu về ưu điểm của pin Mặt Trời: (1) Là nguồn năng lượng sạch; (2) Không phát thải khí gây ô nhiễm; (3) Tận dụng năng lượng vô tận của Mặt Trời; (4) Dễ sản xuất, giá thành thấp. Số phát biểu đúng là', opts: ['4.', '1.', '2.', '3.'], ans: 3, exp: 'Các phát biểu đúng là (1), (2), (3). Pin Mặt Trời có nhược điểm là giá thành còn cao nên (4) sai.' }
+      ],
+      p2: [
+        {
+          stem: 'Cho các phát biểu liên quan đến tính chất vật lý, hóa học và ứng dụng của polymer:',
+          items: [
+            { text: 'Một số polymer khi đun nóng không nóng chảy mà bị phân hủy được gọi là polymer nhiệt rắn (PPF,...).', ans: true, exp: 'Đúng theo định nghĩa polymer nhiệt rắn.' },
+            { text: 'Quần áo được dệt bằng sợi len lông cừu, tơ tằm không nên giặt với xà phòng có độ kiềm cao.', ans: true, exp: 'Đúng vì len, tơ tằm chứa liên kết peptide/amide dễ bị thủy phân trong môi trường kiềm.' },
+            { text: 'Phân loại rác tại nguồn giúp tách biệt rác thải nhựa có khả năng tái chế với rác hữu cơ, nâng cao hiệu quả xử lý.', ans: true, exp: 'Đúng.' },
+            { text: 'Nếu một đoạn mạch phân tử PET ($M_{\\text{mắt xích}} = 192$) có khối lượng $48000\\text{ amu}$ thì hệ số polymer hóa của đoạn mạch đó là $200$.', ans: false, exp: 'Sai. Hệ số polymer hóa $n = 48000 / 192 = 250$.' }
+          ]
+        },
+        {
+          stem: 'Một pin Galvani $Zn-Cu$ ở $25^\\circ C$ (cầu muối $KNO_3$). Cho $E^\\circ(Zn^{2+}/Zn) = -0,763\\text{ V}$; $E^\\circ(Cu^{2+}/Cu) = +0,340\\text{ V}$; $E^\\circ(Ag^+/Ag) = +0,799\\text{ V}$.',
+          items: [
+            { text: 'Ở cực âm (anode) xảy ra quá trình oxi hoá: $Zn \\to Zn^{2+} + 2e$.', ans: true, exp: 'Đúng vì $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Cu^{2+}/Cu)$ nên Zn là anode.' },
+            { text: 'Khi pin hoạt động, trong cầu muối ion $K^+$ di chuyển về cốc $ZnSO_4$ còn ion $NO_3^-$ di chuyển về cốc $CuSO_4$.', ans: false, exp: 'Sai. Ngược lại: anion $NO_3^-$ về cốc $ZnSO_4$ (anode), cation $K^+$ về cốc $CuSO_4$ (cathode).' },
+            { text: 'Nếu thay điện cực Cu bằng điện cực Ag nhúng trong dung dịch $AgNO_3$ 1 M thì sức điện động chuẩn của pin tăng thêm $0,459\\text{ V}$.', ans: true, exp: 'Đúng. Độ tăng $= 0,799 - 0,340 = 0,459\\text{ V}$.' },
+            { text: 'Cu có tính khử mạnh hơn Zn ở điều kiện chuẩn.', ans: false, exp: 'Sai. Zn có $E^\\circ$ nhỏ hơn nên Zn có tính khử mạnh hơn Cu.' }
+          ]
+        }
+      ],
+      p3: [
+        { q: 'Nomex (cấu tạo từ m-phenylenediamine và isophthalic acid) được tổng hợp từ bao nhiêu monomer?', ans: '2', pts: 0.25, exp: 'Nomex được tổng hợp bằng phản ứng trùng ngưng từ 2 monomer (1 diamine và 1 diacid).' },
+        { q: 'Cho các polymer: tinh bột; tơ nitron; tơ tằm; polypropylene; poly(vinyl chloride); nylon-6,6. Có bao nhiêu polymer tổng hợp?', ans: '4', pts: 0.25, exp: 'Gồm 4 chất: tơ nitron, polypropylene (PP), PVC và nylon-6,6. (Tinh bột và tơ tằm là tự nhiên).' },
+        { q: 'Việt Nam dùng 30 tỉ túi nylon (PE), mỗi túi nặng 5 g. Hiệu suất trùng hợp ethylene là 82%. Khối lượng ethylene cần dùng là bao nhiêu nghìn tấn? (Làm tròn đến hàng đơn vị)', ans: '183', pts: 0.25, exp: 'Tổng $m_{PE} = 30\\times 10^9 \\times 5\\text{ g} = 150\\text{ nghìn tấn}$. Suy ra $m_{C_2H_4} = 150 / 0,82 \\approx 182,93 \\approx 183$ nghìn tấn.' },
+        { q: 'Cho $E^\\circ$: $Na^+/Na (-2,713V)$, $Cr^{2+}/Cr (-0,91V)$, $Zn^{2+}/Zn (-0,762V)$, $Cu^{2+}/Cu (+0,340V)$, $Ag^+/Ag (+0,799V)$. Trong các ion $Na^+, Cr^{2+}, Zn^{2+}, Ag^+$, có bao nhiêu ion có tính oxi hóa yếu hơn $Cu^{2+}$?', ans: '3', pts: 0.25, exp: 'Các ion có $E^\\circ < +0,340\\text{ V}$ có tính oxi hóa yếu hơn $Cu^{2+}$, gồm: $Na^+, Cr^{2+}, Zn^{2+}$ (3 ion).' },
+        { q: 'Sức điện động chuẩn của pin Galvani tạo bởi $Al^{3+}/Al (-1,676\\text{ V})$ và $Cu^{2+}/Cu (+0,340\\text{ V})$ là bao nhiêu volt? (Làm tròn đến hàng phần trăm)', ans: '2.02', pts: 0.25, exp: '$E^\\circ_{\\text{pin}} = 0,340 - (-1,676) = 2,016\\text{ V} \\approx 2,02\\text{ V}$.' },
+        { q: 'Xét 4 phản ứng ở đk chuẩn: (a) $Zn + Fe^{2+}$; (b) $Ag^+ + Fe$; (c) $Fe + Mg^{2+}$; (d) $Au + Cu^{2+}$. Có bao nhiêu phản ứng tự xảy ra?', ans: '2', pts: 0.25, exp: 'Chỉ có (a) $Zn + Fe^{2+}$ và (b) $Ag^+ + Fe$ tự xảy ra vì kim loại có $E^\\circ$ nhỏ hơn ion.' }
+      ],
+      p4: [
+        {
+          q: 'PVC được sản xuất từ ethylene theo sơ đồ: $C_2H_4 \\to CH_2=CHCl \\to (-CH_2-CHCl-)_n$ với hiệu suất toàn quá trình $75\\%$.\na) Tính khối lượng ethylene (tấn) cần dùng để sản xuất $7,5$ tấn PVC (0,75đ).\nb) Nêu 2 biện pháp giảm ô nhiễm rác thải nhựa theo nguyên tắc 3R (0,25đ).',
+          maxPts: 1.0,
+          guide: `<b>a) Tính khối lượng ethylene (0,75đ):</b><br>
+          Tỉ lệ mol $C_2H_4 : \\text{mắt xích PVC} = 1 : 1$. Với $M_{C_2H_4} = 28$ và $M_{\\text{PVC}} = 62,5$:<br>
+          $m_{C_2H_4} = \\dfrac{7,5}{62,5} \\times 28 \\div 75\\% = 0,12 \\times 28 \\div 0,75 = \\mathbf{4,48\\text{ tấn}}$.<br><br>
+          <b>b) 2 biện pháp theo nguyên tắc 3R (0,25đ):</b><br>
+          • <i>Reduce (Tiết giảm):</i> Mang bình nước cá nhân, túi vải khi đi mua sắm thay vì dùng túi nylon/chai nhựa 1 lần.<br>
+          • <i>Reuse/Recycle (Tái sử dụng/Tái chế):</i> Tái sử dụng chai nhựa làm chậu cây; phân loại rác nhựa tại nguồn để gửi đi tái chế.`
+        },
+        {
+          q: 'Pin Galvani thiết lập ở điều kiện chuẩn từ $Zn^{2+}/Zn (-0,763\\text{ V})$ và $Ag^+/Ag (+0,799\\text{ V})$.\na) Xác định cực âm, cực dương của pin (0,25đ).\nb) Viết PTHH xảy ra khi pin hoạt động, cho biết chiều di chuyển của electron trong dây dẫn và tính sức điện động chuẩn của pin (0,75đ).',
+          maxPts: 1.0,
+          guide: `<b>a) Xác định cực (0,25đ):</b><br>
+          Vì $E^\\circ(Zn^{2+}/Zn) < E^\\circ(Ag^+/Ag)$ nên <b>cực âm (anode) là thanh Zn</b>, <b>cực dương (cathode) là thanh Ag</b>.<br><br>
+          <b>b) PTHH, chiều electron & $E^\\circ_{\\text{pin}}$ (0,75đ):</b><br>
+          • PTHH: $Zn(s) + 2Ag^+(aq) \\to Zn^{2+}(aq) + 2Ag(s)$.<br>
+          • Chiều dòng electron: di chuyển qua dây dẫn mạch ngoài từ <b>cực âm (Zn) sang cực dương (Ag)</b>.<br>
+          • Sức điện động chuẩn: $E^\\circ_{\\text{pin}} = 0,799 - (-0,763) = \\mathbf{1,562\\text{ V}}$.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     2. CÔNG NGHỆ CÔNG NGHIỆP 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'cncn',
+    name: 'Công nghệ CN 12',
+    shortName: 'Công nghệ CN',
+    icon: '⚡',
+    color: 'amber',
+    duration: 45,
+    structure: '24 TNKQ (6,0đ) • 2 Đ/S (2,0đ) • 2 Tự luận (2,0đ)',
+    strategy: 'Phần I chiếm 6,0 điểm (24 câu) nên cần nắm chắc lý thuyết các bài 1–12. Đặc biệt học kỹ Bài 3 & Bài 9 cho Phần II (Đúng/Sai) và Bài 5 & Bài 11 cho Phần Tự luận.',
+    matrix: [
+      { topic: 'CĐ1: Giới thiệu chung KT điện (Bài 1–2)', p1: '2 câu', p2: '—', p3: '—', p4: '—', total: '2 câu' },
+      { topic: 'CĐ2: Hệ thống điện quốc gia (Bài 3–7)', p1: '10 câu', p2: '1 câu (Bài 3)', p3: '—', p4: '1 câu (Bài 5)', total: '12 câu' },
+      { topic: 'CĐ3: Hệ thống điện gia đình (Bài 8–10)', p1: '9 câu', p2: '1 câu (Bài 9)', p3: '—', p4: '—', total: '10 câu' },
+      { topic: 'CĐ4: An toàn & Tiết kiệm điện (Bài 11–12)', p1: '3 câu', p2: '—', p3: '—', p4: '1 câu (Bài 11)', total: '4 câu' },
+    ],
+    knowledge: [
+      {
+        id: 'cncn_1',
+        title: 'CĐ1 & CĐ2: Kĩ thuật điện, Mạch 3 pha & Hệ thống điện QG (Bài 1–7)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Kĩ thuật điện:</b> Là ngành kĩ thuật nghiên cứu và ứng dụng công nghệ điện, điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng. Kĩ sư điện cần trình độ <b>đại học</b>.</li>
+            <li><b>Mạch điện 3 pha (Bài 3 – Trọng tâm Đ/S):</b> Gồm 3 thành phần (nguồn 3 pha, đường dây, tải 3 pha). Dây trung tính nối từ điểm trung tính nguồn đến điểm trung tính tải.
+              <br>• <i>Nối hình sao (Y):</i> $U_d = \\sqrt{3}U_p$; $I_d = I_p$ (ví dụ $U_p = 220\\text{ V} \\Rightarrow U_d \\approx 380\\text{ V}$).
+              <br>• <i>Nối hình tam giác ($\\Delta$):</i> $U_d = U_p$; $I_d = \\sqrt{3}I_p$.
+            </li>
+            <li><b>Hệ thống điện QG:</b> Trước năm 1994 chia 3 hệ thống độc lập; đường dây 500 kV Bắc – Nam dài khoảng <b>1 487 km</b>. Trạm giảm áp: 220/110 kV; 110/22 kV; 22/0,4 kV. Mạng hạ áp VN dùng <b>220V – 50Hz</b> (Bắc Mỹ không dùng 220V).</li>
+            <li><b>Sản xuất điện (Bài 5 – Trọng tâm TL):</b> Tái tạo (nước, gió, mặt trời, sóng biển) vs Không tái tạo (than đá, dầu mỏ, khí tự nhiên). Nhiệt điện dùng <b>hơi nước</b> làm quay tuabin; Thủy điện chuyển <b>thế năng $\\to$ động năng $\\to$ điện năng</b>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cncn_2',
+        title: 'CĐ3: Hệ thống điện & Thiết bị điện gia đình (Bài 8–10)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Mạng điện sản xuất quy mô nhỏ:</b> Cấp điện cho tải từ <b>vài chục kW đến vài trăm kW</b>.</li>
+            <li><b>Sơ đồ hệ thống điện gia đình:</b> Thiết bị đóng cắt nguồn $\\to$ <b>Công tơ điện</b> (đo điện năng) $\\to$ Tủ điện tổng $\\to$ Tủ điện nhánh $\\to$ Dây dẫn, công tắc, ổ cắm, tải.</li>
+            <li><b>Thiết bị điện (Bài 9 – Trọng tâm Đ/S):</b> Aptomat đóng cắt và tự động cắt khi quá tải/ngắn mạch; Công tắc mắc nối tiếp trên dây pha; Công thức tính dòng điện chọn dây dẫn:
+              $$I = \\frac{P}{U \\cdot \\cos\\varphi}$$
+            </li>
+            <li><b>Mạch 2 công tắc 3 cực điều khiển 1 đèn:</b> Hai công tắc ở <b>cùng vị trí (1-1 hoặc 2-2) $\\to$ Đèn sáng</b>; ở <b>vị trí đối nhau (1-2 hoặc 2-1) $\\to$ Đèn tắt</b>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cncn_3',
+        title: 'CĐ4: An toàn điện & Tiết kiệm điện năng (Bài 11–12)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>An toàn điện (Bài 11 – Trọng tâm TL):</b> Ngắt nguồn điện trước khi lắp đặt/sửa chữa; đi giày dép khô ráo; chỉ bật nguồn khi đảm bảo không hở điện; lắp aptomat/cầu chì đúng công suất.</li>
+            <li><b>Tiết kiệm điện:</b> Thực hiện xuyên suốt từ <b>giai đoạn thiết kế đến sử dụng, vận hành</b>. Chọn <b>đèn LED</b> thay đèn sợi đốt, chọn thiết bị tích hợp cảm biến bật/tắt tự động, tận dụng ánh sáng tự nhiên.</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Quan hệ $U_d, U_p$ và $I_d, I_p$ khi tải 3 pha đối xứng nối hình sao (Y)?', back: '$U_d = \\sqrt{3}U_p$ và $I_d = I_p$. (Nếu $U_p = 220\\text{ V} \\Rightarrow U_d = 380\\text{ V}$).' },
+      { front: 'Đường dây truyền tải 500 kV Bắc – Nam dài khoảng bao nhiêu km?', back: 'Khoảng 1 487 km (thống nhất hệ thống điện toàn quốc từ năm 1994).' },
+      { front: 'Mạng điện hạ áp sinh hoạt tại Việt Nam có điện áp và tần số bao nhiêu?', back: 'Điện áp 220 V (0,4 kV cho lưới 3 pha) và tần số 50 Hz.' },
+      { front: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tuabin là gì?', back: 'Hơi nước (áp suất và nhiệt độ cao).' },
+      { front: 'Công thức tính dòng điện qua dây dẫn để chọn tiết diện dây?', back: '$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$ (P: W, U: V).' },
+      { front: 'Mạch 2 công tắc 3 cực điều khiển 1 đèn: khi nào đèn sáng, khi nào đèn tắt?', back: 'Cùng vị trí (1-1 hoặc 2-2) $\\to$ Đèn SÁNG. Đối nhau (1-2 hoặc 2-1) $\\to$ Đèn TẮT.' },
+      { front: 'Thiết bị nào đo lượng điện năng tiêu thụ trong gia đình?', back: 'Công tơ điện (điện kế).' },
+      { front: 'Tiết kiệm điện năng cần thực hiện từ giai đoạn nào?', back: 'Từ giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Công nghệ Công nghiệp 12',
+      p1: [
+        { q: 'Kĩ thuật điện là ngành', opts: ['kĩ thuật.', 'chế tạo.', 'gia công.', 'tái chế.'], ans: 0, exp: 'Kĩ thuật điện là ngành kĩ thuật.' },
+        { q: 'Yêu cầu về trình độ đối với kĩ sư thiết kế điện là:', opts: ['Trình độ đại học ngành kĩ thuật điện.', 'Trình độ cao đẳng nghề kĩ thuật điện.', 'Trình độ trung cấp nghề kĩ thuật điện.', 'Tốt nghiệp THPT.'], ans: 0, exp: 'Kĩ sư thiết kế điện cần trình độ đại học.' },
+        { q: 'Bộ phận nào có chức năng nối từ điểm trung tính của nguồn đến điểm trung tính của tải?', opts: ['Dây pha.', 'Dây trung tính.', 'Điện áp dây.', 'Điện áp pha.'], ans: 1, exp: 'Dây trung tính nối điểm trung tính nguồn với điểm trung tính tải.' },
+        { q: 'Mạch điện xoay chiều ba pha có mấy thành phần chính?', opts: ['1.', '2.', '3.', '4.'], ans: 2, exp: 'Gồm 3 thành phần: nguồn điện 3 pha, đường dây truyền tải 3 pha và tải 3 pha.' },
+        { q: 'Trạm giảm áp có trong sơ đồ lưới điện là:', opts: ['22/220 kV; 220/110 kV; 110/22 kV.', '220/110 kV; 110/22 kV; 22/0,4 kV.', '220/110 kV; 22/110 kV; 10,5/110 kV.', '10,5/220 kV; 22/110 kV; 22/0,4 kV.'], ans: 1, exp: 'Trạm giảm áp có điện áp đầu ra nhỏ hơn đầu vào: 220/110 kV; 110/22 kV; 22/0,4 kV.' },
+        { q: 'Tải tiêu thụ sinh hoạt được nối với mạng điện', opts: ['Hạ áp 22 kV.', 'Tăng áp 110 kV.', 'Hạ áp 0,4 kV.', 'Tăng áp 220 kV.'], ans: 2, exp: 'Tải tiêu thụ nối với mạng hạ áp 0,4 kV (380/220 V).' },
+        { q: 'Hệ thống điện nước ta được chia thành ba hệ thống điện độc lập trong khoảng thời gian nào?', opts: ['Sau năm 1994.', 'Trước năm 1994.', 'Hiện nay.', 'Không xác định.'], ans: 1, exp: 'Trước năm 1994 (trước khi có đường dây 500 kV Bắc – Nam).' },
+        { q: 'Đường dây truyền tải điện năng Bắc – Nam 500 kV có chiều dài khoảng:', opts: ['1 487 km.', '1 478 km.', '1 487 m.', '1 478 m.'], ans: 0, exp: 'Chiều dài khoảng 1 487 km.' },
+        { q: 'Nguồn năng lượng tái tạo được sử dụng để sản xuất điện năng là:', opts: ['Than đá.', 'Dầu mỏ.', 'Sóng biển.', 'Khí tự nhiên.'], ans: 2, exp: 'Sóng biển là nguồn năng lượng tái tạo.' },
+        { q: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tuabin là:', opts: ['nhiên liệu.', 'nước.', 'hơi nước.', 'quạt gió.'], ans: 2, exp: 'Hơi nước áp suất cao làm quay tuabin.' },
+        { q: 'Ở nhà máy thủy điện:', opts: ['nhiệt năng biến thành cơ năng, rồi thành điện năng.', 'thế năng chuyển hóa thành động năng, rồi thành điện năng.', 'quang năng biến thành điện năng.', 'hóa năng biến thành điện năng.'], ans: 1, exp: 'Thế năng nước trên cao $\\to$ động năng quay tuabin $\\to$ điện năng.' },
+        { q: 'Mạng điện sản xuất quy mô nhỏ cấp điện cho tải tiêu thụ khoảng:', opts: ['Vài chục kW đến vài trăm kW.', 'Vài trăm kW đến vài nghìn kW.', 'Vài nghìn kW đến vài trăm nghìn kW.', 'Vài trăm nghìn kW đến vài triệu kW.'], ans: 0, exp: 'Công suất từ vài chục kW đến vài trăm kW.' },
+        { q: 'Cấp điện áp nào thường được sử dụng trong mạng điện hạ áp sinh hoạt ở Việt Nam?', opts: ['500 V.', '100 V.', '220 V.', '320 V.'], ans: 2, exp: 'Mạng điện sinh hoạt ở Việt Nam sử dụng điện áp 220 V.' },
+        { q: 'Mạng điện hạ áp dùng trong sinh hoạt ở Việt Nam có tần số điện lưới là bao nhiêu?', opts: ['20 Hz.', '30 Hz.', '40 Hz.', '50 Hz.'], ans: 3, exp: 'Tần số chuẩn ở Việt Nam là 50 Hz.' },
+        { q: 'Điện áp loại 220 V không được sử dụng phổ biến ở khu vực nào sau đây?', opts: ['Việt Nam.', 'Các nước châu Âu.', 'Khu vực Bắc Mỹ.', 'Các nước châu Phi.'], ans: 2, exp: 'Khu vực Bắc Mỹ dùng chuẩn 110–120 V (60 Hz).' },
+        { q: 'Thiết bị điện có chức năng đo lượng điện năng tiêu thụ trong hệ thống điện gia đình là?', opts: ['Công tơ điện.', 'Công tắc điện.', 'Dây dẫn điện.', 'Aptomat.'], ans: 0, exp: 'Công tơ điện dùng để đo điện năng tiêu thụ (kWh).' },
+        { q: 'Tủ điện nhánh trong các tầng nhà hoặc các phòng có chức năng chính là gì?', opts: ['Điều khiển hệ thống điều hòa nhiệt độ.', 'Cung cấp nguồn điện cho toàn bộ tòa nhà.', 'Bảo vệ chống quá tải và đóng cắt nguồn điện cho mạch nhánh cấp cho các thiết bị điện.', 'Lắp đặt các thiết bị an ninh trong nhà.'], ans: 2, exp: 'Tủ điện nhánh đóng cắt và bảo vệ quá tải cho từng mạch nhánh.' },
+        { q: 'Chức năng của dây dẫn điện là:', opts: ['Đóng – cắt điện bằng tay.', 'Kết nối các thiết bị trong mạng điện và dẫn điện từ nguồn tới tải tiêu thụ.', 'Tự động cắt điện khi ngắn mạch.', 'Đo lượng điện năng tiêu thụ.'], ans: 1, exp: 'Dây dẫn dùng để kết nối và truyền tải điện năng.' },
+        { q: 'Hướng dẫn nào sau đây KHÔNG đảm bảo an toàn điện?', opts: ['Đi giày, dép và thực hiện lắp đặt mạch tại nơi khô ráo.', 'Lắp đặt mạch điện hoàn chỉnh trước khi đấu nối vào nguồn.', 'Đóng nguồn điện trước khi lắp đặt mạch điện.', 'Chỉ bật nguồn khi đảm bảo mạch không có phần hở điện.'], ans: 2, exp: 'Phải ngắt nguồn điện trước khi lắp đặt, tuyệt đối không đóng nguồn trước.' },
+        { q: 'Trong sơ đồ nguyên lí mạch hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở cùng 1 vị trí (1-1 hoặc 2-2) thì:', opts: ['Đèn sáng.', 'Đèn tắt.', 'Đèn nhấp nháy.', 'Đèn cháy đứt.'], ans: 0, exp: 'Khi cùng vị trí 1-1 hoặc 2-2, mạch kín nên đèn sáng.' },
+        { q: 'Trong mạch hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở vị trí đối nhau (1-2 hoặc 2-1) thì:', opts: ['Đèn tắt.', 'Đèn sáng.', 'Đèn sáng mờ.', 'Đèn cháy đứt.'], ans: 0, exp: 'Ở vị trí đối nhau, mạch hở nên đèn tắt.' },
+        { q: 'Chọn dây dẫn cho 1 tủ lạnh trong gia đình có công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, hệ số công suất $0,8$. Dòng điện qua dây dẫn là:', opts: ['12,5 A.', '13,75 A.', '15,25 A.', '12,25 A.'], ans: 0, exp: '$I = \\dfrac{P}{U \\cdot \\cos\\varphi} = \\dfrac{2200}{220 \\times 0,8} = 12,5\\text{ A}$.' },
+        { q: 'Tiết kiệm điện năng cần thực hiện từ giai đoạn nào sau đây?', opts: ['Giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.', 'Chỉ giai đoạn thiết kế.', 'Chỉ giai đoạn vận hành.', 'Chỉ giai đoạn sử dụng.'], ans: 0, exp: 'Thực hiện xuyên suốt từ thiết kế đến sử dụng và vận hành.' },
+        { q: 'Khi thiết kế hệ thống chiếu sáng trong gia đình, với cùng độ sáng nên chọn loại đèn nào để tiết kiệm điện nhất?', opts: ['Đèn compact.', 'Đèn sợi đốt.', 'Đèn LED.', 'Đèn halogen.'], ans: 2, exp: 'Đèn LED có hiệu suất phát sáng cao nhất và tiết kiệm điện nhất.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1 (Bài 3 – Mạch điện xoay chiều ba pha): Xét các phát biểu sau về mạch điện 3 pha:',
+          items: [
+            { text: 'Nguồn điện 3 pha gồm 3 sức điện động xoay chiều cùng biên độ, cùng tần số và lệch pha nhau $120^\\circ$.', ans: true, exp: 'Đúng theo định nghĩa nguồn điện 3 pha đối xứng.' },
+            { text: 'Dây trung tính nối từ điểm trung tính của nguồn đến điểm trung tính của tải.', ans: true, exp: 'Đúng.' },
+            { text: 'Khi tải 3 pha đối xứng nối hình sao (Y), ta có $U_d = U_p$ và $I_d = \\sqrt{3}I_p$.', ans: false, exp: 'Sai. Nối hình sao có $U_d = \\sqrt{3}U_p$ và $I_d = I_p$.' },
+            { text: 'Nguồn 3 pha nối sao có điện áp pha $U_p = 220\\text{ V}$ thì điện áp dây $U_d \\approx 380\\text{ V}$.', ans: true, exp: 'Đúng. $U_d = 220\\sqrt{3} \\approx 381\\text{ V} \\approx 380\\text{ V}$.' }
+          ]
+        },
+        {
+          stem: 'Câu 2 (Bài 9 – Thiết bị điện trong hệ thống điện gia đình): Xét các phát biểu sau:',
+          items: [
+            { text: 'Công tơ điện có chức năng đo lượng điện năng tiêu thụ của gia đình.', ans: true, exp: 'Đúng.' },
+            { text: 'Aptomat chỉ có chức năng đóng cắt điện bằng tay, không có khả năng tự động cắt khi xảy ra ngắn mạch.', ans: false, exp: 'Sai. Aptomat tự động cắt mạch khi xảy ra quá tải hoặc ngắn mạch.' },
+            { text: 'Công tắc điện được mắc nối tiếp trên dây pha để đảm bảo an toàn khi sửa chữa, thay thế bóng đèn.', ans: true, exp: 'Đúng.' },
+            { text: 'Một thiết bị có công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, $\\cos\\varphi = 0,8$ có dòng điện định mức chạy qua dây dẫn là $12,5\\text{ A}$.', ans: true, exp: 'Đúng. $I = 2200 / (220 \\times 0,8) = 12,5\\text{ A}$.' }
+          ]
+        }
+      ],
+      p3: [],
+      p4: [
+        {
+          q: 'Câu 1 (Bài 5 – Sản xuất điện năng): Trình bày nguyên lí hoạt động, ưu điểm và nhược điểm của nhà máy thủy điện và nhà máy điện mặt trời.',
+          maxPts: 1.0,
+          guide: `<b>1. Nhà máy thủy điện (0,5đ):</b><br>
+          • <i>Nguyên lí:</i> Chuyển hóa thế năng nước trên cao $\\to$ động năng làm quay tuabin $\\to$ máy phát điện tạo điện năng.<br>
+          • <i>Ưu điểm:</i> Năng lượng tái tạo, chi phí vận hành thấp, không phát thải khí nhà kính.<br>
+          • <i>Nhược điểm:</i> Chi phí đầu tư ban đầu lớn, phụ thuộc lượng mưa, ảnh hưởng hệ sinh thái dòng chảy.<br><br>
+          <b>2. Nhà máy điện mặt trời (0,5đ):</b><br>
+          • <i>Nguyên lí:</i> Các tấm pin quang điện biến đổi trực tiếp quang năng (ánh sáng Mặt Trời) thành điện năng.<br>
+          • <i>Ưu điểm:</i> Năng lượng sạch, vô tận, dễ lắp đặt phân tán.<br>
+          • <i>Nhược điểm:</i> Phụ thuộc thời tiết/ngày đêm, cần diện tích lớn, xử lí pin hết hạn sử dụng.`
+        },
+        {
+          q: 'Câu 2 (Bài 11 – An toàn điện năng): Nêu các nguyên nhân chính gây tai nạn điện và đề xuất 4 biện pháp đảm bảo an toàn điện khi lắp đặt và sử dụng điện trong gia đình.',
+          maxPts: 1.0,
+          guide: `<b>1. Nguyên nhân gây tai nạn điện (0,4đ):</b><br>
+          • Chạm trực tiếp vào vật mang điện (dây trần, ổ cắm hở).<br>
+          • Chạm gián tiếp vào vỏ kim loại thiết bị bị rò điện.<br>
+          • Sửa chữa điện khi chưa ngắt nguồn, vi phạm khoảng cách an toàn lưới điện.<br><br>
+          <b>2. 4 biện pháp an toàn điện (0,6đ):</b><br>
+          • Ngắt nguồn điện (aptomat/cầu dao) trước khi kiểm tra, sửa chữa.<br>
+          • Lắp đặt aptomat chống giật (RCD/ELCB) và nối đất vỏ kim loại thiết bị.<br>
+          • Kiểm tra, bọc cách điện kín các mối nối, không dùng dây dẫn nứt hở.<br>
+          • Sử dụng dụng cụ bảo hộ cách điện, giữ tay và nơi thao tác luôn khô ráo.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     3. TIN HỌC 12 CHUYÊN (KHMT)
+     -------------------------------------------------------------------------- */
+  {
+    id: 'tin',
+    name: 'Tin học 12 Chuyên',
+    shortName: 'Tin học Chuyên',
+    icon: '💻',
+    color: 'sky',
+    duration: 60,
+    structure: '12 TNKQ (3,0đ) • 4 Đ/S (4,0đ) • 2 Tự luận (3,0đ)',
+    strategy: 'HTML (20%) và CSS (22,5%, có câu Tự luận 2,0đ) chiếm gần nửa số điểm! Chú ý kỹ phần độ ưu tiên CSS, Box Model và 4 câu Đúng/Sai (4,0đ) về Mạng LAN, DNS, HTML và Độ phức tạp thuật toán KHDL.',
+    matrix: [
+      { topic: 'CĐ A: Trí tuệ nhân tạo (AI)', p1: '3 câu (0,75đ)', p2: '—', p3: '—', p4: '—', total: '0,75đ (7,5%)' },
+      { topic: 'CĐ B & Bcs: Mạng máy tính & Thiết kế LAN', p1: '1 câu (0,25đ)', p2: '2 câu (2,0đ)', p3: '—', p4: '—', total: '2,25đ (22,5%)' },
+      { topic: 'CĐ D: Tính nhân văn thế giới ảo', p1: '1 câu (0,25đ)', p2: '—', p3: '—', p4: '—', total: '0,25đ (2,5%)' },
+      { topic: 'CĐ F: HTML & CSS (Tạo trang web)', p1: '5 câu (1,25đ)', p2: '1 câu (1,0đ)', p3: '—', p4: '1 câu CSS (2,0đ)', total: '4,25đ (42,5%)' },
+      { topic: 'CĐ Fcs: Học máy & Khoa học dữ liệu', p1: '1 câu (0,25đ)', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '1,25đ (12,5%)' },
+      { topic: 'CĐ G: Hướng nghiệp Dịch vụ & Quản trị', p1: '1 câu (0,25đ)', p2: '—', p3: '—', p4: '1 câu (1,0đ)', total: '1,25đ (12,5%)' },
+    ],
+    knowledge: [
+      {
+        id: 'tin_1',
+        title: 'AI, Học máy & Khoa học dữ liệu (CĐ A & Fcs)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>5 khả năng đặc trưng của AI:</b> Học, suy luận, nhận thức, hiểu ngôn ngữ, giải quyết vấn đề. Phân biệt <b>AI hẹp (ANI)</b> (chuyên 1 việc) vs <b>AI tổng quát (AGI)</b>.</li>
+            <li><b>Học máy (Machine Learning):</b> Hệ thống học từ dữ liệu mà không cần lập trình tường minh (lọc thư rác, dịch tự động, chẩn đoán bệnh).</li>
+            <li><b>Khoa học dữ liệu:</b> Quy trình 4 bước: <b>Thu thập $\\to$ Làm sạch (loại nhiễu/trùng/thiếu) $\\to$ Phân tích $\\to$ Trực quan hóa</b>.</li>
+            <li><b>Thuật toán trên dữ liệu lớn ($n = 10^9$):</b> Tìm kiếm tuần tự $O(n)$ mất tới $10^9$ phép so sánh; Tìm kiếm nhị phân $O(\\log_2 n)$ chỉ mất tối đa $\\lceil \\log_2(10^9) \\rceil = 30$ phép so sánh!</li>
+          </ul>
+        `
+      },
+      {
+        id: 'tin_2',
+        title: 'Mạng máy tính, Giao thức & Thiết kế LAN (CĐ B & Bcs)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Thiết bị mạng:</b> <b>Switch</b> (chuyển tiếp khung theo MAC trong LAN), <b>Router</b> (định tuyến giữa các mạng theo IP), <b>Access Point</b> (phát Wi-Fi), <b>Modem</b> (điều chế/giải điều chế tín hiệu).</li>
+            <li><b>Giao thức:</b> <b>IP</b> (định địa chỉ, định tuyến gói tin), <b>TCP</b> (chia gói, đánh số, xác nhận, gửi lại $\\Rightarrow$ đảm bảo tin cậy), <b>DNS</b> (phân giải tên miền $\\leftrightarrow$ địa chỉ IP).</li>
+            <li><b>Đường truyền:</b> Cáp xoắn đôi (Cat5e/Cat6) truyền tối đa <b>100 m</b>; <b>Cáp quang</b> truyền xa hàng km, tốc độ cao, chống nhiễu điện từ (dùng nối giữa các tòa nhà).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'tin_3',
+        title: 'HTML, CSS (Tự luận 2,0đ) & Hướng nghiệp (Tự luận 1,0đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>HTML:</b> Bảng <code>&lt;table&gt;</code> dùng <code>colspan</code> (gộp cột), <code>rowspan</code> (gộp dòng). Form: <code>input type="radio"</code> có <b>cùng thuộc tính <code>name</code></b> chỉ chọn được 1; <code>checkbox</code> chọn nhiều. Liên kết mở trong iframe: <code>&lt;a href="..." target="ten_iframe"&gt;</code>.</li>
+            <li><b>Độ ưu tiên CSS (Specificity):</b> <code>inline style (1000) &gt; #id (100) &gt; .class (10) &gt; tag (1)</code>. Cùng độ ưu tiên $\\to$ quy tắc viết sau thắng.</li>
+            <li><b>Box Model (<code>content-box</code>):</b> Tổng chiều rộng hiển thị $= \\text{width} + 2 \\times \\text{padding} + 2 \\times \\text{border}$.</li>
+            <li><b>Nhóm nghề Dịch vụ & Quản trị:</b> Sửa chữa & bảo trì máy tính; Quản trị mạng; Bảo mật hệ thống thông tin; Quản trị & bảo trì hệ thống.</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Truy cập được web bằng địa chỉ IP nhưng không vào được bằng tên miền là lỗi gì?', back: 'Lỗi dịch vụ DNS (không phân giải được tên miền sang địa chỉ IP).' },
+      { front: 'Khoảng cách tối đa của cáp xoắn đôi Cat5e/Cat6 và giải pháp nối 2 tòa nhà cách nhau 350 m?', back: 'Cat5e/Cat6 tối đa 100 m. Nối 2 tòa nhà 350 m bắt buộc dùng CÁP QUANG.' },
+      { front: 'Thứ tự mức độ ưu tiên (Specificity) của bộ chọn CSS?', back: 'Inline style (1000) > #id (100) > .class (10) > thẻ tag (1).' },
+      { front: 'Tính chiều rộng hiển thị thực của hộp có <code>width: 200px; padding: 15px; border: 5px solid;</code> (content-box)?', back: '$200 + 2\\times 15 + 2\\times 5 = 240\\text{ px}$.' },
+      { front: 'So sánh số bước tối đa của Tìm kiếm tuần tự và Nhị phân với $n = 10^9$?', back: 'Tuần tự $O(n)$: $10^9$ bước. Nhị phân $O(\\log_2 n)$: chỉ 30 bước.' },
+      { front: 'Sự khác nhau giữa <code>input type="radio"</code> và <code>checkbox</code> trong HTML?', back: 'Radio (cùng thuộc tính name) chỉ chọn 1 phương án; Checkbox cho phép chọn nhiều phương án.' },
+      { front: 'Phân biệt vai trò của IP và TCP trong bộ giao thức TCP/IP?', back: 'IP: định địa chỉ và định tuyến gói tin. TCP: chia gói, đánh số, xác nhận, gửi lại để đảm bảo tin cậy.' },
+      { front: '4 nghề chính thuộc nhóm nghề Dịch vụ và Quản trị trong Tin học?', back: 'Sửa chữa & bảo trì máy tính; Quản trị mạng; Bảo mật HTTT; Quản trị & bảo trì hệ thống.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Tin học 12 Chuyên (Chuẩn Ma trận 60 phút)',
+      p1: [
+        { q: 'Trí tuệ nhân tạo hẹp (ANI) là hệ thống AI có đặc điểm:', opts: ['Có khả năng giải quyết mọi vấn đề như con người.', 'Được thiết kế để thực hiện tốt một nhiệm vụ cụ thể.', 'Tự có ý thức và cảm xúc.', 'Không cần dữ liệu để huấn luyện.'], ans: 1, exp: 'AI hẹp (ANI) chuyên sâu vào một nhiệm vụ cụ thể như nhận diện khuôn mặt, dịch máy.' },
+        { q: 'Cảnh báo nào sau đây thường được đặt ra về sự phát triển của AI trong tương lai?', opts: ['AI sẽ làm giảm tốc độ xử lí máy tính.', 'Nguy cơ mất việc làm, xâm phạm quyền riêng tư và đạo đức.', 'AI không thể hoạt động trên Internet.', 'AI làm tăng chi phí lưu trữ dữ liệu.'], ans: 1, exp: 'Các cảnh báo lớn của AI gồm mất việc làm, quyền riêng tư, thiên lệch dữ liệu và an ninh.' },
+        { q: 'Một hệ thống chẩn đoán bệnh qua ảnh X-quang có thể tự cải thiện độ chính xác sau khi phân tích thêm 100.000 ảnh mới. Khả năng nào của AI được thể hiện rõ nhất?', opts: ['Khả năng hiểu ngôn ngữ.', 'Khả năng học.', 'Khả năng vận động cơ học.', 'Khả năng giao tiếp cảm xúc.'], ans: 1, exp: 'Tự cải thiện hiệu suất từ dữ liệu mới thể hiện khả năng học của AI.' },
+        { q: 'Khi chia sẻ một thư mục trong mạng LAN trên Windows, quyền nào cho phép người dùng khác chỉ xem và sao chép tệp mà không được sửa hay xóa?', opts: ['Full Control.', 'Read (Chỉ đọc).', 'Change (Thay đổi).', 'Write (Ghi).'], ans: 1, exp: 'Quyền Read (Chỉ đọc) chỉ cho phép xem và sao chép, không cho sửa/xóa.' },
+        { q: 'Hành động nào sau đây thể hiện tính nhân văn trong giao tiếp ở thế giới ảo?', opts: ['Chia sẻ tin đồn chưa kiểm chứng về bạn học.', 'Tôn trọng sự khác biệt, lắng nghe và dùng ngôn từ lịch sự khi tranh luận.', 'Dùng tài khoản ẩn danh để công kích người khác.', 'Đăng ảnh riêng tư của người khác không xin phép.'], ans: 1, exp: 'Ứng xử nhân văn đòi hỏi sự tôn trọng, thấu hiểu và ngôn từ văn minh.' },
+        { q: 'Trong tài liệu HTML, phần nội dung hiển thị chính của trang web nằm trong cặp thẻ nào?', opts: ['<code>&lt;head&gt;...&lt;/head&gt;</code>', '<code>&lt;title&gt;...&lt;/title&gt;</code>', '<code>&lt;body&gt;...&lt;/body&gt;</code>', '<code>&lt;meta&gt;</code>'], ans: 2, exp: 'Nội dung hiển thị trên trang web nằm trong thẻ <body>.' },
+        { q: 'Thẻ và thuộc tính nào dùng để tạo liên kết mở trong một tab trình duyệt mới?', opts: ['<code>&lt;a href="..." target="_blank"&gt;</code>', '<code>&lt;link src="..." target="_new"&gt;</code>', '<code>&lt;a src="..." open="blank"&gt;</code>', '<code>&lt;url href="..."&gt;</code>'], ans: 0, exp: 'Thẻ <a> với href và target="_blank" dùng để mở liên kết ở tab mới.' },
+        { q: 'Thẻ nào sau đây dùng để nhúng một trang web khác vào bên trong trang web hiện tại?', opts: ['<code>&lt;img&gt;</code>', '<code>&lt;iframe&gt;</code>', '<code>&lt;audio&gt;</code>', '<code>&lt;table&gt;</code>'], ans: 1, exp: 'Thẻ <iframe> tạo khung nội tuyến để nhúng trang web khác.' },
+        { q: 'Trong biểu mẫu HTML, để người dùng chỉ được chọn duy nhất 1 giới tính (Nam hoặc Nữ), các thẻ <code>&lt;input type="radio"&gt;</code> bắt buộc phải:', opts: ['Có cùng thuộc tính <code>id</code>.', 'Có cùng thuộc tính <code>name</code>.', 'Có cùng thuộc tính <code>value</code>.', 'Đặt trong thẻ <code>&lt;select&gt;</code>.'], ans: 1, exp: 'Các nút radio cùng nhóm phải có cùng thuộc tính name.' },
+        { q: 'Cho khai báo CSS: <code>#banner .title { color: red; }</code>. Khai báo này áp dụng màu đỏ cho:', opts: ['Mọi thẻ có class là <code>title</code> trên toàn trang.', 'Thẻ có class <code>title</code> nằm bên trong phần tử có id <code>banner</code>.', 'Thẻ có id <code>banner</code> nằm trong class <code>title</code>.', 'Tất cả các thẻ tiêu đề <code>h1</code>.'], ans: 1, exp: 'Bộ chọn hậu duệ #banner .title chọn phần tử .title nằm bên trong #banner.' },
+        { q: 'Học máy (Machine Learning) là lĩnh vực nghiên cứu giúp máy tính:', opts: ['Học từ dữ liệu để tự cải thiện mà không cần lập trình tường minh từng quy tắc.', 'Chỉ thực hiện các phép tính số học cơ bản.', 'Thay thế hoàn toàn phần cứng mạng.', 'Thiết kế giao diện trang web bằng HTML.'], ans: 0, exp: 'Định nghĩa cốt lõi của Học máy.' },
+        { q: 'Công việc chính của nghề Quản trị mạng là gì?', opts: ['Thiết kế nhân vật hoạt hình 3D.', 'Cài đặt, cấu hình, giám sát và đảm bảo hệ thống mạng hoạt động ổn định, an toàn.', 'Viết sách giáo khoa Tin học.', 'Chỉ thay thế màn hình điện thoại.'], ans: 1, exp: 'Quản trị mạng chịu trách nhiệm vận hành, giám sát và khắc phục sự cố hệ thống mạng.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1 (Thiết bị & Giao thức mạng): Một nhân viên văn phòng gặp sự cố: máy tính vẫn truy cập được Google khi gõ trực tiếp địa chỉ IP <code>142.250.190.46</code> nhưng báo lỗi không tìm thấy trang khi gõ <code>google.com</code>.',
+          items: [
+            { text: 'Router có chức năng định tuyến gói tin giữa các mạng khác nhau dựa trên địa chỉ IP.', ans: true, exp: 'Đúng.' },
+            { text: 'Giao thức TCP chịu trách nhiệm chia dữ liệu thành gói tin, đánh số và gửi lại nếu bị mất.', ans: true, exp: 'Đúng.' },
+            { text: 'Switch hoạt động ở tầng ứng dụng để chuyển đổi tên miền thành địa chỉ IP.', ans: false, exp: 'Sai. Switch chuyển tiếp khung theo địa chỉ MAC trong LAN; việc phân giải tên miền là của DNS.' },
+            { text: 'Nguyên nhân chính của sự cố trên liên quan đến cấu hình hoặc máy chủ DNS bị lỗi.', ans: true, exp: 'Đúng. Vào được IP tức là kết nối mạng & định tuyến IP bình thường, chỉ lỗi phân giải tên miền DNS.' }
+          ]
+        },
+        {
+          stem: 'Câu 2 (Thiết kế mạng LAN): Một trường THPT gồm 2 tòa nhà A và B cách nhau 350 m. Tòa A có 40 máy tính, tòa B có 30 máy tính.',
+          items: [
+            { text: 'Access Point dùng để cung cấp kết nối mạng không dây (Wi-Fi) cho các thiết bị di động.', ans: true, exp: 'Đúng.' },
+            { text: 'Cáp quang truyền tín hiệu bằng xung ánh sáng nên có khả năng chống nhiễu điện từ rất tốt.', ans: true, exp: 'Đúng.' },
+            { text: 'Có thể kéo trực tiếp một sợi cáp xoắn đôi Cat5e dài 350 m nối Switch tòa A với Switch tòa B mà không suy hao tín hiệu.', ans: false, exp: 'Sai. Cáp xoắn đôi Cat5e chỉ hỗ trợ tối đa 100 m; khoảng cách 350 m phải dùng cáp quang.' },
+            { text: 'Mô hình hình sao phân tầng với 1 Switch lõi và các Switch nhánh cho từng phòng máy giúp dễ quản lí và cô lập sự cố.', ans: true, exp: 'Đúng.' }
+          ]
+        },
+        {
+          stem: 'Câu 3 (HTML): Xét đoạn mã HTML tạo bảng và khung nội tuyến cho trang giới thiệu CLB.',
+          items: [
+            { text: 'Thuộc tính <code>colspan="2"</code> dùng để gộp 2 ô liên tiếp trên cùng một hàng (gộp 2 cột).', ans: true, exp: 'Đúng.' },
+            { text: 'Thẻ <code>&lt;img src="anh.jpg" alt="Mô tả"&gt;</code> là thẻ đơn dùng để chèn hình ảnh.', ans: true, exp: 'Đúng.' },
+            { text: 'Thuộc tính <code>rowspan="3"</code> dùng để gộp 3 cột liên tiếp nhau.', ans: false, exp: 'Sai. rowspan dùng để gộp các hàng (dòng), không phải cột.' },
+            { text: 'Để liên kết <code>&lt;a href="gt.html"&gt;</code> mở nội dung bên trong <code>&lt;iframe name="khung"&gt;</code>, cần thêm thuộc tính <code>target="khung"</code> vào thẻ <code>&lt;a&gt;</code>.', ans: true, exp: 'Đúng.' }
+          ]
+        },
+        {
+          stem: 'Câu 4 (Khoa học dữ liệu): Một hệ thống thương mại điện tử cần tìm kiếm mã đơn hàng trong cơ sở dữ liệu đã sắp xếp gồm $n = 10^9$ bản ghi.',
+          items: [
+            { text: 'Mục tiêu của Khoa học dữ liệu là trích rút thông tin và tri thức hữu ích từ dữ liệu.', ans: true, exp: 'Đúng.' },
+            { text: 'Điện toán đám mây và tính toán song song giúp xử lí khối dữ liệu lớn nhanh chóng hơn.', ans: true, exp: 'Đúng.' },
+            { text: 'Bước làm sạch dữ liệu có thể bỏ qua vì thuật toán phân tích tự động loại bỏ mọi dữ liệu sai lệch.', ans: false, exp: 'Sai. Dữ liệu bẩn (thiếu, trùng, nhiễu) sẽ làm sai lệch kết quả phân tích.' },
+            { text: 'Trên $10^9$ bản ghi đã sắp xếp, tìm kiếm nhị phân $O(\\log_2 n)$ chỉ cần tối đa khoảng 30 phép so sánh, vượt trội hoàn toàn so với tìm kiếm tuần tự $O(n)$.', ans: true, exp: 'Đúng vì $2^{30} \\approx 1,07 \\times 10^9$.' }
+          ]
+        }
+      ],
+      p3: [],
+      p4: [
+        {
+          q: 'Câu 1 (1,0đ – Hướng nghiệp): Một công ty đăng tin tuyển dụng: "Cấu hình tường lửa, phát hiện và ngăn chặn tấn công mạng, đánh giá lỗ hổng hệ thống, mã hóa dữ liệu".\na) Vị trí này thuộc nghề nào trong nhóm nghề Dịch vụ và Quản trị? Giải thích.\nb) So sánh yêu cầu kiến thức/kĩ năng của nghề này với nghề Sửa chữa và bảo trì máy tính, và nêu 2 ngành học đại học liên quan.',
+          maxPts: 1.0,
+          guide: `<b>a) Xác định nghề (0,4đ):</b> Thuộc nghề <b>Bảo mật hệ thống thông tin</b> (An toàn thông tin), vì các công việc chính xoay quanh tường lửa, phòng chống tấn công mạng, kiểm thử lỗ hổng và mã hóa.<br><br>
+          <b>b) So sánh & Ngành học (0,6đ):</b><br>
+          • <i>Bảo mật HTTT:</i> Đòi hỏi kiến thức sâu về mạng máy tính, mật mã học, hệ điều hành, pháp luật an ninh mạng và tư duy phân tích rủi ro.<br>
+          • <i>Sửa chữa & bảo trì máy tính:</i> Tập trung vào kiến thức phần cứng (lắp ráp, thay linh kiện), cài đặt hệ điều hành và phần mềm cơ bản.<br>
+          • <i>Ngành học liên quan:</i> An toàn thông tin, Mạng máy tính và truyền thông dữ liệu, Công nghệ thông tin.`
+        },
+        {
+          q: 'Câu 2 (2,0đ – CSS): Cho phần tử HTML: <code>&lt;div id="main-card" class="card" style="color: green;"&gt;CLB Tin học&lt;/div&gt;</code> và CSS ngoài:\n<code>div { color: black; }</code>\n<code>.card { color: blue; width: 200px; padding: 15px; border: 5px solid #333; box-sizing: content-box; }</code>\n<code>#main-card { color: red; }</code>\na) Chữ "CLB Tin học" hiển thị màu gì? Giải thích dựa trên mức độ ưu tiên CSS.\nb) Tính tổng chiều rộng hiển thị thực tế (theo px) của khối div trên.\nc) Để định dạng thống nhất cho 50 thẻ tin CLB mà không lặp mã, nên tổ chức CSS như thế nào?',
+          maxPts: 2.0,
+          guide: `<b>a) Màu chữ hiển thị (0,75đ):</b> Hiển thị màu <b>xanh lá (green)</b>. Vì thứ tự ưu tiên: <code>inline style (1000) &gt; #id (100) &gt; .class (10) &gt; tag (1)</code>, nên <code>style="color: green;"</code> thắng tất cả.<br><br>
+          <b>b) Tổng chiều rộng thực tế (0,75đ):</b> Với <code>box-sizing: content-box</code>:<br>
+          $\\text{Tổng width} = \\text{width} + 2\\times\\text{padding} + 2\\times\\text{border} = 200 + 2\\times 15 + 2\\times 5 = \\mathbf{240\\text{ px}}$.<br><br>
+          <b>c) Tối ưu cho 50 thẻ tin (0,5đ):</b> Đưa toàn bộ quy tắc chung vào <b>tệp CSS ngoài</b> (<code>style.css</code>), dùng chung một <b>bộ chọn class</b> (ví dụ <code>.card</code>) và bộ chọn nhóm/kết hợp thay vì dùng inline style hay id riêng lẻ.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     4. VẬT LÍ 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'li',
+    name: 'Vật lí 12',
+    shortName: 'Vật lí',
+    icon: '⚛️',
+    color: 'violet',
+    duration: 45,
+    structure: '12 TNKQ (3,0đ) • 2 Đ/S (2,0đ) • 4 TLN (2,0đ) • 2 Tự luận (3,0đ)',
+    strategy: 'Đổi đơn vị chuẩn ngay từ đầu: $T(K) = t(^\\circ C) + 273$; $1\\text{ lít} = 10^{-3}\\text{ m}^3$; $1\\text{ atm} = 1,013\\times 10^5\\text{ Pa}$. Tự luận chiếm 3,0đ tập trung vào Phương trình trạng thái khí lí tưởng và Cân bằng nhiệt.',
+    matrix: [
+      { topic: 'Vật lí nhiệt (Chuyển thể, Nội năng, Nhiệt dung/nóng chảy/hóa hơi)', p1: '4 câu (1,0đ)', p2: '1 câu (1,0đ)', p3: '2 câu (1,0đ)', p4: '1 bài (1,5đ)', total: '4,50đ (45%)' },
+      { topic: 'Khí lí tưởng (ĐHPT, PT trạng thái, Áp suất, Động năng)', p1: '8 câu (2,0đ)', p2: '1 câu (1,0đ)', p3: '2 câu (1,0đ)', p4: '1 bài (1,5đ)', total: '5,50đ (55%)' },
+    ],
+    knowledge: [
+      {
+        id: 'li_1',
+        title: 'Chương 1: Vật lí nhiệt (4,5 điểm)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Nội năng & Định luật 1 NĐLH:</b> $\\Delta U = A + Q$ (Nhận nhiệt $Q > 0$, truyền nhiệt $Q < 0$; Nhận công $A > 0$, sinh công $A < 0$).</li>
+            <li><b>Thang nhiệt độ:</b> $T(\\text{K}) = t(^\\circ\\text{C}) + 273$. Độ biến thiên nhiệt độ: $\\Delta T(\\text{K}) = \\Delta t(^\\circ\\text{C})$.</li>
+            <li><b>Các công thức nhiệt lượng:</b>
+              <br>• Thay đổi nhiệt độ: $Q = m \\cdot c \\cdot \\Delta t$.
+              <br>• Nóng chảy hoàn toàn ở $t_{nc}$: $Q = \\lambda \\cdot m$ ($\\lambda$: nhiệt nóng chảy riêng, J/kg).
+              <br>• Hóa hơi hoàn toàn ở $t_s$: $Q = L \\cdot m$ ($L$: nhiệt hóa hơi riêng, J/kg).
+            </li>
+            <li><b>Đồ thị chuyển thể:</b> Đoạn nằm ngang là lúc chất đang chuyển thể (nóng chảy hoặc sôi) — nhiệt độ không đổi nhưng <b>nội năng vẫn tăng</b> (do nhận nhiệt để phá vỡ liên kết).</li>
+          </ul>
+        `
+      },
+      {
+        id: 'li_2',
+        title: 'Chương 2: Khí lí tưởng (5,5 điểm)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Các đẳng quá trình & PT trạng thái:</b>
+              <br>• Đẳng nhiệt (Boyle): $p_1 V_1 = p_2 V_2$.
+              <br>• Đẳng áp (Charles): $\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}$.
+              <br>• PT trạng thái khí lí tưởng: $\\dfrac{p_1 V_1}{T_1} = \\dfrac{p_2 V_2}{T_2}$ và Clapeyron: $pV = nRT = \\dfrac{m}{M}RT$ ($R = 8,31\\text{ J/mol.K}$).
+            </li>
+            <li><b>Áp suất khí theo mô hình ĐHPT:</b>
+              $$p = \\frac{1}{3}\\mu m \\overline{v^2} = \\frac{1}{3}\\rho \\overline{v^2} = \\frac{1}{3}\\frac{N m \\overline{v^2}}{V}$$
+            </li>
+            <li><b>Động năng tịnh tiến trung bình của phân tử khí:</b>
+              $$E_d = \\frac{3}{2}kT \\quad (k = 1,38 \\times 10^{-23}\\text{ J/K})$$
+              Chỉ phụ thuộc vào nhiệt độ tuyệt đối $T$ (tỉ lệ thuận với $T$).
+            </li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Công thức chuyển đổi giữa thang Celsius và thang Kelvin?', back: '$T(\\text{K}) = t(^\\circ\\text{C}) + 273$.' },
+      { front: '3 công thức tính nhiệt lượng trong Vật lí nhiệt?', back: '$Q = mc\\Delta t$ (tăng/giảm nhiệt) • $Q = \\lambda m$ (nóng chảy) • $Q = Lm$ (hóa hơi).' },
+      { front: 'Trong quá trình nóng chảy (đoạn nằm ngang trên đồ thị), nội năng của vật thay đổi thế nào?', back: 'Nội năng TĂNG (nhiệt độ không đổi nên động năng không đổi, nhưng thế năng phân tử tăng).' },
+      { front: 'Phương trình Clapeyron cho $n$ mol khí lí tưởng?', back: '$pV = nRT = \\dfrac{m}{M}RT$ với $R = 8,31\\text{ J/(mol.K)}$.' },
+      { front: 'Công thức áp suất khí theo mật độ phân tử $\\mu$ và khối lượng riêng $\\rho$?', back: '$p = \\dfrac{1}{3}\\mu m \\overline{v^2} = \\dfrac{1}{3}\\rho \\overline{v^2}$.' },
+      { front: 'Công thức động năng tịnh tiến trung bình của phân tử khí lí tưởng?', back: '$E_d = \\dfrac{3}{2}kT$ với $k = 1,38 \\times 10^{-23}\\text{ J/K}$.' },
+      { front: 'Khi nén khí đẳng nhiệt, mật độ phân tử khí thay đổi thế nào theo áp suất?', back: 'Tăng tỉ lệ thuận với áp suất ($\\mu = \\dfrac{N}{V} \\propto p$).' },
+      { front: 'Phát biểu hệ thức Wien đo nhiệt độ bề mặt thiên thể?', back: '$\\lambda_{\\max} \\cdot T = \\text{const}$ (nhiệt độ tuyệt đối tỉ lệ nghịch với bước sóng cực đại).' }
+    ],
+    exam: {
+      title: 'Đề thi thử Vật lí 12 (Tổng hợp Đề ôn tập 1 & Chuyên Bình Long)',
+      p1: [
+        { q: 'Khí hydrogen ($M = 2\\text{ g/mol}$) ở nhiệt độ $27^\\circ\\text{C}$, áp suất $2,46\\text{ atm}$ chứa trong bình kín dung tích 1 lít. Khối lượng khí hydrogen trong bình là', opts: ['0,4 g.', '0,2 g.', '0,3 g.', '0,1 g.'], ans: 1, exp: '$n = \\dfrac{pV}{RT} = \\dfrac{2,46 \\times 1,013\\times 10^5 \\times 10^{-3}}{8,31 \\times 300} \\approx 0,1\\text{ mol} \\Rightarrow m = 0,1 \\times 2 = 0,2\\text{ g}$.' },
+        { q: 'Trên đồ thị nhiệt độ – thời gian của nước khi đun nóng, đoạn nằm ngang ở $100^\\circ\\text{C}$ kéo dài từ phút thứ 10 đến phút thứ 14. Thời gian nước sôi là', opts: ['8 phút.', '6 phút.', '2 phút.', '4 phút.'], ans: 3, exp: 'Thời gian nước sôi là $14 - 10 = 4$ phút.' },
+        { q: 'Quá trình biến đổi trạng thái khí trong đó áp suất được giữ không đổi gọi là quá trình', opts: ['đẳng tích.', 'đẳng nhiệt.', 'đoạn nhiệt.', 'đẳng áp.'], ans: 3, exp: 'Áp suất không đổi là quá trình đẳng áp.' },
+        { q: 'Hai bình cùng dung tích chứa cùng một loại khí với khối lượng $m_1, m_2$. Trên đồ thị $p-T$, đường biểu diễn của $m_2$ nằm dốc hơn (ở trên) đường của $m_1$. Mối quan hệ giữa $m_1$ và $m_2$ là', opts: ['$m_1 > m_2$.', '$m_1 \\le m_2$.', '$m_1 = m_2$.', '$m_1 < m_2$.'], ans: 3, exp: 'Cùng $T$ và $V$, $p = \\dfrac{mRT}{MV}$ nên $p_2 > p_1 \\Rightarrow m_2 > m_1$ hay $m_1 < m_2$.' },
+        { q: 'Động năng trung bình của phân tử khí lí tưởng ở $30^\\circ\\text{C}$ có giá trị là', opts: ['$6,21\\times 10^{-22}\\text{ J}$.', '$6,11\\times 10^{-22}\\text{ J}$.', '$6,17\\times 10^{-21}\\text{ J}$.', '$6,27\\times 10^{-21}\\text{ J}$.'], ans: 3, exp: '$E_d = \\dfrac{3}{2}kT = 1,5 \\times 1,38\\times 10^{-23} \\times (30 + 273) \\approx 6,27\\times 10^{-21}\\text{ J}$.' },
+        { q: 'Cho nhiệt hóa hơi riêng của nước là $2,3\\times 10^6\\text{ J/kg}$. Nhiệt lượng cần thiết để $100\\text{ g}$ nước sôi hóa thành hơi là', opts: ['230 kJ.', '767 kJ.', '690 kJ.', '460 kJ.'], ans: 0, exp: '$Q = L \\cdot m = 2,3\\times 10^6 \\times 0,1 = 230\\,000\\text{ J} = 230\\text{ kJ}$.' },
+        { q: 'Trong thí nghiệm Brown, các hạt phấn hoa chuyển động hỗn độn không ngừng vì', opts: ['các phân tử nước chuyển động không ngừng.', 'chúng là các thực thể sống.', 'giữa chúng có khoảng cách.', 'chúng là các phân tử.'], ans: 0, exp: 'Các phân tử nước chuyển động nhiệt hỗn loạn va chạm không cân bằng vào hạt phấn hoa.' },
+        { q: 'Động năng trung bình của phân tử khí lí tưởng có mối liên hệ như thế nào với nhiệt độ tuyệt đối?', opts: ['Tỉ lệ thuận với nhiệt độ tuyệt đối.', 'Không tỉ lệ với nhiệt độ tuyệt đối.', 'Tỉ lệ nghịch với nhiệt độ tuyệt đối.', 'Tỉ lệ thuận với bình phương nhiệt độ tuyệt đối.'], ans: 0, exp: '$E_d = \\dfrac{3}{2}kT$ tỉ lệ thuận với $T$.' },
+        { q: 'Trên đồ thị $pOV$ với lưới ô vuông, 4 trạng thái có tọa độ $(V; p)$ là $a(1;2)$, $b(2;5)$, $c(5;2)$, $d(3;1)$. Khối khí có nhiệt độ nhỏ nhất ứng với điểm', opts: ['b.', 'd.', 'a.', 'c.'], ans: 2, exp: 'Vì $T \\propto pV$: $pV_a = 2$, $pV_b = 10$, $pV_c = 10$, $pV_d = 3$. Nhỏ nhất tại điểm a.' },
+        { q: 'Khi nén khí đẳng nhiệt trong xi lanh thì số phân tử trong một đơn vị thể tích', opts: ['không đổi.', 'tăng tỉ lệ thuận với áp suất.', 'tăng tỉ lệ với bình phương áp suất.', 'giảm tỉ lệ nghịch với áp suất.'], ans: 1, exp: 'Nén đẳng nhiệt $\\Rightarrow pV = \\text{const} \\Rightarrow \\mu = N/V \\propto p$.' },
+        { q: 'Hơ nóng một khối khí trong ống nghiệm có nút đậy kín làm nút bị đẩy bật ra khỏi ống là do', opts: ['Nội năng của chất khí tăng lên.', 'Nội năng của chất khí giảm xuống.', 'Nội năng của chất khí bị mất đi.', 'Nội năng của chất khí không thay đổi.'], ans: 0, exp: 'Khí nhận nhiệt làm nội năng tăng, áp suất tăng mạnh đẩy nút bật ra.' },
+        { q: 'Một lượng khí ở $2\\text{ at}$, $15\\text{ lít}$, $300\\text{ K}$ bị nén tới áp suất $3,5\\text{ at}$, thể tích giảm còn $12\\text{ lít}$. Nhiệt độ khí nén bằng', opts: ['400 K.', '600 K.', '420 K.', '150 K.'], ans: 2, exp: '$T_2 = T_1 \\dfrac{p_2 V_2}{p_1 V_1} = 300 \\times \\dfrac{3,5 \\times 12}{2 \\times 15} = 420\\text{ K}$.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1: Nung nóng một thỏi kim loại bằng lò điện công suất không đổi. Đồ thị: từ 0–2 phút tăng từ $100^\\circ\\text{C}$ lên $300^\\circ\\text{C}$; từ 2–12 phút nằm ngang ở $300^\\circ\\text{C}$; từ 12–15 phút tăng từ $300^\\circ\\text{C}$ lên $500^\\circ\\text{C}$.',
+          items: [
+            { text: 'Nội năng của kim loại trong khoảng thời gian từ 5 phút đến 10 phút không thay đổi.', ans: false, exp: 'Sai. Kim loại vẫn đang nhận nhiệt lượng để nóng chảy nên nội năng tăng.' },
+            { text: 'Gọi nhiệt dung riêng thể rắn là $c_1$, thể lỏng là $c_2$, thì $c_1 < c_2$.', ans: true, exp: 'Đúng. Cùng tăng $\\Delta t = 200^\\circ\\text{C}$, thể rắn mất 2 phút còn thể lỏng mất 3 phút $\\Rightarrow Q_1 < Q_2 \\Rightarrow c_1 < c_2$.' },
+            { text: 'Nhiệt độ nóng chảy của kim loại bằng $300^\\circ\\text{C}$.', ans: true, exp: 'Đúng, ứng với đoạn nằm ngang.' },
+            { text: 'Trong khoảng thời gian từ 5 phút đến 10 phút có cả kim loại rắn lẫn kim loại lỏng.', ans: true, exp: 'Đúng, kim loại đang trong quá trình nóng chảy.' }
+          ]
+        },
+        {
+          stem: 'Câu 2: Thí nghiệm "Quả trứng luộc đã bóc vỏ tự chui vào chai cổ hẹp và lấy ra không bị vỡ":',
+          items: [
+            { text: 'Để đưa quả trứng vào chai, ta đặt chai vào tủ lạnh, sau đó lấy ra đặt trứng lên miệng chai rồi rót nước nóng lên thành chai.', ans: false, exp: 'Sai. Rót nước nóng làm khí trong chai nở ra, áp suất tăng sẽ đẩy trứng ra chứ không hút vào.' },
+            { text: 'Rót nước nóng lên thành chai làm áp suất khí trong chai tăng lớn hơn áp suất bên ngoài và đẩy trứng đi vào trong chai.', ans: false, exp: 'Sai. Áp suất trong lớn hơn ngoài sẽ đẩy trứng ra ngoài.' },
+            { text: 'Để lấy trứng ra khỏi chai, ta dốc ngược miệng chai để trứng nằm sát miệng chai và dội nước nóng quanh chai.', ans: true, exp: 'Đúng.' },
+            { text: 'Khi dội nước nóng quanh chai, áp suất khí trong chai tăng lớn hơn áp suất khí quyển bên ngoài sẽ đẩy trứng ra khỏi miệng chai.', ans: true, exp: 'Đúng.' }
+          ]
+        }
+      ],
+      p3: [
+        { q: 'Để hóa lỏng khí $CO_2$ ở $20^\\circ\\text{C}$ cần áp suất $56\\text{ atm}$. Muốn có bình chứa 4 lít $CO_2$ lỏng cần ít nhất bao nhiêu lít khí $CO_2$ ở $30^\\circ\\text{C}$ và $1\\text{ atm}$? (Làm tròn đến hàng đơn vị)', ans: '232', pts: 0.5, exp: '$V_1 = \\dfrac{p_2 V_2 T_1}{p_1 T_2} = \\dfrac{56 \\times 4 \\times 303}{1 \\times 293} \\approx 231,6 \\approx 232\\text{ lít}$.' },
+        { q: 'Tính nhiệt lượng (kJ) cần cung cấp để làm nóng chảy hoàn toàn $500\\text{ g}$ nước đá ở $0^\\circ\\text{C}$. Biết $\\lambda = 3,4\\times 10^5\\text{ J/kg}$.', ans: '170', pts: 0.5, exp: '$Q = \\lambda m = 3,4\\times 10^5 \\times 0,5 = 170\\,000\\text{ J} = 170\\text{ kJ}$.' },
+        { q: 'Theo hệ thức Wien $\\lambda_{\\max} T = \\text{const}$, Mặt Trời phát xạ cực đại ở $550\\text{ nm}$, một ngôi sao ở $137,5\\text{ nm}$. Nhiệt độ tuyệt đối bề mặt ngôi sao đó cao gấp bao nhiêu lần Mặt Trời?', ans: '4', pts: 0.5, exp: '$\\dfrac{T_{\\text{sao}}}{T_{\\text{MT}}} = \\dfrac{550}{137,5} = 4$.' },
+        { q: 'Để động năng tịnh tiến trung bình của phân tử khí bằng $1,0\\text{ eV}$ ($1\\text{ eV} = 1,6\\times 10^{-19}\\text{ J}$) thì nhiệt độ khối khí bằng bao nhiêu K? (Làm tròn hàng đơn vị)', ans: '7729', pts: 0.5, exp: '$T = \\dfrac{2 E_d}{3 k} = \\dfrac{2 \\times 1,6\\times 10^{-19}}{3 \\times 1,38\\times 10^{-23}} \\approx 7729\\text{ K}$.' }
+      ],
+      p4: [
+        {
+          q: 'Câu 1 (1,5đ): Một lượng khí xác định có $V_1 = 100\\text{ cm}^3$, $t_1 = 27^\\circ\\text{C}$, $p_1 = 10^5\\text{ Pa}$.\na) Tính số mol của khối khí.\nb) Giữ nhiệt độ không đổi, tăng áp suất tới $1,25\\times 10^5\\text{ Pa}$ thì thể tích khí bằng bao nhiêu?\nc) Từ trạng thái ban đầu, nén khí để thể tích giảm đi $20\\text{ cm}^3$, nhiệt độ tăng lên đến $39^\\circ\\text{C}$ thì áp suất lúc này là bao nhiêu?',
+          maxPts: 1.5,
+          guide: `<b>a) Số mol khí (0,5đ):</b> $V_1 = 10^{-4}\\text{ m}^3$, $T_1 = 300\\text{ K}$.<br>
+          $n = \\dfrac{p_1 V_1}{R T_1} = \\dfrac{10^5 \\times 10^{-4}}{8,31 \\times 300} \\approx \\mathbf{4,01\\times 10^{-3}\\text{ mol}}$.<br><br>
+          <b>b) Quá trình đẳng nhiệt (0,5đ):</b> $p_1 V_1 = p_2 V_2 \\Rightarrow V_2 = \\dfrac{10^5 \\times 100}{1,25\\times 10^5} = \\mathbf{80\\text{ cm}^3}$.<br><br>
+          <b>c) Áp suất trạng thái 3 (0,5đ):</b> $V_3 = 100 - 20 = 80\\text{ cm}^3$; $T_3 = 39 + 273 = 312\\text{ K}$.<br>
+          $p_3 = p_1 \\dfrac{V_1 T_3}{V_3 T_1} = 10^5 \\times \\dfrac{100 \\times 312}{80 \\times 300} = \\mathbf{1,3\\times 10^5\\text{ Pa}}$.`
+        },
+        {
+          q: 'Câu 2 (1,5đ – Đề Chuyên Bình Long): Dẫn $10\\text{ g}$ hơi nước ở $100^\\circ\\text{C}$ vào nhiệt lượng kế có nhiệt dung $C_k = 46\\text{ J/K}$ chứa $290\\text{ g}$ nước ở $20^\\circ\\text{C}$. Nhiệt độ cuối của hệ là $40^\\circ\\text{C}$. Cho $c_{\\text{nước}} = 4,18\\text{ J/(g.K)}$.\na) Tính nhiệt lượng mà nước trong nhiệt lượng kế thu vào.\nb) Xác định nhiệt hóa hơi riêng $L$ của nước.',
+          maxPts: 1.5,
+          guide: `<b>a) Nhiệt lượng nước thu vào (0,5đ):</b><br>
+          $Q_{\\text{nước}} = m_n c_n (40 - 20) = 290 \\times 4,18 \\times 20 = \\mathbf{24\\,244\\text{ J}}$.<br><br>
+          <b>b) Nhiệt hóa hơi riêng $L$ (1,0đ):</b><br>
+          • Nhiệt lượng nhiệt lượng kế thu vào: $Q_k = 46 \\times (40 - 20) = 920\\text{ J}$.<br>
+          • Nhiệt lượng $10\\text{ g}$ hơi nước tỏa ra (ngưng tụ + nguội từ $100^\\circ\\text{C}$ về $40^\\circ\\text{C}$): $Q_{\\text{tỏa}} = m_h L + m_h c_n (100 - 40) = 0,01 L + 10 \\times 4,18 \\times 60 = 0,01 L + 2508$.<br>
+          • Cân bằng nhiệt $Q_{\\text{tỏa}} = Q_{\\text{nước}} + Q_k \\Rightarrow 0,01 L + 2508 = 24244 + 920 = 25164 \\Rightarrow L = \\mathbf{2,2656\\times 10^6\\text{ J/kg}}$.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     5. LỊCH SỬ 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'su',
+    name: 'Lịch sử 12',
+    shortName: 'Lịch sử',
+    icon: '📜',
+    color: 'rose',
+    duration: 45,
+    structure: '15 TNKQ (5,0đ) • 2 Đ/S (2,0đ) • 3 Tự luận (3,0đ)',
+    strategy: 'Chủ đề 3 (Cách mạng tháng Tám 1945) chiếm tới 4,25 điểm và 100% phần Tự luận (3,0đ)! Cần học thuộc chắc dàn ý Điều kiện, Nguyên nhân thắng lợi, Ý nghĩa lịch sử và Bài học kinh nghiệm.',
+    matrix: [
+      { topic: 'CĐ1: Thế giới trong & sau Chiến tranh lạnh', p1: '6 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '3,00đ (30%)' },
+      { topic: 'CĐ2: ASEAN – Những chặng đường lịch sử', p1: '4 câu', p2: '1 câu (1,0đ)', p3: '—', p4: '—', total: '2,75đ (27,5%)' },
+      { topic: 'CĐ3: Cách mạng tháng Tám năm 1945', p1: '5 câu', p2: '—', p3: '—', p4: 'Tự luận (3,0đ)', total: '4,25đ (42,5%)' },
+    ],
+    knowledge: [
+      {
+        id: 'su_1',
+        title: 'CĐ1: Liên Hợp Quốc & Trật tự thế giới trong/sau Chiến tranh lạnh (3,0đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Liên Hợp Quốc:</b> Thành lập năm <b>1945</b>; 3 cường quốc giữ vai trò quan trọng nhất là <b>Mĩ, Anh, Liên Xô</b>.</li>
+            <li><b>Hội nghị I-an-ta (2/1945):</b> Thống nhất tiêu diệt tận gốc chủ nghĩa phát xít Đức và quân phiệt Nhật; phân chia phạm vi ảnh hưởng (Mĩ chiếm đóng phía <b>nam vĩ tuyến 38</b> bán đảo Triều Tiên, Tây Âu...).</li>
+            <li><b>Chiến tranh lạnh (1947–1989):</b> Mĩ phát động (1947), thành lập NATO (1949), Liên Xô lập Vác-sa-va (1955). Hai siêu cường chuyển từ đồng minh sang đối đầu.</li>
+            <li><b>Sau Chiến tranh lạnh:</b> Trật tự đa cực hình thành (Trung Quốc, EU, Nhật Bản, Ấn Độ vươn lên); xu thế hòa bình, hợp tác phát triển.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'su_2',
+        title: 'CĐ2: ASEAN – Những chặng đường lịch sử (2,75đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Thành lập (8/8/1967):</b> Trong bối cảnh các nước Đông Nam Á đã giành độc lập nhưng gặp khó khăn trong phát triển kinh tế. 5 nước sáng lập: <b>Thái Lan, Indonesia, Malaysia, Singapore, Philippines</b>.</li>
+            <li><b>Thành tựu nửa sau TK XX:</b> Giải quyết "vấn đề Campuchia" bằng <b>giải pháp chính trị</b>; kết nạp <b>Việt Nam (28/7/1995)</b> đánh dấu bước ngoặt hội nhập khu vực.</li>
+            <li><b>Cộng đồng ASEAN (2015):</b> 3 trụ cột: <i>Chính trị – An ninh (APSC)</i> (môi trường hòa bình, an ninh), <i>Kinh tế (AEC)</i> (tạo thị trường và cơ sở sản xuất chung), <i>Văn hóa – Xã hội (ASCC)</i>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'su_3',
+        title: 'CĐ3: Cách mạng tháng Tám 1945 – TRỌNG TÂM TỰ LUẬN (4,25đ)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Diễn biến cơ bản:</b> Từ <b>khởi nghĩa từng phần tiến lên tổng khởi nghĩa</b>. Thắng lợi ở 3 đô thị lớn <b>Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8)</b> có tác động quyết định trên cả nước.</li>
+            <li><b>Lực lượng chính trị nòng cốt:</b> <b>Mặt trận Việt Minh</b>. Kết quả đưa Đảng Cộng sản Đông Dương trở thành <b>Đảng cầm quyền</b>.</li>
+            <li><b>Điều kiện Tổng khởi nghĩa:</b> <i>Khách quan:</i> Phát xít Nhật đầu hàng Đồng minh (8/1945), chính quyền tay sai rệu rã. <i>Chủ quan:</i> Sự chuẩn bị chu đáo suốt 15 năm của Đảng và Mặt trận Việt Minh.</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: '3 cường quốc giữ vai trò quan trọng nhất thành lập Liên Hợp Quốc (1945)?', back: 'Mĩ, Anh và Liên Xô.' },
+      { front: 'Theo Hội nghị I-an-ta (2/1945), vùng ảnh hưởng của Mĩ trên bán đảo Triều Tiên là ở đâu?', back: 'Phía Nam vĩ tuyến 38.' },
+      { front: '5 quốc gia sáng lập tổ chức ASEAN (1967)?', back: 'Thái Lan, Indonesia, Malaysia, Singapore, Philippines.' },
+      { front: 'ASEAN giải quyết "vấn đề Campuchia" bằng giải pháp nào?', back: 'Giải pháp chính trị.' },
+      { front: 'Nội dung "tạo ra thị trường và cơ sở sản xuất chung" thuộc trụ cột nào của Cộng đồng ASEAN?', back: 'Cộng đồng Kinh tế ASEAN (AEC) — không thuộc Cộng đồng Chính trị – An ninh.' },
+      { front: 'Thắng lợi ở 3 đô thị nào có tác động quyết định trong Cách mạng tháng Tám 1945?', back: 'Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8).' },
+      { front: 'Lực lượng chính trị hùng hậu, nòng cốt trong Cách mạng tháng Tám 1945 là?', back: 'Mặt trận Việt Minh.' },
+      { front: 'Quá trình phát triển cơ bản của Cách mạng tháng Tám 1945?', back: 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Lịch sử 12 (Chuẩn Đề cương HK1)',
+      p1: [
+        { q: 'Ba cường quốc giữ vai trò quan trọng nhất trong việc thành lập Liên Hợp Quốc là', opts: ['Mĩ, Liên Xô, Đức.', 'Anh, Mĩ, Italia.', 'Mĩ, Anh, Liên Xô.', 'Anh, Liên Xô, Nhật Bản.'], ans: 2, exp: 'Mĩ, Anh, Liên Xô.' },
+        { q: 'Liên Hợp Quốc là tổ chức quốc tế được thành lập vào năm nào?', opts: ['1946.', '1943.', '1925.', '1945.'], ans: 3, exp: 'Liên Hợp Quốc thành lập năm 1945.' },
+        { q: 'Để nhanh chóng kết thúc Chiến tranh thế giới thứ hai, ba cường quốc Liên Xô, Mĩ, Anh đã thống nhất nội dung nào?', opts: ['Sử dụng bom nguyên tử tiêu diệt Nhật.', 'Liên Xô giải giáp Nhật ở Bắc Triều Tiên.', 'Hồng quân Liên Xô tấn công Béc-lin.', 'Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật.'], ans: 3, exp: 'Mục tiêu hàng đầu của Hội nghị I-an-ta là tiêu diệt tận gốc phát xít Đức và quân phiệt Nhật.' },
+        { q: 'Vùng ảnh hưởng của Mĩ ở châu Á theo quyết định Hội nghị I-an-ta (2-1945) là', opts: ['phía bắc vĩ tuyến 38 Triều Tiên.', 'phía nam vĩ tuyến 38 trên bán đảo Triều Tiên.', 'khu vực Tây Á, Nam Á.', 'Trung Đông.'], ans: 1, exp: 'Mĩ chiếm đóng phía nam vĩ tuyến 38 Triều Tiên.' },
+        { q: 'Sau Chiến tranh lạnh, quốc gia nào sau đây là một trong những trung tâm quyền lực đang vươn lên khẳng định sức mạnh về kinh tế, quân sự và chính trị?', opts: ['Nam Phi.', 'Trung Quốc.', 'Thái Lan.', 'Mông Cổ.'], ans: 1, exp: 'Trung Quốc là một trong những cực quyền lực lớn đang vươn lên.' },
+        { q: 'Trong xu thế hòa bình ổn định và hợp tác phát triển, Việt Nam KHÔNG có thời cơ nào sau đây?', opts: ['Ứng dụng thành tựu khoa học – kĩ thuật.', 'Hợp tác kinh tế, thu hút vốn đầu tư.', 'Cạnh tranh với các nước trong khu vực và trên thế giới.', 'Nâng cao trình độ, kêu gọi nguồn vốn.'], ans: 2, exp: 'Cạnh tranh gay gắt là THÁCH THỨC, không phải thời cơ.' },
+        { q: 'ASEAN được thành lập trong bối cảnh nào sau đây?', opts: ['Các nước đã hoàn thành công nghiệp hóa.', 'Nhiều nước đã thành "con rồng" kinh tế.', 'Các nước có độc lập dân tộc nhưng gặp khó khăn trong phát triển.', 'Xu thế toàn cầu hóa đã phát triển mạnh mẽ.'], ans: 2, exp: 'Các nước Đông Nam Á mới giành độc lập và gặp nhiều khó khăn về kinh tế – xã hội.' },
+        { q: 'Một trong những quốc gia tham gia sáng lập tổ chức ASEAN là', opts: ['Thái Lan.', 'Campuchia.', 'Brunei.', 'Myanmar.'], ans: 0, exp: 'Thái Lan là một trong 5 nước sáng lập ASEAN.' },
+        { q: 'Một trong những thành tựu của ASEAN nửa sau thế kỉ XX là giải quyết "vấn đề Campuchia" bằng một giải pháp về', opts: ['chính trị.', 'văn hóa.', 'kinh tế.', 'quân sự.'], ans: 0, exp: 'Giải quyết bằng giải pháp chính trị (Hiệp định Paris 1991).' },
+        { q: 'Cộng đồng Chính trị – An ninh ASEAN được xây dựng KHÔNG có nội dung nào sau đây?', opts: ['Tạo dựng môi trường hòa bình và an ninh.', 'Nâng cao hợp tác chính trị – an ninh lên nấc thang mới.', 'Tạo dựng một khu vực gắn kết, hòa bình và tự cường.', 'Tạo ra thị trường và cơ sở sản xuất chung.'], ans: 3, exp: 'Tạo thị trường và cơ sở sản xuất chung thuộc Cộng đồng Kinh tế ASEAN (AEC).' },
+        { q: 'Khởi nghĩa lần lượt ở các đô thị nào sau đây đã tác động lớn đến các địa phương khác trong Cách mạng tháng Tám 1945?', opts: ['Đà Nẵng, Huế, Hà Nội.', 'Hà Nội, Sài Gòn, Đồng Nai Thượng.', 'Hà Nội, Sài Gòn, Hà Tiên.', 'Hà Nội, Huế, Sài Gòn.'], ans: 3, exp: 'Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).' },
+        { q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 đã đưa Đảng Cộng sản Đông Dương trở thành', opts: ['đảng của tất cả công nhân.', 'chính đảng duy nhất.', 'chính đảng vô sản.', 'đảng cầm quyền.'], ans: 3, exp: 'Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành Đảng cầm quyền.' },
+        { q: 'Nội dung nào phản ánh quá trình phát triển cơ bản của Cách mạng tháng Tám năm 1945?', opts: ['Khởi nghĩa đồng loạt ở đô thị rồi lan về nông thôn.', 'Từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa.', 'Khởi nghĩa đồng loạt ở nông thôn bao vây đô thị.', 'Khởi nghĩa vũ trang đồng loạt chiếm giữ đô thị.'], ans: 1, exp: 'Từ khởi nghĩa từng phần (từ 3/1945) tiến lên Tổng khởi nghĩa (8/1945).' },
+        { q: 'Lực lượng chính trị hùng hậu, đóng vai trò nòng cốt quyết định thắng lợi Cách mạng tháng Tám 1945 là', opts: ['Việt Nam Giải phóng quân.', 'Việt Nam Tuyên truyền Giải phóng quân.', 'Mặt trận Liên Việt.', 'Mặt trận Việt Minh.'], ans: 3, exp: 'Mặt trận Việt Minh là lực lượng chính trị nòng cốt.' },
+        { q: 'Năm 1945, nhân dân Việt Nam có hoạt động nào sau đây?', opts: ['Tổng khởi nghĩa giành chính quyền.', 'Tiến hành cách mạng xã hội chủ nghĩa.', 'Bài trừ lực lượng nội phản thân Mĩ.', 'Xây dựng làng chiến đấu chống Mĩ.'], ans: 0, exp: 'Tháng 8/1945 nhân dân Việt Nam tiến hành Tổng khởi nghĩa giành chính quyền.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1: Cho bảng thông tin: 1945 (Hội nghị I-an-ta, Pốt-xđam); 1947 (Mĩ phát động Chiến tranh lạnh); 1949 (thành lập NATO); 1950 (Chiến tranh Triều Tiên, Đông Dương); 1955 (thành lập Vác-sa-va).',
+          items: [
+            { text: 'Bảng thông tin trên thể hiện các sự kiện của Trật tự thế giới trước và trong Chiến tranh lạnh.', ans: true, exp: 'Đúng.' },
+            { text: 'Mối quan hệ giữa Liên Xô và Mĩ chuyển từ đồng minh sang cạnh tranh và đối đầu.', ans: true, exp: 'Đúng.' },
+            { text: 'Sự thành lập NATO và Vác-sa-va thể hiện sự xói mòn của Trật tự thế giới hai cực I-an-ta.', ans: false, exp: 'Sai. Đây là biểu hiện sự XÁC LẬP đỉnh cao của cục diện hai cực, hai phe.' },
+            { text: 'Các cuộc chiến tranh cục bộ trong thập niên 50 đã làm thay đổi thế và lực hoàn toàn theo hướng có lợi cho Mĩ.', ans: false, exp: 'Sai. Mĩ thất bại ở nhiều nơi (Đông Dương, Triều Tiên bất phân thắng bại).' }
+          ]
+        },
+        {
+          stem: 'Câu 2: Đọc đoạn tư liệu của Nguyễn Đình Bin về sự kiện Việt Nam trở thành thành viên đầy đủ của ASEAN (1995), thúc đẩy xu thế hòa bình, ổn định, hợp tác và nâng cao vị thế của Việt Nam tại Đông Nam Á.',
+          items: [
+            { text: 'Đoạn tư liệu đề cập ý nghĩa và tác động của sự kiện Việt Nam gia nhập ASEAN năm 1995.', ans: true, exp: 'Đúng.' },
+            { text: 'Việt Nam gia nhập ASEAN là sự kiện quyết định, đưa đến thay đổi căn bản và toàn diện cho ASEAN.', ans: false, exp: 'Sai. Chỉ là mốc quan trọng tăng cường vai trò ASEAN, không phải yếu tố duy nhất thay đổi toàn diện.' },
+            { text: 'Việt Nam gia nhập ASEAN là dấu mốc quan trọng của Việt Nam trong quá trình hội nhập khu vực.', ans: true, exp: 'Đúng.' },
+            { text: 'Đoạn tư liệu cho thấy bài học Việt Nam cần liên minh quân sự chặt chẽ với các nước trong khu vực.', ans: false, exp: 'Sai. ASEAN là tổ chức hợp tác kinh tế – chính trị – văn hóa, không phải liên minh quân sự.' }
+          ]
+        }
+      ],
+      p3: [],
+      p4: [
+        {
+          q: 'Câu 1 (1,0đ): Phân tích điều kiện khách quan và chủ quan của Tổng khởi nghĩa tháng Tám năm 1945.',
+          maxPts: 1.0,
+          guide: `<b>• Điều kiện khách quan (0,5đ):</b> Tháng 8/1945, phát xít Nhật đầu hàng Đồng minh không điều kiện; quân Nhật ở Đông Dương rệu rã, chính phủ Trần Trọng Kim hoang mang cực độ $\\Rightarrow$ Thời cơ "ngàn năm có một" xuất hiện (trước khi quân Đồng minh vào giải giáp).<br>
+          <b>• Điều kiện chủ quan (0,5đ):</b> Đảng và Chủ tịch Hồ Chí Minh đã chuẩn bị chu đáo suốt 15 năm (lực lượng chính trị qua Mặt trận Việt Minh, lực lượng vũ trang, căn cứ địa Việt Bắc); toàn dân sẵn sàng vùng dậy giành độc lập.`
+        },
+        {
+          q: 'Câu 2 (1,0đ): Phân tích nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.',
+          maxPts: 1.0,
+          guide: `<b>• Nguyên nhân thắng lợi (0,5đ):</b> Truyền thống yêu nước của dân tộc; sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh; quá trình chuẩn bị chu đáo và chớp đúng thời cơ; hoàn cảnh quốc tế thuận lợi (Đồng minh đánh bại phát xít).<br>
+          <b>• Ý nghĩa lịch sử (0,5đ):</b> Mở ra bước ngoặt lớn, lập nên nước Việt Nam Dân chủ Cộng hòa; xóa bỏ chế độ thực dân – phong kiến, đưa nhân dân lên làm chủ; đưa Đảng trở thành Đảng cầm quyền; cổ vũ phong trào giải phóng dân tộc trên thế giới.`
+        },
+        {
+          q: 'Câu 3 (1,0đ): Nêu các bài học kinh nghiệm của Tổng khởi nghĩa tháng Tám 1945 và phân tích bài học vận dụng trong giai đoạn hiện nay.',
+          maxPts: 1.0,
+          guide: `<b>• Các bài học kinh nghiệm (0,5đ):</b> (1) Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội; (2) Phát huy sức mạnh đại đoàn kết toàn dân tộc; (3) Nắm bắt, tận dụng thời cơ và đẩy lùi nguy cơ; (4) Kết hợp sức mạnh dân tộc với sức mạnh thời đại.<br>
+          <b>• Vận dụng hiện nay (0,5đ):</b> Phát huy khối đại đoàn kết toàn dân để xây dựng và bảo vệ Tổ quốc; chủ động nắm bắt thời cơ từ hội nhập quốc tế và chuyển đổi số để phát triển kinh tế – xã hội bền vững.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     6. NGỮ VĂN 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'van',
+    name: 'Ngữ văn 12',
+    shortName: 'Ngữ văn',
+    icon: '✍️',
+    color: 'pink',
+    duration: 90,
+    structure: 'Đọc hiểu 5 câu (4,0đ) • Viết đoạn 150 chữ (2,0đ) • Viết bài 500 chữ (4,0đ)',
+    strategy: 'Phân bổ 90 phút: 25 phút cho 5 câu Đọc hiểu (trả lời ngắn gọn, trúng ý); 20 phút cho đoạn văn 150 chữ; 45 phút cho bài văn so sánh, đánh giá 500 chữ (nhớ đủ 4 bước: Khái quát – Giống – Khác – Lí giải & Đánh giá).',
+    matrix: [
+      { topic: 'Phần I: Đọc hiểu (Nghị luận / Thơ / Truyện)', p1: '—', p2: '—', p3: '—', p4: '5 câu TL (4,0đ)', total: '4,0đ (40%)' },
+      { topic: 'Phần II.1: Viết đoạn văn (~150 chữ)', p1: '—', p2: '—', p3: '—', p4: '1 đoạn (2,0đ)', total: '2,0đ (20%)' },
+      { topic: 'Phần II.2: Viết bài văn so sánh (~500 chữ)', p1: '—', p2: '—', p3: '—', p4: '1 bài (4,0đ)', total: '4,0đ (40%)' },
+    ],
+    knowledge: [
+      {
+        id: 'van_1',
+        title: 'Kĩ năng Đọc hiểu 3 thể loại (4,0 điểm)',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Văn bản Nghị luận:</b> Luận đề (vấn đề bao trùm toàn bài), luận điểm (ý chính từng đoạn), lí lẽ & bằng chứng (trích dẫn nghiên cứu, số liệu, ví dụ thực tế).</li>
+            <li><b>Văn bản Thơ:</b> Thể thơ, nhân vật trữ tình, hình ảnh/biện pháp tu từ (nêu rõ tác dụng: làm sinh động + nhấn mạnh nội dung gì + bộc lộ tình cảm gì).</li>
+            <li><b>Văn bản Truyện:</b> Ngôi kể (ngôi 1 / ngôi 3), điểm nhìn, tình huống truyện, chi tiết tiêu biểu.</li>
+            <li><b>Câu hỏi vận dụng (Đồng tình / Không đồng tình):</b> Bắt buộc nêu rõ quan điểm (Đồng tình / Không đồng tình / Đồng tình một phần) + 2–3 lí lẽ thuyết phục.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'van_2',
+        title: 'Khung viết đoạn 150 chữ (2,0đ) & Bài văn so sánh 500 chữ (4,0đ)',
+        content: `
+          <div class="space-y-2 text-sm">
+            <p><b>1. Đoạn văn 150 chữ (NLXH):</b> Viết liền mạch 1 đoạn, không xuống dòng. Cấu trúc: Mở đoạn (nêu vấn đề) $\\to$ Giải thích ngắn $\\to$ 2–3 giải pháp/ý nghĩa + 1 dẫn chứng thực tế $\\to$ Liên hệ bản thân.</p>
+            <p><b>2. Bài văn so sánh 2 đoạn trích truyện/thơ (~500 chữ):</b></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><b>Mở bài:</b> Giới thiệu 2 tác giả, 2 tác phẩm và đối tượng so sánh.</li>
+              <li><b>Thân bài:</b> (1) Khái quát ngắn gọn 2 đoạn trích $\\to$ (2) <b>Điểm giống nhau</b> (đề tài, thân phận nhân vật, giá trị nhân đạo) $\\to$ (3) <b>Điểm khác nhau</b> (hoàn cảnh cụ thể, diễn biến tâm lí, nghệ thuật kể chuyện/ngôn ngữ) $\\to$ (4) <b>Lí giải</b> (do phong cách sáng tác riêng của mỗi nhà văn) $\\to$ (5) <b>Đánh giá</b> giá trị chung.</li>
+              <li><b>Kết bài:</b> Khẳng định sức sống và đóng góp của 2 đoạn trích.</li>
+            </ul>
+          </div>
+        `
+      }
+    ],
+    flashcards: [
+      { front: '3 bước trả lời câu hỏi nêu tác dụng biện pháp tu từ (ví dụ: liệt kê)?', back: '(1) Chỉ rõ từ ngữ/hình ảnh chứa BPTT; (2) Tác dụng nghệ thuật (tăng nhịp điệu, sinh động); (3) Tác dụng nội dung (nhấn mạnh điều gì, thái độ tác giả).' },
+      { front: 'Dung lượng và hình thức yêu cầu của Câu 1 Phần Viết?', back: 'Đoạn văn khoảng 150 chữ (chỉ viết 1 đoạn duy nhất, không xuống dòng).' },
+      { front: '5 ý cốt lõi trong thân bài văn so sánh hai đoạn trích truyện?', back: 'Khái quát $\\to$ Điểm giống $\\to$ Điểm khác (nội dung & nghệ thuật) $\\to$ Lí giải nguyên nhân $\\to$ Đánh giá ý nghĩa.' },
+      { front: 'Phong cách truyện ngắn đặc trưng của Thạch Lam?', back: 'Truyện không có cốt truyện gay cấn, đi sâu khai thác thế giới nội tâm mong manh, giọng văn nhẹ nhàng, giàu chất thơ và lòng trắc ẩn.' },
+      { front: 'Phong cách truyện ngắn đặc trưng của Kim Lân?', back: 'Chuyên viết về nông thôn và người nông dân trước Cách mạng; khắc họa chân thực không khí tiêu điều, tâm lí nhân vật mộc mạc, xúc động.' },
+      { front: 'Phân biệt "tập trung cực hạn" (hyper focus) và "tập trung sâu" (deep focus)?', back: 'Tập trung cực hạn: bị cuốn nhanh, lướt ngắn theo kích thích Internet. Tập trung sâu: duy trì chú ý bền bỉ để suy ngẫm, tưởng tượng sâu sắc.' },
+      { front: 'Khi làm câu hỏi "Anh/chị có đồng tình không? Vì sao?", cần lưu ý gì?', back: 'Phải nêu rõ lập trường ngay câu đầu (Đồng tình / Không đồng tình / Đồng tình một phần) rồi mới đưa 2–3 lí lẽ.' },
+      { front: 'Các thao tác lập luận chính trong bài văn so sánh, đánh giá?', back: 'Phân tích, so sánh, chứng minh, bình luận/đánh giá.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Ngữ văn 12 (Đề minh họa Chuyên Bình Long – 90 phút)',
+      readingPassage: `
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed space-y-2 mb-4">
+          <div class="font-bold text-brand-600 dark:text-brand-400">NGỮ LIỆU ĐỌC HIỂU (Trích "Đọc sách và quét video" – Lang Minh, VnExpress 8/9/2024):</div>
+          <p>[1] Giờ đây ta có thể ngồi đọc sách nhưng luôn trong cái bóng của Internet. Do khả năng tập trung giảm, tay ta không còn giở từng trang mà lướt thật nhanh tìm cái nội dung mình muốn như thể đang kiếm trên website. Mắt ta không còn chuyển động trên từng dòng mà có thể đều đặn đảo qua màn hình điện thoại cạnh đó xem mạng xã hội có thông báo mới không. Đầu ta không tưởng tượng ra không gian trừu tượng bám sát theo chi tiết của sách nữa mà có xu hướng điều hướng các chi tiết đó sao cho khớp với những gì luôn ào ạt tuôn ra từ Internet (hình ảnh thần tượng, khẩu hiệu quảng cáo...). Cuối cùng, có gì đó vô hình thôi thúc ta đóng cuốn sách lại giữa chừng để đăng cái gì đó vừa nhặt được từ sách lên mạng xã hội.</p>
+          <p>[2] Việc mạng trực tuyến thọc tay vào trí não con người để lại hậu quả vượt xa bất kỳ phương tiện nào từng tồn tại. Nicholas Carr trong “Trí tuệ giả tạo”, sau khi viện dẫn hàng loạt nghiên cứu về thần kinh, đã đưa ra ẩn dụ về tâm trí tiếp nhận thông tin từ Internet: não là chất dẻo. Nó giãn ra liên tục để tiếp nhận dòng lũ thông tin ào đến từ bốn phương tám hướng. Hậu quả là một chất dẻo đã giãn ra thì không thể co lại. Có được khả năng tập trung cực hạn (hyper focus), con người mất đi khả năng tập trung sâu (deep focus) mà sách đã đem lại và giúp con người tiến bộ hơn 500 năm qua.[…]</p>
+        </div>
+      `,
+      p1: [],
+      p2: [],
+      p3: [],
+      p4: [
+        { q: 'Đọc hiểu – Câu 1 (0,5đ): Xác định luận đề của đoạn trích.', maxPts: 0.5, guide: '<b>Luận đề:</b> Tác động tiêu cực của Internet đối với thói quen đọc sách và khả năng tập trung sâu của trí não con người.' },
+        { q: 'Đọc hiểu – Câu 2 (0,5đ): Để làm rõ tác động của Internet đối với trí não con người, ở đoạn [2], người viết đã dẫn ra những bằng chứng nào?', maxPts: 0.5, guide: '<b>Bằng chứng:</b> Tác giả viện dẫn cuốn sách <i>“Trí tuệ giả tạo”</i> của <b>Nicholas Carr</b> cùng hàng loạt <b>nghiên cứu về thần kinh</b> và ẩn dụ <i>“não là chất dẻo”</i>.' },
+        { q: 'Đọc hiểu – Câu 3 (1,0đ): Chỉ ra và nêu hiệu quả nghệ thuật của phép liệt kê được sử dụng trong đoạn [1].', maxPts: 1.0, guide: '• <b>Chỉ ra:</b> Liệt kê hàng loạt biểu hiện khi đọc sách: <i>tay lướt thật nhanh, mắt đảo qua màn hình điện thoại xem thông báo, đầu điều hướng chi tiết theo Internet (hình ảnh thần tượng, khẩu hiệu quảng cáo...), đóng sách lại giữa chừng để đăng lên mạng xã hội</i>.<br>• <b>Hiệu quả:</b> Tăng tính sinh động, cụ thể; nhấn mạnh mức độ chi phối toàn diện của Internet làm đứt gãy sự tập trung khi đọc sách; thể hiện thái độ lo ngại của người viết.' },
+        { q: 'Đọc hiểu – Câu 4 (1,0đ): Anh/chị hiểu “khả năng tập trung sâu và tập trung cực hạn” là như thế nào?', maxPts: 1.0, guide: '• <b>Tập trung cực hạn (hyper focus):</b> Khả năng quét nhanh, bị cuốn hút tức thời vào luồng thông tin ngắn, dồn dập trên Internet nhưng thiếu chiều sâu.<br>• <b>Tập trung sâu (deep focus):</b> Khả năng duy trì sự chú ý bền bỉ, đi sâu suy ngẫm, phân tích và tưởng tượng khi đọc sách hoặc giải quyết vấn đề phức tạp.' },
+        { q: 'Đọc hiểu – Câu 5 (1,0đ): Anh/chị có đồng tình với quan điểm: “Việc mạng trực tuyến thọc tay vào trí não con người để lại hậu quả vượt xa bất kỳ phương tiện nào từng tồn tại” không? Vì sao?', maxPts: 1.0, guide: 'Học sinh nêu rõ quan điểm (Đồng tình / Đồng tình một phần) và lí giải hợp lí: Internet vừa mang lại kho tri thức khổng lồ, nhưng tốc độ cập nhật liên tục và thuật toán gây nghiện thực sự làm thay đổi cách não bộ tiếp nhận thông tin, làm suy giảm sự kiên nhẫn và tư duy sâu.' },
+        {
+          q: 'Viết – Câu 1 (2,0đ): Viết một đoạn văn nghị luận (khoảng 150 chữ) trình bày suy nghĩ về việc người trẻ cần làm gì để giữ được khả năng tập trung sâu, từ đó theo đuổi ước mơ của mình trong thời đại Internet.',
+          maxPts: 2.0,
+          wordTarget: 150,
+          guide: '<b>Dàn ý đoạn 150 chữ:</b><br>• <i>Mở đoạn:</i> Nêu tầm quan trọng của việc giữ khả năng tập trung sâu với người trẻ.<br>• <i>Giải pháp cụ thể:</i> (1) Quản lí thời gian dùng mạng xã hội, tắt thông báo khi học/đọc sách; (2) Rèn thói quen đọc sách giấy mỗi ngày và áp dụng phương pháp Pomodoro; (3) Xác định mục tiêu rõ ràng để không bị xao nhãng.<br>• <i>Kết đoạn:</i> Khẳng định tập trung sâu là chìa khóa biến ước mơ thành hiện thực.'
+        },
+        {
+          q: 'Viết – Câu 2 (4,0đ): Viết bài văn nghị luận (khoảng 500 chữ) so sánh, đánh giá hình ảnh nhân vật người con trong hai đoạn trích: chị Sen trong "Đứa con" (Thạch Lam) và Thạ trong "Đứa con người cô đầu" (Kim Lân).\n\n[Đoạn trích 1 – Thạch Lam]: Chị Sen bị gia đình đem gán làm đứa ở không công cho ông bà Cả vì món nợ 30 đồng; đầu tắt mặt tối suốt ngày vẫn bị bà Cả mắng chửi cay nghiệt, chỉ dám lẩm bẩm trong miệng.\n[Đoạn trích 2 – Kim Lân]: Thạ – con trai người cô đầu, cha mất sớm, nhà sa sút phải bỏ học làm thằng nhỏ; mẹ đi cải giá 3 lần, lần cuối lấy ông phán giàu nhưng bị cấm mang con theo, Thạ gục đầu khóc nức nở.',
+          maxPts: 4.0,
+          wordTarget: 500,
+          guide: `<b>Dàn ý chuẩn 4,0 điểm:</b><br>
+          1. <b>Mở bài:</b> Giới thiệu Thạch Lam ("Đứa con"), Kim Lân ("Đứa con người cô đầu") và hình ảnh nhân vật người con bất hạnh.<br>
+          2. <b>Điểm giống nhau:</b> Đều là những đứa trẻ có thân phận nhỏ bé, chịu nhiều tủi cực trong xã hội cũ trước Cách mạng; đều thiếu thốn tình thương, phải sớm lam lũ; qua đó thể hiện tấm lòng nhân đạo, xót thương sâu sắc của hai nhà văn.<br>
+          3. <b>Điểm khác nhau:</b><br>
+          • <i>Chị Sen (Thạch Lam):</i> Bị gán nợ làm người ở, chịu sự áp bức trực tiếp của tầng lớp địa chủ/chủ nợ (bà Cả); tính cách nhẫn nhục, cam chịu (chỉ dám lẩm bẩm); kể bằng ngôi thứ 3 nhẹ nhàng, tinh tế.<br>
+          • <i>Thạ (Kim Lân):</i> Bị chính người mẹ bỏ rơi vì hoàn cảnh và sự ích kỉ của đồng tiền; nỗi đau bùng phát thành tiếng khóc nức nở; kể qua lời tự bạch trực tiếp đầy nghẹn ngào, chân thực.<br>
+          4. <b>Lí giải & Đánh giá:</b> Sự khác biệt xuất phát từ phong cách nghệ thuật riêng của Thạch Lam (tinh tế, giàu chất thơ) và Kim Lân (chân thực, mộc mạc). Cả hai đều có giá trị hiện thực và nhân đạo sâu sắc.`
+        }
+      ]
+    }
+  },
+
+  /* --------------------------------------------------------------------------
+     7. TOÁN HỌC 12
+     -------------------------------------------------------------------------- */
+  {
+    id: 'toan',
+    name: 'Toán học 12',
+    shortName: 'Toán học',
+    icon: '📐',
+    color: 'indigo',
+    duration: 90,
+    structure: '12 TNKQ (3,0đ) • 4 Đ/S (4,0đ) • 4 TLN (2,0đ) • 2 Tự luận (1,0đ)',
+    strategy: 'Phần II (4 câu Đúng/Sai – 4,0đ) và Phần III (Trả lời ngắn – 2,0đ) dễ mất điểm vì sai số làm tròn hoặc nhầm giữa Phương sai ($s^2$) và Độ lệch chuẩn ($s$). Luôn kiểm tra lại điều kiện nghiệm và đơn vị!',
+    matrix: [
+      { topic: 'Ch1: Ứng dụng đạo hàm (Đơn điệu, Cực trị, Min/Max, Tiệm cận)', p1: '6 câu', p2: '2 câu (2,0đ)', p3: '1 câu', p4: '1 câu tối ưu', total: '~4,5đ' },
+      { topic: 'Ch2: Vectơ & Hệ tọa độ Oxyz', p1: '4 câu', p2: '1 câu (1,0đ)', p3: '2 câu', p4: '1 câu Oxyz', total: '~3,5đ' },
+      { topic: 'Ch3: Thống kê mẫu số liệu ghép nhóm', p1: '2 câu', p2: '1 câu (1,0đ)', p3: '1 câu', p4: '—', total: '~2,0đ' },
+    ],
+    knowledge: [
+      {
+        id: 'toan_1',
+        title: 'Chương 1: Ứng dụng đạo hàm khảo sát hàm số',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Đơn điệu & Cực trị:</b> $f'(x) > 0 \\Rightarrow$ đồng biến; $f'(x) < 0 \\Rightarrow$ nghịch biến. Điểm cực trị là nơi $f'(x)$ đổi dấu.</li>
+            <li><b>Tiệm cận hàm phân thức:</b>
+              <br>• $y = \\dfrac{ax+b}{cx+d}$: TCĐ $x = -d/c$; TCN $y = a/c$.
+              <br>• $y = \\dfrac{ax^2+bx+c}{dx+e}$: chia đa thức ra $Ax + B + \\dfrac{r}{dx+e} \\Rightarrow$ Tiệm cận xiên $y = Ax + B$.
+            </li>
+            <li><b>Bài toán tối ưu thực tế:</b> Đặt ẩn $x$ (kèm điều kiện), lập hàm mục tiêu $f(x)$, tính $f'(x) = 0$ rồi lập bảng biến thiên tìm Min/Max.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'toan_2',
+        title: 'Chương 2: Vectơ & Hệ tọa độ Oxyz',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Hình chiếu vuông góc:</b> Chiếu $A(x; y; z)$ lên $(Oxy)$ được $(x; y; 0)$; lên trục $Ox$ được $(x; 0; 0)$.</li>
+            <li><b>Khoảng cách & Độ dài:</b> $AB = \\sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$. Đường chéo hình lập phương cạnh $a$ là $a\\sqrt{3}$.</li>
+            <li><b>Góc giữa hai vectơ:</b> $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{\\vec{u}\\cdot\\vec{v}}{|\\vec{u}|\\cdot|\\vec{v}|}$.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'toan_3',
+        title: 'Chương 3: Thống kê mẫu số liệu ghép nhóm',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><b>Khoảng biến thiên:</b> $R = u_{m+1} - u_1$ (đầu mút phải nhóm cuối trừ đầu mút trái nhóm đầu).</li>
+            <li><b>Khoảng tứ phân vị:</b> $\\Delta_Q = Q_3 - Q_1$ (đo độ phân tán của 50% dữ liệu ở giữa, không bị ảnh hưởng bởi giá trị bất thường).</li>
+            <li><b>Phương sai ($s^2$) & Độ lệch chuẩn ($s = \\sqrt{s^2}$):</b> Giá trị $s$ <b>càng nhỏ</b> thì mẫu số liệu <b>càng ổn định / đồng đều</b>.</li>
+          </ul>
+        `
+      }
+    ],
+    flashcards: [
+      { front: 'Độ dài đường chéo $AC\'$ của hình lập phương cạnh $a$?', back: '$AC\' = a\\sqrt{3}$. (Đường chéo mặt bên là $a\\sqrt{2}$).' },
+      { front: 'Hình chiếu vuông góc của $A(3; 4; 5)$ xuống mặt phẳng $(Oxy)$?', back: '$(3; 4; 0)$ (giữ nguyên $x, y$, cho $z = 0$).' },
+      { front: 'Tiệm cận ngang của $C(t) = \\dfrac{8t}{t+2}$ và ý nghĩa?', back: '$y = 8$. Khi $t \\to +\\infty$, nồng độ thuốc dần tới $8\\text{ mg/l}$.' },
+      { front: 'Công thức khoảng biến thiên $R$ của mẫu số liệu ghép nhóm?', back: '$R = u_{m+1} - u_1$ (đầu mút cuối trừ đầu mút đầu).' },
+      { front: 'Độ lệch chuẩn $s$ càng nhỏ nói lên điều gì về mẫu số liệu?', back: 'Mẫu số liệu càng ít phân tán (càng ổn định / đồng đều hơn).' },
+      { front: 'Cách tính độ lớn hợp lực của $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ trong Oxyz?', back: 'Cộng từng tọa độ để tìm $\\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3$, sau đó tính $|\\vec{F}| = \\sqrt{x^2+y^2+z^2}$.' },
+      { front: 'Góc giữa $\\vec{AC}$ và $\\vec{A\'B}$ trong hình lập phương $ABCD.A\'B\'C\'D\'$?', back: '$60^\\circ$ (vì $\\vec{AC} = \\vec{A\'C\'}$, tam giác $A\'BC\'$ là tam giác đều).' },
+      { front: 'Điểm $M$ nằm trên trục $Ox$ có tọa độ dạng nào?', back: '$M(x; 0; 0)$.' }
+    ],
+    exam: {
+      title: 'Đề thi thử Toán học 12 (Đề số 01 – ThS Đỗ Văn Huynh)',
+      p1: [
+        { q: 'Nhiệt độ $T(^\\circ\\text{C})$ trong ngày đạt cực tiểu lúc 5h ($22^\\circ\\text{C}$) và cực đại lúc 14h ($32^\\circ\\text{C}$), sau đó giảm đến 24h. Nhiệt độ giảm trong khoảng thời gian nào?', opts: ['(5; 14).', '(0; 14).', '(14; 24).', '(22; 32).'], ans: 2, exp: 'Từ 14h đến 24h đồ thị đi xuống nên nhiệt độ giảm.' },
+        { q: 'Lợi nhuận $P(x)$ khi bán $x$ trăm sản phẩm đạt đỉnh cao nhất tại điểm $(3; 27)$. Lợi nhuận đạt cực đại tại', opts: ['$x = 3$.', '$x = 27$.', '$x = 5$.', '$x = 0$.'], ans: 0, exp: 'Đạt cực đại tại $x = 3$ (giá trị cực đại là 27).' },
+        { q: 'Nồng độ thuốc trong máu sau $t$ giờ truyền liên tục là $C(t) = \\dfrac{8t}{t+2}\\text{ mg/l}$. Tiệm cận ngang và ý nghĩa là', opts: ['$x = -2$; dần tới 2 mg/l.', '$y = 8$; vượt quá 8 mg/l.', '$y = 0$; dần về 0 mg/l.', '$y = 8$; dần tới 8 mg/l.'], ans: 3, exp: '$\\lim_{t\\to+\\infty} C(t) = 8 \\Rightarrow$ TCN $y = 8$, nồng độ dần tới 8 mg/l.' },
+        { q: 'Mực nước hồ chứa sau $t$ ngày là $h(t) = t^3 - 6t^2 + 9t + 20$ ($0 \\le t \\le 5$). Mực nước cao nhất trong 5 ngày đó là', opts: ['24 dm.', '40 dm.', '20 dm.', '30 dm.'], ans: 1, exp: '$h\'(t) = 3t^2 - 12t + 9 = 0 \\Rightarrow t=1, t=3$. Tính $h(0)=20, h(1)=24, h(3)=20, h(5)=40 \\Rightarrow \\max = 40\\text{ dm}$.' },
+        { q: 'Đồ thị chi phí trung bình $\\overline{C}(x)$ có TCN $y = 2$ và đi qua $(2; 6)$, $(4; 4)$. Hàm số $\\overline{C}(x)$ là', opts: ['$\\overline{C}(x) = \\dfrac{2x+8}{x}$.', '$\\overline{C}(x) = \\dfrac{8x+2}{x}$.', '$\\overline{C}(x) = \\dfrac{2x-8}{x}$.', '$\\overline{C}(x) = \\dfrac{2x+8}{x+1}$.'], ans: 0, exp: 'Thay $x=2 \\Rightarrow (4+8)/2 = 6$; $x=4 \\Rightarrow (8+8)/4 = 4$.' },
+        { q: 'Chi phí trung bình $\\overline{C}(x) = x + 2 + \\dfrac{100}{x}$ ($x > 0$). Chi phí trung bình giảm khi $x$ thuộc khoảng', opts: ['$(10; +\\infty)$.', '$(0; 100)$.', '$(0; 10)$.', '$(-10; 10)$.'], ans: 2, exp: '$\\overline{C}\'(x) = 1 - \\dfrac{100}{x^2} < 0 \\Leftrightarrow 0 < x < 10$.' },
+        { q: 'Một căn phòng dạng hình lập phương $ABCD.A\'B\'C\'D\'$ cạnh $4\\text{ m}$. Độ dài vectơ $\\overrightarrow{AC\'}$ bằng', opts: ['$4\\sqrt{2}\\text{ m}$.', '$4\\sqrt{3}\\text{ m}$.', '$12\\text{ m}$.', '$8\\text{ m}$.'], ans: 1, exp: 'Đường chéo hình lập phương cạnh 4 m là $4\\sqrt{3}\\text{ m}$.' },
+        { q: 'Trong $Oxyz$, mặt đất là $(Oxy)$, máy bay ở $A(3; 4; 5)$. Hình chiếu vuông góc của $A$ xuống mặt đất là', opts: ['$(0; 0; 5)$.', '$(3; 4; -5)$.', '$(3; 0; 5)$.', '$(3; 4; 0)$.'], ans: 3, exp: 'Chiếu lên $(Oxy)$ cho $z = 0 \\Rightarrow (3; 4; 0)$.' },
+        { q: 'Với căn phòng hình lập phương ở Câu 7, góc giữa hai vectơ $\\overrightarrow{AC}$ và $\\overrightarrow{A\'B}$ bằng', opts: ['$120^\\circ$.', '$60^\\circ$.', '$45^\\circ$.', '$90^\\circ$.'], ans: 1, exp: '$\\overrightarrow{AC} = \\overrightarrow{A\'C\'}$, tam giác $A\'BC\'$ đều nên góc bằng $60^\\circ$.' },
+        { q: 'Hai camera an ninh đặt tại $A(1; 2; 3)$ và $B(3; -1; 9)$. Khoảng cách giữa hai camera là', opts: ['49 m.', '7 m.', '$\\sqrt{13}\\text{ m}$.', '5 m.'], ans: 1, exp: '$AB = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7\\text{ m}$.' },
+        { q: 'Mẫu số liệu thời gian đi học gồm các nhóm $[5;10), [10;15), [15;20), [20;25), [25;30)$. Khoảng biến thiên là', opts: ['20 phút.', '30 phút.', '5 phút.', '25 phút.'], ans: 3, exp: '$R = 30 - 5 = 25$ phút.' },
+        { q: 'Thu nhập của 25 công nhân: $[5;7)$ có 4 người, $[7;9)$ có 10, $[9;11)$ có 8, $[11;13)$ có 3. Độ lệch chuẩn (làm tròn phần trăm) là', opts: ['3,20.', '1,83.', '1,79.', '2,00.'], ans: 2, exp: '$\\bar{x} = 8,8$; $s^2 = 3,2 \\Rightarrow s = \\sqrt{3,2} \\approx 1,79$.' }
+      ],
+      p2: [
+        {
+          stem: 'Câu 1: Lợi nhuận khi bán $x$ tấn sản phẩm là $P(x) = -x^3 + 6x^2$ (triệu đồng), $x \\ge 0$.',
+          items: [
+            { text: '$P(x)$ tăng trên khoảng $(0; 4)$ và giảm trên khoảng $(4; +\\infty)$.', ans: true, exp: 'Đúng. $P\'(x) = -3x^2 + 12x > 0 \\Leftrightarrow 0 < x < 4$.' },
+            { text: 'Lợi nhuận đạt cực đại khi doanh nghiệp sản xuất và bán 2 tấn sản phẩm.', ans: false, exp: 'Sai. Đạt cực đại tại $x = 4$ tấn.' },
+            { text: 'Khi sản lượng $x \\in [0; 5]$, lợi nhuận lớn nhất của doanh nghiệp là 32 triệu đồng.', ans: true, exp: 'Đúng. $P(4) = -64 + 96 = 32$ triệu đồng.' },
+            { text: 'Thuốc có nồng độ $C(t) = \\dfrac{4t}{t^2+1}$ có tác dụng khi $C(t) \\ge 1$ thì thời gian tác dụng kéo dài hơn 3,5 giờ.', ans: false, exp: 'Sai. $t^2 - 4t + 1 \\le 0 \\Leftrightarrow 2-\\sqrt{3} \\le t \\le 2+\\sqrt{3} \\Rightarrow \\Delta t = 2\\sqrt{3} \\approx 3,46 < 3,5$ giờ.' }
+          ]
+        },
+        {
+          stem: 'Câu 2: Nồng độ muối trong bể sau $t$ phút bơm là $C(t) = \\dfrac{20t+50}{t+10}\\text{ (g/l)}$, $t \\ge 0$.',
+          items: [
+            { text: 'Đồ thị hàm số $C(t)$ có tiệm cận ngang $y = 20$: khi bơm đủ lâu, nồng độ muối dần tới 20 g/l.', ans: true, exp: 'Đúng.' },
+            { text: 'Nồng độ muối ban đầu trong bể là 20 g/l.', ans: false, exp: 'Sai. $C(0) = 50/10 = 5\\text{ g/l}$.' },
+            { text: 'Có đúng hai thời điểm mà nồng độ muối trong bể bằng 12 g/l.', ans: false, exp: 'Sai. Hàm đồng biến trên $[0; +\\infty)$ nên chỉ có duy nhất 1 thời điểm.' },
+            { text: 'Nồng độ muối đạt ít nhất 15 g/l khi và chỉ khi thời gian bơm từ 20 phút trở lên.', ans: true, exp: 'Đúng. $\\dfrac{20t+50}{t+10} \\ge 15 \\Leftrightarrow 5t \\ge 100 \\Leftrightarrow t \\ge 20$.' }
+          ]
+        },
+        {
+          stem: 'Câu 3: Trong $Oxyz$ (đơn vị: km), mặt đất là $(Oxy)$, hai máy bay ở $A(2; 3; 4)$ và $B(6; -1; 6)$.',
+          items: [
+            { text: 'Hình chiếu vuông góc của $B$ xuống mặt đất là điểm $(6; -1; 0)$.', ans: true, exp: 'Đúng.' },
+            { text: 'Máy bay ở $A$ dịch chuyển theo $\\vec{u} = (1; 2; 0)$ rồi $\\vec{v} = (3; -6; 3)$ thì đến đúng vị trí $B$.', ans: false, exp: 'Sai. $\\vec{u}+\\vec{v} = (4; -4; 3) \\ne \\overrightarrow{AB} = (4; -4; 2)$.' },
+            { text: 'Khoảng cách giữa hai máy bay bằng 6 km.', ans: true, exp: 'Đúng. $AB = \\sqrt{4^2 + (-4)^2 + 2^2} = \\sqrt{36} = 6\\text{ km}$.' },
+            { text: 'Trạm radar $M$ đặt trên trục $Ox$ và cách đều hai máy bay thì $M(4; 0; 0)$.', ans: false, exp: 'Sai. Giải $MA^2 = MB^2$ với $M(x;0;0) \\Rightarrow (x-2)^2+25 = (x-6)^2+37 \\Rightarrow 8x = 44 \\Rightarrow x = 5,5$.' }
+          ]
+        },
+        {
+          stem: 'Câu 4: Thời gian chờ xe buýt của 50 lượt khách tại bến A: $[0;4):6, [4;8):12, [8;12):15, [12;16):10, [16;20):7$ và bến B: $[0;4):2, [4;8):10, [8;12):26, [12;16):9, [16;20):3$.',
+          items: [
+            { text: 'Khoảng biến thiên của thời gian chờ ở bến A là 20 phút.', ans: true, exp: 'Đúng. $20 - 0 = 20$ phút.' },
+            { text: 'Khoảng tứ phân vị của thời gian chờ ở bến A xấp xỉ 7,63 phút.', ans: true, exp: 'Đúng. $Q_1 \\approx 6,17$, $Q_3 = 13,8 \\Rightarrow \\Delta_Q \\approx 7,63$.' },
+            { text: 'Độ lệch chuẩn của thời gian chờ ở bến A xấp xỉ 23,68 phút.', ans: false, exp: 'Sai. 23,68 là phương sai $s^2$; độ lệch chuẩn là $s = \\sqrt{23,68} \\approx 4,87$ phút.' },
+            { text: 'Thời gian chờ xe buýt ở bến B ổn định (ít phân tán) hơn ở bến A.', ans: true, exp: 'Đúng vì số liệu bến B tập trung dày ở nhóm giữa $[8;12)$ nên độ lệch chuẩn nhỏ hơn.' }
+          ]
+        }
+      ],
+      p3: [
+        { q: 'Lợi nhuận $P(x) = -2x^3 + 30x^2 + 144x$ ($0 < x \\le 18$). Cần sản xuất bao nhiêu tấn để lợi nhuận đạt cực đại?', ans: '12', pts: 0.5, exp: '$P\'(x) = -6x^2 + 60x + 144 = 0 \\Rightarrow x = 12$ (nhận) hoặc $x = -2$ (loại).' },
+        { q: 'Dây cáp căng thẳng giữa $A(0; 0; 12)$ và $B(12; 16; 27)$ (m). Tính độ dài dây cáp (m).', ans: '25', pts: 0.5, exp: '$AB = \\sqrt{12^2 + 16^2 + 15^2} = \\sqrt{625} = 25\\text{ m}$.' },
+        { q: 'Vật chịu tác dụng của 3 lực $\\vec{F}_1(2;-1;3), \\vec{F}_2(1;4;-2), \\vec{F}_3(3;1;5)$ (N). Tính độ lớn hợp lực (làm tròn phần mười).', ans: '9.4', pts: 0.5, exp: '$\\vec{F} = (6; 4; 6) \\Rightarrow |\\vec{F}| = \\sqrt{36 + 16 + 36} = \\sqrt{88} \\approx 9,4\\text{ N}$.' },
+        { q: 'Doanh thu 30 cửa hàng: $[10;12):5$, $[12;14):9$, $[14;16):11$, $[16;18):5$. Tính độ lệch chuẩn (làm tròn hàng phần trăm).', ans: '1.91', pts: 0.5, exp: '$\\bar{x} = 14,07$; $s^2 \\approx 3,66 \\Rightarrow s \\approx 1,91$.' }
+      ],
+      p4: [
+        {
+          q: 'Câu 1 (0,5đ): Cần đặt đường ống từ nhà máy A sang kho B ở bờ bên kia: sông rộng $AH = 1\\text{ km}$, $HB = 4\\text{ km}$. Ống đi dưới nước theo $AM$ (5 tỉ/km) rồi trên bờ theo $MB$ (3 tỉ/km). Tìm $HM$ để tổng chi phí nhỏ nhất và tính chi phí đó.',
+          maxPts: 0.5,
+          guide: `Đặt $HM = x$ ($0 \\le x \\le 4$). Chi phí: $f(x) = 5\\sqrt{x^2 + 1} + 3(4 - x)$.<br>
+          $f'(x) = \\dfrac{5x}{\\sqrt{x^2+1}} - 3 = 0 \\Leftrightarrow 5x = 3\\sqrt{x^2+1} \\Leftrightarrow 16x^2 = 9 \\Rightarrow x = \\mathbf{0,75\\text{ km}}$.<br>
+          Chi phí nhỏ nhất: $f(0,75) = 5(1,25) + 3(3,25) = \\mathbf{16\\text{ tỉ đồng}}$.`
+        },
+        {
+          q: 'Câu 2 (0,5đ): Camera ở $C(0; 0; 12)$, người đi xe đạp sau $t$ giây ở $M(-40+3t; 5+4t; 0)$. Tìm thời điểm $t$ để khoảng cách $CM$ nhỏ nhất và tính khoảng cách đó.',
+          maxPts: 0.5,
+          guide: `$CM^2 = (-40+3t)^2 + (5+4t)^2 + 12^2 = 25t^2 - 200t + 1769 = 25(t - 4)^2 + 1369 \\ge 1369$.<br>
+          Dấu bằng xảy ra khi $t = \\mathbf{4\\text{ giây}}$, khi đó $CM_{\\min} = \\sqrt{1369} = \\mathbf{37\\text{ m}}$.`
+        }
+      ]
+    }
+  }
+];
+
+/* ============================================================================
+   TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+   ============================================================================ */
+const STORAGE_KEY = 'onthi_hk1_lop12_2026_state_v1';
+let appState = {
+  activeView: 'hoa', // Mặc định mở môn Hóa học theo yêu cầu
+  activeTab: 'knowledge', // 'knowledge' | 'flashcards' | 'exam'
+  mastered: {}, // { hoa_c1: true, ... }
+  bestScores: {}, // { hoa: 9.25, ... }
+  examsTaken: 0,
+  theme: 'light'
+};
+
+// Biến phiên làm bài thi hiện tại
+let examSession = {
+  mode: 'practice', // 'practice' | 'real'
+  timerId: null,
+  secondsLeft: 0,
+  submitted: false,
+  answers: { p1: {}, p2: {}, p3: {}, p4Text: {}, p4Score: {} }
+};
+
+// Biến Flashcard hiện tại
+let fcState = { index: 0, flipped: false, cards: [] };
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      appState = { ...appState, ...parsed };
+    }
+  } catch (e) { console.error('Lỗi đọc localStorage:', e); }
+  applyTheme();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) { console.error('Lỗi lưu localStorage:', e); }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.remove('hidden');
+  el.classList.add('flex');
+  setTimeout(() => {
+    el.classList.add('hidden');
+    el.classList.remove('flex');
+  }, 2600);
+}
+
+/* ============================================================================
+   THEME & MOBILE MENU
+   ============================================================================ */
+function applyTheme() {
+  const html = document.documentElement;
+  if (appState.theme === 'dark') {
+    html.classList.add('dark');
+    document.querySelectorAll('.theme-icon').forEach(i => i.textContent = '☀️');
+  } else {
+    html.classList.remove('dark');
+    document.querySelectorAll('.theme-icon').forEach(i => i.textContent = '🌙');
+  }
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+}
+
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('-translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.remove('hidden');
+});
+
+function closeMobileMenu() {
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.add('hidden');
+}
+
+/* ============================================================================
+   KATEX RENDER HELPER
+   ============================================================================ */
+function triggerMathRender() {
+  if (typeof renderMathInElement === 'function') {
+    try {
+      renderMathInElement(document.getElementById('app-content'), {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (e) { /* ignore */ }
+  }
+}
+
+/* ============================================================================
+   TÍNH TIẾN ĐỘ & RENDER SIDEBAR
+   ============================================================================ */
+function getSubjectProgress(subj) {
+  const total = subj.knowledge.length;
+  if (!total) return 0;
+  const done = subj.knowledge.filter(k => appState.mastered[k.id]).length;
+  return Math.round((done / total) * 100);
+}
+
+function getTotalProgress() {
+  let total = 0, done = 0;
+  SUBJECTS.forEach(s => {
+    total += s.knowledge.length;
+    done += s.knowledge.filter(k => appState.mastered[k.id]).length;
+  });
+  return total ? Math.round((done / total) * 100) : 0;
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  let html = `
+    <button onclick="switchView('dashboard')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${appState.activeView === 'dashboard' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+      <span class="text-lg">📊</span>
+      <span class="flex-1 text-left">Tổng quan ôn tập</span>
+    </button>
+    <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">7 Môn Thi Cuối Kì 1</div>
+  `;
+
+  SUBJECTS.forEach(s => {
+    const pct = getSubjectProgress(s);
+    const active = appState.activeView === s.id;
+    html += `
+      <button onclick="switchView('${s.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+        <span class="text-lg">${s.icon}</span>
+        <span class="flex-1 text-left truncate">${s.name}</span>
+        <span class="text-xs px-2 py-0.5 rounded-full ${pct === 100 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${pct}%</span>
+      </button>
+    `;
+  });
+
+  nav.innerHTML = html;
+  const totalPct = getTotalProgress();
+  document.getElementById('sidebar-total-progress').textContent = totalPct + '%';
+  document.getElementById('sidebar-progress-bar').style.width = totalPct + '%';
+}
+
+function switchView(viewId, tab = 'knowledge') {
+  stopTimer();
+  appState.activeView = viewId;
+  appState.activeTab = tab;
+  closeMobileMenu();
+  renderSidebar();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================================
+   RENDER MAIN VIEW (DASHBOARD HOẶC MÔN HỌC)
+   ============================================================================ */
+function renderMain() {
+  const container = document.getElementById('app-content');
+  if (appState.activeView === 'dashboard') {
+    container.innerHTML = renderDashboardHTML();
+  } else {
+    const subj = SUBJECTS.find(s => s.id === appState.activeView);
+    if (!subj) return;
+    if (appState.activeTab === 'flashcards') {
+      fcState = { index: 0, flipped: false, cards: [...subj.flashcards] };
+    }
+    if (appState.activeTab === 'exam') {
+      resetExamSession(subj, 'practice', false);
+    }
+    container.innerHTML = renderSubjectShellHTML(subj);
+    renderSubjectTabContent(subj);
+  }
+  triggerMathRender();
+}
+
+function renderDashboardHTML() {
+  const totalPct = getTotalProgress();
+  const scores = Object.values(appState.bestScores);
+  const avgScore = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '—';
+
+  // Đếm ngược tới ngày thi dự kiến (28/12/2026)
+  const targetDate = new Date('2026-12-28T07:30:00+07:00');
+  const diffDays = Math.max(0, Math.ceil((targetDate - new Date()) / (1000 * 60 * 60 * 24)));
+
+  return `
+    <div class="space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-brand-600 to-violet-600 p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">Năm học 2026 – 2027</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cổng Ôn Thi Cuối Học Kì 1 – Lớp 12</h2>
+            <p class="text-indigo-100 text-sm mt-1">Tổng hợp kiến thức trọng tâm, Flashcards 3D và Đề thi thử chuẩn cấu trúc 2026 cho 7 môn học.</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-2xl p-4 text-center shrink-0 min-w-[140px]">
+            <div class="text-xs uppercase tracking-wider text-indigo-100">Đếm ngược kì thi</div>
+            <div class="text-3xl font-black mt-0.5">${diffDays} <span class="text-base font-semibold">ngày</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Tiến độ thuộc bài</div>
+          <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">${totalPct}%</div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full mt-3 overflow-hidden">
+            <div class="h-full bg-brand-600 rounded-full" style="width:${totalPct}%"></div>
+          </div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Số lượt làm đề</div>
+          <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${appState.examsTaken}</div>
+          <p class="text-xs text-slate-500 mt-2">Lưu tự động trên trình duyệt</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Điểm TB cao nhất</div>
+          <div class="text-3xl font-extrabold text-amber-500 mt-1">${avgScore} <span class="text-sm font-medium text-slate-400">/ 10</span></div>
+          <p class="text-xs text-slate-500 mt-2">Đã có điểm: ${scores.length}/7 môn</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold mb-3">Danh sách 7 môn ôn thi</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${SUBJECTS.map(s => {
+            const pct = getSubjectProgress(s);
+            const best = appState.bestScores[s.id] !== undefined ? appState.bestScores[s.id].toFixed(2) + ' đ' : 'Chưa thi';
+            return `
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-2xl">${s.icon}</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${s.duration} phút</span>
+                  </div>
+                  <h4 class="font-bold text-base">${s.name}</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${s.structure}</p>
+                  <div class="mt-4 space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-500">Đã thuộc lý thuyết</span>
+                      <span class="font-semibold">${pct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs pt-1">
+                      <span class="text-slate-500">Điểm thi thử cao nhất:</span>
+                      <span class="font-bold text-brand-600 dark:text-brand-400">${best}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+                  <button onclick="switchView('${s.id}', 'knowledge')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Ôn kiến thức</button>
+                  <button onclick="switchView('${s.id}', 'exam')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">Thi thử ngay</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   GIAO DIỆN TỪNG MÔN HỌC (3 TABS)
+   ============================================================================ */
+function renderSubjectShellHTML(subj) {
+  const tabs = [
+    { id: 'knowledge', label: '📚 Kiến thức & Ma trận' },
+    { id: 'flashcards', label: '🗂️ Flashcards 3D' },
+    { id: 'exam', label: '📝 Đề thi thử tương tác' }
+  ];
+
+  return `
+    <div class="space-y-6">
+      <!-- Subject Header -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-500/20 flex items-center justify-center text-2xl shrink-0">${subj.icon}</div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">${subj.name}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">⏱️ ${subj.duration} phút • ${subj.structure}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-slate-500">Điểm cao nhất:</span>
+            <span class="font-bold text-brand-600 dark:text-brand-400 ml-1">${appState.bestScores[subj.id] !== undefined ? appState.bestScores[subj.id].toFixed(2) + 'đ' : 'Chưa thi'}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        ${tabs.map(t => `
+          <button onclick="switchTab('${t.id}')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-semibold transition ${appState.activeTab === t.id ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
+            ${t.label}
+          </button>
+        `).join('')}
+      </div>
+
+      <!-- Tab Content -->
+      <div id="subject-tab-content"></div>
+    </div>
+  `;
+}
+
+function switchTab(tabId) {
+  stopTimer();
+  appState.activeTab = tabId;
+  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  if (tabId === 'flashcards') {
+    fcState = { index: 0, flipped: false, cards: [...subj.flashcards] };
+  }
+  if (tabId === 'exam') {
+    resetExamSession(subj, 'practice', false);
+  }
+  document.getElementById('app-content').innerHTML = renderSubjectShellHTML(subj);
+  renderSubjectTabContent(subj);
+  triggerMathRender();
+}
+
+function renderSubjectTabContent(subj) {
+  const el = document.getElementById('subject-tab-content');
+  if (appState.activeTab === 'knowledge') {
+    el.innerHTML = renderKnowledgeTab(subj);
+  } else if (appState.activeTab === 'flashcards') {
+    el.innerHTML = renderFlashcardsTab(subj);
+  } else {
+    el.innerHTML = renderExamTab(subj);
+  }
+  triggerMathRender();
+}
+
+/* ============================================================================
+   TAB 1: KIẾN THỨC TRỌNG TÂM & MA TRẬN ĐỀ
+   ============================================================================ */
+function renderKnowledgeTab(subj) {
+  return `
+    <div class="space-y-6">
+      <!-- Strategy Banner -->
+      <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm text-brand-900 dark:text-brand-200">
+        <span class="font-bold">🎯 Chiến thuật làm bài (${subj.duration} phút):</span> ${subj.strategy}
+      </div>
+
+      <!-- Matrix Table -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 font-bold text-sm">📊 Ma trận phân bổ điểm</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-4 py-3">Chủ đề / Chương</th>
+                <th class="px-4 py-3">Phần I (TNKQ)</th>
+                <th class="px-4 py-3">Phần II (Đ/S)</th>
+                <th class="px-4 py-3">Phần III (TLN)</th>
+                <th class="px-4 py-3">Phần IV (TL)</th>
+                <th class="px-4 py-3">Tổng</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${subj.matrix.map(r => `
+                <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                  <td class="px-4 py-3 font-medium">${r.topic}</td>
+                  <td class="px-4 py-3">${r.p1}</td>
+                  <td class="px-4 py-3">${r.p2}</td>
+                  <td class="px-4 py-3">${r.p3}</td>
+                  <td class="px-4 py-3">${r.p4}</td>
+                  <td class="px-4 py-3 font-bold text-brand-600 dark:text-brand-400">${r.total}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Accordions -->
+      <div class="space-y-3">
+        ${subj.knowledge.map((k, idx) => {
+          const isMastered = !!appState.mastered[k.id];
+          return `
+            <details ${idx === 0 ? 'open' : ''} class="group rounded-2xl bg-white dark:bg-slate-900 border ${isMastered ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm overflow-hidden">
+              <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isMastered ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${isMastered ? '✓' : idx + 1}</span>
+                  <span>${k.title}</span>
+                </div>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                ${k.content}
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                  <button onclick="toggleMastered('${k.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition ${isMastered ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white'}">
+                    ${isMastered ? '✓ Đã thuộc phần này (Bấm để bỏ)' : '○ Đánh dấu đã thuộc phần này'}
+                  </button>
+                </div>
+              </div>
+            </details>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function toggleMastered(topicId) {
+  appState.mastered[topicId] = !appState.mastered[topicId];
+  saveState();
+  renderSidebar();
+  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  renderSubjectTabContent(subj);
+  showToast(appState.mastered[topicId] ? 'Đã đánh dấu thuộc bài!' : 'Đã bỏ đánh dấu.');
+}
+
+/* ============================================================================
+   TAB 2: FLASHCARDS 3D
+   ============================================================================ */
+function renderFlashcardsTab(subj) {
+  const card = fcState.cards[fcState.index];
+  return `
+    <div class="max-w-2xl mx-auto space-y-5">
+      <div class="flex items-center justify-between text-sm">
+        <span class="font-semibold text-slate-500">Thẻ ${fcState.index + 1} / ${fcState.cards.length}</span>
+        <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">🔀 Trộn thẻ</button>
+      </div>
+
+      <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80">
+        <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${fcState.flipped ? 'rotate-y-180' : ''}">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-200 dark:border-brand-800 shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-500 mb-3">Câu hỏi / Khái niệm (Nhấn để lật)</span>
+            <div class="text-lg sm:text-xl font-bold leading-relaxed">${card.front}</div>
+          </div>
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-200 mb-3">Đáp án / Công thức</span>
+            <div class="text-base sm:text-lg font-semibold leading-relaxed">${card.back}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="prevCard()" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition">← Thẻ trước</button>
+        <button onclick="flipCard()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition">🔄 Lật thẻ</button>
+        <button onclick="nextCard()" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition">Thẻ sau →</button>
+      </div>
+    </div>
+  `;
+}
+
+function flipCard() {
+  fcState.flipped = !fcState.flipped;
+  document.getElementById('fc-inner')?.classList.toggle('rotate-y-180', fcState.flipped);
+}
+function nextCard() {
+  fcState.index = (fcState.index + 1) % fcState.cards.length;
+  fcState.flipped = false;
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+}
+function prevCard() {
+  fcState.index = (fcState.index - 1 + fcState.cards.length) % fcState.cards.length;
+  fcState.flipped = false;
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+}
+function shuffleFlashcards() {
+  fcState.cards.sort(() => Math.random() - 0.5);
+  fcState.index = 0;
+  fcState.flipped = false;
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+  showToast('Đã trộn ngẫu nhiên bộ thẻ!');
+}
+
+/* ============================================================================
+   TAB 3: ĐỀ THI THỬ TƯƠNG TÁC (4 PHẦN + ĐỒNG HỒ + TỰ CHẤM)
+   ============================================================================ */
+function stopTimer() {
+  if (examSession.timerId) {
+    clearInterval(examSession.timerId);
+    examSession.timerId = null;
+  }
+}
+
+function resetExamSession(subj, mode = 'practice', rerender = true) {
+  stopTimer();
+  examSession = {
+    mode,
+    timerId: null,
+    secondsLeft: subj.duration * 60,
+    submitted: false,
+    answers: { p1: {}, p2: {}, p3: {}, p4Text: {}, p4Score: {} }
+  };
+  if (mode === 'real') {
+    examSession.timerId = setInterval(() => {
+      examSession.secondsLeft--;
+      const timerEl = document.getElementById('exam-timer');
+      if (timerEl) timerEl.textContent = formatTime(examSession.secondsLeft);
+      if (examSession.secondsLeft <= 0) {
+        stopTimer();
+        submitExam();
+        showToast('Hết giờ làm bài! Hệ thống đã tự động nộp bài.');
+      }
+    }, 1000);
+  }
+  if (rerender) {
+    renderSubjectTabContent(subj);
+  }
+}
+
+function formatTime(sec) {
+  const m = Math.floor(Math.max(0, sec) / 60);
+  const s = Math.max(0, sec) % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function renderExamTab(subj) {
+  const ex = subj.exam;
+  const isReal = examSession.mode === 'real';
+  const showAll = examSession.submitted;
+
+  let html = `
+    <div class="space-y-6">
+      <!-- Control Bar -->
+      <div class="sticky top-14 lg:top-4 z-20 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base">${ex.title}</h3>
+          <div class="flex items-center gap-2 mt-1">
+            <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'practice')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${!isReal ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Luyện tập (Xem giải ngay)</button>
+            <button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), 'real')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${isReal ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Thi thật (Bấm giờ ${subj.duration}p)</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          ${isReal ? `<div class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 font-mono font-bold text-rose-600 dark:text-rose-400" id="exam-timer">${formatTime(examSession.secondsLeft)}</div>` : ''}
+          ${!showAll
+            ? `<button onclick="submitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">Nộp bài & Chấm điểm</button>`
+            : `<button onclick="resetExamSession(SUBJECTS.find(s=>s.id==='${subj.id}'), '${examSession.mode}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">🔄 Làm lại đề</button>`
+          }
+        </div>
+      </div>
+
+      <!-- Result Summary (When Submitted) -->
+      <div id="exam-result-box">${showAll ? renderExamResultHTML(subj) : ''}</div>
+  `;
+
+  // Ngữ liệu đọc hiểu (nếu là môn Ngữ văn)
+  if (ex.readingPassage) {
+    html += ex.readingPassage;
+  }
+
+  // PHẦN I: TNKQ Nhiều lựa chọn
+  if (ex.p1 && ex.p1.length > 0) {
+    html += `<div class="space-y-4">
+      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (${ex.p1.length} câu)</h4>`;
+    ex.p1.forEach((item, idx) => {
+      const chosen = examSession.answers.p1[idx];
+      const reveal = showAll || (!isReal && chosen !== undefined);
+      html += `
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="font-semibold text-sm sm:text-base mb-3"><span class="text-brand-600 dark:text-brand-400">Câu ${idx + 1}.</span> ${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.opts.map((opt, oIdx) => {
+              const letter = ['A', 'B', 'C', 'D'][oIdx];
+              let cls = 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+              if (reveal) {
+                if (oIdx === item.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-semibold';
+                else if (chosen === oIdx) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200';
+              } else if (chosen === oIdx) {
+                cls = 'border-brand-500 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 font-semibold';
+              }
+              return `
+                <button ${showAll ? 'disabled' : ''} onclick="selectP1(${idx}, ${oIdx})" class="text-left px-3.5 py-2.5 rounded-xl border text-sm transition flex items-start gap-2 ${cls}">
+                  <span class="font-bold shrink-0">${letter}.</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${reveal ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300"><b>Giải thích:</b> ${item.exp}</div>` : ''}
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  // PHẦN II: Trắc nghiệm Đúng/Sai
+  if (ex.p2 && ex.p2.length > 0) {
+    html += `<div class="space-y-4">
+      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN II. Trắc nghiệm Đúng/Sai (Thang điểm Bộ GD&ĐT: 1 ý=0,1đ • 2 ý=0,25đ • 3 ý=0,5đ • 4 ý=1,0đ)</h4>`;
+    ex.p2.forEach((qObj, qIdx) => {
+      html += `
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="font-semibold text-sm sm:text-base">${qObj.stem}</div>
+          <div class="space-y-2.5">
+            ${qObj.items.map((it, iIdx) => {
+              const key = `${qIdx}_${iIdx}`;
+              const chosen = examSession.answers.p2[key];
+              const reveal = showAll || (!isReal && chosen !== undefined);
+              const letter = ['a', 'b', 'c', 'd'][iIdx];
+              const isCorrect = chosen === it.ans;
+              return `
+                <div class="p-3 rounded-xl border ${reveal ? (isCorrect ? 'border-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/20' : 'border-rose-300 bg-rose-50/50 dark:bg-rose-950/20') : 'border-slate-200 dark:border-slate-700'}">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="text-sm"><b>${letter})</b> ${it.text}</div>
+                    <div class="flex gap-1.5 shrink-0">
+                      <button ${showAll ? 'disabled' : ''} onclick="selectP2('${key}', true)" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === true ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">Đúng</button>
+                      <button ${showAll ? 'disabled' : ''} onclick="selectP2('${key}', false)" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${chosen === false ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">Sai</button>
+                    </div>
+                  </div>
+                  ${reveal ? `<div class="mt-2 text-xs text-slate-600 dark:text-slate-300"><b>Đáp án: ${it.ans ? 'Đúng' : 'Sai'}.</b> ${it.exp}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  // PHẦN III: Trắc nghiệm Trả lời ngắn
+  if (ex.p3 && ex.p3.length > 0) {
+    html += `<div class="space-y-4">
+      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN III. Trắc nghiệm trả lời ngắn (${ex.p3.length} câu)</h4>`;
+    ex.p3.forEach((item, idx) => {
+      const val = examSession.answers.p3[idx] || '';
+      const checked = showAll || (!isReal && examSession.answers.p3['checked_' + idx]);
+      const isOk = checkShortAnswer(val, item.ans);
+      html += `
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="text-sm sm:text-base font-medium"><span class="font-bold text-brand-600 dark:text-brand-400">Câu ${idx + 1}.</span> ${item.q}</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input ${showAll ? 'disabled' : ''} type="text" value="${val}" oninput="inputP3(${idx}, this.value)" placeholder="Nhập kết quả (vd: 2.02 hoặc 2,02)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm w-60 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            ${!isReal && !showAll ? `<button onclick="checkP3Now(${idx})" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Kiểm tra</button>` : ''}
+            ${checked ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isOk ? '✓ Chính xác' : '✕ Sai (Đáp án: ' + item.ans + ')'}</span>` : ''}
+          </div>
+          ${checked ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300"><b>Lời giải:</b> ${item.exp}</div>` : ''}
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  // PHẦN IV: Tự luận
+  if (ex.p4 && ex.p4.length > 0) {
+    html += `<div class="space-y-4">
+      <h4 class="font-extrabold text-base text-brand-600 dark:text-brand-400 border-b border-slate-200 dark:border-slate-800 pb-2">PHẦN IV. Tự luận (Nhập bài làm & Tự đối chiếu Barem chấm điểm)</h4>`;
+    ex.p4.forEach((item, idx) => {
+      const textVal = examSession.answers.p4Text[idx] || '';
+      const selfScore = examSession.answers.p4Score[idx] ?? 0;
+      const wordCount = countWords(textVal);
+      html += `
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="text-sm sm:text-base font-semibold whitespace-pre-line">${item.q}</div>
+          <textarea oninput="inputP4Text(${idx}, this.value)" rows="${item.wordTarget ? 6 : 4}" placeholder="Nhập bài làm của bạn tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${textVal}</textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            ${item.wordTarget ? `<span id="wc-${idx}" class="font-semibold ${wordCount >= item.wordTarget * 0.7 && wordCount <= item.wordTarget * 1.3 ? 'text-emerald-600' : 'text-amber-600'}">Số từ hiện tại: ${wordCount} / ~${item.wordTarget} chữ</span>` : '<span></span>'}
+            <button onclick="toggleGuide(${idx})" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white font-semibold transition">📖 Xem đáp án gợi ý & Barem</button>
+          </div>
+          <div id="guide-${idx}" class="${showAll ? '' : 'hidden'} p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm space-y-3">
+            <div>${item.guide}</div>
+            <div class="pt-2 border-t border-indigo-200 dark:border-indigo-800 flex flex-wrap items-center gap-2">
+              <label class="font-bold text-indigo-800 dark:text-indigo-300">Tự chấm điểm câu này (tối đa ${item.maxPts}đ):</label>
+              <input type="number" step="0.25" min="0" max="${item.maxPts}" value="${selfScore}" onchange="inputP4Score(${idx}, this.value, ${item.maxPts})" class="w-20 px-2.5 py-1 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-bold text-center">
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+/* ============================================================================
+   XỬ LÝ TƯƠNG TÁC & CHẤM ĐIỂM ĐỀ THI
+   ============================================================================ */
+function selectP1(qIdx, optIdx) {
+  examSession.answers.p1[qIdx] = optIdx;
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+}
+
+function selectP2(key, val) {
+  examSession.answers.p2[key] = val;
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+}
+
+function inputP3(idx, val) {
+  examSession.answers.p3[idx] = val;
+}
+
+function checkP3Now(idx) {
+  examSession.answers.p3['checked_' + idx] = true;
+  renderSubjectTabContent(SUBJECTS.find(s => s.id === appState.activeView));
+}
+
+function countWords(str) {
+  const cleaned = str.trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+function inputP4Text(idx, val) {
+  examSession.answers.p4Text[idx] = val;
+  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  const target = subj.exam.p4[idx]?.wordTarget;
+  if (target) {
+    const wc = countWords(val);
+    const el = document.getElementById('wc-' + idx);
+    if (el) el.textContent = `Số từ hiện tại: ${wc} / ~${target} chữ`;
+  }
+}
+
+function toggleGuide(idx) {
+  const el = document.getElementById('guide-' + idx);
+  if (el) el.classList.toggle('hidden');
+  triggerMathRender();
+}
+
+function inputP4Score(idx, val, maxPts) {
+  let num = parseFloat(val);
+  if (isNaN(num) || num < 0) num = 0;
+  if (num > maxPts) num = maxPts;
+  examSession.answers.p4Score[idx] = num;
+  if (examSession.submitted) {
+    const subj = SUBJECTS.find(s => s.id === appState.activeView);
+    const box = document.getElementById('exam-result-box');
+    if (box) box.innerHTML = renderExamResultHTML(subj);
+    updateBestScore(subj);
+  }
+}
+
+function checkShortAnswer(userVal, correctVal) {
+  const norm = s => String(s).trim().replace(/,/g, '.').toLowerCase();
+  const u = norm(userVal);
+  const c = norm(correctVal);
+  if (!u) return false;
+  if (u === c) return true;
+  if (!isNaN(parseFloat(u)) && !isNaN(parseFloat(c))) {
+    return Math.abs(parseFloat(u) - parseFloat(c)) < 1e-6;
+  }
+  return false;
+}
+
+function calculateExamScores(subj) {
+  const ex = subj.exam;
+  // Phần I: Mỗi câu 0.25đ (riêng Sử 15 câu = 5.0đ -> 1/3 đ/câu)
+  const p1Unit = subj.id === 'su' ? (5 / 15) : 0.25;
+  let s1 = 0, p1Right = 0;
+  ex.p1.forEach((q, i) => {
+    if (examSession.answers.p1[i] === q.ans) {
+      p1Right++;
+      s1 += p1Unit;
+    }
+  });
+
+  // Phần II: Thang điểm chuẩn Bộ GD&ĐT (0, 0.1, 0.25, 0.5, 1.0)
+  const p2Scale = [0, 0.1, 0.25, 0.5, 1.0];
+  let s2 = 0;
+  ex.p2.forEach((qObj, qIdx) => {
+    let rightCount = 0;
+    qObj.items.forEach((it, iIdx) => {
+      if (examSession.answers.p2[`${qIdx}_${iIdx}`] === it.ans) rightCount++;
+    });
+    s2 += p2Scale[rightCount];
+  });
+
+  // Phần III
+  let s3 = 0, p3Right = 0;
+  ex.p3.forEach((q, i) => {
+    if (checkShortAnswer(examSession.answers.p3[i] || '', q.ans)) {
+      p3Right++;
+      s3 += q.pts;
+    }
+  });
+
+  // Phần IV (Tự chấm)
+  let s4 = 0;
+  ex.p4.forEach((q, i) => {
+    s4 += parseFloat(examSession.answers.p4Score[i] || 0);
+  });
+
+  const total = Math.min(10, s1 + s2 + s3 + s4);
+  return { s1, s2, s3, s4, total, p1Right, p3Right };
+}
+
+function updateBestScore(subj) {
+  const { total } = calculateExamScores(subj);
+  if (appState.bestScores[subj.id] === undefined || total > appState.bestScores[subj.id]) {
+    appState.bestScores[subj.id] = total;
+    saveState();
+    renderSidebar();
+  }
+}
+
+function submitExam() {
+  stopTimer();
+  examSession.submitted = true;
+  appState.examsTaken++;
+  const subj = SUBJECTS.find(s => s.id === appState.activeView);
+  updateBestScore(subj);
+  saveState();
+  renderSubjectTabContent(subj);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('Đã nộp bài và chấm điểm thành công!');
+}
+
+function renderExamResultHTML(subj) {
+  const sc = calculateExamScores(subj);
+  return `
+    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider text-emerald-100">Kết quả bài làm</div>
+          <div class="text-3xl sm:text-4xl font-black mt-1">${sc.total.toFixed(2)} <span class="text-lg font-semibold">/ 10 điểm</span></div>
+          <p class="text-xs text-emerald-100 mt-1">Bạn có thể nhập điểm tự chấm ở Phần IV (Tự luận) bên dưới để cập nhật tổng điểm.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-white/15 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-emerald-100">Phần I</div>
+            <div class="font-bold text-sm">${sc.s1.toFixed(2)}đ</div>
+          </div>
+          <div class="bg-white/15 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-emerald-100">Phần II</div>
+            <div class="font-bold text-sm">${sc.s2.toFixed(2)}đ</div>
+          </div>
+          <div class="bg-white/15 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-emerald-100">Phần III</div>
+            <div class="font-bold text-sm">${sc.s3.toFixed(2)}đ</div>
+          </div>
+          <div class="bg-white/15 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-emerald-100">Phần IV</div>
+            <div class="font-bold text-sm">${sc.s4.toFixed(2)}đ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   KHỞI TẠO ỨNG DỤNG
+   ============================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  renderSidebar();
+  renderMain();
+});
+</script>
+</body>
+</html>
