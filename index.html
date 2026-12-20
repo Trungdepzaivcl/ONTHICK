@@ -558,74 +558,487 @@ const SUBJECTS = [
     icon: '⚡',
     color: 'amber',
     duration: 45,
-    structure: '24 TNKQ (6,0đ) • 2 Đ/S (2,0đ) • 2 Tự luận (2,0đ)',
-    strategy: 'Phần I chiếm tới 60% (6,0đ – 24 câu từ Bài 1 đến Bài 12), chủ yếu kiểm tra kiến thức chuẩn trong đề cương. Phần II (Đ/S – 2,0đ) chắc chắn rơi vào Bài 3 (Mạch xoay chiều 3 pha) và Bài 9 (Thiết bị điện gia đình). Phần Tự luận (2,0đ) tủ chặt Bài 5 (Sản xuất điện năng) và Bài 11 (An toàn điện năng).',
+    structure: '24 TNKQ (6,0đ) • 2 Đ/S (2,0đ) • 2 Tự luận (2,0đ: Bài 5 & Nhận xét sơ đồ Bài 11) — 2 Bộ đề',
+    strategy: 'Phần I chiếm 60% (6,0đ – 24 câu). Phần II (Đ/S – 2,0đ) rơi đúng vào Bài 3 (Mạch 3 pha $Y/\\Delta$) và Bài 9 (Tính toán chọn dây dẫn & aptomat gia đình). Phần Tự luận (2,0đ): Câu 1 là Bài 5 (Sản xuất điện năng), Câu 2 là Bài 11 (Cho sẵn sơ đồ điện → Soi lỗi mất an toàn, giải thích tác hại & đề xuất sửa đúng). Hãy dùng Checklist 5 lỗi sơ đồ trong phần Kiến thức để ăn trọn 1,0đ Câu 2!',
     matrix: [
       { topic: 'Chủ đề 1: Giới thiệu chung về Kĩ thuật điện (Bài 1–2)', p1: '2 câu (2B)', p2: '—', p3: '—', p4: '—', total: '0,50đ' },
-      { topic: 'Chủ đề 2: Hệ thống điện quốc gia (Bài 3–7)', p1: '9 câu (5B, 2H, 2VD)', p2: '1 câu (Bài 3 – 1,0đ)', p3: '—', p4: '1 câu (Bài 5 – 1,0đ)', total: '4,25đ' },
-      { topic: 'Chủ đề 3: Hệ thống điện gia đình (Bài 8–10)', p1: '10 câu (2B, 5H, 3VD)', p2: '1 câu (Bài 9 – 1,0đ)', p3: '—', p4: '—', total: '3,50đ' },
-      { topic: 'Chủ đề 4: An toàn & Tiết kiệm điện (Bài 11–12)', p1: '3 câu (1B, 2H)', p2: '—', p3: '—', p4: '1 câu (Bài 11 – 1,0đ)', total: '1,75đ' }
+      { topic: 'Chủ đề 2: Mạch 3 pha, Hệ thống điện QG & SX điện (Bài 3–7)', p1: '9 câu (5B, 2H, 2VD)', p2: '1 câu (Bài 3 – 1,0đ)', p3: '—', p4: '1 câu (Bài 5 – 1,0đ)', total: '4,25đ' },
+      { topic: 'Chủ đề 3: Hệ thống điện, Thiết bị & Lắp mạch gia đình (Bài 8–10)', p1: '10 câu (2B, 5H, 3VD)', p2: '1 câu (Bài 9 – 1,0đ)', p3: '—', p4: '—', total: '3,50đ' },
+      { topic: 'Chủ đề 4: An toàn (Nhận xét sơ đồ) & Tiết kiệm điện (Bài 11–12)', p1: '3 câu (1B, 2H)', p2: '—', p3: '—', p4: '1 câu (Bài 11 – 1,0đ)', total: '1,75đ' }
     ],
     knowledge: [
       {
         id: 'cncn_1',
-        title: 'Chủ đề 1: Kĩ thuật điện & Ngành nghề (Bài 1–2)',
+        title: 'Chủ đề 1 & 2 (Lí thuyết): Kĩ thuật điện, Hệ thống điện QG & Sản xuất điện (Bài 1–2, 4–7)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Kĩ thuật điện</b> là ngành kĩ thuật nghiên cứu và ứng dụng công nghệ điện, điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng.</li>
-            <li><b>Kĩ sư điện / thiết kế điện:</b> nhiệm vụ nghiên cứu, tư vấn và thiết kế hệ thống điện, thiết bị điện; yêu cầu <b>trình độ đại học</b> ngành kĩ thuật điện.</li>
+            <li><b>Kĩ thuật điện & Ngành nghề (Bài 1–2):</b> Nghiên cứu, ứng dụng công nghệ điện – điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng. <b>Kĩ sư điện / thiết kế điện</b> yêu cầu <b>trình độ đại học</b>.</li>
+            <li><b>Hệ thống điện quốc gia (Bài 4):</b> Trước năm 1994 chia 3 miền độc lập; năm 1994 vận hành đường dây <b>Bắc – Nam 500 kV dài ~1 487 km</b>. Trạm giảm áp: $220/110\\text{ kV}$; $110/22\\text{ kV}$; $22/0,4\\text{ kV}$. Tải sinh hoạt nối lưới <b>hạ áp 0,4 kV ($380/220\\text{ V}, 50\\text{ Hz}$)</b>.</li>
+            <li><b>Sản xuất điện năng (Bài 5 – Tủ Tự luận Câu 1):</b>
+              <br>• <i>Nguồn tái tạo:</i> nước (thủy điện), gió, mặt trời, sóng biển, sinh khối. <i>Không tái tạo:</i> than đá, dầu mỏ, khí tự nhiên.
+              <br>• <i>Nhiệt điện:</i> đốt nhiên liệu đun nước tạo <b>hơi nước</b> quay tua-bin (nhiệt năng $\\to$ cơ năng $\\to$ điện năng). Ưu: công suất lớn, không phụ thuộc thời tiết; Nhược: cạn kiệt nhiên liệu, phát thải $CO_2$.
+              <br>• <i>Thủy điện:</i> <b>thế năng</b> nước $\\to$ <b>động năng</b> quay tua-bin $\\to$ <b>điện năng</b>. Ưu: tái tạo, sạch, giá thành thấp; Nhược: phụ thuộc mùa mưa/lũ, vốn đầu tư lớn.
+              <br>• <i>Điện gió / Mặt trời:</i> sạch, tái tạo nhưng phụ thuộc thời tiết, công suất không ổn định, cần hệ lưu trữ.
+            </li>
+            <li><b>Mạng SX quy mô nhỏ (Bài 6) & Hạ áp sinh hoạt (Bài 7):</b> Mạng SX quy mô nhỏ cấp <b>vài chục kW đến vài trăm kW</b> (tải là động cơ, đèn, máy khoan; trạm biến áp/tủ phân phối KHÔNG phải tải). Điện áp hạ áp thế giới chia <b>2 loại</b>: 100–127 V (Bắc Mỹ, Nhật) và 220–240 V (Việt Nam, châu Âu, châu Phi).</li>
           </ul>
         `
       },
       {
         id: 'cncn_2',
-        title: 'Chủ đề 2: Mạch 3 pha & Hệ thống điện quốc gia (Bài 3–7)',
+        title: '🧮 TRỌNG TÂM TÍNH TOÁN 1: Bài tập Mạch điện xoay chiều 3 pha (Bài 3 – Hay ra Đ/S)',
         content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Mạch điện xoay chiều 3 pha (Bài 3 – hay ra Đ/S):</b> Gồm <b>3 thành phần</b> (nguồn điện 3 pha, đường dây truyền tải, tải 3 pha). <b>Dây trung tính</b> nối từ điểm trung tính nguồn đến điểm trung tính tải.
-              <br>• Quan hệ nối sao ($Y$): $U_d = \\sqrt{3}U_p$, $I_d = I_p$. Quan hệ nối tam giác ($\\Delta$): $U_d = U_p$, $I_d = \\sqrt{3}I_p$.
-            </li>
-            <li><b>Hệ thống điện quốc gia (Bài 4):</b> Trước năm 1994 chia thành 3 hệ thống độc lập; năm 1994 đưa vào vận hành đường dây <b>Bắc – Nam 500 kV dài khoảng 1 487 km</b>. Trạm giảm áp: $220/110\\text{ kV}$; $110/22\\text{ kV}$; $22/0,4\\text{ kV}$. Tải tiêu thụ sinh hoạt nối mạng <b>hạ áp 0,4 kV</b> (điện áp pha <b>220 V, tần số 50 Hz</b>).</li>
-            <li><b>Sản xuất điện năng (Bài 5 – hay ra Tự luận):</b>
-              <br>• <i>Nguồn tái tạo:</i> nước (thủy điện), gió, mặt trời, sóng biển... <i>Không tái tạo:</i> than đá, dầu mỏ, khí tự nhiên.
-              <br>• <i>Nhà máy nhiệt điện:</i> đốt nhiên liệu đun nước tạo <b>hơi nước</b> làm quay tua-bin (nhiệt năng $\\to$ cơ năng $\\to$ điện năng).
-              <br>• <i>Nhà máy thủy điện:</i> <b>thế năng</b> nước chuyển hóa thành <b>động năng</b> làm quay tua-bin $\\to$ <b>điện năng</b>.
-            </li>
-            <li><b>Mạng điện sản xuất quy mô nhỏ (Bài 6) & Hạ áp sinh hoạt (Bài 7):</b> Mạng SX quy mô nhỏ cấp công suất <b>vài chục kW đến vài trăm kW</b> (có 4 đặc điểm); tải là động cơ, thiết bị chiếu sáng, máy khoan... (trạm biến áp, tủ phân phối KHÔNG phải tải). Mạng hạ áp thế giới chia <b>2 loại</b> (100–127V như Bắc Mỹ, Nhật; và 220–240V như Việt Nam, châu Âu, châu Phi).</li>
-          </ul>
+          <div class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1">1. Cách nối Hình Sao ($Y$)</div>
+                <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm">
+                  <li><b>Công thức bắt buộc nhớ:</b> $$U_d = \\sqrt{3}\\,U_p \\quad ; \\quad I_d = I_p$$</li>
+                  <li><b>Khi nào chọn nối sao ($Y$)?</b> Khi điện áp định mức mỗi pha tải <b>bằng điện áp pha nguồn</b> ($U_{\\text{đm}} = U_p$).</li>
+                  <li><i>Ví dụ nguồn $380/220\\text{ V}$:</i> Tải có $U_{\\text{đm}} = 220\\text{ V}$ $\\Rightarrow$ <b>Đấu hình sao ($Y$)</b> (dùng 4 dây có dây trung tính để giữ ổn định $220\\text{ V}$ khi tải lệch).</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+                <div class="font-extrabold text-sky-800 dark:text-sky-300 mb-1">2. Cách nối Hình Tam giác ($\\Delta$)</div>
+                <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm">
+                  <li><b>Công thức bắt buộc nhớ:</b> $$U_d = U_p \\quad ; \\quad I_d = \\sqrt{3}\\,I_p$$</li>
+                  <li><b>Khi nào chọn nối tam giác ($\\Delta$)?</b> Khi điện áp định mức mỗi pha tải <b>bằng điện áp dây nguồn</b> ($U_{\\text{đm}} = U_d$).</li>
+                  <li><i>Ví dụ nguồn $380/220\\text{ V}$:</i> Tải có $U_{\\text{đm}} = 380\\text{ V}$ $\\Rightarrow$ <b>Đấu hình tam giác ($\\Delta$)</b> (dùng 3 dây pha, không cần dây trung tính).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs sm:text-sm">
+              <div><b>3. Công thức tính dòng & công suất tải 3 pha đối xứng:</b></div>
+              <div>• Dòng điện pha (tải thuần trở $R$): $I_p = \\dfrac{U_p}{R}$ (hoặc tổng trở $Z$: $I_p = \\dfrac{U_p}{Z}$).</div>
+              <div>• Công suất tác dụng 3 pha: $P = 3\\,U_p\\,I_p\\,\\cos\\varphi = \\sqrt{3}\\,U_d\\,I_d\\,\\cos\\varphi$. <i>(Với tải thuần trở $R$: $\\cos\\varphi = 1$).</i></div>
+              <div class="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1">
+                <div><b>📌 Ví dụ mẫu 1 (Tải $R$ nối Sao & Tam giác):</b> Cho nguồn 3 pha 4 dây $380/220\\text{ V}$ và 3 điện trở giống nhau $R = 22\\,\\Omega$.</div>
+                <div>– <i>Nếu nối sao ($Y$):</i> $U_p = 220\\text{ V} \\Rightarrow I_p = I_d = \\dfrac{220}{22} = \\mathbf{10\\text{ A}}$; công suất $P_Y = 3 \\cdot 220 \\cdot 10 = \\mathbf{6600\\text{ W}}$.</div>
+                <div>– <i>Nếu nối tam giác ($\\Delta$):</i> $U_p = U_d = 380\\text{ V} \\Rightarrow I_p = \\dfrac{380}{22} \\approx \\mathbf{17,27\\text{ A}}$; $I_d = \\sqrt{3}\\cdot 17,27 \\approx \\mathbf{29,92\\text{ A}}$; $P_\\Delta = 3\\cdot P_Y \\approx \\mathbf{19,8\\text{ kW}}$.</div>
+                <div class="pt-1"><b>📌 Ví dụ mẫu 2 (Bẫy hay gặp – 6 bóng đèn $220\\text{ V}-110\\text{ W}$ vào nguồn $380/220\\text{ V}$):</b> Đấu <b>hình sao có dây trung tính</b>, mỗi pha mắc <b>song song 2 bóng</b> (để mỗi bóng đủ $220\\text{ V}$). Dòng 1 bóng: $I_{\\text{đ}} = 110/220 = 0,5\\text{ A} \\Rightarrow I_p = I_d = 2 \\times 0,5 = \\mathbf{1\\text{ A}}$. Nếu cháy 1 bóng, các bóng còn lại vẫn sáng bình thường nhờ dây trung tính!</div>
+              </div>
+            </div>
+
+            <!-- Máy tính 3 pha tương tác -->
+            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-2.5">
+              <div class="font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300">⚡ Máy tính nhanh Mạch 3 pha (Tự kiểm tra bài tập)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">Kiểu nối tải</label>
+                  <select id="c3p-mode" onchange="calcCncn3P()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-semibold">
+                    <option value="Y">Hình Sao (Y)</option>
+                    <option value="D">Tam giác (Δ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">$U_d$ nguồn (V)</label>
+                  <input id="c3p-ud" type="number" value="380" oninput="calcCncn3P()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">Tổng trở $R$ ($\\Omega$)</label>
+                  <input id="c3p-r" type="number" value="22" oninput="calcCncn3P()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">$\\cos\\varphi$</label>
+                  <input id="c3p-cos" type="number" step="0.1" max="1" min="0.1" value="1" oninput="calcCncn3P()" class="w-full px-2 py-1.5 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+              </div>
+              <div id="c3p-out" class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-xs font-medium">
+                Nối Sao (Y): <b>$U_p$ = 219,4 V</b> (chuẩn ~220 V) • <b>$I_p$ = 9,97 A</b> • <b>$I_d$ = 9,97 A</b> • Công suất <b>P = 6,56 kW</b>.
+              </div>
+            </div>
+          </div>
         `
       },
       {
         id: 'cncn_3',
-        title: 'Chủ đề 3: Hệ thống điện & Thiết bị trong gia đình (Bài 8–10)',
+        title: '🧮 TRỌNG TÂM TÍNH TOÁN 2: Chọn Dây dẫn, Aptomat & Tính điện năng gia đình (Bài 9 & 12)',
         content: `
-          <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>Cấu trúc & Thiết bị (Bài 8–9 – hay ra Đ/S):</b>
-              <br>• <b>Công tơ điện:</b> đo lượng điện năng tiêu thụ (kWh).
-              <br>• <b>Aptomat (CB):</b> đóng – cắt điện và <b>tự động cắt để bảo vệ quá tải, ngắn mạch</b>. Dòng điện ngắn mạch định mức là giá trị dòng ngắn mạch lớn nhất aptomat có thể cắt trong 1 giây mà không bị phá hủy.
-              <br>• <b>Tủ điện tổng:</b> bảo vệ quá tải và đóng cắt nguồn từ công tơ điện cấp cho các mạch nhánh. <b>Công tắc điện:</b> đóng – cắt bằng tay cho thiết bị công suất nhỏ. <b>Dây dẫn:</b> kết nối và dẫn điện từ nguồn tới tải.
-            </li>
-            <li><b>Công thức chọn dây dẫn & aptomat (hay ra bài tập tính):</b>
-              $$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$$
-              <i>Ví dụ:</i> Tủ lạnh $P = 2,2\\text{ kW} = 2200\\text{ W}$, $U = 220\\text{ V}$, $\\cos\\varphi = 0,8 \\Rightarrow I = \\dfrac{2200}{220 \\times 0,8} = \\mathbf{12,5\\text{ A}}$.
-            </li>
-            <li><b>Mạch điều khiển 1 đèn bằng 2 công tắc 3 cực (Bài 10):</b>
-              <br>• Hai công tắc ở <b>cùng vị trí (1–1 hoặc 2–2) $\\Rightarrow$ Đèn SÁNG</b>.
-              <br>• Hai công tắc ở <b>vị trí đối nhau (1–2 hoặc 2–1) $\\Rightarrow$ Đèn TẮT</b>.
-              <br>• <i>Quy trình lắp đặt:</i> Bước 1 Chuẩn bị vật tư $\\to$ Bước 2 Xác định nguồn & đánh dấu vị trí $\\to$ Bước 3 Nối dây $\\to$ Bước 4 Kiểm tra (đúng sơ đồ, mối nối chắc/không hở, thông mạch, không đoản mạch).
-            </li>
-          </ul>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1.5 text-xs sm:text-sm">
+              <div class="font-extrabold text-emerald-800 dark:text-emerald-300">📌 4 Bước tính chọn thiết bị điện 1 pha chuẩn SGK (Không bao giờ nhầm):</div>
+              <div><b>Bước 1 – Tính tổng công suất nhánh (nếu có nhiều thiết bị):</b> $P_{\\text{tổng}} = P_1 + P_2 + \\dots$ (đổi kW sang W: $1\\text{ kW} = 1000\\text{ W}$).</div>
+              <div><b>Bước 2 – Tính dòng điện tính toán (làm việc):</b> $$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$$ <i>(Ở VN: $U = 220\\text{ V}$; tải nhiệt/đèn sợi đốt lấy $\\cos\\varphi = 1$; tủ lạnh, điều hòa, máy bơm thường cho $\\cos\\varphi = 0,8$).</i></div>
+              <div><b>Bước 3 – Chọn tiết diện dây dẫn đồng ($S$):</b> $$S \\ge \\dfrac{I}{J}$$ với mật độ dòng điện cho phép $J$ (thường đề cho $J = 4 \\sim 6\\text{ A/mm}^2$). Sau khi tính $S$, <b>chọn cỡ dây tiêu chuẩn LỚN HƠN gần nhất</b> trong dãy: <b>$0,75;\; 1,0;\; 1,5;\; 2,5;\; 4,0;\; 6,0;\; 10\\text{ mm}^2$</b>.</div>
+              <div><b>Bước 4 – Chọn Aptomat (CB) & Ổ cắm:</b>
+                <br>• Điện áp định mức: $U_{\\text{đm}} \\ge 220\\text{ V}$ (thường $250\\text{ V}$ hoặc $400\\text{ V}$).
+                <br>• Dòng điện định mức: $I_{\\text{đm}} \\ge (1,2 \\sim 1,5) \\cdot I$ (chọn giá trị chuẩn lớn hơn gần nhất trong dãy: <b>$6\\text{A},\; 10\\text{A},\; 16\\text{A},\; 20\\text{A},\; 25\\text{A},\; 32\\text{A},\; 40\\text{A},\; 50\\text{A},\; 63\\text{A}$</b>).
+              </div>
+              <div><b>Bước 5 (Nếu hỏi tiền điện / điện năng):</b> $A = P(\\text{kW}) \\times t(\\text{giờ})$ (đơn vị $\\text{kWh} = 1$ số điện).</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs sm:text-sm">
+              <div><b>📝 Ví dụ mẫu 1 (Tủ lạnh trong đề cương):</b> Tủ lạnh $P = 2,2\\text{ kW}$, $U = 220\\text{ V}$, $\\cos\\varphi = 0,8$, chọn dây đồng ($J = 6\\text{ A/mm}^2$) và aptomat:</div>
+              <div>• $I = \\dfrac{2200}{220 \\times 0,8} = \\mathbf{12,5\\text{ A}}$.</div>
+              <div>• Tiết diện dây: $S \\ge \\dfrac{12,5}{6} \\approx 2,08\\text{ mm}^2 \\Rightarrow$ chọn dây <b>$2,5\\text{ mm}^2$</b>.</div>
+              <div>• Aptomat: $I_{\\text{đm}} \\ge 1,2 \\times 12,5 = 15\\text{ A} \\Rightarrow$ chọn Aptomat <b>$16\\text{ A}$</b> (hoặc $20\\text{ A}$).</div>
+              <div class="pt-1.5 border-t border-slate-200 dark:border-slate-700"><b>📝 Ví dụ mẫu 2 (Nhánh phòng bếp):</b> Gồm 1 bếp từ $2000\\text{ W}$ ($\\cos\\varphi = 1$) và 1 nồi cơm điện $800\\text{ W}$ ($\\cos\\varphi = 1$), $U = 220\\text{ V}$, $J = 4\\text{ A/mm}^2$:</div>
+              <div>• $P_{\\text{tổng}} = 2800\\text{ W} \\Rightarrow I = \\dfrac{2800}{220} \\approx \\mathbf{12,73\\text{ A}}$.</div>
+              <div>• Tiết diện dây: $S \\ge \\dfrac{12,73}{4} \\approx 3,18\\text{ mm}^2 \\Rightarrow$ chọn dây <b>$4,0\\text{ mm}^2$</b>; Aptomat: $1,25 \\times 12,73 = 15,9\\text{ A} \\Rightarrow$ chọn <b>$16\\text{ A}$ hoặc $20\\text{ A}$</b>.</div>
+            </div>
+
+            <!-- Máy tính chọn dây & Aptomat 1 pha -->
+            <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2.5">
+              <div class="font-extrabold text-xs sm:text-sm text-amber-800 dark:text-amber-300">🛠️ Công cụ tính nhanh Dòng điện – Dây dẫn – Aptomat (1 pha 220 V)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">Tổng công suất $P$ (W)</label>
+                  <input id="c1p-p" type="number" value="2200" oninput="calcCncn1P()" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">Điện áp $U$ (V)</label>
+                  <input id="c1p-u" type="number" value="220" oninput="calcCncn1P()" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">$\\cos\\varphi$</label>
+                  <input id="c1p-cos" type="number" step="0.05" max="1" min="0.1" value="0.8" oninput="calcCncn1P()" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500">Mật độ $J$ ($\\text{A/mm}^2$)</label>
+                  <input id="c1p-j" type="number" step="0.5" value="6" oninput="calcCncn1P()" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-mono">
+                </div>
+              </div>
+              <div id="c1p-out" class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 text-xs font-medium">
+                Dòng điện <b>I = 12,50 A</b> • Dây đồng tối thiểu $2,08\\text{ mm}^2$ $\\Rightarrow$ Chọn dây <b>2,5 mm²</b> • Chọn Aptomat <b>16 A</b> (hoặc 20 A).
+              </div>
+            </div>
+          </div>
         `
       },
       {
         id: 'cncn_4',
-        title: 'Chủ đề 4: An toàn điện & Tiết kiệm điện năng (Bài 11–12)',
+        title: '✏️ BỘ SƠ ĐỒ & KĨ NĂNG VẼ MẠCH ĐIỆN (Mạch 3 pha, Điện gia đình & Mạch 2 công tắc 3 cực)',
+        content: `
+          <div class="space-y-4 text-sm">
+            <!-- 1. Kí hiệu điện cơ bản -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-brand-600 dark:text-brand-400">1. Bảng kí hiệu điện bắt buộc thuộc để vẽ & đọc sơ đồ</div>
+              <svg viewBox="0 0 720 115" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Dây pha -->
+                <line x1="15" y1="30" x2="75" y2="30" stroke="#dc2626" stroke-width="3"/>
+                <text x="45" y="52" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="bold">Dây pha (A / L)</text>
+                <!-- Dây trung tính -->
+                <line x1="105" y1="30" x2="165" y2="30" stroke="#1e293b" stroke-width="3"/>
+                <text x="135" y="52" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="bold">Trung tính (O / N)</text>
+                <!-- Dây nối đất -->
+                <line x1="225" y1="15" x2="225" y2="32" stroke="#16a34a" stroke-width="2.5"/>
+                <line x1="210" y1="32" x2="240" y2="32" stroke="#16a34a" stroke-width="2.5"/>
+                <line x1="215" y1="37" x2="235" y2="37" stroke="#16a34a" stroke-width="2"/>
+                <line x1="220" y1="42" x2="230" y2="42" stroke="#16a34a" stroke-width="2"/>
+                <text x="225" y="56" text-anchor="middle" font-size="11" fill="#15803d" font-weight="bold">Nối đất (PE)</text>
+                <!-- Cầu chì -->
+                <line x1="275" y1="30" x2="345" y2="30" stroke="#dc2626" stroke-width="2"/>
+                <rect x="292" y="21" width="36" height="18" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <text x="310" y="56" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="bold">Cầu chì (CC)</text>
+                <!-- Aptomat -->
+                <line x1="375" y1="30" x2="395" y2="30" stroke="#dc2626" stroke-width="2"/>
+                <line x1="395" y1="30" x2="422" y2="16" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="422" y1="30" x2="442" y2="30" stroke="#dc2626" stroke-width="2"/>
+                <rect x="387" y="10" width="43" height="28" rx="3" fill="none" stroke="#2563eb" stroke-dasharray="3,2" stroke-width="1.5"/>
+                <text x="408" y="56" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="bold">Aptomat (CB)</text>
+                <!-- Công tắc 3 cực -->
+                <circle cx="495" cy="30" r="16" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                <circle cx="485" cy="30" r="2.2" fill="#dc2626"/>
+                <circle cx="503" cy="22" r="2.2" fill="#1e293b"/>
+                <circle cx="503" cy="38" r="2.2" fill="#1e293b"/>
+                <line x1="485" y1="30" x2="502" y2="22" stroke="#dc2626" stroke-width="2"/>
+                <text x="495" y="56" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="bold">Công tắc 3 cực</text>
+                <!-- Bóng đèn -->
+                <circle cx="580" cy="30" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+                <line x1="570" y1="20" x2="590" y2="40" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="590" y1="20" x2="570" y2="40" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="580" y="56" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="bold">Bóng đèn (Đ)</text>
+                <!-- Ổ cắm -->
+                <circle cx="665" cy="30" r="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="660" cy="30" r="2.2" fill="#1e293b"/>
+                <circle cx="670" cy="30" r="2.2" fill="#1e293b"/>
+                <text x="665" y="56" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="bold">Ổ cắm điện</text>
+                <!-- Lưu ý quy tắc vẽ -->
+                <rect x="12" y="70" width="696" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="360" y="92" text-anchor="middle" font-size="11.5" fill="#1e3a8a" font-weight="bold">QUY TẮC VÀNG KHI VẼ MẠCH: Aptomat / Cầu chì / Công tắc LUÔN mắc trên DÂY PHA (đỏ) → Tải mắc SONG SONG giữa pha và trung tính!</text>
+              </svg>
+            </div>
+
+            <!-- 2. Sơ đồ Mạch 3 pha Hình sao & Tam giác -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-brand-600 dark:text-brand-400">2. Sơ đồ Mạch 3 pha: Tải nối Sao ($Y$ – 4 dây) vs Tải nối Tam giác ($\\Delta$ – 3 dây)</div>
+              <svg viewBox="0 0 720 205" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Nửa trái: Nối Sao Y -->
+                <rect x="8" y="8" width="346" height="189" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+                <text x="181" y="27" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">TẢI NỐI HÌNH SAO (Y) — CÓ DÂY TRUNG TÍNH</text>
+                <!-- 4 dây nguồn -->
+                <line x1="25" y1="55" x2="170" y2="55" stroke="#dc2626" stroke-width="2.2"/>
+                <line x1="25" y1="90" x2="170" y2="90" stroke="#ea580c" stroke-width="2.2"/>
+                <line x1="25" y1="125" x2="170" y2="125" stroke="#2563eb" stroke-width="2.2"/>
+                <line x1="25" y1="162" x2="295" y2="162" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="6,3"/>
+                <text x="32" y="50" font-size="11" font-weight="bold" fill="#dc2626">Pha A (L1)</text>
+                <text x="32" y="85" font-size="11" font-weight="bold" fill="#ea580c">Pha B (L2)</text>
+                <text x="32" y="120" font-size="11" font-weight="bold" fill="#2563eb">Pha C (L3)</text>
+                <text x="32" y="157" font-size="11" font-weight="bold" fill="#1e293b">Trung tính O (N)</text>
+                <!-- Mũi tên Ud, Up -->
+                <line x1="125" y1="57" x2="125" y2="88" stroke="#7c3aed" stroke-width="1.6"/>
+                <text x="130" y="76" font-size="10.5" fill="#7c3aed" font-weight="bold">Ud=380V</text>
+                <line x1="125" y1="127" x2="125" y2="160" stroke="#059669" stroke-width="1.6"/>
+                <text x="130" y="148" font-size="10.5" fill="#059669" font-weight="bold">Up=220V</text>
+                <!-- 3 tải ZA, ZB, ZC chụm về O' -->
+                <rect x="195" y="45" width="44" height="20" fill="#fef3c7" stroke="#92400e" stroke-width="1.8"/>
+                <text x="217" y="59" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">ZA</text>
+                <line x1="170" y1="55" x2="195" y2="55" stroke="#dc2626" stroke-width="2"/>
+                <line x1="239" y1="55" x2="295" y2="55" stroke="#1e293b" stroke-width="2"/>
+
+                <rect x="195" y="80" width="44" height="20" fill="#fef3c7" stroke="#92400e" stroke-width="1.8"/>
+                <text x="217" y="94" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">ZB</text>
+                <line x1="170" y1="90" x2="195" y2="90" stroke="#ea580c" stroke-width="2"/>
+                <line x1="239" y1="90" x2="295" y2="90" stroke="#1e293b" stroke-width="2"/>
+
+                <rect x="195" y="115" width="44" height="20" fill="#fef3c7" stroke="#92400e" stroke-width="1.8"/>
+                <text x="217" y="129" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">ZC</text>
+                <line x1="170" y1="125" x2="195" y2="125" stroke="#2563eb" stroke-width="2"/>
+                <line x1="239" y1="125" x2="295" y2="125" stroke="#1e293b" stroke-width="2"/>
+
+                <line x1="295" y1="55" x2="295" y2="162" stroke="#1e293b" stroke-width="2.2"/>
+                <circle cx="295" cy="90" r="4" fill="#1e293b"/>
+                <text x="312" y="94" font-size="11" font-weight="bold" fill="#1e293b">O'</text>
+                <text x="181" y="186" text-anchor="middle" font-size="10.5" fill="#78350f">3 điểm cuối X, Y, Z chụm thành O' nối về dây trung tính O</text>
+
+                <!-- Nửa phải: Nối Tam giác Δ -->
+                <rect x="366" y="8" width="346" height="189" rx="10" fill="#f0f9ff" stroke="#bae6fd"/>
+                <text x="539" y="27" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#075985">TẢI NỐI HÌNH TAM GIÁC (Δ) — 3 DÂY PHA</text>
+                <!-- 3 dây pha -->
+                <line x1="382" y1="62" x2="520" y2="62" stroke="#dc2626" stroke-width="2.2"/>
+                <line x1="382" y1="112" x2="520" y2="112" stroke="#ea580c" stroke-width="2.2"/>
+                <line x1="382" y1="162" x2="520" y2="162" stroke="#2563eb" stroke-width="2.2"/>
+                <text x="390" y="57" font-size="11" font-weight="bold" fill="#dc2626">Pha A (Id)</text>
+                <text x="390" y="107" font-size="11" font-weight="bold" fill="#ea580c">Pha B (Id)</text>
+                <text x="390" y="157" font-size="11" font-weight="bold" fill="#2563eb">Pha C (Id)</text>
+                <!-- Tam giác tải -->
+                <polygon points="520,62 645,112 520,162" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+                <line x1="520" y1="112" x2="645" y2="112" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <circle cx="520" cy="62" r="4" fill="#dc2626"/>
+                <circle cx="645" cy="112" r="4" fill="#ea580c"/>
+                <circle cx="520" cy="162" r="4" fill="#2563eb"/>
+                <rect x="502" y="99" width="36" height="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+                <text x="520" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">ZCA</text>
+                <rect x="572" y="72" width="36" height="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+                <text x="590" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">ZAB</text>
+                <rect x="572" y="130" width="36" height="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+                <text x="590" y="144" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">ZBC</text>
+                <text x="539" y="186" text-anchor="middle" font-size="10.5" fill="#0c4a6e">Đầu pha này nối cuối pha kia khép kín • Mỗi tải nhận đủ Ud = 380 V</text>
+              </svg>
+            </div>
+
+            <!-- 3. Sơ đồ Hệ thống điện gia đình (Bài 8) -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-brand-600 dark:text-brand-400">3. Sơ đồ khối Hệ thống điện trong gia đình (Bài 8)</div>
+              <svg viewBox="0 0 720 125" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-1">
+                <defs><marker id="arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#334155"/></marker></defs>
+                <rect x="10" y="38" width="96" height="48" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="58" y="59" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">Lưới hạ áp</text>
+                <text x="58" y="75" text-anchor="middle" font-size="10" fill="#991b1b">220V – 50Hz</text>
+
+                <line x1="106" y1="62" x2="128" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arr-b)"/>
+
+                <rect x="132" y="38" width="110" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="187" y="59" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Đóng-cắt nguồn</text>
+                <text x="187" y="75" text-anchor="middle" font-size="10" fill="#92400e">& Công tơ điện</text>
+
+                <line x1="242" y1="62" x2="264" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arr-b)"/>
+
+                <rect x="268" y="38" width="108" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="322" y="59" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e40af">Tủ điện tổng</text>
+                <text x="322" y="75" text-anchor="middle" font-size="10" fill="#1e40af">(Aptomat tổng)</text>
+
+                <line x1="376" y1="62" x2="398" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arr-b)"/>
+
+                <rect x="402" y="38" width="118" height="48" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+                <text x="461" y="59" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3730a3">Tủ điện nhánh</text>
+                <text x="461" y="75" text-anchor="middle" font-size="10" fill="#3730a3">(CB chiếu sáng/tải)</text>
+
+                <!-- Chia 3 nhánh tải -->
+                <path d="M520 62 L542 62 M542 22 L542 102 M542 22 L560 22 M542 62 L560 62 M542 102 L560 102" fill="none" stroke="#334155" stroke-width="2"/>
+                <rect x="562" y="8" width="146" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="635" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Nhánh chiếu sáng (Đèn)</text>
+                <rect x="562" y="48" width="146" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="635" y="66" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Nhánh ổ cắm (Quạt, TV)</text>
+                <rect x="562" y="88" width="146" height="28" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+                <text x="635" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#9d174d">Nhánh riêng (Bình NL, ĐH)</text>
+              </svg>
+            </div>
+
+            <!-- 4. Sơ đồ Mạch 2 công tắc 3 cực điều khiển 1 đèn (Bài 10) -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-brand-600 dark:text-brand-400">4. Sơ đồ nguyên lí Mạch 2 công tắc 3 cực điều khiển 1 đèn (Mạch cầu thang – Bài 10)</div>
+              <svg viewBox="0 0 720 175" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Dây trung tính O (đen) trên, dây pha A (đỏ) dưới -->
+                <line x1="35" y1="26" x2="670" y2="26" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="682" y="30" font-size="12" font-weight="bold" fill="#1e293b">O</text>
+                <line x1="35" y1="52" x2="670" y2="52" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="682" y="56" font-size="12" font-weight="bold" fill="#dc2626">A</text>
+
+                <!-- Từ A xuống Cầu chì -> CT1 -->
+                <circle cx="80" cy="52" r="3.5" fill="#dc2626"/>
+                <line x1="80" y1="52" x2="80" y2="120" stroke="#dc2626" stroke-width="2.2"/>
+                <line x1="80" y1="120" x2="125" y2="120" stroke="#dc2626" stroke-width="2.2"/>
+                <!-- Cầu chì -->
+                <rect x="125" y="110" width="46" height="20" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                <line x1="125" y1="120" x2="171" y2="120" stroke="#dc2626" stroke-width="1.5"/>
+                <text x="148" y="104" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Cầu chì</text>
+                <line x1="171" y1="120" x2="232" y2="120" stroke="#dc2626" stroke-width="2.2"/>
+
+                <!-- Công tắc 3 cực 1 -->
+                <circle cx="255" cy="120" r="24" fill="#fff7ed" stroke="#1e293b" stroke-width="1.8"/>
+                <circle cx="238" cy="120" r="3" fill="#dc2626"/>
+                <circle cx="268" cy="107" r="3" fill="#1e293b"/>
+                <circle cx="268" cy="133" r="3" fill="#1e293b"/>
+                <line x1="238" y1="120" x2="266" y2="108" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="268" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">1</text>
+                <text x="268" y="156" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">2</text>
+                <text x="225" y="156" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9a3412">CT1</text>
+
+                <!-- 2 dây nối giữa CT1 và CT2 -->
+                <line x1="268" y1="107" x2="432" y2="107" stroke="#dc2626" stroke-width="2.2"/>
+                <line x1="268" y1="133" x2="432" y2="133" stroke="#dc2626" stroke-width="2.2"/>
+
+                <!-- Công tắc 3 cực 2 -->
+                <circle cx="445" cy="120" r="24" fill="#fff7ed" stroke="#1e293b" stroke-width="1.8"/>
+                <circle cx="462" cy="120" r="3" fill="#dc2626"/>
+                <circle cx="432" cy="107" r="3" fill="#1e293b"/>
+                <circle cx="432" cy="133" r="3" fill="#1e293b"/>
+                <line x1="462" y1="120" x2="434" y2="108" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="432" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">1</text>
+                <text x="432" y="156" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">2</text>
+                <text x="475" y="156" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9a3412">CT2</text>
+
+                <!-- Từ cực động CT2 -> Đèn -> Dây O -->
+                <line x1="462" y1="120" x2="575" y2="120" stroke="#dc2626" stroke-width="2.2"/>
+                <line x1="575" y1="120" x2="575" y2="95" stroke="#dc2626" stroke-width="2.2"/>
+                <!-- Đèn Đ1 -->
+                <circle cx="575" cy="78" r="17" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+                <line x1="563" y1="66" x2="587" y2="90" stroke="#1e293b" stroke-width="2"/>
+                <line x1="587" y1="66" x2="563" y2="90" stroke="#1e293b" stroke-width="2"/>
+                <text x="610" y="83" font-size="12" font-weight="bold" fill="#1e293b">Đ1</text>
+                <line x1="575" y1="61" x2="575" y2="26" stroke="#1e293b" stroke-width="2.2"/>
+                <circle cx="575" cy="26" r="3.5" fill="#1e293b"/>
+
+                <text x="360" y="170" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="bold">• Cùng vị trí (1-1 hoặc 2-2) → Mạch kín → ĐÈN SÁNG   |   • Đối nhau (1-2 hoặc 2-1) → Mạch hở → ĐÈN TẮT</text>
+              </svg>
+              <div class="text-xs text-slate-600 dark:text-slate-300">
+                <b>Mẹo chuyển từ Sơ đồ nguyên lí sang Sơ đồ lắp đặt (4 bước):</b> (1) Vẽ đường dây nguồn (A, O) ở trên $\\to$ (2) Xác định vị trí bảng điện & đèn $\\to$ (3) Vẽ kí hiệu thiết bị vào đúng bảng điện $\\to$ (4) Nối dây theo đúng nguyên lí, đảm bảo không cắt chéo rườm rà và có chấm tròn ở điểm nối dây.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'cncn_5',
+        title: '🔍 TỦ TỰ LUẬN CÂU 2 (Bài 11): Kĩ năng "Soi lỗi & Nhận xét sơ đồ an toàn điện"',
+        content: `
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 space-y-2">
+              <div class="font-extrabold text-rose-800 dark:text-rose-300">🚨 CHECKLIST 5 LỖI KINH ĐIỂN KHI ĐỀ CHO SƠ ĐỒ & YÊU CẦU NHẬN XÉT:</div>
+              <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm">
+                <li><b>Lỗi 1 – Aptomat / Cầu chì / Công tắc mắc trên DÂY TRUNG TÍNH (O/N):</b>
+                  <br>• <i>Tác hại:</i> Khi ngắt công tắc hoặc cầu chì đứt, dòng điện $220\\text{ V}$ từ dây pha (A) vẫn truyền thẳng tới bóng đèn/tải $\\Rightarrow$ chạm vào khi thay bóng, sửa chữa sẽ <b>bị điện giật chết người</b>!
+                  <br>• <i>Cách sửa:</i> Bắt buộc chuyển toàn bộ aptomat, cầu chì, công tắc sang mắc nối tiếp trên <b>dây pha (A / L)</b>.
+                </li>
+                <li><b>Lỗi 2 – Thiếu thiết bị bảo vệ (Aptomat tổng/nhánh, cầu chì) hoặc dùng chung 1 CB nhỏ cho tải lớn:</b>
+                  <br>• <i>Tác hại:</i> Khi xảy ra quá tải hoặc ngắn mạch (chập điện), mạch không tự cắt $\\Rightarrow$ <b>cháy dây dẫn, hỏng thiết bị, hỏa hoạn</b>.
+                  <br>• <i>Cách sửa:</i> Lắp aptomat tổng sau công tơ và tách riêng aptomat nhánh phù hợp dòng tính toán cho tải công suất lớn (bình nóng lạnh, điều hòa, bếp từ).
+                </li>
+                <li><b>Lỗi 3 – Thiếu dây nối đất (PE – tiếp địa) hoặc Aptomat chống giật (RCBO/ELCB):</b>
+                  <br>• <i>Tác hại:</i> Với thiết bị vỏ kim loại đặt nơi ẩm ướt (<b>bình nóng lạnh, máy giặt, tủ lạnh</b>), khi cách điện hỏng rò điện ra vỏ, người chạm vào sẽ <b>bị điện giật</b>.
+                  <br>• <i>Cách sửa:</i> Nối đất vỏ kim loại (dây PE) và lắp aptomat chống rò/chống giật (RCBO/ELCB) cho nhánh phòng tắm/máy giặt.
+                </li>
+                <li><b>Lỗi 4 – Mắc NỐI TIẾP các thiết bị tiêu thụ (đèn, ổ cắm) với nhau:</b>
+                  <br>• <i>Tác hại:</i> Điện áp $220\\text{ V}$ bị chia nhỏ nên thiết bị không đủ áp để hoạt động; nếu 1 bóng cháy thì toàn bộ mạch ngừng hoạt động.
+                  <br>• <i>Cách sửa:</i> Mắc <b>song song</b> các tải giữa dây pha và dây trung tính.
+                </li>
+                <li><b>Lỗi 5 – Chọn sai tiết diện dây / Cắm quá nhiều tải công suất lớn vào 1 ổ cắm kéo dài:</b>
+                  <br>• <i>Tác hại:</i> Dòng thực tế $I > I_{\\text{cho phép}}$ gây phát nóng, chảy vỏ cách điện, ngắn mạch.
+                  <br>• <i>Cách sửa:</i> Tính $I = P/(U\\cos\\varphi)$, tách nhánh riêng và tăng tiết diện dây đạt chuẩn.
+                </li>
+              </ol>
+            </div>
+
+            <!-- Hình SVG so sánh Sơ đồ SAI vs ĐÚNG -->
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-bold text-xs uppercase text-slate-500">Minh họa đối chiếu: Soi nhanh 3 lỗi sai trên sơ đồ mẫu</div>
+              <svg viewBox="0 0 720 185" class="w-full h-auto bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Bên trái: Sơ đồ SAI -->
+                <rect x="8" y="8" width="346" height="169" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+                <text x="181" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">❌ SƠ ĐỒ MẤT AN TOÀN (CÓ 3 LỖI)</text>
+                <line x1="25" y1="48" x2="335" y2="48" stroke="#dc2626" stroke-width="2.2"/>
+                <text x="34" y="43" font-size="10.5" font-weight="bold" fill="#dc2626">Pha A (220V)</text>
+                <line x1="25" y1="145" x2="335" y2="145" stroke="#1e293b" stroke-width="2.2"/>
+                <text x="34" y="162" font-size="10.5" font-weight="bold" fill="#1e293b">Trung tính O</text>
+                <!-- Đèn nối thẳng A, công tắc lại mắc dưới dây O (SAI!) -->
+                <line x1="115" y1="48" x2="115" y2="78" stroke="#dc2626" stroke-width="2"/>
+                <circle cx="115" cy="92" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="105" y1="82" x2="125" y2="102" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="125" y1="82" x2="105" y2="102" stroke="#1e293b" stroke-width="1.6"/>
+                <line x1="115" y1="106" x2="115" y2="120" stroke="#1e293b" stroke-width="2"/>
+                <!-- Công tắc mắc ở dây O -->
+                <line x1="115" y1="120" x2="132" y2="132" stroke="#b91c1c" stroke-width="2.2"/>
+                <line x1="115" y1="136" x2="115" y2="145" stroke="#1e293b" stroke-width="2"/>
+                <text x="158" y="130" font-size="9.5" font-weight="bold" fill="#b91c1c">Lỗi 1: CT ở dây O</text>
+                <!-- Bình nóng lạnh không CB, không nối đất -->
+                <line x1="265" y1="48" x2="265" y2="75" stroke="#dc2626" stroke-width="2"/>
+                <rect x="230" y="75" width="70" height="36" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+                <text x="265" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e293b">Bình NL</text>
+                <text x="265" y="104" text-anchor="middle" font-size="9" fill="#b91c1c">2500W (No PE)</text>
+                <line x1="265" y1="111" x2="265" y2="145" stroke="#1e293b" stroke-width="2"/>
+                <text x="255" y="66" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b91c1c">Lỗi 2: Thiếu CB</text>
+                <text x="265" y="132" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b91c1c">Lỗi 3: Thiếu PE</text>
+
+                <!-- Bên phải: Sơ đồ ĐÚNG -->
+                <rect x="366" y="8" width="346" height="169" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+                <text x="539" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">✅ SƠ ĐỒ CHUẨN AN TOÀN ĐIỆN</text>
+                <line x1="382" y1="48" x2="695" y2="48" stroke="#dc2626" stroke-width="2.2"/>
+                <text x="392" y="43" font-size="10.5" font-weight="bold" fill="#dc2626">Pha A</text>
+                <line x1="382" y1="145" x2="695" y2="145" stroke="#1e293b" stroke-width="2.2"/>
+                <text x="392" y="162" font-size="10.5" font-weight="bold" fill="#1e293b">Trung tính O</text>
+                <!-- CB + CT ở trên dây Pha A -->
+                <line x1="470" y1="48" x2="470" y2="58" stroke="#dc2626" stroke-width="2"/>
+                <rect x="454" y="58" width="32" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="470" y="69" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">CB</text>
+                <line x1="470" y1="74" x2="484" y2="88" stroke="#dc2626" stroke-width="2"/>
+                <line x1="470" y1="92" x2="470" y2="100" stroke="#dc2626" stroke-width="2"/>
+                <circle cx="470" cy="114" r="13" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="461" y1="105" x2="479" y2="123" stroke="#1e293b" stroke-width="1.5"/>
+                <line x1="479" y1="105" x2="461" y2="123" stroke="#1e293b" stroke-width="1.5"/>
+                <line x1="470" y1="127" x2="470" y2="145" stroke="#1e293b" stroke-width="2"/>
+                <text x="506" y="88" font-size="9.5" font-weight="bold" fill="#15803d">CT ở dây A</text>
+                <!-- Bình NL có RCBO + dây tiếp địa PE -->
+                <line x1="615" y1="48" x2="615" y2="58" stroke="#dc2626" stroke-width="2"/>
+                <rect x="593" y="58" width="44" height="17" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="615" y="70" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#15803d">RCBO</text>
+                <line x1="615" y1="75" x2="615" y2="86" stroke="#dc2626" stroke-width="2"/>
+                <rect x="583" y="86" width="64" height="32" rx="5" fill="#e2e8f0" stroke="#15803d" stroke-width="1.8"/>
+                <text x="615" y="106" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e293b">Bình NL</text>
+                <line x1="615" y1="118" x2="615" y2="145" stroke="#1e293b" stroke-width="2"/>
+                <!-- Dây nối đất PE -->
+                <line x1="647" y1="102" x2="672" y2="102" stroke="#16a34a" stroke-width="2"/>
+                <line x1="672" y1="102" x2="672" y2="122" stroke="#16a34a" stroke-width="2"/>
+                <line x1="661" y1="122" x2="683" y2="122" stroke="#16a34a" stroke-width="2"/>
+                <line x1="665" y1="127" x2="679" y2="127" stroke="#16a34a" stroke-width="1.6"/>
+                <line x1="669" y1="132" x2="675" y2="132" stroke="#16a34a" stroke-width="1.6"/>
+                <text x="672" y="144" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#15803d">PE</text>
+              </svg>
+            </div>
+
+            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs">
+              <b>✍️ Khung trình bày Tự luận Câu 2 ăn trọn 1,0 điểm:</b> (1) Kết luận ngay sơ đồ <i>“Chưa đảm bảo an toàn điện”</i> (0,1đ) $\\to$ (2) Liệt kê từng lỗi sai theo gạch đầu dòng kèm <b>hậu quả/nguy cơ</b> của mỗi lỗi (0,5đ) $\\to$ (3) Đề xuất <b>biện pháp khắc phục cụ thể</b> tương ứng cho từng lỗi (0,4đ).
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'cncn_6',
+        title: 'Chủ đề 4: Tiết kiệm điện năng & An toàn khi thao tác (Bài 11–12)',
         content: `
           <ul class="list-disc pl-5 space-y-1.5 text-sm">
-            <li><b>An toàn điện năng (Bài 11 – hay ra Tự luận):</b>
-              <br>• <i>Khi lắp đặt/sửa chữa:</i> <b>Ngắt nguồn điện trước khi lắp đặt</b> (tuyệt đối không đóng nguồn trước), đi giày/dép cách điện, đứng nơi khô ráo, dùng dụng cụ có tay cầm cách điện, kiểm tra không hở điện trước khi cấp nguồn.
-              <br>• <i>Khi sử dụng:</i> Nối đất (tiếp địa) vỏ kim loại các thiết bị (máy giặt, bình nóng lạnh), lắp aptomat chống giật (RCBO/ELCB), không chạm tay ướt vào ổ cắm, tránh xa đường dây cao áp khi mưa bão.
-            </li>
+            <li><b>An toàn khi lắp đặt & sử dụng (Bài 11):</b> Luôn <b>ngắt nguồn điện trước khi lắp đặt/sửa chữa</b>, đi giày dép cách điện nơi khô ráo, chỉ bật nguồn khi đảm bảo không có phần hở điện. Khi có người bị điện giật: ngắt nguồn ngay hoặc tách nạn nhân bằng vật cách điện khô (tuyệt đối không chạm tay trần), sơ cứu và gọi 115.</li>
             <li><b>Tiết kiệm điện năng (Bài 12):</b> Thực hiện xuyên suốt từ <b>giai đoạn thiết kế đến sử dụng, vận hành</b>. Biện pháp: tận dụng ánh sáng/thông gió tự nhiên, dùng <b>đèn LED</b> thay đèn sợi đốt, chọn thiết bị hiệu suất cao/có cảm biến bật tắt tự động, tắt thiết bị khi không dùng.</li>
           </ul>
         `
@@ -634,77 +1047,262 @@ const SUBJECTS = [
     flashcards: [
       { front: 'Chiều dài đường dây truyền tải 500 kV Bắc – Nam và mốc thống nhất hệ thống điện VN?', back: 'Dài khoảng 1 487 km, thống nhất năm 1994 (trước năm 1994 chia thành 3 hệ thống độc lập).' },
       { front: 'Điện áp và tần số mạng điện hạ áp sinh hoạt ở Việt Nam?', back: 'Điện áp pha 220 V (điện áp dây 380 V / 0,4 kV), tần số 50 Hz.' },
-      { front: 'Quan hệ $U_d, U_p$ và $I_d, I_p$ khi tải 3 pha nối hình sao ($Y$) vs tam giác ($\\Delta$)?', back: 'Nối sao ($Y$): $U_d = \\sqrt{3}U_p, I_d = I_p$. Nối tam giác ($\\Delta$): $U_d = U_p, I_d = \\sqrt{3}I_p$.' },
+      { front: 'Quan hệ $U_d, U_p$ và $I_d, I_p$ khi tải 3 pha nối hình sao ($Y$) vs tam giác ($\\Delta$)?', back: 'Nối sao ($Y$): $U_d = \\sqrt{3}U_p,\\; I_d = I_p$. Nối tam giác ($\\Delta$): $U_d = U_p,\\; I_d = \\sqrt{3}I_p$.' },
+      { front: 'Nguồn 3 pha $380/220\\text{ V}$. Khi nào nối tải hình Sao ($Y$), khi nào nối hình Tam giác ($\\Delta$)?', back: 'Tải có $U_{\\text{đm}} = 220\\text{ V} (= U_p)$ $\\to$ nối Sao ($Y$). Tải có $U_{\\text{đm}} = 380\\text{ V} (= U_d)$ $\\to$ nối Tam giác ($\\Delta$).' },
+      { front: 'Công thức tính công suất tác dụng của tải 3 pha đối xứng?', back: '$P = 3 U_p I_p \\cos\\varphi = \\sqrt{3} U_d I_d \\cos\\varphi$.' },
+      { front: 'Công thức tính dòng điện làm việc $I$, tiết diện dây đồng $S$ và chọn Aptomat cho tải 1 pha?', back: '$I = \\dfrac{P}{U\\cos\\varphi}$; $S \\ge \\dfrac{I}{J}$ (chọn chuẩn lớn hơn: 1; 1,5; 2,5; 4; 6 mm²); $I_{\\text{đm CB}} \\ge (1,2 \\sim 1,5) I$.' },
+      { front: 'Tủ lạnh $P = 2,2\\text{ kW}$, $U = 220\\text{ V}$, $\\cos\\varphi = 0,8$. Tính dòng điện $I$ và chọn cỡ dây đồng ($J = 6\\text{ A/mm}^2$)?', back: '$I = 2200/(220\\times 0,8) = 12,5\\text{ A}$; $S \\ge 12,5/6 = 2,08\\text{ mm}^2 \\Rightarrow$ chọn dây $2,5\\text{ mm}^2$ và Aptomat $16\\text{ A}$.' },
+      { front: 'Tại sao công tắc, cầu chì và aptomat BẮT BUỘC phải mắc trên dây pha (A), không được mắc trên dây trung tính (O)?', back: 'Vì nếu mắc trên dây trung tính, khi ngắt công tắc thiết bị vẫn mang điện áp $220\\text{ V}$ nối với dây pha $\\to$ dễ gây điện giật khi sửa chữa!' },
+      { front: '3 lỗi mất an toàn phổ biến nhất khi nhận xét sơ đồ điện gia đình (Tự luận Câu 2 – Bài 11)?', back: '(1) Công tắc/cầu chì mắc nhầm dây trung tính; (2) Thiếu aptomat bảo vệ hoặc quá tải chung 1 nhánh; (3) Thiếu nối đất (PE) / aptomat chống giật (RCBO) cho bình nóng lạnh, máy giặt.' },
       { front: 'Trạng thái đèn trong mạch 2 công tắc 3 cực điều khiển 1 đèn?', back: 'Cùng vị trí (1–1 hoặc 2–2): Đèn SÁNG. Đối nhau (1–2 hoặc 2–1): Đèn TẮT.' },
-      { front: 'Công thức tính dòng điện qua dây dẫn cho thiết bị 1 pha có công suất $P$, điện áp $U$, hệ số $\\cos\\varphi$?', back: '$I = \\dfrac{P}{U \\cdot \\cos\\varphi}$.' },
       { front: 'Chức năng chính của Aptomat (CB) so với công tắc điện?', back: 'Aptomat vừa đóng – cắt điện vừa TỰ ĐỘNG cắt mạch bảo vệ khi quá tải, ngắn mạch; công tắc chỉ đóng – cắt bằng tay cho tải nhỏ.' },
-      { front: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tua-bin là gì?', back: 'Hơi nước (áp suất và nhiệt độ cao).' },
+      { front: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tua-bin là gì? Còn ở nhà máy thủy điện?', back: 'Nhiệt điện: hơi nước áp suất cao. Thủy điện: dòng nước chảy (thế năng $\\to$ động năng).' },
+      { front: 'Mắc nối tiếp 2 bóng đèn $220\\text{ V}$ vào nguồn $220\\text{ V}$ sẽ gây ra lỗi gì?', back: 'Mỗi bóng chỉ nhận $110\\text{ V}$ nên sáng rất yếu, và nếu 1 bóng cháy thì bóng kia tắt luôn $\\to$ phải mắc SONG SONG.' },
       { front: 'Tiết kiệm điện năng cần được thực hiện từ giai đoạn nào?', back: 'Từ giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.' }
     ],
-    exam: {
-      title: 'Đề thi thử Công nghệ CN 12 (Sát Ma trận & Đề cương HK1)',
-      p1: [
-        { q: 'Kĩ thuật điện là ngành', opts: ['kĩ thuật.', 'chế tạo.', 'gia công.', 'tái chế.'], ans: 0, exp: 'Kĩ thuật điện là một ngành kĩ thuật.' },
-        { q: 'Yêu cầu về trình độ đối với kĩ sư thiết kế điện là:', opts: ['Trình độ đại học ngành kĩ thuật điện.', 'Trình độ cao đẳng nghề kĩ thuật điện.', 'Trình độ trung cấp nghề kĩ thuật điện.', 'Tốt nghiệp THPT.'], ans: 0, exp: 'Kĩ sư thiết kế điện yêu cầu trình độ đại học ngành kĩ thuật điện.' },
-        { q: 'Bộ phận nào có chức năng nối từ điểm trung tính của nguồn đến điểm trung tính của tải trong mạch 3 pha?', opts: ['Dây pha.', 'Dây trung tính.', 'Điện áp dây.', 'Điện áp pha.'], ans: 1, exp: 'Dây trung tính nối giữa hai điểm trung tính của nguồn và tải.' },
-        { q: 'Trạm giảm áp có trong sơ đồ truyền tải điện gồm các cấp:', opts: ['22/220 kV; 220/110 kV; 110/22 kV.', '220/110 kV; 110/22 kV; 22/0,4 kV.', '220/110 kV; 22/110 kV; 10,5/110 kV.', '10,5/220 kV; 22/110 kV; 110/220 kV.'], ans: 1, exp: 'Trạm giảm áp hạ điện áp từ cao xuống thấp: 220/110, 110/22, 22/0,4 kV.' },
-        { q: 'Hệ thống điện nước ta được chia thành ba hệ thống điện độc lập trong khoảng thời gian nào?', opts: ['Sau năm 1994.', 'Trước năm 1994.', 'Hiện nay.', 'Không xác định.'], ans: 1, exp: 'Trước năm 1994 chia 3 miền độc lập; từ 1994 nối mạch 500 kV Bắc – Nam.' },
-        { q: 'Đường dây truyền tải điện năng Bắc – Nam 500 kV có chiều dài khoảng:', opts: ['1 487 km.', '1 478 km.', '1 487 m.', '1 478 m.'], ans: 0, exp: 'Đường dây 500 kV Bắc – Nam dài khoảng 1 487 km.' },
-        { q: 'Nguồn năng lượng tái tạo được sử dụng để sản xuất điện năng là:', opts: ['Than đá.', 'Dầu mỏ.', 'Sóng biển.', 'Khí tự nhiên.'], ans: 2, exp: 'Sóng biển là nguồn năng lượng tái tạo.' },
-        { q: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tua-bin là:', opts: ['nhiên liệu.', 'nước.', 'hơi nước.', 'quạt gió.'], ans: 2, exp: 'Hơi nước áp suất cao làm quay tua-bin nhiệt điện.' },
-        { q: 'Mạng điện sản xuất quy mô nhỏ cấp điện cho tải tiêu thụ khoảng:', opts: ['Vài chục kW đến vài trăm kW.', 'Vài trăm kW đến vài nghìn kW.', 'Vài nghìn kW đến vài trăm nghìn kW.', 'Vài trăm nghìn kW đến vài triệu kW.'], ans: 0, exp: 'Công suất mạng điện sản xuất quy mô nhỏ từ vài chục đến vài trăm kW.' },
-        { q: 'Thiết bị nào dưới đây KHÔNG là tải tiêu thụ của mạng điện sản xuất quy mô nhỏ?', opts: ['Máy khoan bàn.', 'Động cơ điện 3 pha.', 'Hệ thống đèn xưởng.', 'Trạm biến áp.'], ans: 3, exp: 'Trạm biến áp là thiết bị nguồn/phân phối, không phải tải tiêu thụ.' },
-        { q: 'Cấp điện áp pha và tần số thường dùng trong mạng điện hạ áp sinh hoạt ở Việt Nam là:', opts: ['110 V – 60 Hz.', '220 V – 50 Hz.', '380 V – 60 Hz.', '100 V – 50 Hz.'], ans: 1, exp: 'Việt Nam dùng lưới sinh hoạt 220 V, tần số 50 Hz.' },
-        { q: 'Điện áp loại 220 V KHÔNG được sử dụng phổ biến ở khu vực nào sau đây?', opts: ['Việt Nam.', 'Các nước châu Âu.', 'Khu vực Bắc Mỹ.', 'Các nước châu Phi.'], ans: 2, exp: 'Khu vực Bắc Mỹ (Mĩ, Canada) dùng chuẩn 120 V / 60 Hz.' },
-        { q: 'Thiết bị điện có chức năng đo lượng điện năng tiêu thụ trong hệ thống điện gia đình là:', opts: ['Công tơ điện.', 'Công tắc điện.', 'Dây dẫn điện.', 'Aptomat.'], ans: 0, exp: 'Công tơ điện dùng để đo điện năng tiêu thụ (kWh).' },
-        { q: 'Tủ điện tổng trong gia đình có nhiệm vụ bảo vệ chống quá tải và đóng – cắt nguồn điện từ', opts: ['công tơ điện cấp cho hệ thống điện và các mạch nhánh.', 'mạch nhánh cấp cho hệ thống chiếu sáng.', 'tủ điện nhánh cấp cho tải.', 'ổ cắm đến bóng đèn.'], ans: 0, exp: 'Tủ điện tổng nhận điện từ công tơ và phân phối cho các mạch nhánh.' },
-        { q: 'Dây dẫn điện có vai trò gì trong hệ thống điện?', opts: ['Kết nối các thành phần, thiết bị và truyền tải điện năng từ nguồn đến tải.', 'Giảm điện áp của nguồn điện.', 'Lưu trữ năng lượng điện.', 'Tự động ngắt mạch khi quá tải.'], ans: 0, exp: 'Dây dẫn kết nối và truyền tải điện năng từ nguồn tới tải.' },
-        { q: 'Khi thiết kế và lắp đặt hệ thống điện gia đình, để đảm bảo an toàn và hiệu quả cần:', opts: ['Dùng toàn bộ thiết bị công suất cực đại.', 'Lắp đặt hệ thống dây dẫn và thiết bị bảo vệ (cầu chì, aptomat) đúng tiêu chuẩn, phù hợp công suất tải.', 'Đấu tất cả thiết bị vào cùng một mạch nhánh duy nhất.', 'Nối trực tiếp thiết bị vào lưới hạ áp không qua aptomat.'], ans: 1, exp: 'Phải chọn dây dẫn và thiết bị bảo vệ đúng tiêu chuẩn, phù hợp công suất tải.' },
-        { q: 'Chức năng của công tắc điện là:', opts: ['Tự động cắt điện khi ngắn mạch.', 'Đóng – cắt điện bằng tay cho các đồ dùng điện công suất nhỏ.', 'Đo điện năng tiêu thụ.', 'Biến đổi điện áp 220V thành 12V.'], ans: 1, exp: 'Công tắc dùng đóng – cắt bằng tay cho thiết bị công suất nhỏ (đèn, quạt...).' },
-        { q: 'Dòng điện ngắn mạch định mức của aptomat là:', opts: ['Giá trị dòng ngắn mạch lớn nhất aptomat có thể cắt trong 1 phút mà không bị phá hủy.', 'Giá trị dòng ngắn mạch nhỏ nhất aptomat cắt trong 1 phút.', 'Giá trị dòng ngắn mạch lớn nhất mà aptomat có thể cắt trong 1 giây mà không bị phá hủy.', 'Giá trị dòng ngắn mạch nhỏ nhất cắt trong 1 giây.'], ans: 2, exp: 'Là dòng ngắn mạch lớn nhất aptomat cắt được trong 1 giây mà không bị phá hủy.' },
-        { q: 'Hướng dẫn nào sau đây KHÔNG đảm bảo an toàn điện khi lắp đặt mạch?', opts: ['Đi giày, dép cách điện và lắp đặt nơi khô ráo.', 'Lắp đặt hoàn chỉnh mạch điện trước khi đấu nối vào nguồn.', 'Đóng nguồn điện trước khi lắp đặt mạch điện.', 'Chỉ bật nguồn khi đảm bảo không có phần hở điện.'], ans: 2, exp: 'Đóng nguồn trước khi lắp đặt cực kì nguy hiểm, dễ gây điện giật!' },
-        { q: 'Trong mạch điện hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở cùng 1 vị trí (1–1 hoặc 2–2) thì trạng thái đèn là:', opts: ['Đèn sáng.', 'Đèn tắt.', 'Đèn chớp tắt.', 'Đèn cháy đứt.'], ans: 0, exp: 'Ở vị trí 1–1 hoặc 2–2 mạch kín $\\Rightarrow$ Đèn sáng.' },
-        { q: 'Tiêu chuẩn nào KHÔNG thuộc các tiêu chuẩn kiểm tra mạch điện sau khi lắp đặt?', opts: ['Lắp đặt đúng theo sơ đồ.', 'Giá thành các thiết bị điện không quá cao.', 'Các mối nối chắc, đẹp, không hở điện.', 'Mạch thông mạch, không đoản mạch.'], ans: 1, exp: 'Giá thành là yếu tố chọn mua, không phải tiêu chuẩn kiểm tra kĩ thuật sau lắp đặt.' },
-        { q: 'Chọn dây dẫn cho 1 tủ lạnh công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, hệ số công suất $0,8$. Dòng điện qua dây dẫn là:', opts: ['12,5 A.', '13,75 A.', '15,25 A.', '12,25 A.'], ans: 0, exp: '$I = \\dfrac{2200}{220 \\times 0,8} = 12,5\\text{ A}$.' },
-        { q: 'Tiết kiệm điện năng cần được thực hiện từ giai đoạn nào sau đây?', opts: ['Giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.', 'Chỉ ở giai đoạn thiết kế.', 'Chỉ khi vận hành thiết bị.', 'Chỉ khi sử dụng điều hòa.'], ans: 0, exp: 'Thực hiện xuyên suốt từ thiết kế đến sử dụng và vận hành.' },
-        { q: 'Khi thiết kế chiếu sáng gia đình, với cùng độ sáng nên chọn loại đèn nào để tiết kiệm điện nhất?', opts: ['Đèn sợi đốt.', 'Đèn LED.', 'Đèn halogen.', 'Đèn dây tóc trang trí.'], ans: 1, exp: 'Đèn LED có hiệu suất phát sáng cao nhất và tiết kiệm điện nhất.' }
-      ],
-      p2: [
-        {
-          stem: 'Câu 1 (Bài 3 – Mạch điện xoay chiều ba pha): Một tải ba pha đối xứng gồm ba điện trở giống nhau $R = 22\\,\\Omega$ được cấp điện từ nguồn ba pha 4 dây có điện áp dây $U_d = 380\\text{ V}$ (điện áp pha $U_p = 220\\text{ V}$).',
-          items: [
-            { text: 'Mạch điện xoay chiều ba pha gồm 3 thành phần chính là nguồn ba pha, đường dây truyền tải và tải ba pha.', ans: true, exp: 'Đúng.' },
-            { text: 'Nếu mắc tải theo hình sao ($Y$) thì điện áp đặt lên mỗi điện trở tải là $380\\text{ V}$.', ans: false, exp: 'Sai. Mắc hình sao thì $U_p = U_d / \\sqrt{3} = 220\\text{ V}$.' },
-            { text: 'Khi mắc tải theo hình sao ($Y$), cường độ dòng điện chạy trên mỗi dây pha bằng $I_d = I_p = 220 / 22 = 10\\text{ A}$.', ans: true, exp: 'Đúng. Nối sao có $I_d = I_p = U_p / R = 10\\text{ A}$.' },
-            { text: 'Nếu chuyển sang mắc tải theo hình tam giác ($\\Delta$) thì dòng điện pha $I_p = 380 / 22 \\approx 17,27\\text{ A}$ và dòng điện dây lớn gấp $\\sqrt{3}$ lần dòng điện pha.', ans: true, exp: 'Đúng. Nối tam giác có $U_p = U_d = 380\\text{ V}$ và $I_d = \\sqrt{3}I_p$.' }
-          ]
-        },
-        {
-          stem: 'Câu 2 (Bài 9 – Thiết bị điện trong hệ thống điện gia đình): Một gia đình lắp mới bình nóng lạnh công suất $2500\\text{ W}$ và điều hòa công suất $1500\\text{ W}$ dùng lưới điện $220\\text{ V}$ (giả sử $\\cos\\varphi = 1$).',
-          items: [
-            { text: 'Aptomat (CB) có chức năng đóng – cắt mạch và tự động ngắt điện khi xảy ra quá tải hoặc ngắn mạch.', ans: true, exp: 'Đúng.' },
-            { text: 'Công tơ điện có nhiệm vụ tự động cắt nguồn khi dòng điện vượt quá giới hạn an toàn.', ans: false, exp: 'Sai. Công tơ điện chỉ dùng để đo lượng điện năng tiêu thụ (kWh).' },
-            { text: 'Dòng điện chạy qua riêng nhánh bình nóng lạnh là $I = 2500 / 220 \\approx 11,36\\text{ A}$, nên chọn aptomat nhánh loại $16\\text{ A}$ (hoặc $20\\text{ A}$) là hợp lí.', ans: true, exp: 'Đúng. Chọn dòng định mức aptomat lớn hơn dòng làm việc tính toán khoảng 1,2–1,5 lần.' },
-            { text: 'Để tiết kiệm dây dẫn, nên cắm đồng thời cả bình nóng lạnh và điều hòa vào cùng một ổ cắm kéo dài loại $10\\text{ A}$.', ans: false, exp: 'Sai. Tổng dòng lên tới $4000 / 220 \\approx 18,2\\text{ A} > 10\\text{ A}$, gây quá tải cháy nổ nguy hiểm!' }
-          ]
-        }
-      ],
-      p3: [],
-      p4: [
-        {
-          q: 'Câu 1 (1,0 điểm – Bài 5: Sản xuất điện năng): So sánh nguyên lí sản xuất điện năng, ưu điểm và nhược điểm cơ bản của nhà máy thủy điện và nhà máy nhiệt điện than.',
-          maxPts: 1.0,
-          guide: `• <b>Nhà máy thủy điện (0,5đ):</b> Thế năng nước $\\to$ động năng làm quay tua-bin $\\to$ máy phát điện tạo điện năng. <i>Ưu điểm:</i> năng lượng tái tạo, chi phí vận hành thấp, không phát thải khí nhà kính. <i>Nhược điểm:</i> phụ thuộc mùa mưa/lũ, vốn đầu tư lớn, ảnh hưởng hệ sinh thái hạ lưu.<br>
-          • <b>Nhà máy nhiệt điện than (0,5đ):</b> Đốt than tạo nhiệt đun sôi nước $\\to$ hơi nước áp suất cao quay tua-bin $\\to$ điện năng. <i>Ưu điểm:</i> công suất lớn, không phụ thuộc thời tiết. <i>Nhược điểm:</i> dùng nhiên liệu hóa thạch cạn kiệt, phát thải $CO_2$ gây ô nhiễm môi trường.`
-        },
-        {
-          q: 'Câu 2 (1,0 điểm – Bài 11: An toàn điện năng): Trình bày 4 biện pháp đảm bảo an toàn điện khi lắp đặt, sửa chữa và sử dụng điện trong gia đình. Nêu cách xử lí khẩn cấp khi thấy người bị điện giật.',
-          maxPts: 1.0,
-          guide: `• <b>4 biện pháp an toàn (0,6đ):</b> (1) Ngắt nguồn điện (aptomat/cầu dao) trước khi sửa chữa; (2) Dùng dụng cụ cách điện, đi dép khô, không chạm tay ướt vào thiết bị điện; (3) Lắp aptomat chống giật và nối đất vỏ kim loại máy giặt, bình nóng lạnh; (4) Không cắm quá nhiều thiết bị công suất lớn vào một ổ cắm, thường xuyên kiểm tra dây dẫn bị hở.<br>
-          • <b>Xử lí khi có người bị điện giật (0,4đ):</b> Nhanh chóng ngắt cầu dao/aptomat (hoặc dùng vật cách điện khô như gậy gỗ khô tách nạn nhân khỏi nguồn điện, tuyệt đối không dùng tay trần chạm trực tiếp); kiểm tra hô hấp, thực hiện sơ cứu (hô hấp nhân tạo/ép tim) và gọi cấp cứu 115.`
-        }
-      ]
-    }
+    exams: [
+      /* ======================== ĐỀ 01 CNCN 12 ======================== */
+      {
+        title: 'Đề 01 CNCN 12: Sát Đề cương HK1 + Tự luận Nhận xét sơ đồ an toàn',
+        shortLabel: 'Đề 01 (Sát Đề cương)',
+        p1: [
+          { q: 'Kĩ thuật điện là ngành', opts: ['kĩ thuật.', 'chế tạo.', 'gia công.', 'tái chế.'], ans: 0, exp: 'Kĩ thuật điện là một ngành kĩ thuật.' },
+          { q: 'Yêu cầu về trình độ đối với kĩ sư thiết kế điện là:', opts: ['Trình độ đại học ngành kĩ thuật điện.', 'Trình độ cao đẳng nghề kĩ thuật điện.', 'Trình độ trung cấp nghề kĩ thuật điện.', 'Tốt nghiệp THPT.'], ans: 0, exp: 'Kĩ sư thiết kế điện yêu cầu trình độ đại học ngành kĩ thuật điện.' },
+          { q: 'Bộ phận nào có chức năng nối từ điểm trung tính của nguồn đến điểm trung tính của tải trong mạch 3 pha?', opts: ['Dây pha.', 'Dây trung tính.', 'Điện áp dây.', 'Điện áp pha.'], ans: 1, exp: 'Dây trung tính nối giữa hai điểm trung tính của nguồn và tải.' },
+          { q: 'Trạm giảm áp có trong sơ đồ truyền tải điện gồm các cấp:', opts: ['22/220 kV; 220/110 kV; 110/22 kV.', '220/110 kV; 110/22 kV; 22/0,4 kV.', '220/110 kV; 22/110 kV; 10,5/110 kV.', '10,5/220 kV; 22/110 kV; 110/220 kV.'], ans: 1, exp: 'Trạm giảm áp hạ điện áp từ cao xuống thấp: 220/110, 110/22, 22/0,4 kV.' },
+          { q: 'Hệ thống điện nước ta được chia thành ba hệ thống điện độc lập trong khoảng thời gian nào?', opts: ['Sau năm 1994.', 'Trước năm 1994.', 'Hiện nay.', 'Không xác định.'], ans: 1, exp: 'Trước năm 1994 chia 3 miền độc lập; từ 1994 nối mạch 500 kV Bắc – Nam.' },
+          { q: 'Đường dây truyền tải điện năng Bắc – Nam 500 kV có chiều dài khoảng:', opts: ['1 487 km.', '1 478 km.', '1 487 m.', '1 478 m.'], ans: 0, exp: 'Đường dây 500 kV Bắc – Nam dài khoảng 1 487 km.' },
+          { q: 'Nguồn năng lượng tái tạo được sử dụng để sản xuất điện năng là:', opts: ['Than đá.', 'Dầu mỏ.', 'Sóng biển.', 'Khí tự nhiên.'], ans: 2, exp: 'Sóng biển là nguồn năng lượng tái tạo.' },
+          { q: 'Trong nhà máy nhiệt điện, tác nhân trực tiếp làm quay tua-bin là:', opts: ['nhiên liệu.', 'nước.', 'hơi nước.', 'quạt gió.'], ans: 2, exp: 'Hơi nước áp suất cao làm quay tua-bin nhiệt điện.' },
+          { q: 'Mạng điện sản xuất quy mô nhỏ cấp điện cho tải tiêu thụ khoảng:', opts: ['Vài chục kW đến vài trăm kW.', 'Vài trăm kW đến vài nghìn kW.', 'Vài nghìn kW đến vài trăm nghìn kW.', 'Vài trăm nghìn kW đến vài triệu kW.'], ans: 0, exp: 'Công suất mạng điện sản xuất quy mô nhỏ từ vài chục đến vài trăm kW.' },
+          { q: 'Thiết bị nào dưới đây KHÔNG là tải tiêu thụ của mạng điện sản xuất quy mô nhỏ?', opts: ['Máy khoan bàn.', 'Động cơ điện 3 pha.', 'Hệ thống đèn xưởng.', 'Trạm biến áp.'], ans: 3, exp: 'Trạm biến áp là thiết bị nguồn/phân phối, không phải tải tiêu thụ.' },
+          { q: 'Cấp điện áp pha và tần số thường dùng trong mạng điện hạ áp sinh hoạt ở Việt Nam là:', opts: ['110 V – 60 Hz.', '220 V – 50 Hz.', '380 V – 60 Hz.', '100 V – 50 Hz.'], ans: 1, exp: 'Việt Nam dùng lưới sinh hoạt 220 V, tần số 50 Hz.' },
+          { q: 'Điện áp loại 220 V KHÔNG được sử dụng phổ biến ở khu vực nào sau đây?', opts: ['Việt Nam.', 'Các nước châu Âu.', 'Khu vực Bắc Mỹ.', 'Các nước châu Phi.'], ans: 2, exp: 'Khu vực Bắc Mỹ (Mĩ, Canada) dùng chuẩn 120 V / 60 Hz.' },
+          { q: 'Thiết bị điện có chức năng đo lượng điện năng tiêu thụ trong hệ thống điện gia đình là:', opts: ['Công tơ điện.', 'Công tắc điện.', 'Dây dẫn điện.', 'Aptomat.'], ans: 0, exp: 'Công tơ điện dùng để đo điện năng tiêu thụ (kWh).' },
+          { q: 'Tủ điện tổng trong gia đình có nhiệm vụ bảo vệ chống quá tải và đóng – cắt nguồn điện từ', opts: ['công tơ điện cấp cho hệ thống điện và các mạch nhánh.', 'mạch nhánh cấp cho hệ thống chiếu sáng.', 'tủ điện nhánh cấp cho tải.', 'ổ cắm đến bóng đèn.'], ans: 0, exp: 'Tủ điện tổng nhận điện từ công tơ và phân phối cho các mạch nhánh.' },
+          { q: 'Dây dẫn điện có vai trò gì trong hệ thống điện?', opts: ['Kết nối các thành phần, thiết bị và truyền tải điện năng từ nguồn đến tải.', 'Giảm điện áp của nguồn điện.', 'Lưu trữ năng lượng điện.', 'Tự động ngắt mạch khi quá tải.'], ans: 0, exp: 'Dây dẫn kết nối và truyền tải điện năng từ nguồn tới tải.' },
+          { q: 'Khi thiết kế và lắp đặt hệ thống điện gia đình, để đảm bảo an toàn và hiệu quả cần:', opts: ['Dùng toàn bộ thiết bị công suất cực đại.', 'Lắp đặt hệ thống dây dẫn và thiết bị bảo vệ (cầu chì, aptomat) đúng tiêu chuẩn, phù hợp công suất tải.', 'Đấu tất cả thiết bị vào cùng một mạch nhánh duy nhất.', 'Nối trực tiếp thiết bị vào lưới hạ áp không qua aptomat.'], ans: 1, exp: 'Phải chọn dây dẫn và thiết bị bảo vệ đúng tiêu chuẩn, phù hợp công suất tải.' },
+          { q: 'Chức năng của công tắc điện là:', opts: ['Tự động cắt điện khi ngắn mạch.', 'Đóng – cắt điện bằng tay cho các đồ dùng điện công suất nhỏ.', 'Đo điện năng tiêu thụ.', 'Biến đổi điện áp 220V thành 12V.'], ans: 1, exp: 'Công tắc dùng đóng – cắt bằng tay cho thiết bị công suất nhỏ (đèn, quạt...).' },
+          { q: 'Dòng điện ngắn mạch định mức của aptomat là:', opts: ['Giá trị dòng ngắn mạch lớn nhất aptomat có thể cắt trong 1 phút mà không bị phá hủy.', 'Giá trị dòng ngắn mạch nhỏ nhất aptomat cắt trong 1 phút.', 'Giá trị dòng ngắn mạch lớn nhất mà aptomat có thể cắt trong 1 giây mà không bị phá hủy.', 'Giá trị dòng ngắn mạch nhỏ nhất cắt trong 1 giây.'], ans: 2, exp: 'Là dòng ngắn mạch lớn nhất aptomat cắt được trong 1 giây mà không bị phá hủy.' },
+          { q: 'Hướng dẫn nào sau đây KHÔNG đảm bảo an toàn điện khi lắp đặt mạch?', opts: ['Đi giày, dép cách điện và lắp đặt nơi khô ráo.', 'Lắp đặt hoàn chỉnh mạch điện trước khi đấu nối vào nguồn.', 'Đóng nguồn điện trước khi lắp đặt mạch điện.', 'Chỉ bật nguồn khi đảm bảo không có phần hở điện.'], ans: 2, exp: 'Đóng nguồn trước khi lắp đặt cực kì nguy hiểm, dễ gây điện giật!' },
+          { q: 'Trong mạch điện hai công tắc ba cực điều khiển một đèn, khi hai công tắc ở cùng 1 vị trí (1–1 hoặc 2–2) thì trạng thái đèn là:', opts: ['Đèn sáng.', 'Đèn tắt.', 'Đèn chớp tắt.', 'Đèn cháy đứt.'], ans: 0, exp: 'Ở vị trí 1–1 hoặc 2–2 mạch kín $\\Rightarrow$ Đèn sáng.' },
+          { q: 'Tiêu chuẩn nào KHÔNG thuộc các tiêu chuẩn kiểm tra mạch điện sau khi lắp đặt?', opts: ['Lắp đặt đúng theo sơ đồ.', 'Giá thành các thiết bị điện không quá cao.', 'Các mối nối chắc, đẹp, không hở điện.', 'Mạch thông mạch, không đoản mạch.'], ans: 1, exp: 'Giá thành là yếu tố chọn mua, không phải tiêu chuẩn kiểm tra kĩ thuật sau lắp đặt.' },
+          { q: 'Chọn dây dẫn cho 1 tủ lạnh công suất $2,2\\text{ kW}$, điện áp $220\\text{ V}$, hệ số công suất $0,8$. Dòng điện qua dây dẫn là:', opts: ['12,5 A.', '13,75 A.', '15,25 A.', '12,25 A.'], ans: 0, exp: '$I = \\dfrac{2200}{220 \\times 0,8} = 12,5\\text{ A}$.' },
+          { q: 'Tiết kiệm điện năng cần được thực hiện từ giai đoạn nào sau đây?', opts: ['Giai đoạn thiết kế cho đến sử dụng, vận hành hệ thống và thiết bị.', 'Chỉ ở giai đoạn thiết kế.', 'Chỉ khi vận hành thiết bị.', 'Chỉ khi sử dụng điều hòa.'], ans: 0, exp: 'Thực hiện xuyên suốt từ thiết kế đến sử dụng và vận hành.' },
+          { q: 'Khi thiết kế chiếu sáng gia đình, với cùng độ sáng nên chọn loại đèn nào để tiết kiệm điện nhất?', opts: ['Đèn sợi đốt.', 'Đèn LED.', 'Đèn halogen.', 'Đèn dây tóc trang trí.'], ans: 1, exp: 'Đèn LED có hiệu suất phát sáng cao nhất và tiết kiệm điện nhất.' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Bài 3 – Mạch điện xoay chiều ba pha): Một tải ba pha đối xứng gồm ba điện trở giống nhau $R = 22\\,\\Omega$ được cấp điện từ nguồn ba pha 4 dây có điện áp dây $U_d = 380\\text{ V}$ (điện áp pha $U_p = 220\\text{ V}$).',
+            items: [
+              { text: 'Mạch điện xoay chiều ba pha gồm 3 thành phần chính là nguồn ba pha, đường dây truyền tải và tải ba pha.', ans: true, exp: 'Đúng.' },
+              { text: 'Nếu mắc tải theo hình sao ($Y$) thì điện áp đặt lên mỗi điện trở tải là $380\\text{ V}$.', ans: false, exp: 'Sai. Mắc hình sao thì $U_p = U_d / \\sqrt{3} = 220\\text{ V}$.' },
+              { text: 'Khi mắc tải theo hình sao ($Y$), cường độ dòng điện chạy trên mỗi dây pha bằng $I_d = I_p = 220 / 22 = 10\\text{ A}$.', ans: true, exp: 'Đúng. Nối sao có $I_d = I_p = U_p / R = 10\\text{ A}$.' },
+              { text: 'Nếu chuyển sang mắc tải theo hình tam giác ($\\Delta$) thì dòng điện pha $I_p = 380 / 22 \\approx 17,27\\text{ A}$ và dòng điện dây lớn gấp $\\sqrt{3}$ lần dòng điện pha.', ans: true, exp: 'Đúng. Nối tam giác có $U_p = U_d = 380\\text{ V}$ và $I_d = \\sqrt{3}I_p$.' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Bài 9 – Thiết bị điện trong hệ thống điện gia đình): Một gia đình lắp mới bình nóng lạnh công suất $2500\\text{ W}$ và điều hòa công suất $1500\\text{ W}$ dùng lưới điện $220\\text{ V}$ (giả sử $\\cos\\varphi = 1$).',
+            items: [
+              { text: 'Aptomat (CB) có chức năng đóng – cắt mạch và tự động ngắt điện khi xảy ra quá tải hoặc ngắn mạch.', ans: true, exp: 'Đúng.' },
+              { text: 'Công tơ điện có nhiệm vụ tự động cắt nguồn khi dòng điện vượt quá giới hạn an toàn.', ans: false, exp: 'Sai. Công tơ điện chỉ dùng để đo lượng điện năng tiêu thụ (kWh).' },
+              { text: 'Dòng điện chạy qua riêng nhánh bình nóng lạnh là $I = 2500 / 220 \\approx 11,36\\text{ A}$, nên chọn aptomat nhánh loại $16\\text{ A}$ (hoặc $20\\text{ A}$) là hợp lí.', ans: true, exp: 'Đúng. Chọn dòng định mức aptomat lớn hơn dòng làm việc tính toán khoảng 1,2–1,5 lần.' },
+              { text: 'Để tiết kiệm dây dẫn, nên cắm đồng thời cả bình nóng lạnh và điều hòa vào cùng một ổ cắm kéo dài loại $10\\text{ A}$.', ans: false, exp: 'Sai. Tổng dòng lên tới $4000 / 220 \\approx 18,2\\text{ A} > 10\\text{ A}$, gây quá tải cháy nổ nguy hiểm!' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0 điểm – Bài 5: Sản xuất điện năng): So sánh nguyên lí sản xuất điện năng, ưu điểm và nhược điểm cơ bản của nhà máy thủy điện và nhà máy nhiệt điện than.',
+            maxPts: 1.0,
+            guide: `• <b>Nhà máy thủy điện (0,5đ):</b> Thế năng nước $\\to$ động năng làm quay tua-bin $\\to$ máy phát điện tạo điện năng. <i>Ưu điểm:</i> năng lượng tái tạo, chi phí vận hành thấp, không phát thải khí nhà kính. <i>Nhược điểm:</i> phụ thuộc mùa mưa/lũ, vốn đầu tư lớn, ảnh hưởng hệ sinh thái hạ lưu.<br>
+            • <b>Nhà máy nhiệt điện than (0,5đ):</b> Đốt than tạo nhiệt đun sôi nước $\\to$ hơi nước áp suất cao quay tua-bin $\\to$ điện năng. <i>Ưu điểm:</i> công suất lớn, không phụ thuộc thời tiết. <i>Nhược điểm:</i> dùng nhiên liệu hóa thạch cạn kiệt, phát thải $CO_2$ gây ô nhiễm môi trường.`
+          },
+          {
+            q: 'Câu 2 (1,0 điểm – Bài 11: Nhận xét sơ đồ an toàn điện): Quan sát sơ đồ lắp đặt mạch điện cho phòng ngủ và phòng tắm dưới đây. Hãy nhận xét sơ đồ này có đảm bảo an toàn điện hay không? Chỉ rõ ít nhất 3 lỗi sai mất an toàn điện trong sơ đồ (giải thích nguy cơ) và đề xuất cách sửa đúng.',
+            diagramHtml: `
+              <div class="my-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <svg viewBox="0 0 680 185" class="w-full max-w-2xl mx-auto h-auto bg-white rounded-xl border border-slate-200 p-1">
+                  <text x="340" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">SƠ ĐỒ MẠCH ĐIỆN GIA ĐÌNH CẦN NHẬN XÉT (NGUỒN 220V – 50Hz)</text>
+                  <!-- Dây pha A & Trung tính O -->
+                  <line x1="25" y1="45" x2="645" y2="45" stroke="#dc2626" stroke-width="2.5"/>
+                  <text x="655" y="49" font-size="11.5" font-weight="bold" fill="#dc2626">A</text>
+                  <line x1="25" y1="155" x2="645" y2="155" stroke="#1e293b" stroke-width="2.5"/>
+                  <text x="655" y="159" font-size="11.5" font-weight="bold" fill="#1e293b">O</text>
+
+                  <!-- Aptomat tổng 10A (Quá nhỏ cho tổng tải > 3600W!) -->
+                  <rect x="65" y="34" width="66" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                  <text x="98" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">CB tổng 10A</text>
+
+                  <!-- Nhánh 1: Đèn chiếu sáng nhưng công tắc mắc ở dây trung tính O -->
+                  <circle cx="215" cy="45" r="3.5" fill="#dc2626"/>
+                  <line x1="215" y1="45" x2="215" y2="75" stroke="#dc2626" stroke-width="2"/>
+                  <circle cx="215" cy="90" r="15" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+                  <line x1="205" y1="80" x2="225" y2="100" stroke="#1e293b" stroke-width="1.6"/>
+                  <line x1="225" y1="80" x2="205" y2="100" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="242" y="94" font-size="10.5" font-weight="bold" fill="#1e293b">Đèn (60W)</text>
+                  <line x1="215" y1="105" x2="215" y2="122" stroke="#1e293b" stroke-width="2"/>
+                  <line x1="215" y1="122" x2="232" y2="136" stroke="#1e293b" stroke-width="2.2"/>
+                  <line x1="215" y1="138" x2="215" y2="155" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="215" cy="155" r="3.5" fill="#1e293b"/>
+                  <text x="260" y="135" font-size="10" font-weight="bold" fill="#475569">Công tắc K</text>
+
+                  <!-- Nhánh 2: Bình nóng lạnh 2500W nối thẳng, không CB nhánh, không dây nối đất -->
+                  <circle cx="400" cy="45" r="3.5" fill="#dc2626"/>
+                  <line x1="400" y1="45" x2="400" y2="78" stroke="#dc2626" stroke-width="2"/>
+                  <rect x="352" y="78" width="96" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="400" y="95" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Bình nóng lạnh</text>
+                  <text x="400" y="110" text-anchor="middle" font-size="9.5" fill="#0369a1">2500W (vỏ kim loại)</text>
+                  <line x1="400" y1="118" x2="400" y2="155" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="400" cy="155" r="3.5" fill="#1e293b"/>
+
+                  <!-- Nhánh 3: Ổ cắm điện cấp cho Điều hòa 1200W -->
+                  <circle cx="565" cy="45" r="3.5" fill="#dc2626"/>
+                  <line x1="565" y1="45" x2="565" y2="82" stroke="#dc2626" stroke-width="2"/>
+                  <rect x="520" y="82" width="90" height="36" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+                  <text x="565" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#5b21b6">Điều hòa</text>
+                  <text x="565" y="112" text-anchor="middle" font-size="9.5" fill="#5b21b6">1200W</text>
+                  <line x1="565" y1="118" x2="565" y2="155" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="565" cy="155" r="3.5" fill="#1e293b"/>
+                </svg>
+              </div>
+            `,
+            maxPts: 1.0,
+            guide: `<b>1. Nhận xét chung (0,1đ):</b> Sơ đồ trên <b>CHƯA đảm bảo an toàn điện</b> và có nhiều lỗi thiết kế nghiêm trọng.<br><br>
+            <b>2. Chỉ rõ 3–4 lỗi sai & Nguy cơ (0,5đ):</b><br>
+            • <i>Lỗi 1 (Công tắc K mắc trên dây trung tính O):</i> Khi tắt công tắc K, bóng đèn vẫn nối trực tiếp với dây pha A ($220\\text{ V}$) $\\Rightarrow$ rất nguy hiểm, dễ gây <b>điện giật</b> khi thay bóng hoặc sửa chữa.<br>
+            • <i>Lỗi 2 (Aptomat tổng 10A quá nhỏ & không có aptomat nhánh riêng):</i> Tổng công suất $P = 60 + 2500 + 1200 = 3760\\text{ W} \\Rightarrow I_{\\text{tổng}} \\approx 17,1\\text{ A} > 10\\text{ A}$ $\\Rightarrow$ aptomat tổng sẽ liên tục nhảy ngắt hoặc gây <b>quá tải cháy nổ</b>; không có CB nhánh riêng nên sự cố 1 nhánh làm mất điện cả nhà.<br>
+            • <i>Lỗi 3 (Bình nóng lạnh vỏ kim loại thiếu dây nối đất PE và aptomat chống giật RCBO):</i> Nếu xảy ra rò điện ra vỏ/nước trong môi trường phòng tắm ẩm ướt sẽ gây <b>điện giật chết người</b>.<br><br>
+            <b>3. Cách khắc phục (0,4đ):</b><br>
+            • Chuyển công tắc K lên mắc nối tiếp trên <b>dây pha A</b> trước bóng đèn.<br>
+            • Nâng cấp Aptomat tổng lên loại <b>25A hoặc 32A</b>; tách riêng aptomat nhánh: nhánh chiếu sáng (6A–10A), nhánh điều hòa (10A–16A), nhánh bình nóng lạnh dùng <b>aptomat chống giật RCBO 16A–20A</b>.<br>
+            • Bổ sung <b>dây nối đất (PE)</b> cho vỏ kim loại bình nóng lạnh và điều hòa.`
+          }
+        ]
+      },
+
+      /* ======================== ĐỀ 02 CNCN 12 (CHUYÊN TÍNH TOÁN & SƠ ĐỒ) ======================== */
+      {
+        title: 'Đề 02 CNCN 12: Chuyên sâu Bài tập Tính toán 3 pha, Chọn thiết bị & Soi lỗi sơ đồ',
+        shortLabel: 'Đề 02 (Tính toán & Sơ đồ)',
+        p1: [
+          { q: 'Công việc chính của ngành kĩ thuật điện là:', opts: ['nghiên cứu, ứng dụng công nghệ điện – điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng.', 'chỉ sửa chữa đồ gia dụng.', 'chỉ khai thác khoáng sản đồng.', 'chỉ thiết kế nhà ở dân dụng.'], ans: 0, exp: 'Định nghĩa chuẩn trong Bài 1.' },
+          { q: 'Nhiệm vụ chính của kĩ sư điện là:', opts: ['Nghiên cứu, tư vấn và thiết kế hệ thống điện, thiết bị điện.', 'Trực tiếp bán hàng tại cửa hàng điện.', 'Chỉ kéo dây mạng Internet.', 'Chỉ ghi chỉ số công tơ điện hằng tháng.'], ans: 0, exp: 'Kĩ sư điện đảm nhiệm nghiên cứu, tư vấn và thiết kế hệ thống/thiết bị điện.' },
+          { q: 'Nguồn điện 3 pha 4 dây có điện áp dây $U_d = 380\\text{ V}$. Giá trị điện áp pha $U_p$ xấp xỉ bằng:', opts: ['380 V.', '220 V.', '110 V.', '660 V.'], ans: 1, exp: '$U_p = U_d / \\sqrt{3} = 380 / 1,732 \\approx 220\\text{ V}$.' },
+          { q: 'Một tải 3 pha gồm 3 điện trở giống nhau có điện áp định mức $220\\text{ V}$ cần đấu vào nguồn 3 pha $380/220\\text{ V}$. Cách đấu đúng là:', opts: ['Nối hình tam giác ($\\Delta$).', 'Nối hình sao ($Y$).', 'Mắc nối tiếp 3 điện trở trên 1 pha.', 'Không đấu được vào nguồn 3 pha.'], ans: 1, exp: 'Vì $U_{\\text{đm}} = 220\\text{ V} = U_p$ nên phải đấu hình sao ($Y$).' },
+          { q: 'Một tải 3 pha đối xứng nối hình tam giác ($\\Delta$) có dòng điện pha $I_p = 10\\text{ A}$. Dòng điện dây $I_d$ bằng:', opts: ['10 A.', '17,32 A.', '5,77 A.', '30 A.'], ans: 1, exp: 'Nối tam giác: $I_d = \\sqrt{3} I_p = 1,732 \\times 10 \\approx 17,32\\text{ A}$.' },
+          { q: 'Khi truyền tải điện năng đi xa trên đường dây 500 kV Bắc – Nam, người ta dùng máy biến áp tăng áp ở đầu nguồn nhằm mục đích chính là:', opts: ['giảm công suất hao phí trên đường dây truyền tải.', 'tăng dòng điện chạy trên dây dẫn.', 'làm dây dẫn nóng lên nhanh hơn.', 'giảm tần số dòng điện xuống 25 Hz.'], ans: 0, exp: 'Tăng điện áp $U$ giúp giảm cường độ dòng $I$, từ đó giảm hao phí $\\Delta P = I^2 R$.' },
+          { q: 'Ở nhà máy thủy điện, quá trình chuyển hóa năng lượng diễn ra theo thứ tự:', opts: ['Nhiệt năng $\\to$ cơ năng $\\to$ điện năng.', 'Thế năng nước $\\to$ động năng $\\to$ điện năng.', 'Quang năng $\\to$ điện năng.', 'Hóa năng $\\to$ điện năng.'], ans: 1, exp: 'Thế năng nước từ hồ chứa chuyển thành động năng quay tua-bin rồi thành điện năng.' },
+          { q: 'Nguồn năng lượng nào sau đây là nguồn KHÔNG tái tạo?', opts: ['Gió.', 'Mặt trời.', 'Dầu mỏ.', 'Thủy triều.'], ans: 2, exp: 'Dầu mỏ, than đá, khí tự nhiên là nguồn nhiên liệu hóa thạch không tái tạo.' },
+          { q: 'Đặc điểm nào sau đây là của mạng điện sản xuất quy mô nhỏ?', opts: ['Công suất hàng triệu kW.', 'Cấp điện trực tiếp bằng đường dây 500 kV.', 'Tải phân bố tập trung, công suất từ vài chục kW đến vài trăm kW.', 'Chỉ sử dụng điện một chiều 12 V.'], ans: 2, exp: 'Mạng SX quy mô nhỏ có tải tập trung, công suất từ vài chục đến vài trăm kW.' },
+          { q: 'Cấp điện áp nào dưới đây thuộc lưới điện trung áp dùng trong phân phối?', opts: ['500 kV.', '220 kV.', '22 kV.', '0,22 kV.'], ans: 2, exp: 'Lưới trung áp phổ biến ở Việt Nam là 22 kV (hoặc 35 kV).' },
+          { q: 'Mạng điện hạ áp dùng trong sinh hoạt trên thế giới được chia thành mấy nhóm mức điện áp chính?', opts: ['2 loại (100–127 V và 220–240 V).', '3 loại.', '4 loại.', '5 loại.'], ans: 0, exp: 'Chia thành 2 loại điện áp chính.' },
+          { q: 'Một ấm siêu tốc công suất $1540\\text{ W}$ hoạt động ở $220\\text{ V}$ ($\\cos\\varphi = 1$). Dòng điện chạy qua dây dẫn bằng:', opts: ['5 A.', '7 A.', '10 A.', '14 A.'], ans: 1, exp: '$I = 1540 / (220 \\times 1) = 7\\text{ A}$.' },
+          { q: 'Một nhánh điều hòa có dòng làm việc tính toán là $I = 9,5\\text{ A}$. Nên chọn loại Aptomat (CB) nào dưới đây là hợp lí nhất?', opts: ['Aptomat 6 A.', 'Aptomat 10 A.', 'Aptomat 16 A.', 'Aptomat 63 A.'], ans: 2, exp: '$I_{\\text{đm}} \\ge (1,2 \\sim 1,5) \\times 9,5 \\approx 11,4 \\sim 14,3\\text{ A} \\Rightarrow$ chọn Aptomat 16 A.' },
+          { q: 'Dòng điện chạy qua dây đồng là $I = 15\\text{ A}$, mật độ dòng cho phép $J = 6\\text{ A/mm}^2$. Tiết diện dây đồng tối thiểu cần chọn là:', opts: ['1,0 mm².', '1,5 mm².', '2,5 mm².', '0,75 mm².'], ans: 2, exp: '$S \\ge I / J = 15 / 6 = 2,5\\text{ mm}^2$.' },
+          { q: 'Một máy bơm nước công suất $1,1\\text{ kW}$, điện áp $220\\text{ V}$, $\\cos\\varphi = 0,8$. Cường độ dòng điện qua máy bơm là:', opts: ['5,0 A.', '6,25 A.', '4,0 A.', '8,0 A.'], ans: 1, exp: '$I = 1100 / (220 \\times 0,8) = 6,25\\text{ A}$.' },
+          { q: 'Trong sơ đồ hệ thống điện gia đình, thứ tự đúng từ lưới điện hạ áp vào nhà là:', opts: ['Lưới hạ áp $\\to$ Công tơ điện $\\to$ Tủ điện tổng $\\to$ Tủ điện nhánh $\\to$ Tải tiêu thụ.', 'Lưới hạ áp $\\to$ Tải tiêu thụ $\\to$ Tủ điện tổng $\\to$ Công tơ điện.', 'Tủ điện nhánh $\\to$ Tủ điện tổng $\\to$ Công tơ điện $\\to$ Lưới hạ áp.', 'Lưới hạ áp $\\to$ Công tắc $\\to$ Công tơ điện $\\to$ Aptomat tổng.'], ans: 0, exp: 'Điện đi từ Lưới hạ áp $\\to$ Thiết bị đóng cắt & Công tơ $\\to$ Tủ tổng $\\to$ Tủ nhánh $\\to$ Tải.' },
+          { q: 'Trong mạch điện 2 công tắc 3 cực điều khiển 1 đèn (mạch cầu thang), khi hai công tắc ở vị trí đối nhau (1–2 hoặc 2–1) thì:', opts: ['Đèn sáng.', 'Đèn tắt.', 'Cầu chì bị đứt.', 'Mạch bị ngắn mạch.'], ans: 1, exp: 'Khi ở vị trí 1–2 hoặc 2–1, mạch bị hở nên đèn TẮT.' },
+          { q: 'Theo quy trình lắp mạch điện điều khiển 1 bóng đèn dùng 2 công tắc, Bước 2 là:', opts: ['Chuẩn bị đầy đủ vật tư, thiết bị.', 'Xác định vị trí nguồn lấy điện; đánh dấu vị trí lắp đặt công tắc và đèn.', 'Nối dây kết nối các thiết bị.', 'Kiểm tra và vận hành thử mạch.'], ans: 1, exp: 'B1: Chuẩn bị vật tư $\\to$ B2: Xác định nguồn & đánh dấu vị trí $\\to$ B3: Nối dây $\\to$ B4: Kiểm tra.' },
+          { q: 'Trong sơ đồ nguyên lí mạch điện gia đình, cầu chì và công tắc PHẢI được mắc ở vị trí nào?', opts: ['Trên dây trung tính (O) để tiết kiệm dây.', 'Mắc song song với bóng đèn.', 'Mắc nối tiếp trên dây pha (A) trước bóng đèn.', 'Mắc vào dây nối đất (PE).'], ans: 2, exp: 'Cầu chì, aptomat và công tắc luôn mắc nối tiếp trên dây pha (A) để đảm bảo an toàn khi ngắt.' },
+          { q: 'Thiết bị nào sau đây chuyên dùng để tự động ngắt điện khi phát hiện dòng điện rò ra vỏ kim loại, bảo vệ người khỏi bị điện giật?', opts: ['Công tơ điện cơ.', 'Aptomat chống giật (RCBO / ELCB).', 'Công tắc 3 cực.', 'Ổ cắm kéo dài thường.'], ans: 1, exp: 'RCBO/ELCB phát hiện dòng rò (thường 30 mA) và ngắt mạch tức thì chống giật.' },
+          { q: 'Khi lắp đặt mạch điện chiếu sáng gia đình, các bóng đèn cần được mắc với nhau theo kiểu nào để hoạt động độc lập ở đúng $220\\text{ V}$?', opts: ['Mắc nối tiếp.', 'Mắc song song.', 'Mắc hỗn hợp nối tiếp qua công tơ.', 'Mắc trực tiếp không qua dây trung tính.'], ans: 1, exp: 'Mắc song song giúp mọi đèn đều nhận đủ $220\\text{ V}$ và hoạt động độc lập.' },
+          { q: 'Một đèn LED $12\\text{ W}$ thay thế cho đèn sợi đốt $60\\text{ W}$ cùng độ sáng, bật 5 giờ mỗi ngày. Trong 30 ngày tiết kiệm được bao nhiêu số điện (kWh)?', opts: ['7,2 kWh.', '1,8 kWh.', '9,0 kWh.', '14,4 kWh.'], ans: 0, exp: 'Công suất tiết kiệm $\\Delta P = 60 - 12 = 48\\text{ W} = 0,048\\text{ kW} \\Rightarrow \\Delta A = 0,048 \\times 5 \\times 30 = 7,2\\text{ kWh}$.' },
+          { q: 'Biện pháp nào sau đây giúp tiết kiệm điện năng ngay từ giai đoạn thiết kế nhà ở?', opts: ['Lắp thật nhiều đèn sợi đốt công suất lớn.', 'Tận dụng ánh sáng tự nhiên, thông gió tự nhiên và dùng vật liệu cách nhiệt tốt.', 'Đóng kín toàn bộ cửa sổ để bật điều hòa cả ngày.', 'Chỉ dùng 1 công tắc chung cho tất cả các phòng.'], ans: 1, exp: 'Tận dụng ánh sáng, thông gió tự nhiên và cách nhiệt giúp giảm nhu cầu chiếu sáng và làm mát.' },
+          { q: 'Để tiết kiệm điện năng, nên lựa chọn các đồ dùng điện có đặc điểm nào?', opts: ['Công suất càng lớn càng tốt.', 'Hiệu suất thấp, hệ số công suất thấp.', 'Hiệu suất cao (nhiều sao năng lượng) hoặc tích hợp cảm biến bật tắt tự động.', 'Không cần quan tâm nhãn năng lượng.'], ans: 2, exp: 'Chọn thiết bị hiệu suất cao và có cảm biến tự động tắt khi không có người.' }
+        ],
+        p2: [
+          {
+            stem: 'Câu 1 (Bài 3 – Tính toán Mạch 3 pha): Một xưởng cơ khí sử dụng nguồn điện 3 pha 4 dây có $U_d = 380\\text{ V}$, $U_p = 220\\text{ V}$ để cấp điện cho 3 lò điện trở giống nhau có điện trở mỗi lò là $R = 38\\,\\Omega$ và điện áp định mức mỗi lò là $380\\text{ V}$.',
+            items: [
+              { text: 'Vì điện áp định mức của mỗi lò bằng điện áp dây của nguồn ($380\\text{ V}$) nên phải đấu 3 lò theo hình tam giác ($\\Delta$).', ans: true, exp: 'Đúng. $U_{\\text{đm}} = U_d = 380\\text{ V} \\Rightarrow$ nối hình tam giác ($\\Delta$).' },
+              { text: 'Khi đấu hình tam giác ($\\Delta$), cường độ dòng điện pha qua mỗi lò bằng $I_p = 380 / 38 = 10\\text{ A}$.', ans: true, exp: 'Đúng. $I_p = U_p / R = 380 / 38 = 10\\text{ A}$.' },
+              { text: 'Cường độ dòng điện chạy trên mỗi dây pha của nguồn cấp cho 3 lò là $I_d = 10\\text{ A}$.', ans: false, exp: 'Sai. Khi nối tam giác thì $I_d = \\sqrt{3} I_p = 10\\sqrt{3} \\approx 17,32\\text{ A}$.' },
+              { text: 'Tổng công suất tiêu thụ của cả 3 lò khi hoạt động bình thường là $P = 3 \\cdot U_p \\cdot I_p = 11\\,400\\text{ W} = 11,4\\text{ kW}$.', ans: true, exp: 'Đúng. $P = 3 \\times 380 \\times 10 = 11\\,400\\text{ W} = 11,4\\text{ kW}$.' }
+            ]
+          },
+          {
+            stem: 'Câu 2 (Bài 9 – Tính chọn dây dẫn & Aptomat phòng bếp): Một mạch nhánh phòng bếp dùng lưới $220\\text{ V}$ cấp đồng thời cho 1 bếp từ $2200\\text{ W}$ ($\\cos\\varphi = 1$) và 1 lò vi sóng $1100\\text{ W}$ ($\\cos\\varphi = 1$). Biết mật độ dòng điện cho phép của dây đồng là $J = 5\\text{ A/mm}^2$.',
+            items: [
+              { text: 'Tổng công suất của mạch nhánh phòng bếp khi hai thiết bị chạy đồng thời là $3300\\text{ W}$.', ans: true, exp: 'Đúng. $2200 + 1100 = 3300\\text{ W}$.' },
+              { text: 'Cường độ dòng điện tính toán chạy qua dây dẫn nhánh phòng bếp là $I = 15\\text{ A}$.', ans: true, exp: 'Đúng. $I = 3300 / (220 \\times 1) = 15\\text{ A}$.' },
+              { text: 'Với mật độ dòng $J = 5\\text{ A/mm}^2$, chọn dây đồng tiết diện $1,5\\text{ mm}^2$ là đủ an toàn cho mạch nhánh này.', ans: false, exp: 'Sai. $S \\ge I / J = 15 / 5 = 3,0\\text{ mm}^2 \\Rightarrow$ phải chọn dây tiêu chuẩn $4,0\\text{ mm}^2$!' },
+              { text: 'Nên chọn Aptomat nhánh có dòng định mức $20\\text{ A}$ (hoặc $25\\text{ A}$) và nối đất cho vỏ kim loại của lò vi sóng.', ans: true, exp: 'Đúng. $I_{\\text{đm}} \\ge (1,2 \\sim 1,5) \\times 15 = 18 \\sim 22,5\\text{ A} \\Rightarrow$ chọn 20 A (hoặc 25 A) và có tiếp địa.' }
+            ]
+          }
+        ],
+        p3: [],
+        p4: [
+          {
+            q: 'Câu 1 (1,0 điểm – Bài 5: Sản xuất điện năng): Trình bày nguyên lí sản xuất điện năng, ưu điểm và nhược điểm của nhà máy điện mặt trời và nhà máy điện gió. Vì sao Việt Nam cần phát triển mạnh hai nguồn điện này?',
+            maxPts: 1.0,
+            guide: `• <b>Nhà máy điện mặt trời (0,4đ):</b> Dùng tấm pin quang điện biến đổi trực tiếp quang năng (ánh sáng mặt trời) thành điện năng. <i>Ưu:</i> sạch, vô tận, không phát thải $CO_2$. <i>Nhược:</i> phụ thuộc thời tiết/ngày đêm, chi phí lưu trữ và diện tích lắp đặt lớn.<br>
+            • <b>Nhà máy điện gió (0,4đ):</b> Dùng sức gió làm quay cánh quạt tua-bin gió $\\to$ quay máy phát điện tạo điện năng (động năng gió $\\to$ điện năng). <i>Ưu:</i> tái tạo, sạch. <i>Nhược:</i> phụ thuộc tốc độ gió, vốn đầu tư ban đầu cao, tiếng ồn.<br>
+            • <b>Ý nghĩa với Việt Nam (0,2đ):</b> Việt Nam có đường bờ biển dài (giàu tiềm năng gió) và số giờ nắng cao, giúp đảm bảo an ninh năng lượng, giảm phụ thuộc nhiệt điện than và thực hiện cam kết Net Zero.`
+          },
+          {
+            q: 'Câu 2 (1,0 điểm – Bài 11: Nhận xét sơ đồ mạch điện): Một học sinh vẽ sơ đồ mạch điện gồm 2 bóng đèn Đ1, Đ2 ($220\\text{ V}-40\\text{ W}$) và 1 máy giặt ($220\\text{ V}-1200\\text{ W}$) như hình dưới đây. Hãy nhận xét sơ đồ về mặt an toàn và kĩ thuật điện, chỉ rõ các lỗi sai và đề xuất cách khắc phục.',
+            diagramHtml: `
+              <div class="my-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <svg viewBox="0 0 680 185" class="w-full max-w-2xl mx-auto h-auto bg-white rounded-xl border border-slate-200 p-1">
+                  <text x="340" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">SƠ ĐỒ MẠCH ĐIỆN DO HỌC SINH THIẾT KẾ (NGUỒN 220V)</text>
+                  <!-- Dây pha A & Trung tính O -->
+                  <line x1="25" y1="45" x2="645" y2="45" stroke="#dc2626" stroke-width="2.5"/>
+                  <text x="655" y="49" font-size="11.5" font-weight="bold" fill="#dc2626">A</text>
+                  <line x1="25" y1="155" x2="645" y2="155" stroke="#1e293b" stroke-width="2.5"/>
+                  <text x="655" y="159" font-size="11.5" font-weight="bold" fill="#1e293b">O</text>
+
+                  <!-- Cầu chì mắc NHẦM trên dây trung tính O -->
+                  <rect x="65" y="144" width="60" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                  <text x="95" y="159" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">Cầu chì</text>
+
+                  <!-- Nhánh 1: 2 bóng đèn Đ1 và Đ2 mắc NỐI TIẾP -->
+                  <circle cx="230" cy="45" r="3.5" fill="#dc2626"/>
+                  <line x1="230" y1="45" x2="230" y2="62" stroke="#dc2626" stroke-width="2"/>
+                  <line x1="230" y1="62" x2="245" y2="74" stroke="#dc2626" stroke-width="2"/>
+                  <line x1="230" y1="76" x2="230" y2="95" stroke="#dc2626" stroke-width="2"/>
+                  <line x1="230" y1="95" x2="255" y2="95" stroke="#dc2626" stroke-width="2"/>
+                  <!-- Đèn Đ1 -->
+                  <circle cx="270" cy="95" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+                  <line x1="261" y1="86" x2="279" y2="104" stroke="#1e293b" stroke-width="1.5"/>
+                  <line x1="279" y1="86" x2="261" y2="104" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="270" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">Đ1</text>
+                  <line x1="284" y1="95" x2="316" y2="95" stroke="#1e293b" stroke-width="2"/>
+                  <!-- Đèn Đ2 nối tiếp Đ1 -->
+                  <circle cx="330" cy="95" r="14" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+                  <line x1="321" y1="86" x2="339" y2="104" stroke="#1e293b" stroke-width="1.5"/>
+                  <line x1="339" y1="86" x2="321" y2="104" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="330" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">Đ2</text>
+                  <line x1="344" y1="95" x2="365" y2="95" stroke="#1e293b" stroke-width="2"/>
+                  <line x1="365" y1="95" x2="365" y2="155" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="365" cy="155" r="3.5" fill="#1e293b"/>
+
+                  <!-- Nhánh 2: Máy giặt vỏ kim loại nối trực tiếp vào A và O, không CB nhánh, không PE -->
+                  <circle cx="520" cy="45" r="3.5" fill="#dc2626"/>
+                  <line x1="520" y1="45" x2="520" y2="75" stroke="#dc2626" stroke-width="2"/>
+                  <rect x="462" y="75" width="116" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+                  <text x="520" y="94" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Máy giặt 1200W</text>
+                  <text x="520" y="110" text-anchor="middle" font-size="9.5" fill="#166534">(Đặt nơi ẩm, không PE)</text>
+                  <line x1="520" y1="119" x2="520" y2="155" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="520" cy="155" r="3.5" fill="#1e293b"/>
+                </svg>
+              </div>
+            `,
+            maxPts: 1.0,
+            guide: `<b>1. Nhận xét chung (0,1đ):</b> Sơ đồ của học sinh <b>KHÔNG đạt yêu cầu kĩ thuật và mất an toàn điện</b>.<br><br>
+            <b>2. Chỉ rõ 3 lỗi sai & Giải thích (0,5đ):</b><br>
+            • <i>Lỗi 1 (Cầu chì bảo vệ mắc trên dây trung tính O):</i> Khi cầu chì đứt do sự cố, toàn bộ mạch phía sau vẫn còn nối với dây pha A ($220\\text{ V}$), cực kì nguy hiểm cho người kiểm tra/sửa chữa.<br>
+            • <i>Lỗi 2 (Hai bóng đèn Đ1 và Đ2 mắc nối tiếp nhau):</i> Mỗi bóng chỉ nhận $110\\text{ V}$ (thấp hơn định mức $220\\text{ V}$) nên sáng rất yếu; nếu 1 bóng cháy thì bóng kia tắt luôn.<br>
+            • <i>Lỗi 3 (Máy giặt $1200\\text{ W}$ không có aptomat riêng/chống giật và không có dây nối đất PE):</i> Máy giặt đặt nơi ẩm ướt, vỏ kim loại nếu rò điện sẽ gây điện giật.<br><br>
+            <b>3. Đề xuất khắc phục (0,4đ):</b><br>
+            • Chuyển thiết bị bảo vệ tổng (thay cầu chì bằng <b>Aptomat tổng</b>) lên <b>dây pha A</b>.<br>
+            • Mắc <b>song song</b> 2 bóng đèn Đ1 và Đ2 giữa dây pha (sau công tắc) và dây trung tính O.<br>
+            • Lắp riêng <b>Aptomat chống giật (RCBO 10A)</b> trên dây pha cho nhánh máy giặt và đấu thêm <b>dây nối đất (PE)</b> vào vỏ máy giặt.`
+          }
+        ]
+      }
+    ]
   },
 
   /* --------------------------------------------------------------------------
@@ -2470,6 +3068,44 @@ function stopListeningAudio() {
 function toggleListeningTranscript(key) {
   const el = document.getElementById('tr-' + key);
   if (el) el.classList.toggle('hidden');
+}
+
+/* ============================================================================
+   CÔNG CỤ TÍNH NHANH CÔNG NGHỆ CN 12 (MẠCH 3 PHA & CHỌN DÂY/APTOMAT 1 PHA)
+   ============================================================================ */
+function calcCncn3P() {
+  const mode = document.getElementById('c3p-mode')?.value || 'Y';
+  const ud = parseFloat(document.getElementById('c3p-ud')?.value) || 0;
+  const r = parseFloat(document.getElementById('c3p-r')?.value) || 0;
+  const cos = Math.min(1, Math.max(0.1, parseFloat(document.getElementById('c3p-cos')?.value) || 1));
+  const out = document.getElementById('c3p-out');
+  if (!out) return;
+  if (ud <= 0 || r <= 0) { out.innerHTML = 'Vui lòng nhập điện áp $U_d > 0$ và điện trở $R > 0$.'; return; }
+  const sq3 = Math.sqrt(3);
+  const up = mode === 'Y' ? ud / sq3 : ud;
+  const ip = up / r;
+  const id = mode === 'Y' ? ip : ip * sq3;
+  const pKw = (3 * up * ip * cos) / 1000;
+  const label = mode === 'Y' ? 'Nối Sao (Y)' : 'Nối Tam giác (Δ)';
+  out.innerHTML = `${label}: <b>U<sub>p</sub> = ${up.toFixed(1)} V</b> • <b>I<sub>p</sub> = ${ip.toFixed(2)} A</b> • <b>I<sub>d</sub> = ${id.toFixed(2)} A</b> • Tổng công suất <b>P = ${pKw.toFixed(2)} kW</b>.`;
+}
+
+function calcCncn1P() {
+  const p = parseFloat(document.getElementById('c1p-p')?.value) || 0;
+  const u = parseFloat(document.getElementById('c1p-u')?.value) || 220;
+  const cos = Math.min(1, Math.max(0.1, parseFloat(document.getElementById('c1p-cos')?.value) || 1));
+  const j = parseFloat(document.getElementById('c1p-j')?.value) || 6;
+  const out = document.getElementById('c1p-out');
+  if (!out) return;
+  if (p <= 0 || u <= 0 || j <= 0) { out.innerHTML = 'Vui lòng nhập các thông số lớn hơn 0.'; return; }
+  const i = p / (u * cos);
+  const sMin = i / j;
+  const stdWires = [0.75, 1.0, 1.5, 2.5, 4.0, 6.0, 10, 16, 25];
+  const wire = stdWires.find(w => w >= sMin) || '≥ 25';
+  const cbMin = i * 1.2;
+  const stdCBs = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100];
+  const cb = stdCBs.find(c => c >= cbMin) || '≥ 100';
+  out.innerHTML = `Dòng điện làm việc <b>I = ${i.toFixed(2)} A</b> • Dây đồng tối thiểu ${sMin.toFixed(2)} mm² → Chọn dây <b>${wire} mm²</b> • Dòng CB (≥ 1,2·I = ${cbMin.toFixed(1)} A) → Chọn Aptomat <b>${cb} A</b>.`;
 }
 
 /* ============================================================================
@@ -4797,6 +5433,7 @@ function renderExamTab(subj) {
       html += `
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div class="text-sm sm:text-base font-semibold whitespace-pre-line">${item.q}</div>
+          ${item.diagramHtml ? item.diagramHtml : ''}
           <textarea ${examSession.reviewMode ? 'readonly' : ''} oninput="inputP4Text(${idx}, this.value)" rows="${item.wordTarget ? 6 : 4}" placeholder="Nhập bài làm của bạn tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">${textVal}</textarea>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             ${item.wordTarget ? `<span id="wc-${idx}" class="font-semibold ${wordCount >= item.wordTarget * 0.7 && wordCount <= item.wordTarget * 1.3 ? 'text-emerald-600' : 'text-amber-600'}">Số từ hiện tại: ${wordCount} / ~${item.wordTarget} chữ</span>` : '<span></span>'}
